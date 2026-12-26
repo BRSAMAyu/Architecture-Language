@@ -1,0 +1,64 @@
+[FETCH] tabzilla_main.zip <- https://github.com/naszilla/tabzilla/archive/refs/heads/main.zip
+  -> True: downloaded (7,896,580 bytes) | zip_entries=257
+[FETCH] pythia_main.zip <- https://github.com/EleutherAI/pythia/archive/refs/heads/main.zip
+  -> True: downloaded (15,098,541 bytes) | zip_entries=2181
+[FETCH] lcbench_master.zip <- https://github.com/automl/LCBench/archive/refs/heads/master.zip
+  -> True: downloaded (150,256 bytes) | zip_entries=11
+[FETCH] graphgym_master.zip <- https://github.com/snap-stanford/GraphGym/archive/refs/heads/master.zip
+  -> True: downloaded (17,353,743 bytes) | zip_entries=216
+[FETCH] tabrepo_main.zip <- https://github.com/autogluon/tabrepo/archive/refs/heads/main.zip
+  -> True: downloaded (4,627,961 bytes) | zip_entries=1615
+[FETCH] mlperf_training_v4.0_main.zip <- https://github.com/mlcommons/training_results_v4.0/archive/refs/heads/main.zip
+  -> False: exceeded max_bytes (188743680) | zip_entries=None
+[FETCH] scaling_laws_openclip_main.zip <- https://github.com/LAION-AI/scaling-laws-openclip/archive/refs/heads/master.zip
+  -> True: downloaded (868,064 bytes) | zip_entries=10
+[FETCH] scaling_laws_for_transfer_main.zip <- https://github.com/google-research/google-research/raw/master/scaling_laws_for_transfer/README.md
+  -> False: HTTP Error 404: Not Found | zip_entries=None
+[FETCH] nasbench_readme.md <- https://raw.githubusercontent.com/google-research/nasbench/master/README.md
+  -> True: downloaded (6,215 bytes) | zip_entries=None
+[FETCH] openclip_readme.md <- https://raw.githubusercontent.com/mlfoundations/open_clip/main/README.md
+  -> True: downloaded (43,337 bytes) | zip_entries=None
+[ZENODO] lcbench_zenodo: 3 hits
+[ZENODO] tabzilla_zenodo: 0 hits
+[ZENODO] graphgym_zenodo: 2 hits
+[OPENML-CC18] 72 datasets, 72 tasks
+Traceback (most recent call last):
+  File "/Users/a/research/CGI asset/Architecture-Language/Antigravity-Research/scripts/collect_complementary_benchmarks.py", line 218, in <module>
+    main()
+    ~~~~^^
+  File "/Users/a/research/CGI asset/Architecture-Language/Antigravity-Research/scripts/collect_complementary_benchmarks.py", line 208, in main
+    log["openml_cc18"] = collect_openml_cc18(manifest_entries)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/a/research/CGI asset/Architecture-Language/Antigravity-Research/scripts/collect_complementary_benchmarks.py", line 140, in collect_openml_cc18
+    df.to_parquet(out_pq, index=False)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/pandas/core/frame.py", line 3135, in to_parquet
+    return to_parquet(
+        self,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/pandas/io/parquet.py", line 490, in to_parquet
+    impl.write(
+    ~~~~~~~~~~^
+        df,
+        ^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/pandas/io/parquet.py", line 191, in write
+    table = self.api.Table.from_pandas(df, **from_pandas_kwargs)
+  File "pyarrow/table.pxi", line 4768, in pyarrow.lib.Table.from_pandas
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/pyarrow/pandas_compat.py", line 651, in dataframe_to_arrays
+    arrays = [convert_column(c, f)
+              ~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/pyarrow/pandas_compat.py", line 639, in convert_column
+    raise e
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/pyarrow/pandas_compat.py", line 633, in convert_column
+    result = pa.array(col, type=type_, from_pandas=True, safe=safe)
+  File "pyarrow/array.pxi", line 390, in pyarrow.lib.array
+  File "pyarrow/array.pxi", line 91, in pyarrow.lib._ndarray_to_array
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+pyarrow.lib.ArrowInvalid: ('Could not convert [] with type list: tried to convert to double', 'Conversion failed for column EquivalentNumberOfAtts with type object')

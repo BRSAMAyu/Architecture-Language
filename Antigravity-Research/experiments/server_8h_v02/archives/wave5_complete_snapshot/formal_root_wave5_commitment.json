@@ -1,0 +1,46 @@
+{
+  "protocol": "wave5_v02",
+  "commitment_sha256": "e1614bc64cf222b65a7316cce001066f7a5ac015b18a34dd21bb840cae7bf93a",
+  "n_pairs": 2,
+  "worlds": {
+    "S_mem_bij4": {
+      "n_kv_pairs": 4,
+      "n_classes": 4,
+      "R_query_bits": 8.0,
+      "L0_bits": 2.0,
+      "BoV_star_oracle_bits": 2.0,
+      "query_pos": 127,
+      "n_train": 65536,
+      "n_val": 512,
+      "n_test": 1024,
+      "noise": 0.05,
+      "bijective_values": true
+    },
+    "S_mem_bij8": {
+      "n_kv_pairs": 8,
+      "n_classes": 8,
+      "R_query_bits": 24.0,
+      "L0_bits": 3.0,
+      "BoV_star_oracle_bits": 3.0,
+      "query_pos": 127,
+      "n_train": 65536,
+      "n_val": 512,
+      "n_test": 1024,
+      "noise": 0.05,
+      "bijective_values": true
+    },
+    "S_mem_bij16": {
+      "n_kv_pairs": 16,
+      "n_classes": 16,
+      "R_query_bits": 64.0,
+      "L0_bits": 4.0,
+      "BoV_star_oracle_bits": 4.0,
+      "query_pos": 127,
+      "n_train": 65536,
+      "n_val": 512,
+      "n_test": 1024,
+      "noise": 0.05,
+      "bijective_values": true
+    }
+  }
+}

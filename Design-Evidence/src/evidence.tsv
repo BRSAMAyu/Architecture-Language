@@ -1,0 +1,35 @@
+id|label|role|where_in_paper|reuse|tables
+ho-v1|Algorithmic progress in language models v1|历史|首选模型与 Transformer 专节|条件历史回归，版本固定。7.2× 带宽区间，不能校准单个模块|ho_filter ho_endpoints crosswalk
+ho-proceedings|Algorithmic progress in language models · NeurIPS|历史|§3.3|修订后为 9.6×。同一研究，不增加独立样本数|-
+origin|On the Origin of Algorithmic Progress in AI v2|曲线|§3–4、附录 J.1、Table 5|同语料跨宽度，复算从零达到阈值的成本、价格与曝光。分离远距外推|C4 C4_gains targets exponents dual_caps same_tokens decomposition scale_manifest curve_index all_curves component_curves components
+2609.19107|How Model Growth, Recursion, and Boundary Operators Influence Scaling Exponents|曲线|Fig 1–3、Algorithm 1|分开边界算子、重复执行、参数共享与训练中增长，可检验组合预测|chen_fineweb_ladders chen_gains composition stress transport chen_architectures chen_loop_grid chen_weight_decay chen_regimes chen_hyperparameters ladders matched_operator mechanisms downstream transfer task_nll task_check d26
+2611.17332|ArchSpace|曲线|Table 4、16|Dolma3 内比较不同混合序列层的预算包络。损失误差放大为成本误差|archspace_grid archspace_best archspace_extra
+2609.01343|SMELT|对照|Table 3、5、7|区分重复次数、跨度、稀疏度与曲线拟合，更多访问并非总能改善|smelt_repeat smelt_span smelt_fit
+2403.17844|Mechanistic Design and Scaling of Hybrid Architectures|对照|Table D.1|同一混合比例还需保留层序。代理任务只用于筛选|mad_order
+2102.11972|Do Transformer Modifications Transfer Across Implementations and Applications?|对照|Table 1|统一实现后复核门控家族，报告负结果，不把每步 Ops 当总算力|narang
+2406.07887|An Empirical Study of Mamba-based Language Models|对照|Table 2、3|两种曝光下相对次序变化。训练数据变化使归因有歧义|mamba8B
+2609.05016|Amortizing Scaling Law Construction Costs|控制|公开 preprocessed|固定参数和 token 量，检查调参空间对效应量的干扰|tuning recipe_control
+2510.02228|xLSTM Scaling Laws|控制|公开 IsoFLOP|矩阵记忆与经典 LSTM 分开。保留上下文长度，6ND 只作近似|xlstm xlstm_proxy
+2005.04305|Measuring the Algorithmic Efficiency of Neural Networks|历史|摘要、ImageNet|固定任务门槛追踪训练成本。AlexNet 水平 44× 包含多种改变|-
+2505.04075|Rethinking LLM Advancement|历史|Compute-Equivalent Gain|按收益是否随算力改变分类，需给出参考预算|-
+2602.07238|Is there “Secret Sauce” in Large Language Model Development?|历史|§3、809 模型|机构和发布年份可作混杂控制，不能把剩余差距归功于结构|-
+2001.08361|Scaling Laws for Neural Language Models|控制|摘要、compute allocation|区分规模、曝光及拟合区间，避免把单点当架构前沿|-
+2203.15556|Training Compute-Optimal Large Language Models|控制|§3|相同预算搜索参数与 token 配比，单独记录配置优化收益|-
+2406.19146|Resolving Discrepancies in Compute-Optimal Scaling of Language Models|控制|摘要|输出层成本、预热和优化器会改变推断出的配置法则|-
+2304.03208|Cerebras-GPT|控制|摘要|公开多尺度同族基线，不能当作多种独立机制|-
+2401.00448|Beyond Chinchilla-Optimal|控制|摘要|纳入部署成本会改变最优分配，当前训练主账排除推理成本|-
+2401.02954|DeepSeek LLM|控制|摘要、scaling laws|记录数据质量变化，跨配方不做结构差分|-
+2402.07871|Scaling Laws for Fine-Grained Mixture of Experts|机制|摘要、模型设定|专家粒度可变，需分别记录总参数与激活计算|-
+2502.05172|Joint MoE Scaling Laws|机制|摘要|固定存储和算力会改变最优专家数，容量是独立约束|-
+2507.17702|Towards Greater Leverage|机制|摘要|联合考虑专家使用比例、宽度与训练量，拒绝一个通用 MoE 倍率|-
+2410.05661|Scaling Laws Across Model Architectures|机制|摘要|稠密与专家模型比较需要明确活动参数分母及预算|-
+2602.06471|Revisiting the Shape Convention of Transformer Language Models|机制|Table 2、实验设置|层间宽度分配可干预。每次前反向 FLOPs 需配步数|-
+2111.00396|Efficiently Modeling Long Sequences with Structured State Spaces|机制|摘要、S4|结构化状态演化改变可保留历史及序列算术成本，需另测达标代价|-
+2312.00752|Mamba|机制|摘要、选择机制|内容依赖写入与序列长度复杂度分开估计|-
+2405.21060|Transformers are SSMs|机制|摘要、SSD|区分等价算子的执行方式与改变了状态更新规则|-
+2405.04517|xLSTM|机制|摘要|区分门控、矩阵存储及状态容量，避免将全部递归模型并组|-
+2407.04620|Learning to (Learn at Test Time)|机制|摘要|内循环更新在推理侧也有成本，需冻结额外计算与在线信息权限|-
+2512.20877|Architectural Trade-offs in Small Language Models|边界|摘要、§1|小样本、字符和词级结果分开，不能外推大模型|-
+2305.13035|Getting ViT in Shape|边界|摘要、SoViT|视觉中深宽分配需要联合分辨率，每图成本和训练总成本分开|-
+2405.13985|LookHere|边界|摘要|位置结构与分辨率外推需在同一分辨率协议下比较|-
+2411.04434|Scaling Laws for Pre-training Agents and World Models|边界|Table 1|行为克隆和世界预测保留各自的任务损失与可见状态，禁止直接相加|-

@@ -1,0 +1,535 @@
+{
+  "locked_at_utc": "2026-12-25T17:12:06.517694+00:00",
+  "protocol": "Stage A STRICTLY pre-results: zero Experiments/Results pages read before SHA-256 lock.",
+  "calculator_version": "1.0.0-cycle2-theory-v1",
+  "eligible_count": 6,
+  "out_of_scope_count": 8,
+  "out_of_scope": [
+    {
+      "arxiv_id": "2612.41004",
+      "reason": "OUT_OF_SCOPE_NO_ARCH_BASELINE: output filtering/selection method for T2I diffusion"
+    },
+    {
+      "arxiv_id": "2612.40613",
+      "reason": "OUT_OF_SCOPE_NO_ARCH_BASELINE: robustness certification bound under sparse attention perturbations"
+    },
+    {
+      "arxiv_id": "2612.38217",
+      "reason": "OUT_OF_SCOPE_NO_ARCH_BASELINE: fast exact Top-K decoding algorithm"
+    },
+    {
+      "arxiv_id": "2612.37444",
+      "reason": "OUT_OF_SCOPE_NO_ARCH_BASELINE: image contrast enhancement application with fixed diffusion prior"
+    },
+    {
+      "arxiv_id": "2612.36664",
+      "reason": "OUT_OF_SCOPE_NO_ARCH_BASELINE: pretraining objective/SSL recipe comparison on fixed architecture"
+    },
+    {
+      "arxiv_id": "2612.36086",
+      "reason": "OUT_OF_SCOPE_NO_ARCH_BASELINE: agentic workflow for microscopy"
+    },
+    {
+      "arxiv_id": "2612.36051",
+      "reason": "OUT_OF_SCOPE_NO_ARCH_BASELINE: item-response scaling-ladder evaluation methodology"
+    },
+    {
+      "arxiv_id": "2612.35924",
+      "reason": "OUT_OF_SCOPE_NO_ARCH_BASELINE: distributed 3D parallel systems/throughput library"
+    }
+  ],
+  "predictions": [
+    {
+      "arxiv_id": "2612.40371",
+      "comparison": "FloMoT (dual-stream continuous diffusion LM adapting Qwen3-0.6B) vs AR Qwen3-0.6B",
+      "comparison_metric_expected": "accuracy_to_error_ratio",
+      "target_spec": {
+        "label": "target",
+        "modality": "Language",
+        "depth_nominal": 28,
+        "l_eff": 16.8,
+        "width_nominal": 1024,
+        "params_total": 1200000000.0,
+        "params_active": 1200000000.0,
+        "state_capacity": 117440512,
+        "context_length": 4096,
+        "r_res": 0.92,
+        "f_mix": 0.35,
+        "kappa_adapt": 0.95,
+        "rho_share": 3.6,
+        "primitives": {
+          "pairwise_attention": 1
+        },
+        "compute_train_flops": 2e+20
+      },
+      "ref_spec": {
+        "label": "ref",
+        "modality": "Language",
+        "depth_nominal": 28,
+        "l_eff": 16.8,
+        "width_nominal": 1024,
+        "params_total": 600000000.0,
+        "params_active": 600000000.0,
+        "state_capacity": 117440512,
+        "context_length": 4096,
+        "r_res": 0.92,
+        "f_mix": 0.35,
+        "kappa_adapt": 0.95,
+        "rho_share": 3.6,
+        "primitives": {
+          "pairwise_attention": 1
+        },
+        "compute_train_flops": 1e+20
+      },
+      "prediction": {
+        "calculator_version": "1.0.0-cycle2-theory-v1",
+        "mode": "reference_anchored",
+        "head_used": "Language",
+        "target_label_ignored": "target",
+        "ref_label_ignored": "ref",
+        "predicted_rel_err_ratio": 0.9840833224845812,
+        "pi90_rel_err_ratio": [
+          0.9134962577446963,
+          1.0601247431305252
+        ],
+        "predicted_direction": "TARGET_BETTER_THAN_REF",
+        "predicted_abs_error_if_ref_given": null,
+        "implied_local_meff_vs_ref": 1.3065783887448286,
+        "applicability_domain": {
+          "status": "IN_DOMAIN",
+          "mahalanobis": 0.33206241584808927,
+          "p95": 3.4236844001690283,
+          "p99": 4.1505917454612025
+        },
+        "five_term_deltas": {
+          "d_ln_EBW": 0.0,
+          "d_kappa_adapt": 0.0,
+          "d_ln_gamma_mem": 0.0,
+          "d_log10_sparsity": 0.0,
+          "d_log10_compute": 0.30102999566398125,
+          "d_inductive_align": 0.0
+        },
+        "five_term_log_err_contributions": {
+          "d_ln_EBW": 0.0,
+          "d_kappa_adapt": -0.0,
+          "d_ln_gamma_mem": -0.0,
+          "d_log10_sparsity": -0.0,
+          "d_log10_compute": -0.0160447081930768,
+          "d_inductive_align": 0.0
+        },
+        "risk_warnings": []
+      }
+    },
+    {
+      "arxiv_id": "2612.39043",
+      "comparison": "SERESA (selective recurrence restriction across SSD heads) vs full Mamba-2 SSD",
+      "comparison_metric_expected": "ppl_or_error_ratio_near_parity",
+      "target_spec": {
+        "label": "target",
+        "modality": "Language",
+        "depth_nominal": 24,
+        "l_eff": 14.4,
+        "width_nominal": 1536,
+        "params_total": 780000000.0,
+        "params_active": 780000000.0,
+        "state_capacity": 2359296,
+        "context_length": 4096,
+        "r_res": 0.9,
+        "f_mix": 0.25,
+        "kappa_adapt": 0.78,
+        "rho_share": 3.6,
+        "primitives": {
+          "recurrent_state": 1,
+          "multiplicative_gate": 1
+        },
+        "compute_train_flops": 1.35e+20
+      },
+      "ref_spec": {
+        "label": "ref",
+        "modality": "Language",
+        "depth_nominal": 24,
+        "l_eff": 14.4,
+        "width_nominal": 1536,
+        "params_total": 780000000.0,
+        "params_active": 780000000.0,
+        "state_capacity": 4718592,
+        "context_length": 4096,
+        "r_res": 0.9,
+        "f_mix": 0.3,
+        "kappa_adapt": 0.75,
+        "rho_share": 3.6,
+        "primitives": {
+          "recurrent_state": 1,
+          "multiplicative_gate": 1
+        },
+        "compute_train_flops": 1.4e+20
+      },
+      "prediction": {
+        "calculator_version": "1.0.0-cycle2-theory-v1",
+        "mode": "reference_anchored",
+        "head_used": "Language",
+        "target_label_ignored": "target",
+        "ref_label_ignored": "ref",
+        "predicted_rel_err_ratio": 0.9815496196978821,
+        "pi90_rel_err_ratio": [
+          0.911144294286924,
+          1.0573952577764427
+        ],
+        "predicted_direction": "TARGET_BETTER_THAN_REF",
+        "predicted_abs_error_if_ref_given": null,
+        "implied_local_meff_vs_ref": 1.3639413041025987,
+        "applicability_domain": {
+          "status": "IN_DOMAIN",
+          "mahalanobis": 0.1977835666019655,
+          "p95": 3.4236844001690283,
+          "p99": 4.1505917454612025
+        },
+        "five_term_deltas": {
+          "d_ln_EBW": -0.09297645645810482,
+          "d_kappa_adapt": 0.030000000000000027,
+          "d_ln_gamma_mem": -0.04386825923779002,
+          "d_log10_sparsity": 0.0,
+          "d_log10_compute": -0.015794267183231625,
+          "d_inductive_align": 0.0
+        },
+        "five_term_log_err_contributions": {
+          "d_ln_EBW": -0.01802465815229861,
+          "d_kappa_adapt": -0.004770829608064798,
+          "d_ln_gamma_mem": 0.0033309517397675415,
+          "d_log10_sparsity": -0.0,
+          "d_log10_compute": 0.0008418244418450223,
+          "d_inductive_align": 0.0
+        },
+        "risk_warnings": []
+      }
+    },
+    {
+      "arxiv_id": "2612.38631",
+      "comparison": "ConvT3 (3x3 structured tridiagonal Toeplitz ConvSSM kernel) vs 1x1 ConvSSM",
+      "comparison_metric_expected": "error_ratio",
+      "target_spec": {
+        "label": "target",
+        "modality": "Vision",
+        "depth_nominal": 12,
+        "l_eff": 8.0,
+        "width_nominal": 256,
+        "params_total": 12000000.0,
+        "params_active": 12000000.0,
+        "state_capacity": 196608,
+        "context_length": 1024,
+        "r_res": 0.88,
+        "f_mix": 0.55,
+        "kappa_adapt": 0.65,
+        "rho_share": 2.9,
+        "primitives": {
+          "recurrent_state": 1
+        },
+        "compute_train_flops": 1e+17
+      },
+      "ref_spec": {
+        "label": "ref",
+        "modality": "Vision",
+        "depth_nominal": 12,
+        "l_eff": 8.0,
+        "width_nominal": 256,
+        "params_total": 11000000.0,
+        "params_active": 11000000.0,
+        "state_capacity": 98304,
+        "context_length": 1024,
+        "r_res": 0.88,
+        "f_mix": 0.3,
+        "kappa_adapt": 0.6,
+        "rho_share": 2.5,
+        "primitives": {
+          "recurrent_state": 1
+        },
+        "compute_train_flops": 9e+16
+      },
+      "prediction": {
+        "calculator_version": "1.0.0-cycle2-theory-v1",
+        "mode": "reference_anchored",
+        "head_used": "Vision",
+        "target_label_ignored": "target",
+        "ref_label_ignored": "ref",
+        "predicted_rel_err_ratio": 0.9605983950117233,
+        "pi90_rel_err_ratio": [
+          0.6700000201974725,
+          1.377237684600565
+        ],
+        "predicted_direction": "TARGET_BETTER_THAN_REF",
+        "predicted_abs_error_if_ref_given": null,
+        "implied_local_meff_vs_ref": 1.3326037275810954,
+        "applicability_domain": {
+          "status": "IN_DOMAIN",
+          "mahalanobis": 1.1064779694063849,
+          "p95": 3.4236844001690283,
+          "p99": 4.1505917454612025
+        },
+        "five_term_deltas": {
+          "d_ln_EBW": 0.39154588737439555,
+          "d_kappa_adapt": 0.050000000000000044,
+          "d_ln_gamma_mem": 0.05561589467293402,
+          "d_log10_sparsity": 0.0,
+          "d_log10_compute": 0.045757490560674796,
+          "d_inductive_align": 0.3999999999999999
+        },
+        "five_term_log_err_contributions": {
+          "d_ln_EBW": -0.028655179085103,
+          "d_kappa_adapt": 0.0,
+          "d_ln_gamma_mem": 0.0,
+          "d_log10_sparsity": 0.0,
+          "d_log10_compute": -0.011543681486232518,
+          "d_inductive_align": 0.0
+        },
+        "risk_warnings": []
+      }
+    },
+    {
+      "arxiv_id": "2612.37545",
+      "comparison": "Basil 1B (looped block-diffusion Transformer 1B, 89B tok ~2e21 FLOPs) vs 1.7B diffusion LM (~1e23 FLOPs)",
+      "comparison_metric_expected": "reasoning_error_ratio",
+      "target_spec": {
+        "label": "target",
+        "modality": "Language",
+        "depth_nominal": 32,
+        "l_eff": 24.0,
+        "width_nominal": 1536,
+        "params_total": 1000000000.0,
+        "params_active": 1000000000.0,
+        "state_capacity": 100663296,
+        "context_length": 2048,
+        "r_res": 0.92,
+        "f_mix": 0.35,
+        "kappa_adapt": 0.95,
+        "rho_share": 3.5,
+        "primitives": {
+          "pairwise_attention": 1
+        },
+        "compute_train_flops": 2e+21
+      },
+      "ref_spec": {
+        "label": "ref",
+        "modality": "Language",
+        "depth_nominal": 24,
+        "l_eff": 14.4,
+        "width_nominal": 2048,
+        "params_total": 1700000000.0,
+        "params_active": 1700000000.0,
+        "state_capacity": 201326592,
+        "context_length": 4096,
+        "r_res": 0.92,
+        "f_mix": 0.35,
+        "kappa_adapt": 0.95,
+        "rho_share": 3.6,
+        "primitives": {
+          "pairwise_attention": 1
+        },
+        "compute_train_flops": 1e+23
+      },
+      "prediction": {
+        "calculator_version": "1.0.0-cycle2-theory-v1",
+        "mode": "reference_anchored",
+        "head_used": "Language",
+        "target_label_ignored": "target",
+        "ref_label_ignored": "ref",
+        "predicted_rel_err_ratio": 1.06086050448282,
+        "pi90_rel_err_ratio": [
+          0.9847663085961816,
+          1.1428345995872624
+        ],
+        "predicted_direction": "TARGET_WORSE_THAN_REF",
+        "predicted_abs_error_if_ref_given": null,
+        "implied_local_meff_vs_ref": 0.3735613896909989,
+        "applicability_domain": {
+          "status": "IN_DOMAIN",
+          "mahalanobis": 1.8752247979630439,
+          "p95": 3.4236844001690283,
+          "p99": 4.1505917454612025
+        },
+        "five_term_deltas": {
+          "d_ln_EBW": -0.15235390046656505,
+          "d_kappa_adapt": 0.0,
+          "d_ln_gamma_mem": 0.02552226690575471,
+          "d_log10_sparsity": 0.0,
+          "d_log10_compute": -1.6989700043360187,
+          "d_inductive_align": 0.0
+        },
+        "five_term_log_err_contributions": {
+          "d_ln_EBW": -0.029535724189666955,
+          "d_kappa_adapt": -0.0,
+          "d_ln_gamma_mem": -0.0019379259817836798,
+          "d_log10_sparsity": -0.0,
+          "d_log10_compute": 0.09055402564862572,
+          "d_inductive_align": 0.0
+        },
+        "risk_warnings": [
+          "Large compute gap (-1.70 decades): linear slope extrapolation risk."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.36394",
+      "comparison": "Firefly (multiplier-free spiking SSM) vs full-precision SSM",
+      "comparison_metric_expected": "error_ratio",
+      "target_spec": {
+        "label": "target",
+        "modality": "Language",
+        "depth_nominal": 12,
+        "l_eff": 8.0,
+        "width_nominal": 256,
+        "params_total": 10000000.0,
+        "params_active": 10000000.0,
+        "state_capacity": 49152,
+        "context_length": 1024,
+        "r_res": 0.85,
+        "f_mix": 0.25,
+        "kappa_adapt": 0.45,
+        "rho_share": 3.0,
+        "primitives": {
+          "recurrent_state": 1
+        },
+        "compute_train_flops": 5000000000000000.0
+      },
+      "ref_spec": {
+        "label": "ref",
+        "modality": "Language",
+        "depth_nominal": 12,
+        "l_eff": 8.0,
+        "width_nominal": 256,
+        "params_total": 10000000.0,
+        "params_active": 10000000.0,
+        "state_capacity": 49152,
+        "context_length": 1024,
+        "r_res": 0.85,
+        "f_mix": 0.3,
+        "kappa_adapt": 0.7,
+        "rho_share": 3.0,
+        "primitives": {
+          "recurrent_state": 1,
+          "multiplicative_gate": 1
+        },
+        "compute_train_flops": 1e+16
+      },
+      "prediction": {
+        "calculator_version": "1.0.0-cycle2-theory-v1",
+        "mode": "reference_anchored",
+        "head_used": "Language",
+        "target_label_ignored": "target",
+        "ref_label_ignored": "ref",
+        "predicted_rel_err_ratio": 1.035086522447051,
+        "pi90_rel_err_ratio": [
+          0.9608410620251798,
+          1.1150690278507809
+        ],
+        "predicted_direction": "TARGET_WORSE_THAN_REF",
+        "predicted_abs_error_if_ref_given": null,
+        "implied_local_meff_vs_ref": 0.5628453769599523,
+        "applicability_domain": {
+          "status": "IN_DOMAIN",
+          "mahalanobis": 0.6708966259246565,
+          "p95": 3.4236844001690283,
+          "p99": 4.1505917454612025
+        },
+        "five_term_deltas": {
+          "d_ln_EBW": -0.10995726424506014,
+          "d_kappa_adapt": -0.24999999999999994,
+          "d_ln_gamma_mem": 0.0,
+          "d_log10_sparsity": 0.0,
+          "d_log10_compute": -0.30102999566398125,
+          "d_inductive_align": 0.0
+        },
+        "five_term_log_err_contributions": {
+          "d_ln_EBW": -0.02131660180308376,
+          "d_kappa_adapt": 0.03975691340053994,
+          "d_ln_gamma_mem": -0.0,
+          "d_log10_sparsity": -0.0,
+          "d_log10_compute": 0.0160447081930768,
+          "d_inductive_align": 0.0
+        },
+        "risk_warnings": []
+      }
+    },
+    {
+      "arxiv_id": "2612.41051",
+      "comparison": "Mamba-oil (compact VSS + ConvSSM + prototype attn hybrid) vs CNN U-Net baseline",
+      "comparison_metric_expected": "segmentation_err_ratio",
+      "target_spec": {
+        "label": "target",
+        "modality": "Vision",
+        "depth_nominal": 16,
+        "l_eff": 10.0,
+        "width_nominal": 128,
+        "params_total": 5000000.0,
+        "params_active": 5000000.0,
+        "state_capacity": 65536,
+        "context_length": 1024,
+        "r_res": 0.88,
+        "f_mix": 0.45,
+        "kappa_adapt": 0.75,
+        "rho_share": 3.0,
+        "primitives": {
+          "recurrent_state": 1,
+          "pairwise_attention": 0.3
+        },
+        "compute_train_flops": 5e+16
+      },
+      "ref_spec": {
+        "label": "ref",
+        "modality": "Vision",
+        "depth_nominal": 16,
+        "l_eff": 10.0,
+        "width_nominal": 128,
+        "params_total": 15000000.0,
+        "params_active": 15000000.0,
+        "state_capacity": 0,
+        "context_length": 1024,
+        "r_res": 0.8,
+        "f_mix": 0.65,
+        "kappa_adapt": 0.0,
+        "rho_share": 2.9,
+        "primitives": {},
+        "compute_train_flops": 1e+17
+      },
+      "prediction": {
+        "calculator_version": "1.0.0-cycle2-theory-v1",
+        "mode": "reference_anchored",
+        "head_used": "Vision",
+        "target_label_ignored": "target",
+        "ref_label_ignored": "ref",
+        "predicted_rel_err_ratio": 1.1199894358582865,
+        "pi90_rel_err_ratio": [
+          0.7811723906085122,
+          1.6057612269899064
+        ],
+        "predicted_direction": "TARGET_WORSE_THAN_REF",
+        "predicted_abs_error_if_ref_given": null,
+        "implied_local_meff_vs_ref": 0.44511471849639817,
+        "applicability_domain": {
+          "status": "OUT_OF_DOMAIN_HIGH_RISK",
+          "mahalanobis": 9.135389444342044,
+          "p95": 3.4236844001690283,
+          "p99": 4.1505917454612025
+        },
+        "five_term_deltas": {
+          "d_ln_EBW": -0.5107011653025086,
+          "d_kappa_adapt": 0.75,
+          "d_ln_gamma_mem": 2.986870277940878,
+          "d_log10_sparsity": 0.0,
+          "d_log10_compute": -0.30102999566398125,
+          "d_inductive_align": 0.10000000000000009
+        },
+        "five_term_log_err_contributions": {
+          "d_ln_EBW": 0.03737552563467726,
+          "d_kappa_adapt": 0.0,
+          "d_ln_gamma_mem": 0.0,
+          "d_log10_sparsity": 0.0,
+          "d_log10_compute": 0.0759437273584548,
+          "d_inductive_align": 0.0
+        },
+        "risk_warnings": [
+          "Delta-Phi Mahalanobis distance 9.14 exceeds p95=3.42."
+        ]
+      }
+    }
+  ]
+}

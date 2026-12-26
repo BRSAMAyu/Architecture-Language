@@ -1,0 +1,1465 @@
+
+================ Switch (2101.03961.pdf, 40 pp) ================
+--- p.7 ---
+Switch Transformers
+Distributed Switch Implementation. All of our tensor shapes are statically deter-
+mined at compilation time, but our computation is dynamic due to the routing decisions at
+training and inference. Because of this, one important technical consideration is how to set
+the expert capacity. The expert capacity—the number of tokens each expert computes—is
+set by evenly dividing the number of tokens in the batch across the number of experts, and
+then further expanding by a capacity factor,
+expert capacity =
+ tokens per batch
+number of experts
+
+× capacity factor.
+(3)
+A capacity factor greater than 1.0 creates additional buﬀer to accommodate for when to-
+kens are not perfectly balanced across experts. If too many tokens are routed to an expert
+(referred to later as dropped tokens), computation is skipped and the token representa-
+tion is passed directly to the next layer through the residual connection. Increasing the
+expert capacity is not without drawbacks, however, since high values will result in wasted
+computation and memory. This trade-oﬀis explained in Figure 3. Empirically we ﬁnd en-
+suring lower rates of dropped tokens are important for the scaling of sparse expert-models.
+Throughout our experiments we didn’t notice any dependency on the number of experts
+for the number of tokens dropped (typically < 1%). Using the auxiliary load balancing loss
+(next section) with a high enough coeﬃcient ensured good load balancing. We study the
+impact that these design decisions have on model quality and speed in Table 1.
+A Diﬀerentiable Load Balancing Loss. To encourage a balanced load across experts
+we add an auxiliary loss (Shazeer et al., 2017, 2018; Lepikhin et al., 2020). As in Shazeer
+et al. (2018); Lepikhin et al. (2020), Switch Transformers simpliﬁes the original design in
+Shazeer et al. (2017) which had separate load-balancing and importance-weighting losses.
+For each Switch layer, this auxiliary loss is added to the total model loss during training.
+Given N experts indexed by i = 1 to N and a batch B with T tokens, the auxiliary loss is
+computed as the scaled dot-product between vectors f and P,
+loss = α · N ·
+N
+X
+i=1
+fi · Pi
+(4)
+where fi is the 
+--- p.8 ---
+Fedus, Zoph and Shazeer
+the P-vector is diﬀerentiable, but the f-vector is not. The ﬁnal loss is multiplied by expert
+count N to keep the loss constant as the number of experts varies since under uniform
+routing PN
+i=1(fi · Pi) = PN
+i=1( 1
+N · 1
+N ) = 1
+N . Finally, a hyper-parameter α is a multiplicative
+coeﬃcient for these auxiliary losses; throughout this work we use an α = 10−2 which was
+suﬃciently large to ensure load balancing while small enough to not to overwhelm the
+primary cross-entropy objective. We swept hyper-parameter ranges of α from 10−1 to 10−5
+in powers of 10 and found 10−2 balanced load quickly without interfering with training loss.
+2.3 Putting It All Together: The Switch Transformer
+Our ﬁrst test of the Switch Transformer starts with pre-training on the “Colossal Clean
+Crawled Corpus” (C4), introduced in (Raﬀel et al., 2019). For our pre-training objective,
+we use a masked language modeling task (Taylor, 1953; Fedus et al., 2018; Devlin et al.,
+2018) where the model is trained to predict missing tokens. In our pre-training setting, as
+determined in Raﬀel et al. (2019) to be optimal, we drop out 15% of tokens and then replace
+the masked sequence with a single sentinel token. To compare our models, we record the
+negative log perplexity.4 Throughout all tables in the paper, ↑indicates that a higher value
+for that metric is better and vice-versa for ↓. A comparison of all the models studied in
+this work are in Table 9.
+A head-to-head comparison of the Switch Transformer and the MoE Transformer is
+presented in Table 1. Our Switch Transformer model is FLOP-matched to ‘T5-Base’ (Raﬀel
+et al., 2019) (same amount of computation per token is applied). The MoE Transformer,
+using top-2 routing, has two experts which each apply a separate FFN to each token and
+thus its FLOPS are larger. All models were trained for the same number of steps on identical
+hardware. Note that the MoE model going from capacity factor 2.0 to 1.25 actually slows
+down (840 to 790) in the above experiment setup, which is unexpected.5
+We highlight three key ﬁndings from Table 1: (1) Switch Transformers outperform
+both carefully tuned dense models and MoE Transformers on a speed-qua
+
+================ Mamba (2312.00752.pdf, 36 pp) ================
+--- p.11 ---
+Model
+Arch.
+Layer
+Acc.
+S4
+No gate
+S4
+18.3
+-
+No gate
+S6
+97.0
+H3
+H3
+S4
+57.0
+Hyena
+H3
+Hyena
+30.1
+-
+H3
+S6
+99.7
+-
+Mamba
+S4
+56.4
+-
+Mamba
+Hyena
+28.4
+Mamba
+Mamba
+S6
+99.8
+Table 1: (Selective Copying.)
+Accuracy for combinations of architectures
+and inner sequence layers.
+102
+103
+104
+105
+106
+Test Sequence Length
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Accuracy
+Induction Heads Extrapolation
+MHA-Absolute
+MHA-RoPE
+MHA-xPos
+H3
+Hyena
+Mamba
+Random
+Train Length
+Table 2: (Induction Heads.) Models are trained on sequence length 28 =
+256, and tested on increasing sequence lengths of 26 = 64 up to 220 =
+1048576. Full numbers in Table 11.
+1019
+1020
+FLOPs (log scale)
+101
+6 × 100
+2 × 101
+Perplexity (log scale)
+Scaling Laws on The Pile (Sequence Length 2048)
+Hyena
+RWKV
+Transformer
+RetNet
+H3++
+Transformer++
+Mamba
+1019
+1020
+FLOPs (log scale)
+101
+6 × 100
+2 × 101
+Perplexity (log scale)
+Scaling Laws on The Pile (Sequence Length 8192)
+Hyena
+RWKV
+Transformer
+RetNet
+H3++
+Transformer++
+Mamba
+Figure 4: (Scaling Laws.) Models of size ≈125𝑀to ≈1.3𝐵parameters, trained on the Pile. Mamba scales better than all other
+attention-free models and is the first to match the performance of a very strong “Transformer++” recipe that has now become standard,
+particularly as the sequence length grows.
+Out of positional encoding variants for attention models, xPos (which was designed for length extrapolation) is slightly
+better than the others; also note that all attention models were only tested up to sequence length 214 = 16384 due to
+memory limitations. Out of other SSMs, H3 and Hyena are similar, contrary to the findings in Poli et al. (2023).
+4.2
+Language Modeling
+We evaluate the Mamba architecture on standard autoregressive language modeling against other architectures, on both
+pretraining metrics (perplexity) and zero-shot evaluations. We set the model sizes (depth and width) to mirror GPT3
+specifications. We use the Pile dataset (L. Gao, Biderman, et al. 2020), and follow the training recipe described in Brown
+et al. (2020). All training details are in Appendix E.2.
+4.2.1
+Scaling Laws
+For baselines, we compare against the standard Transformer architecture (GPT3 architecture), as well as the strongest
+Transformer recipe we
+--- p.14 ---
+103
+104
+105
+106
+Sequence Length
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+Accuracy
+Finetuning Accuracy (Species DNA Classification)
+HyenaDNA 1.4M
+Mamba 1.4M
+Mamba 7M
+Random
+Figure 6: (Great Apes DNA Classification.) Accuracy after fine-
+tuning on sequences of length 210 = 1024 up to 220 = 1048576 using
+pretrained models of the same context length. Numerical results in
+Table 13.
+104
+105
+106
+Sequence Length
+1.300
+1.325
+1.350
+1.375
+1.400
+1.425
+1.450
+1.475
+Bits Per Byte
+Scaling Laws - Sequence Length (YouTubeMix)
+S4+FFN
+Mamba
+Figure 7: (Audio Pretraining.) Mamba improves performance
+over prior state-of-the-art (Sashimi) in autoregressive audio model-
+ing, while improving up to minute-long context or million-length
+sequences (controlling for computation).
+4.4
+Audio Modeling and Generation
+For the audio waveform modality, we compare primarily to the SaShiMi architecture and training protocols (Goel et al.
+2022). This model comprises:
+1. a U-Net backbone with two stages of pooling by a factor 𝑝that doubles the model dimension 𝐷per stage,
+2. alternating S4 and MLP blocks in each stage.
+We consider replacing the S4+MLP blocks with Mamba blocks. Experiment details are in Appendix E.4.
+4.4.1
+Long-Context Autoregressive Pretraining
+We evaluate pretraining quality (autoregressive next-sample prediction) on YouTubeMix (DeepSound 2017), a standard
+piano music dataset used by prior work consisting of 4 hours of solo piano music, sampled at a rate of 16000 Hz. Pretraining
+details largely follow the standard language modeling setup (Section 4.2). Figure 7 evaluates the effect of increasing training
+sequence lengths from 213 = 8192 to 220 ≈106, while keeping computation fixed. (There are some slight edge cases to the
+way the data is curated, which may lead to kinks in the scaling curves. For example, only minute-long clips were available
+so the maximum sequence length is actually bounded by 60𝑠· 16000𝐻𝑧= 960000.)
+Both Mamba and the SaShiMi (S4+MLP) baseline improve consistently with longer context lengths; Mamba is
+better throughout, and the gap widens at longer lengths. The main metric is bits per byte (BPB), which is a constant
+factor log(2) of the standard negative log-likelihood (NLL) loss 
+
+================ Mamba2 (2405.21060.pdf, 52 pp) ================
+--- p.29 ---
+1019
+1020
+FLOPs (log scale)
+101
+6 × 100
+7 × 100
+8 × 100
+9 × 100
+Perplexity (log scale)
+Scaling Laws on The Pile (Sequence Length 8192)
+Transformer++
+Mamba
+Mamba-2
+Figure 9: (Scaling Laws.) Models of size ≈125𝑀to ≈1.3𝐵parameters, trained on the Pile. Mamba-2 matches or exceeds
+the performance of Mamba as well as a strong “Transformer++” recipe. Compared to our Transformer baseline, Mamba-2
+is Pareto dominant on performance (perplexity), theoretical FLOPs, and actual wall-clock time.
+Table 1: (Zero-shot Evaluations.) Best results for each size in bold, second best unlined. We compare against open source LMs with
+various tokenizers, trained for up to 300B tokens. Pile refers to the validation split, comparing only against models trained on the same
+dataset and tokenizer (GPT-NeoX-20B). For each model size, Mamba-2 outperforms Mamba, and generally matches Pythia at twice the
+model size. Full results in Table 10.
+Model
+Token.
+Pile
+LAMBADA
+LAMBADA
+HellaSwag
+PIQA
+Arc-E
+Arc-C
+WinoGrande
+OpenbookQA
+Average
+ppl ↓
+ppl ↓
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+Pythia-1B
+NeoX
+7.82
+7.92
+56.1
+47.2
+70.7
+57.0
+27.1
+53.5
+31.4
+49.0
+Mamba-790M
+NeoX
+7.33
+6.02
+62.7
+55.1
+72.1
+61.2
+29.5
+56.1
+34.2
+53.0
+Mamba-2-780M
+NeoX
+7.26
+5.86
+61.7
+54.9
+72.0
+61.0
+28.5
+60.2
+36.2
+53.5
+Hybrid H3-1.3B
+GPT2
+—
+11.25
+49.6
+52.6
+71.3
+59.2
+28.1
+56.9
+34.4
+50.3
+Pythia-1.4B
+NeoX
+7.51
+6.08
+61.7
+52.1
+71.0
+60.5
+28.5
+57.2
+30.8
+51.7
+RWKV4-1.5B
+NeoX
+7.70
+7.04
+56.4
+52.5
+72.4
+60.5
+29.4
+54.6
+34.0
+51.4
+Mamba-1.4B
+NeoX
+6.80
+5.04
+65.0
+59.1
+74.2
+65.5
+32.8
+61.5
+36.4
+56.4
+Mamba-2-1.3B
+NeoX
+6.66
+5.02
+65.7
+59.9
+73.2
+64.3
+33.3
+60.9
+37.8
+56.4
+Hybrid H3-2.7B
+GPT2
+—
+7.92
+55.7
+59.7
+73.3
+65.6
+32.3
+61.4
+33.6
+54.5
+Pythia-2.8B
+NeoX
+6.73
+5.04
+64.7
+59.3
+74.0
+64.1
+32.9
+59.7
+35.2
+55.7
+RWKV4-3B
+NeoX
+7.00
+5.24
+63.9
+59.6
+73.7
+67.8
+33.1
+59.6
+37.0
+56.4
+Mamba-2.8B
+NeoX
+6.22
+4.23
+69.2
+66.1
+75.2
+69.7
+36.3
+63.5
+39.6
+59.9
+Mamba-2-2.7B
+NeoX
+6.09
+4.10
+69.7
+66.6
+76.4
+69.6
+36.4
+64.0
+38.8
+60.2
+512
+1k
+2k
+4k
+8k
+16k
+32k
+64k
+128k
+256k
+512k
+Sequence length
+0.1
+1
+10
+100
+1000
+Time (ms)
+SSD, Scan, Convolution vs Attention time (A100 80GB PCIe)
+FlashAttention-2
+Convolution
+Scan (PyTorch), state dim 64
+Scan (Mamba), state dim 64
+SSD (ours), state dim 64
+48 16
+
+--- p.30 ---
+We compare on a challenging version of the MQAR setup from (Arora, Eyuboglu, Zhang, et al. 2024), using a harder task,
+longer sequences, and smaller models. Our baselines include standard multi-head softmax attention as well as the Based
+architecture which combines convolutions, local attention, and a linear attention variant.
+Results are shown in Figure 8. While Mamba-1 struggles on this task, Mamba-2 performs well across all settings. Sur-
+prisingly, it is significantly better than Mamba-1 even when the state sizes are controlled (N = 16). (We are not sure which
+aspect of the architecture is the predominant factor, which remains a question to explore in future work.) Additionally,
+this task validates the importance of state size: increasing from N = 16 to N = 64 and N = 256 consistently improves
+performance on MQAR, as the larger state allows more information (key-value pairs) to be memorized.
+9.2
+Language Modeling
+Following standard protocols in LLMs, we train and evaluate the Mamba-2 architecture on standard autoregressive lan-
+guage modeling against other architectures. We compare both pretraining metrics (perplexity) and zero-shot evaluations.
+The model sizes (depth and width) follow GPT3 specifications, from 125m to 2.7B. We use the Pile dataset (L. Gao, Bider-
+man, et al. 2020), and follow the training recipe described in Brown et al. (2020). This follows the same setup as reported
+in Mamba (Gu and Dao 2023); training details are in Appendix D.
+9.2.1
+Scaling Laws
+For baselines, we compare against both Mamba and its Transformer++ recipe (Gu and Dao 2023), which is based on the
+PaLM and LLaMa architectures (e.g. rotary embedding, SwiGLU MLP, RMSNorm instead of LayerNorm, no linear bias, and
+higher learning rates). As Mamba has already demonstrated that it outperforms the standard Transformer architecture
+(GPT3 architecture) as well as recent subquadratic architectures (H3 (Dao, D. Y. Fu, et al. 2023), Hyena (Poli et al. 2023),
+RWKV-4 (B. Peng, Alcaide, et al. 2023), RetNet (Y. Sun et al. 2023)), we omit those in the plot for clarity (see Gu and Dao
+(2023) for comparisons).
+Figure 9 shows scaling laws under the standard Chinchilla (Hoffmann et al. 2022) pro
+
+================ FineGrainedMoE (2402.07871.pdf, 20 pp) ================
+--- p.7 ---
+1
+2
+4
+8
+16
+Granularity
+3 × 100
+4 × 100
+Loss
+16B training tokens
+1
+2
+4
+8
+16
+Granularity
+33B training tokens
+1
+2
+4
+8
+16
+Granularity
+66B training tokens
+Model size
+64x3M
+64x7M
+64x13M
+64x25M
+64x49M
+Figure 4: Fit of the scaling laws compared to the experimental results.
+L(N, D, G) =
+LN,D(G)
+=
+LG(N, D)
+(6)
+= gN,D
+GγN,D + hN,D = cG + aG
+N αG + bG
+DβG
+In the subsequent sections, we aim to determine which of these parameters remain independent of G
+and identify their functional form. Furthermore, we present some rationale for the structure of our
+formula.
+Lower Bound. Consider the limit of Eq. 5 for N and D growing to infinity:
+lim
+N→∞
+D→∞
+L(N, D, G) = cG.
+(7)
+with the constant term cG dependent on granularity. This is contradictory to the fact that it captures
+the inherent entropy of the dataset. Lower bound of the achievable loss when training bigger models
+on more samples should not depend on the architecture, therefore parameter cG = c is constant for
+all granularities.
+Granularity and Number of Tokens D. As seen in Figure 3(c), the benefit of training a model on a
+larger dataset is almost the same for each granularity value. This suggests that there is no interaction
+between D and G. Therefore, we can assume that
+bG
+DβG =
+b
+Dβ .
+(8)
+Granularity and Model Size N. We consider α to be a constant that describes how the function
+scales with N. In this work, we assume polynomial functional forms that rule out the potential
+dependency of α on G given the form of Eq. 4. Therefore, the only element dependent on G is aG:
+L(N, D, G) = c +
+ g
+Gγ + a
+ 1
+N α +
+b
+Dβ .
+(9)
+Finally, one could consider omitting the constant a in the equation above, and it would still reduce to
+4 for constant N and D. However, this would mean that a model with infinite granularity and a small
+number of active parameters can achieve the perfect perplexity of the lower bound. We assume that
+a sparse MoE (Mixture of Experts) model is unlikely to surpass the performance of an equivalent
+dense model that has a matching total number of parameters, all of which are active. This means that
+constant a can act as a marginal improvement due to granularity.
+Subsequently, we fit parameters in Eq. 9 to describe t
+--- p.8 ---
+3.0
+3.2
+3.4
+3.6
+3.8
+Predicted loss
+3.0
+3.2
+3.4
+3.6
+3.8
+Observed loss
+(a)
+fitted points
+validation
+0
+20
+40
+60
+80
+100
+gpu-hours
+3.3
+3.5
+3.7
+3.9
+Loss
+(b)
+Granularity
+1
+2
+4
+8
+16
+Figure 5: (a) Validation of the scaling laws. (b) Training loss curves for model with N = 64 × 7M,
+D = 66B tokens, measured against wall-clock time on NVIDIA A100 GPU. G = 8 leads to the
+best performance, as for G = 16 the routing cost dominates gains from granularity. We model the
+increased cost of routing by measuring FLOPs for each configuration.
+5.4
+FITTING THE PARAMETRIC SCALING LAW
+Table 1: Values of the fitted coefficients.
+Model
+a
+α
+b
+β
+g
+γ
+c
+MoE
+18.1
+0.115
+30.8
+0.147
+2.1
+0.58
+0.47
+Dense
+16.3
+0.126
+26.7
+0.127
+-
+-
+0.47
+We validate the stability of the fit by excluding the top 20% of models with the lowest perplexity and
+finding the coefficients based on the remaining experiments. We observe that the formula remains
+almost unchanged in this scenario (see Table 5 in Appendix B). The validation RMSE is 0.019.
+Results are depicted in Figure 5 (a).
+5.5
+MOE SCALING PROPERTIES
+Comparing the part of the formula that approximates underfitting (that is, dependent on training
+tokens) in MoE (30.8D−0.147) and Transformer (26.7D−0.127), we can infer that MoE models need
+longer training to perform competitively but scale better after reaching that point. Nonetheless, this
+moment may still precede the compute optimal for both models. On the other hand, we can see that
+the exponent on dense models α = −0.126 scales better with a total number of parameters than the
+MoE counterpart α = −0.115. This should not be surprising since dense models use all parameters
+on each token contrary to MoE, which gains a computational advantage by activating only a subset of
+them. Therefore, the fair comparison of the performance has to take into account FLOPs used by
+each model type. In the next section, we find compute-optimal granularity for a given FLOP budget.
+6
+OPTIMAL ALLOCATION OF COMPUTATIONAL BUDGET
+In Section 5, we show that higher granularity leads to lower loss for the same number of training
+steps. This is not always the case if we consider the wall-clock time. As depicted in Figure 5 (b), in
+practice for
+
+================ Mixtral (2401.04088.pdf, 13 pp) ================
+--- p.2 ---
+Figure 1: Mixture of Experts Layer. Each input vector is assigned to 2 of the 8 experts by a router. The
+layer’s output is the weighted sum of the outputs of the two selected experts. In Mixtral, an expert is a standard
+feedforward block as in a vanilla transformer architecture.
+Mixtral demonstrates superior capabilities in mathematics, code generation, and tasks that require
+multilingual understanding, significantly outperforming Llama 2 70B in these domains. Experiments
+show that Mixtral is able to successfully retrieve information from its context window of 32k tokens,
+regardless of the sequence length and the location of the information in the sequence.
+We also present Mixtral 8x7B – Instruct, a chat model fine-tuned to follow instructions using
+supervised fine-tuning and Direct Preference Optimization [25]. Its performance notably surpasses
+that of GPT-3.5 Turbo, Claude-2.1, Gemini Pro, and Llama 2 70B – chat model on human evaluation
+benchmarks. Mixtral – Instruct also demonstrates reduced biases, and a more balanced sentiment
+profile in benchmarks such as BBQ, and BOLD.
+We release both Mixtral 8x7B and Mixtral 8x7B – Instruct under the Apache 2.0 license1, free for
+academic and commercial usage, ensuring broad accessibility and potential for diverse applications.
+To enable the community to run Mixtral with a fully open-source stack, we submitted changes to
+the vLLM project, which integrates Megablocks CUDA kernels for efficient inference. Skypilot also
+allows the deployment of vLLM endpoints on any instance in the cloud.
+2
+Architectural details
+Parameter
+Value
+dim
+4096
+n_layers
+32
+head_dim
+128
+hidden_dim
+14336
+n_heads
+32
+n_kv_heads
+8
+context_len
+32768
+vocab_size
+32000
+num_experts
+8
+top_k_experts
+2
+Table 1: Model architecture.
+Mixtral is based on a transformer architecture [31] and uses the same
+modifications as described in [18], with the notable exceptions that Mix-
+tral supports a fully dense context length of 32k tokens, and the feed-
+forward blocks are replaced by Mixture-of-Expert layers (Section 2.1).
+The model architecture parameters are summarized in Table 1.
+2.1
+Sparse Mixture of Experts
+We present a brief overview of the Mixture of Experts layer
+--- p.4 ---
+Model
+Active
+Params MMLU
+HellaS
+WinoG
+PIQA
+Arc-e
+Arc-c
+NQ
+TriQA HumanE MBPP
+Math
+GSM8K
+LLaMA 2 7B
+7B
+44.4%
+77.1%
+69.5%
+77.9%
+68.7%
+43.2%
+17.5%
+56.6%
+11.6%
+26.1%
+3.9%
+16.0%
+LLaMA 2 13B
+13B
+55.6%
+80.7%
+72.9%
+80.8%
+75.2%
+48.8%
+16.7%
+64.0%
+18.9%
+35.4%
+6.0%
+34.3%
+LLaMA 1 33B
+33B
+56.8%
+83.7%
+76.2%
+82.2%
+79.6%
+54.4%
+24.1%
+68.5%
+25.0%
+40.9%
+8.4%
+44.1%
+LLaMA 2 70B
+70B
+69.9%
+85.4%
+80.4%
+82.6%
+79.9%
+56.5%
+25.4%
+73.0%
+29.3%
+49.8%
+13.8%
+69.6%
+Mistral 7B
+7B
+62.5%
+81.0%
+74.2%
+82.2%
+80.5%
+54.9%
+23.2%
+62.5%
+26.2%
+50.2%
+12.7%
+50.0%
+Mixtral 8x7B
+13B
+70.6%
+84.4%
+77.2%
+83.6%
+83.1%
+59.7%
+30.6%
+71.5%
+40.2%
+60.7%
+28.4%
+74.4%
+Table 2: Comparison of Mixtral with Llama. Mixtral outperforms or matches Llama 2 70B performance on
+almost all popular benchmarks while using 5x fewer active parameters during inference.
+Figure 3: Results on MMLU, commonsense reasoning, world knowledge and reading comprehension,
+math and code for Mistral (7B/8x7B) vs Llama 2 (7B/13B/70B). Mixtral largely outperforms Llama 2 70B
+on all benchmarks, except on reading comprehension benchmarks while using 5x lower active parameters. It
+is also vastly superior to Llama 2 70B on code and math.
+Detailed results for Mixtral, Mistral 7B and Llama 2 7B/13B/70B and Llama 1 34B2 are reported
+in Table 2. Figure 2 compares the performance of Mixtral with the Llama models in different
+categories. Mixtral surpasses Llama 2 70B across most metrics. In particular, Mixtral displays a
+superior performance in code and mathematics benchmarks.
+Size and Efficiency. We compare our performance to the Llama 2 family, aiming to understand
+Mixtral models’ efficiency in the cost-performance spectrum (see Figure 3). As a sparse Mixture-
+of-Experts model, Mixtral only uses 13B active parameters for each token. With 5x lower active
+parameters, Mixtral is able to outperform Llama 2 70B across most categories.
+Note that this analysis focuses on the active parameter count (see Section 2.1), which is directly
+proportional to the inference compute cost, but does not consider the memory costs and hardware
+utilization. The memory costs for serving Mixtral are proportional to its sparse parameter count,
+47B, which is still smaller than Llama 2 70B. As for
+
+================ DeepSeekV2 (2405.04434.pdf, 52 pp) ================
+--- p.8 ---
+low-rank compression for the queries, even if it cannot reduce the KV cache:
+c𝑄
+𝑡= 𝑊𝐷𝑄h𝑡,
+(12)
+q𝐶
+𝑡= 𝑊𝑈𝑄c𝑄
+𝑡,
+(13)
+where c𝑄
+𝑡
+∈R𝑑′
+𝑐is the compressed latent vector for queries; 𝑑′
+𝑐(≪𝑑ℎ𝑛ℎ) denotes the query
+compression dimension; and 𝑊𝐷𝑄∈R𝑑′
+𝑐×𝑑,𝑊𝑈𝑄∈R𝑑ℎ𝑛ℎ×𝑑′
+𝑐are the down-projection and up-
+projection matrices for queries, respectively.
+2.1.3. Decoupled Rotary Position Embedding
+Following DeepSeek 67B (DeepSeek-AI, 2024), we intend to use the Rotary Position Embed-
+ding (RoPE) (Su et al., 2024) for DeepSeek-V2. However, RoPE is incompatible with low-rank
+KV compression. To be specific, RoPE is position-sensitive for both keys and queries. If we apply
+RoPE for the keys k𝐶
+𝑡, 𝑊𝑈𝐾in Equation 10 will be coupled with a position-sensitive RoPE matrix.
+In this way, 𝑊𝑈𝐾cannot be absorbed into 𝑊𝑄any more during inference, since a RoPE matrix
+related to the currently generating token will lie between 𝑊𝑄and 𝑊𝑈𝐾and matrix multiplication
+does not obey a commutative law. As a result, we must recompute the keys for all the prefix
+tokens during inference, which will significantly hinder the inference efficiency.
+As a solution, we propose the decoupled RoPE strategy that uses additional multi-head
+queries q𝑅
+𝑡,𝑖∈R𝑑𝑅
+ℎand a shared key k𝑅
+𝑡∈R𝑑𝑅
+ℎto carry RoPE, where 𝑑𝑅
+ℎdenotes the per-head
+dimension of the decoupled queries and key. Equipped with the decoupled RoPE strategy, MLA
+performs the following computation:
+[q𝑅
+𝑡,1; q𝑅
+𝑡,2; ...; q𝑅
+𝑡,𝑛ℎ] = q𝑅
+𝑡= RoPE(𝑊𝑄𝑅c𝑄
+𝑡),
+(14)
+k𝑅
+𝑡= RoPE(𝑊𝐾𝑅h𝑡),
+(15)
+q𝑡,𝑖= [q𝐶
+𝑡,𝑖; q𝑅
+𝑡,𝑖],
+(16)
+k𝑡,𝑖= [k𝐶
+𝑡,𝑖; k𝑅
+𝑡],
+(17)
+o𝑡,𝑖=
+𝑡∑︁
+𝑗=1
+Softmax𝑗(
+q𝑇
+𝑡,𝑖k𝑗,𝑖
+√︃
+𝑑ℎ+ 𝑑𝑅
+ℎ
+)v𝐶
+𝑗,𝑖,
+(18)
+u𝑡= 𝑊𝑂[o𝑡,1; o𝑡,2; ...; o𝑡,𝑛ℎ],
+(19)
+where 𝑊𝑄𝑅∈R𝑑𝑅
+ℎ𝑛ℎ×𝑑′
+𝑐and 𝑊𝐾𝑅∈R𝑑𝑅
+ℎ×𝑑are matrices to produce the decouples queries and key,
+respectively; RoPE(·) denotes the operation that applies RoPE matrices; and [·; ·] denotes the
+concatenation operation. During inference, the decoupled key should also be cached. Therefore,
+DeepSeek-V2 requires a total KV cache containing (𝑑𝑐+ 𝑑𝑅
+ℎ)𝑙elements.
+In order to demonstrate the complete computation process of MLA, we also organize and
+provide its full formulas in Appendix C.
+2.1.4. Comparison of Key-Value Cache
+We demonstrate a comparison
+--- p.14 ---
+in our HAI-LLM framework. Included benchmarks are categorized and listed as follows, where
+underlined benchmarks are in Chinese:
+Multi-subject multiple-choice datasets include MMLU (Hendrycks et al., 2020), C-Eval
+(Huang et al., 2023), and CMMLU (Li et al., 2023).
+Language understanding and reasoning datasets include HellaSwag (Zellers et al., 2019),
+PIQA (Bisk et al., 2020), ARC (Clark et al., 2018), and BigBench Hard (BBH) (Suzgun et al., 2022).
+Closed-book question answering datasets include TriviaQA (Joshi et al., 2017) and Natu-
+ralQuestions (Kwiatkowski et al., 2019).
+Reading comprehension datasets include RACE Lai et al. (2017), DROP (Dua et al., 2019),
+C3 (Sun et al., 2019), and CMRC (Cui et al., 2019).
+Reference disambiguation datasets include WinoGrande Sakaguchi et al. (2019) and CLUEWSC
+(Xu et al., 2020).
+Language modeling datasets include Pile (Gao et al., 2020).
+Chinese understanding and culture datasets include CHID (Zheng et al., 2019) and CCPM
+(Li et al., 2021).
+Math datasets include GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), and
+CMath (Wei et al., 2023).
+Code datasets include HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), and
+CRUXEval (Gu et al., 2024).
+Standardized exams include AGIEval (Zhong et al., 2023). Note that AGIEval includes both
+English and Chinese subsets.
+Following our previous work (DeepSeek-AI, 2024), we adopt perplexity-based evaluation
+for datasets including HellaSwag, PIQA, WinoGrande, RACE-Middle, RACE-High, MMLU,
+ARC-Easy, ARC-Challenge, CHID, C-Eval, CMMLU, C3, and CCPM, and adopt generation-
+based evaluation for TriviaQA, NaturalQuestions, DROP, MATH, GSM8K, HumanEval, MBPP,
+CRUXEval, BBH, AGIEval, CLUEWSC, CMRC, and CMath. In addition, we perform language-
+modeling-based evaluation for Pile-test and use Bits-Per-Byte (BPB) as the metric to guarantee
+fair comparison among models with different tokenizers.
+For an intuitive overview of these benchmarks, we additionally provide our evaluation
+formats for each benchmark in Appendix G.
+3.2.2. Evaluation Results
+In Table 2, we compare DeepSeek-V2 with several representative open-source models, includ-
+ing DeepSeek 67B (DeepSeek-AI, 2024) (our previou
+
+================ DeepSeekV3 (2412.19437.pdf, 53 pp) ================
+--- p.5 ---
+Training Costs
+Pre-Training
+Context Extension
+Post-Training
+Total
+in H800 GPU Hours
+2664K
+119K
+5K
+2788K
+in USD
+$5.328M
+$0.238M
+$0.01M
+$5.576M
+Table 1 | Training costs of DeepSeek-V3, assuming the rental price of H800 is $2 per GPU hour.
+and generation length.
+We evaluate DeepSeek-V3 on a comprehensive array of benchmarks. Despite its economical
+training costs, comprehensive evaluations reveal that DeepSeek-V3-Base has emerged as the
+strongest open-source base model currently available, especially in code and math. Its chat
+version also outperforms other open-source models and achieves performance comparable to
+leading closed-source models, including GPT-4o and Claude-3.5-Sonnet, on a series of standard
+and open-ended benchmarks.
+Lastly, we emphasize again the economical training costs of DeepSeek-V3, summarized in
+Table 1, achieved through our optimized co-design of algorithms, frameworks, and hardware.
+During the pre-training stage, training DeepSeek-V3 on each trillion tokens requires only 180K
+H800 GPU hours, i.e., 3.7 days on our cluster with 2048 H800 GPUs. Consequently, our pre-
+training stage is completed in less than two months and costs 2664K GPU hours. Combined
+with 119K GPU hours for the context length extension and 5K GPU hours for post-training,
+DeepSeek-V3 costs only 2.788M GPU hours for its full training. Assuming the rental price of
+the H800 GPU is $2 per GPU hour, our total training costs amount to only $5.576M. Note that
+the aforementioned costs include only the official training of DeepSeek-V3, excluding the costs
+associated with prior research and ablation experiments on architectures, algorithms, or data.
+Our main contribution includes:
+Architecture: Innovative Load Balancing Strategy and Training Objective
+• On top of the efficient architecture of DeepSeek-V2, we pioneer an auxiliary-loss-free
+strategy for load balancing, which minimizes the performance degradation that arises
+from encouraging load balancing.
+• We investigate a Multi-Token Prediction (MTP) objective and prove it beneficial to model
+performance. It can also be used for speculative decoding for inference acceleration.
+Pre-Training: Towards Ultimate Training Efficiency
+• We de
+
+================ RetNet (2307.08621.pdf, 14 pp) ================
+--- p.7 ---
+Size
+Hidden Dim.
+#Layers
+Batch Size
+# Tokens
+Learning Rate
+1.3B
+2048
+24
+4M
+100B
+6 × 10−4
+2.7B
+2560
+32
+4M
+100B
+3 × 10−4
+6.7B
+4096
+32
+4M
+100B
+3 × 10−4
+Table 2: Sizes, and learning hyper-parameters of the models in language modeling experiments.
+1.3B
+2.7B
+6.7B
+Model Size
+12.5
+13.0
+13.5
+14.0
+14.5
+15.0
+Validation PPL
+RetNet
+Transformer
+Figure 5: Perplexity decreases along with scaling up the model size. We empirically observe that
+RetNet tends to outperform Transformer when the model size is larger than 2B.
+3.1
+Setup
+Parameter Allocation
+We re-allocate the parameters in MSR and FFN for fair comparisons. Let d
+denote dmodel for simplicity here. In Transformers, there are about 4d2 parameters in self-attention
+where WQ, WK, WV , WO ∈Rd×d, and 8d2 parameters in FFN where the intermediate dimension is
+4d. In comparison, RetNet has 8d2 parameters in retention, where WQ, WK ∈Rd×d, WG, WV ∈
+Rd×2d, WO ∈R2d×d. Notice that the head dimension of V is twice Q, K. The widened dimension
+is projected back to d by WO. In order to keep the parameter number the same as Transformer, the
+FFN intermediate dimension in RetNet is 2d. Meanwhile, we set the head dimension to 256 in our
+experiments, i.e., 256 for queries and keys, and 512 for values. For fair comparison, we keep γ
+identical among different model sizes, where γ = 1 −elinspace(log 1/32,log 1/512,h) ∈Rh instead of the
+default value in Equation (8).
+Language Model Training
+As shown in Table 2, we train language models with various sizes
+(i.e., 1.3B, 2.7B, and 6.7B) from scratch. The training corpus is a curated compilation of The
+Pile [GBB+20], C4 [DMI+21], and The Stack [KLBA+22]. We append the <bos> token to indicate
+the start of a sequence2. The training batch size is 4M tokens with 2048 maximal length. We
+train the models with 100B tokens, i.e., 25k steps. We use the AdamW [LH19] optimizer with
+β1 = 0.9, β2 = 0.98, and weight decay is set to 0.05. The number of warmup steps is 375 with linear
+learning rate decay. The parameters are initialized following DeepNet [WMD+22] to guarantee
+training stability. The implementation is based on TorchScale [MWH+22]. We train the models with
+512 AMD MI200 GPUs.
+3.2
+Comparisons with Transfo
+--- p.8 ---
+HS
+BoolQ
+COPA
+PIQA
+Winograd
+Winogrande
+SC
+Avg
+Zero-Shot
+Transformer
+55.9
+62.0
+69.0
+74.6
+69.5
+56.5
+75.0
+66.07
+RetNet
+60.7
+62.2
+77.0
+75.4
+77.2
+58.1
+76.0
+69.51
+4-Shot
+Transformer
+55.8
+58.7
+71.0
+75.0
+71.9
+57.3
+75.4
+66.44
+RetNet
+60.5
+60.1
+78.0
+76.0
+77.9
+59.9
+75.9
+69.76
+Table 3: Zero-shot and few-shot learning with Transformer and RetNet. The model size is 6.7B.
+Model Size
+Memory (GB) ↓
+Throughput (wps) ↑
+Trm
+Trm+FlashAttn
+RetNet
+Trm
+Trm+FlashAttn
+RetNet
+1.3B
+74.8
+38.8
+34.5
+10832.4
+63965.2
+73344.8
+2.7B
+69.6
+42.1
+42.0
+5186.0
+34990.2
+38921.2
+6.7B
+69.0
+51.4
+48.0
+2754.4
+16230.1
+17458.6
+13B
+61.4
+46.3
+45.9
+1208.9
+7945.1
+8642.2
+Table 4: Training cost of Transformer (Trm), Transformer with FlashAttention (Trm+FlashAttn), and
+RetNet. We report memory consumption and training throughput (word per second; wps).
+Zero-Shot and Few-Shot Evaluation on Downstream Tasks
+We also compare the language
+models on a wide range of downstream tasks.
+We evaluate zero-shot and 4-shot learning
+with the 6.7B models. As shown in Table 3, the datasets include HellaSwag (HS) [ZHB+19],
+BoolQ [CLC+19], COPA [WPN+19], PIQA [BZB+20], Winograd, Winogrande [LDM12], and Sto-
+ryCloze (SC) [MRL+17]. The accuracy numbers are consistent with language modeling perplexity
+presented in Figure 5. RetNet achieves comparable performance with Transformer on zero-shot and
+in-context learning settings.
+3.3
+Training Cost
+As shown in Table 4, we compare the training speed and memory consumption of Transformer and
+RetNet, where the training sequence length is 8192. We also compare with FlashAttention [DFE+22],
+which improves speed and reduces GPU memory IO by recomputation and kernel fusion. In compari-
+son, we implement RetNet using vanilla PyTorch code, and leave kernel fusion or FlashAttention-like
+acceleration for future work. We use chunkwise recurrent representation of retention as described in
+Equation (7). The chunk size is set to 512. We evaluate the results with eight Nvidia A100-80GB
+GPUs, because FlashAttention is highly optimized for A100. Tensor parallelism is enabled for 6.7B
+and 13B models.
+Experimental results show that RetNet is more memory-efficient and has higher throughput than
+Transformers during tra
+
+================ GLA (2312.06635.pdf, 23 pp) ================
+--- p.7 ---
+Gated Linear Attention Transformers with Hardware-Efficient Training
+Wiki. LMB. LMB. PIQA
+Hella.
+Wino. ARC-e
+ARC-c
+Avg.
+Scale
+Model
+ppl ↓
+ppl ↓
+acc ↑
+acc ↑
+acc norm ↑
+acc ↑
+acc ↑
+acc norm ↑
+↑
+340M Params Transformer++
+28.39
+42.69
+31.0
+63.3
+34.0
+50.4
+44.5
+24.2
+41.2
+15B Tokens
+RetNet
+32.33
+49.19
+28.6
+63.5
+33.5
+52.5
+44.5
+23.4
+41.0
+Mamba
+28.39
+39.66
+30.6
+65.0
+35.4
+50.1
+46.3
+23.6
+41.8
+GLA
+28.65
+43.35
+30.3
+64.8
+34.5
+51.4
+45.1
+22.7
+41.5
+1.3B Params
+Transformer++
+16.85
+13.44
+48.9
+70.8
+49.6
+53.6
+56.0
+26.5
+50.9
+100B Tokens
+RetNet
+18.64
+17.27
+43.3
+70.0
+47.3
+52.5
+54.8
+25.6
+48.9
+Mamba
+17.06
+13.89
+46.2
+72.2
+40.1
+54.1
+59.0
+28.2
+50.0
+GLA
+17.22
+14.47
+46.9
+71.8
+49.8
+53.9
+57.2
+26.6
+51.0
+Table 2: GLA Transformer results against Transformer++ (Touvron et al., 2023), RetNet (Sun et al., 2023a), and Mamba (Gu & Dao, 2023).
+All models are trained on the same subset of the SlimPajama dataset with the Mistral tokenizer. The 340M/1.3B models are trained for
+15B/100B tokens respectively. The individual task performance is via zero-shot. We report the main results on the same set of tasks reported
+by Gu & Dao (2023). See Appendix D for results on other benchmarks, including 5-shot results. The last column shows the average over all
+benchmarks that use (normalized) accuracy as the metric.
+5
+Empirical Study
+5.1
+Experimental Setup
+Our main experiments are on language modeling, where
+we study whether GLA can perform competitively against
+a (i) strong Transformer baseline with modern architectural
+recipes and (ii) recent linear-time models.
+We use the
+SlimPajama dataset (Soboleva et al., 2023) and tokenize it
+using the Mistral tokenizer (Jiang et al., 2023). The original
+dataset contains 627B tokens; we use a 100B subset.
+Baselines.
+We evaluate GLA against three baselines:
+Transformer++ (Touvron et al., 2023), RetNet (Sun et al.,
+2023a), and Mamba (Gu & Dao, 2023). Transformer++
+is the LLaMA architecture with Rotary Positional Em-
+beddings (Su et al., 2021), SWiGLU (Shazeer, 2020), and
+RMSNorm (Zhang & Sennrich, 2019); we also use SwiGLU
+in the RetNet to replace its original FFN for fair comparison.
+For Mamba, we use the open source code. All our baselines
+are trained for the exact same number o
+--- p.8 ---
+Gated Linear Attention Transformers with Hardware-Efficient Training
+0
+5
+10
+15
+20
+25
+30
+10
+15
+20
+25
+Position bucket (K)
+Perplexity
+PG19
+5
+10
+15
+20
+6
+7
+8
+9
+10
+Position bucket (K)
+SlimPajama
+Transformer++ (2K)
+RetNet (2K)
+RetNet∗(12x2K)
+Mamba (2K)
+Mamba (8K)
+GLA (2K)
+GLA∗(12x2K)
+GLA (8K)
+Figure 5: Length extrapolation on the test set of SlimPajama and PG19. We pretrain 1.3B models from scratch on SlimPajama for 100B
+tokens with different training length. ∗indicates models using truncated BPTT with over 12 segments that are each of 2K-length.
+Scale
+Model
+FDA
+SWDE
+SQUAD
+340M Params
+Transformer++
+21.4
+42.2
+22.1
+15B Tokens
+RetNet
+2.9
+13.3
+27.6
+Mamba
+2.1
+12.4
+23.0
+GLA
+8.1
+18.6
+27.2
+1.3B Params
+Transformer++
+27.4
+66.6
+31.5
+100B Tokens
+RetNet
+14.3
+42.8
+34.7
+Mamba
+6.2
+41.4
+35.2
+GLA
+19.9
+50.6
+42.6
+Table 3: Comparison of different models in three recall-intensive
+tasks tested in Arora et al. (2024). Higher is better for all tasks.
+in Figure 4. Standard quadratic attention achieves perfect
+scores in all settings and is thus omitted. We find that models
+with matrix-valued hidden states (i.e., Mamba/RetNet/GLA)
+outperform Hyena/RWKV, and our GLA outperforms Ret-
+Net, confirming the benefits of using data-dependent gates.
+Following Arora et al. (2024), we also test our models on
+three real recall-intensive tasks: FDA (Arora et al., 2023b),
+SWDE (Lockard et al., 2019), and SQUAD (Rajpurkar et al.,
+2018). These tasks focus on information extraction or read-
+ing comprehension. As illustrated in Table 3, subquadratic
+models significantly underperform Transformers on the FDA
+and SWDE, both of which are information extraction tasks.
+However, GLA outperforms other subquadractic models,
+likely due to its larger recurrent state (compared to Mamba)
+and selection mechanism (compared to RetNet).
+Long sequence training and length extrapolation.
+One
+advantage of linear attention models is that they allow for
+efficient long sequence training in linear time. To showcase
+this feature, we consider two training settings: (i) direct
+training on 8K-length contexts, (ii) training on 24K-length
+contexts through truncated backpropagation through time
+(TBPP) over 2K-length segments.8 In the latter case
+
+================ RL_Board (2104.03113.pdf, 8 pp) ================
+
+================ MuZero (1911.08265.pdf, 21 pp) ================
+--- p.1 ---
+Mastering Atari, Go, Chess and Shogi by Planning with a
+Learned Model
+Julian Schrittwieser,1∗Ioannis Antonoglou,1,2∗Thomas Hubert,1∗
+Karen Simonyan,1 Laurent Sifre,1 Simon Schmitt,1 Arthur Guez,1
+Edward Lockhart,1 Demis Hassabis,1 Thore Graepel,1,2 Timothy Lillicrap,1
+David Silver1,2∗
+1DeepMind, 6 Pancras Square, London N1C 4AG.
+2University College London, Gower Street, London WC1E 6BT.
+∗These authors contributed equally to this work.
+Abstract
+Constructing agents with planning capabilities has long been one of the main challenges in the
+pursuit of artiﬁcial intelligence. Tree-based planning methods have enjoyed huge success in challeng-
+ing domains, such as chess and Go, where a perfect simulator is available. However, in real-world
+problems the dynamics governing the environment are often complex and unknown. In this work
+we present the MuZero algorithm which, by combining a tree-based search with a learned model,
+achieves superhuman performance in a range of challenging and visually complex domains, without
+any knowledge of their underlying dynamics. MuZero learns a model that, when applied iteratively,
+predicts the quantities most directly relevant to planning: the reward, the action-selection policy, and
+the value function. When evaluated on 57 different Atari games - the canonical video game environ-
+ment for testing AI techniques, in which model-based planning approaches have historically struggled
+- our new algorithm achieved a new state of the art. When evaluated on Go, chess and shogi, without
+any knowledge of the game rules, MuZero matched the superhuman performance of the AlphaZero
+algorithm that was supplied with the game rules.
+1
+Introduction
+Planning algorithms based on lookahead search have achieved remarkable successes in artiﬁcial intelligence. Hu-
+man world champions have been defeated in classic games such as checkers [34], chess [5], Go [38] and poker
+[3, 26], and planning algorithms have had real-world impact in applications from logistics [47] to chemical syn-
+thesis [37]. However, these planning algorithms all rely on knowledge of the environment’s dynamics, such as the
+rules of the game or an accurate simulator, preventing their direct ap
+--- p.4 ---
+where u. is the true, observed reward, π is the policy used to select real actions, and γ is the discount function of
+the environment.
+Internally, at each time-step t (subscripts t suppressed for simplicity), the model is represented by the com-
+bination of a representation function, a dynamics function, and a prediction function. The dynamics function,
+rk, sk = gθ(sk−1, ak), is a recurrent process that computes, at each hypothetical step k, an immediate reward rk
+and an internal state sk. It mirrors the structure of an MDP model that computes the expected reward and state
+transition for a given state and action [31]. However, unlike traditional approaches to model-based RL [42], this
+internal state sk has no semantics of environment state attached to it – it is simply the hidden state of the overall
+model, and its sole purpose is to accurately predict relevant, future quantities: policies, values, and rewards. In
+this paper, the dynamics function is represented deterministically; the extension to stochastic transitions is left for
+future work. The policy and value functions are computed from the internal state sk by the prediction function,
+pk, vk = fθ(sk), akin to the joint policy and value network of AlphaZero. The “root” state s0 is initialized using
+a representation function that encodes past observations, s0 = hθ(o1, ..., ot); again this has no special semantics
+beyond its support for future predictions.
+Given such a model, it is possible to search over hypothetical future trajectories a1, ..., ak given past obser-
+vations o1, ..., ot. For example, a naive search could simply select the k step action sequence that maximizes the
+value function. More generally, we may apply any MDP planning algorithm to the internal rewards and state space
+induced by the dynamics function. Speciﬁcally, we use an MCTS algorithm similar to AlphaZero’s search, gener-
+alized to allow for single agent domains and intermediate rewards (see Methods). At each internal node, it makes
+use of the policy, value and reward estimates produced by the current model parameters θ. The MCTS algorithm
+outputs a recommended policy πt and estimated value νt. An action at+1 ∼πt is then selected.
+A

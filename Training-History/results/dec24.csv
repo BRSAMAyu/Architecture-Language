@@ -1,0 +1,7 @@
+model,HumanEval,GSM8K,source,location,date,initial,updates,SFT_tokens,excluded
+Qwen-SFT,50.61,78.01,https://arxiv.org/pdf/2612.40371,Tables 1/4,2026-12-24,Qwen3-0.6B,120000,4866000000.0,ancestor cost + divergent forward graphs
+Lafa IAC,28.05,71.11,https://arxiv.org/pdf/2612.40371,Tables 1/4,2026-12-24,Qwen3-0.6B,120000,4866000000.0,ancestor cost + divergent forward graphs
+Lafa self-spec,36.59,72.71,https://arxiv.org/pdf/2612.40371,Tables 1/4,2026-12-24,Qwen3-0.6B,120000,4866000000.0,ancestor cost + divergent forward graphs
+FloMoT fixed,40.24,71.95,https://arxiv.org/pdf/2612.40371,Tables 1/4,2026-12-24,Qwen3-0.6B,120000,4866000000.0,ancestor cost + divergent forward graphs
+FloMoT IAC self-spec,51.83,78.39,https://arxiv.org/pdf/2612.40371,Tables 1/4,2026-12-24,Qwen3-0.6B,120000,4866000000.0,ancestor cost + divergent forward graphs
+FloMoT IAC adaptive,52.44,78.85,https://arxiv.org/pdf/2612.40371,Tables 1/4,2026-12-24,Qwen3-0.6B,120000,4866000000.0,ancestor cost + divergent forward graphs

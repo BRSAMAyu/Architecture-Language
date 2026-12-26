@@ -1,0 +1,74 @@
+Rhine AI Lab
+: Building a Reasoning Diffusion Language
+Model with Resource-Efficient Training
+Andrea Miele*, Riccardo Tripodi*, Robin Faro*, Kimon Protopapas, Aurélien Lucchi, Ilija Bogunovic
+University of Basel
+*Equal contribution
+Abstract. We present Basil 1B, a one-billion-parameter block diffusion language model trained from
+scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B
+tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning
+included, about 2 × 1021 FLOPs, far less than we estimate for the models we compare with. Basil
+uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are
+looped, and self-conditioning between denoising passes. After supervised fine-tuning, we post-train it
+with reinforcement learning, train three domain experts and merge them, rescaling each merged update
+so that the sum does not break the model. On four reasoning benchmarks, Basil matches diffusion models
+of 1.7B to 8B parameters trained with 55 to 185 times more compute, and outperforms autoregressive
+models of its size. Self-speculative decoders and a dedicated inference engine let it commit several tokens
+per forward pass: it generates about 900 tokens per second on one H200 at its best accuracy, and more
+than 1,400 in FP8. We describe the full recipe: the training mixtures, what each stage cost, and the role
+of each component.
+Code: https://github.com/Rhine-AI-Lab/basil
+Project Page: https://basil.rhinelab.ai
+Model, Data, Checkpoints: https://huggingface.co/collections/Rhine-AI/basil
+Correspondence: basil@rhinelab.ai
+rhinelab.ai
+1
+Introduction
+Some small language models reason well, but despite their size, are expensive to train. The strongest models in
+the one-to-two-billion-parameter range are autoregressive. They are pretrained on two to thirty-six trillion tokens,
+and are then refined with distillation from much larger teachers and with reinforcement learning [2, 55, 72, 84].
+Diffusion language models allow fast, parallel decoding in any order: instead of committing one token at a time
+from left to right, they start from noise and refine many positions in parallel, with bidirectional attention inside the
+canvas being generated [4, 46, 61]. At the scale of seven to eight billion parameters they are now competitive with
+autoregressive models of the same size [52, 85, 86], but these models were trained on trillions of tokens as well, or
+initialised from an autoregressive checkpoint and then converted.
+We ask how far a small diffusion language model can be pushed towards reasoning when it is trained end-to-end
+on a modest training budget. Our answer is Basil 1B, a one-billion-parameter block diffusion model pretrained
+from scratch. Pretraining and supervised fine-tuning ran on a single node of eight NVIDIA H200 GPUs and trained
+the model on about 89B tokens in total, of which 43B were pretraining, at a cost of roughly 1,500 GPU-hours.
+Post-training also ran on H200 GPUs and brought the total to about 1,900 GPU-hours.
+Basil brings together the uniform-state diffusion of DUO [62], the block factorisation of BD3-LM [3], the
+adaptive-norm conditioning of diffusion transformers [56], a looped middle section in the style of recurrent-depth
+models [25], and latent self-conditioning between denoising passes [34]. Training it on a small budget, we found
+that post-training decides whether such a model learns to reason. Long reasoning traces that the model cannot
+yet imitate push it into repetition loops, while short, verified solutions help it most. Reinforcement learning with
+Clipped GDSD, our variant of GDSD [70], domain experts and a norm-matched merge then add 6 points on
+GSM8K, 10 on MATH-500 with reasoning and 3 on code (Table 12), and only after these stages does explicit
+reasoning pay off. Finally, temporal self-distillation (TSD) [81] lets the model commit several tokens per forward
+pass at little cost in accuracy.
+Contributions.
+• An open 1B diffusion reasoner. Basil 1B is trained from scratch on about 89B tokens and 1,900 H200
+GPU-hours, and matches SDAR-1.7B and LLaDA-1.5-8B, whose training compute we estimate at 185 and 55
+1
+arXiv:2612.37545v1  [cs.LG]  22 Dec 2026
+times its own (Section 7.3). We open-source the weights, the training and post-training pipeline, the data and
+the intermediate checkpoints, and report the data, tokens and GPU-hours of every stage (Sections 2 and 4;
+Appendix J).
+• A recipe within an academic budget. All pretraining and fine-tuning ran on a single node of eight H200
+GPUs, and the whole pipeline took about 1,900 GPU-hours (Table 29). The code, the data mixtures and the
+licence of every source are listed (Section 4; Appendix E).
+• A post-training recipe for small diffusion reasoners. Four choices matter most: decaying on short verified
+solutions rather than long distilled traces; training on examples both with and without reasoning, so that the
+model keeps both modes; learning from the model’s own verified traces instead of long traces from a much larger
+teacher; and, after reinforcement learning, merging three domain experts with each merged update rescaled
+to the size of a single expert’s, which prevents the collapse of a naive sum (Section 5). We compare three of
+them, the decay mixture, the self-traces and the merge, with an alternative trained under the same conditions
+(Sections 5.7, 8.1 and 8.2).
+• Fast decoding. An inference engine and decoders that decode several tokens per forward pass make Basil 1B
+three times faster than stepwise decoding (one token per forward pass) at the same accuracy, and Basil 1B-TSD
+reaches up to 1,419 tokens per second on one H200 (Section 6).
+• A strict, reproducible evaluation of both reasoning modes and of 16 other models, in 21 configurations,
+under one protocol, with an analysis of the failure modes we observe: repetition loops and reasoning that never
+closes (Sections 7 and 8).
+Main results.
+Figure 1 p

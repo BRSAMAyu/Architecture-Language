@@ -1,0 +1,3 @@
+model,seeds_n,med_std,med_abs_diff,rho12,hp_n,hp_med_abs_diff,hp_med_diff,hp_rho
+Vanilla,5000,0.214553801,0.26,0.978733808,5000,2.89,2.38,0.570549005
+ResNet,5000,0.159739158,0.18,0.93714144,5000,2.82,2.82,0.277494676

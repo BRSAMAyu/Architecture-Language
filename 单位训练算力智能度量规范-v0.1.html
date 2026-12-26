@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>单位训练算力智能的度量规范</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+<style>
+html{background:#f6f6f3;color:#193246;font:17px/1.84 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;scroll-padding-top:2em}
+body{max-width:49em;margin:0 auto;padding:3em 3em 7em;background:white}
+h1,h2,h3{line-height:1.4;color:#102c42}h1{font-size:2.05em}h2{border-top:1px solid #c8dcdf;padding-top:1.4em;font-size:1.55em}h3{font-size:1.18em;color:#0a626d}
+a,a:visited{color:#0d6379;text-decoration-thickness:1px;text-underline-offset:.22em}
+blockquote{border-color:#228580;background:#f2f8f7;color:#1a5357;padding:.4em 1.4em;margin:1.4em 0}
+table{width:100%;display:table;font-size:.93em}thead{background:#e2f2f1}tr:nth-child(even){background:#f3f6f8}td,th{padding:.6em .7em;vertical-align:top;border-bottom:1px solid #d9e4e5}td:first-child{min-width:6em}
+math[display=block]{display:block;overflow-x:auto;padding:.75em .4em;background:#f7f9fc;font-size:1.09em}pre{font-size:.85em;overflow:auto;padding:.9em}
+#TOC{line-height:1.55;font-size:.83em;padding:1em}#TOC a{text-decoration:none}#TOC>ul>li>a{font-weight:bold}#TOC ul{list-style:none;padding-left:.75em}
+@media screen and (min-width:1300px){body{margin-left:calc(50vw - 23em + 105px)}#TOC{position:fixed;top:1rem;bottom:1rem;overflow:auto;left:1rem;width:calc(50vw - 32rem);max-width:21rem}}
+@media screen and (max-width:750px){body{padding:1.1em}table{display:block;overflow:auto}h1{font-size:1.6em}}
+@media print{body{margin:0;padding:0}#TOC{display:none}h2,h3{break-after:avoid}tr,math{break-inside:avoid}}
+</style></head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#单位训练算力智能的度量规范"
+id="toc-单位训练算力智能的度量规范">单位训练算力智能的度量规范</a>
+<ul>
+<li><a href="#规定比较对象"
+id="toc-规定比较对象">1　规定比较对象</a></li>
+<li><a href="#能力如何计量"
+id="toc-能力如何计量">2　能力如何计量</a></li>
+<li><a href="#率失真可以证明什么"
+id="toc-率失真可以证明什么">3　率失真可以证明什么</a></li>
+<li><a href="#主指标与两种比较的精确关系"
+id="toc-主指标与两种比较的精确关系">4　主指标与两种比较的精确关系</a></li>
+<li><a href="#从零训练计算的边界"
+id="toc-从零训练计算的边界">5　从零训练计算的边界</a></li>
+<li><a href="#如何控制人为因素"
+id="toc-如何控制人为因素">6　如何控制人为因素</a></li>
+<li><a href="#历史证据怎么进坐标轴"
+id="toc-历史证据怎么进坐标轴">7　历史证据怎么进坐标轴</a></li>
+<li><a href="#统计与精度验收"
+id="toc-统计与精度验收">8　统计与精度验收</a></li>
+<li><a href="#怎样接到计算元语"
+id="toc-怎样接到计算元语">9　怎样接到计算元语</a></li>
+<li><a href="#冻结实验前的验收表"
+id="toc-冻结实验前的验收表">10　冻结实验前的验收表</a></li>
+<li><a href="#附录-a-可执行的计分核对"
+id="toc-附录-a-可执行的计分核对">附录 A　可执行的计分核对</a></li>
+<li><a href="#附录-b-理论依据及边界" id="toc-附录-b-理论依据及边界">附录
+B　理论依据及边界</a></li>
+</ul></li>
+</ul>
+</nav>
+<section id="单位训练算力智能的度量规范" class="level1">
+<h1>单位训练算力智能的度量规范</h1>
+<p><strong>v0.1　理论与测量设计审阅稿</strong>　·　历史研究范围 1950
+年至 2026 年 12 月 25 日　·　尚未冻结实验协议</p>
+<blockquote>
+<p>给两个系统相同的观察机会，要求它们解决同一批未见问题。一个系统要花多少从零训练计算，才能把经验转化成可靠的任务能力？这种差异能否由训练前就能读出的计算结构解释？</p>
+</blockquote>
+<p><strong>推荐的主尺度</strong>是在预先固定的任务、能力目标和训练预算上，系统能达标的加权比例。纵轴取
+0–100 分。在等距对数预算网格上，这个分数有一个严格的等价解释，见第 4
+节。它同时回答同算力下能完成多少目标，以及同目标下能提前多少个预算档达成。一个系统即使从未达到高目标，也留在分母里。整把尺子不需要一台能解所有任务的参考机器。</p>
+<p><strong>保留两种不同的 bit。</strong>
+在概率任务上，计算每次预测实际节省的编码长度。在已知世界分布上，用率失真给出达到该表现所需的最低规律信息量。前者衡量一次使用，后者约束跨问题保留的状态。二者相差上百倍也可能完全正确。训练
+FLOPs 是第三种量，本文不假定三者能按固定比例互换。</p>
+<p><strong>审阅时优先看三处。</strong> 第 2
+节决定什么算作从经验中学到的规律。第 4 节决定综合分奖励什么。第 7
+节说明何种证据才足以把一篇旧论文放上这根轴。第 9
+节给出与计算元语直接相连、可被反驳的推导。附录有可手算的例子与可执行的计分代码。</p>
+<hr />
+<section id="规定比较对象" class="level2">
+<h2>1　规定比较对象</h2>
+<section id="一个世界一份经验一组未来问题" class="level3">
+<h3>1.1 一个世界，一份经验，一组未来问题</h3>
+<p>记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+为公共背景，包括规则说明、输入输出编码、允许的特征、公开先验和可用工具。下文省略对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+的条件。每个任务族
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+规定一个联合分布</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo>∼</mo><msub><mi>π</mi><mi>T</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>,</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><msub><mi>P</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>⋅</mi><mo>∣</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Theta\sim\pi_T,\qquad
+(E,X,Y)\sim P_T(\cdot\mid\Theta).
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math>
+是本次世界的未知规律，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+是允许获得的经验，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+是未来问题，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+是可验证结果。应规定经验和问题怎样共享同一个世界，以及哪些问题必须外推。数据集大小、可读次数、可用标签和反馈时刻均需列明。对固定语料，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+可以是同一个带顺序的样本池。另设实验才改变样本池大小。</p>
+<p>在概率预测中，若两份经验对所有允许且有定义的问题都给出相同的后验预测分布，就把它们视为同一条任务规律。只要求平均风险时，可在共同问题分布下忽略零概率集。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><msub><mo>∼</mo><mi>T</mi></msub><msup><mi>e</mi><mo>′</mo></msup><mo>⇔</mo><msub><mi>P</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo>,</mo><mi>E</mi><mo>=</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>P</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo>,</mo><mi>E</mi><mo>=</mo><msup><mi>e</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">对所有允许的 </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+e\sim_T e&#39;\iff
+P_T(Y\mid X=x,E=e)=P_T(Y\mid X=x,E=e&#39;)
+\quad\text{对所有允许的 }x.
+</annotation></semantics></math></p>
+<p>这给“规律”一个操作性定义。世界中对当前任务无影响的细节不增加得分。对于决策，还要规定损失和可采取的动作。两个后验即便不同，也可能给出相同的最优决策。</p>
+</section>
+<section id="先规定被测系统再谈架构" class="level3">
+<h3>1.2 先规定被测系统，再谈架构</h3>
+<p>一次可重复的对象写成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>U</mi><mo>,</mo><mi>P</mi><mo>,</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A=(G,U,P,V)</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+给出计算图和状态，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+给出学习或搜索规则，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+给出数据处理和初始化，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+给出预算内的模型选择及停止规则。训练可使用独立随机性
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>，输出状态
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>A</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S=A_c(E,Z)</annotation></semantics></math>。未来只能用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>S</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">X,S,B</annotation></semantics></math>
+和已声明的调用资源。外部索引、缓存、检索库、持续写入的权重都属于状态或显式旁路。</p>
+<p>同一架构可对应多套系统。比较完整系统能回答实际效率，研究架构的贡献则要说明允许哪些配方变化。在架构与优化器有交互时，“剥离一切人的影响后唯一的架构成绩”无法从观测记录中识别。第
+6 节规定三个可重复的替代问题。</p>
+<p>训练与调用以<strong>新问题何时可见</strong>划界。主实验从零开始，在未来问题揭示前结束学习。每次调用有独立的运算、存储、外部读取和反馈限制。对有主动探索的系统，固定初始世界分布、可用动作、交互次数和环境反馈规则，允许策略改变获得的经历。这一组单列，不能宣称各方法看到了相同样本。</p>
+</section>
+</section>
+<section id="能力如何计量" class="level2">
+<h2>2　能力如何计量</h2>
+<section id="统一定义是未见问题上的期望损失" class="level3">
+<h3>2.1 统一定义是未见问题上的期望损失</h3>
+<p>固定损失
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>T</mi></msub><annotation encoding="application/x-tex">\ell_T</annotation></semantics></math>，越小越好。记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>A</mi><mo>,</mo><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">a_{A,c}</annotation></semantics></math>
+是按预算协议交付的行为。风险</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><mi mathvariant="normal">Θ</mi><mo>,</mo><mi>E</mi><mo>,</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>Z</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>ℓ</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>,</mo><msub><mi>a</mi><mrow><mi>A</mi><mo>,</mo><mi>c</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_{A,T}(c)=\mathbb E_{\Theta,E,X,Y,Z}\big[\ell_T(Y,a_{A,c}(X,S))\big].
+</annotation></semantics></math></p>
+<p>对策略任务，将括号内的量替换为整条评价轨迹的损失，期望也包括策略导致的环境变化。每项任务都有原生单位。报告均值、分布和失败率，有限样本估计用帽号。总体风险达到阈值和单次训练达到阈值的概率是两个问题，主分采用前者。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>任务</th>
+<th>允许的原生损失</th>
+<th>必须锁定的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分类、概率预测</td>
+<td>对数损失，或 0–1 错误率</td>
+<td>样本权重、标签空间、概率接口和拒答处理</td>
+</tr>
+<tr>
+<td>语言、生成</td>
+<td>可比原文上的联合负对数似然除以原始字节数，或独立任务损失</td>
+<td>同一原文、边界、可逆编码和归一化概率。有多条编码路径时须明确边缘化或共同编码规则</td>
+</tr>
+<tr>
+<td>回归</td>
+<td>均方损失或声明密度下的对数损失</td>
+<td>单位、变换、支持集、测量精度</td>
+</tr>
+<tr>
+<td>证明、搜索、规划</td>
+<td>失败率、超出最优解的代价</td>
+<td>独立验证器、超时对应的运算上限、无效输出惩罚</td>
+</tr>
+<tr>
+<td>控制、强化学习</td>
+<td>负期望回报或期望遗憾</td>
+<td>初始分布、观察权限、时域、奖励和交互预算</td>
+</tr>
+</tbody>
+</table>
+<p>没有概率输出的算法可以参加错误率任务。要参加概率任务，校准器须独立拟合且计入成本。没有可靠似然的生成模型可在共同的外部任务上比较。不能把准确率直接换成对数损失，也不能把奖励取对数后称为信息量。</p>
+</section>
+<section id="三个极限分别回答什么" class="level3">
+<h3>2.2 三个极限分别回答什么</h3>
+<p>在同一实验中，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>0</mn></msub><annotation encoding="application/x-tex">L_0</annotation></semantics></math>
+为只见
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">X,B</annotation></semantics></math>
+的最优风险，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>E</mi></msub><annotation encoding="application/x-tex">L_E</annotation></semantics></math>
+为还能看到全部许可经验
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+的最优风险，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mi mathvariant="normal">Θ</mi><mi>E</mi></mrow></msub><annotation encoding="application/x-tex">L_{\Theta E}</annotation></semantics></math>
+为再告知真实规律的最优风险。三个最优值均允许无限计算，同一决策空间。于是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>≥</mo><msub><mi>L</mi><mi>E</mi></msub><mo>≥</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">Θ</mi><mi>E</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>L</mi><mi>A</mi></msub><mo>−</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">Θ</mi><mi>E</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>E</mi></msub><mo>−</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">Θ</mi><mi>E</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>A</mi></msub><mo>−</mo><msub><mi>L</mi><mi>E</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_0\ge L_E\ge L_{\Theta E},\qquad
+L_A-L_{\Theta E}=(L_E-L_{\Theta E})+(L_A-L_E).
+</annotation></semantics></math></p>
+<p>第一项是有限经验尚未解决的不确定性，第二项是系统尚未兑现的能力。把真实生成器的损失直接当成有限经验的最优损失，会把样本不足归咎于架构。</p>
+<p>当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>&gt;</mo><msub><mi>L</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">L_0&gt;L_E</annotation></semantics></math>
+时，定义能力比例</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>−</mo><msub><mi>L</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>−</mo><msub><mi>L</mi><mi>E</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s_A(c)=\frac{L_0-L_A(c)}{L_0-L_E}.
+</annotation></semantics></math></p>
+<p>它在共同正仿射变换下不变，可以为负。总体理论上限为
+1，样本估计超出时保留原值并检查误差和泄漏。若分母过小或其置信区间含零，停止报告比例。改变
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+会改变分母，跨数据规模比较须固定原生目标。</p>
+<p><strong>确定性推理的例外。</strong>
+若规则和问题已经唯一确定答案，且无限计算可以求解，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><msub><mi>L</mi><mi>E</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L_0=L_E=0</annotation></semantics></math>
+可能成立。这时直接在相同调用上限下比较原生成功率，另报有无训练带来的差异。可以衡量学习到的求解加速，不能声称系统从样本中获得了原来不存在的香农信息。完全没有训练的固定求解器记为零训练对照。</p>
+</section>
+<section id="概率预测的特殊好处" class="level3">
+<h3>2.3 概率预测的特殊好处</h3>
+<p>离散结果、以 2 为底的对数损失、正确的公共先验、无泄漏时，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>L</mi><mi>E</mi></msub><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>J</mi><mo>=</mo><msub><mi>L</mi><mn>0</mn></msub><mo>−</mo><msub><mi>L</mi><mi>E</mi></msub><mo>=</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>;</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_0=H(Y\mid X),\quad L_E=H(Y\mid X,E),\quad
+J=L_0-L_E=I(E;Y\mid X).
+</annotation></semantics></math></p>
+<p>模型实际节省的预测编码长度为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>A</mi></msub><mo>=</mo><msub><mi>L</mi><mn>0</mn></msub><mo>−</mo><msub><mi>L</mi><mi>A</mi></msub><mo>=</mo><mi>J</mi><mo>−</mo><mi mathvariant="double-struck">𝔼</mi><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">‖</mo><msub><mi>q</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_A=L_0-L_A
+=J-\mathbb E D_{\mathrm{KL}}\!\left(P(Y\mid X,E)\Vert q_A(Y\mid X,S)\right).
+</annotation></semantics></math></p>
+<p>单位是 <strong>bit /
+规定的预测事件</strong>。等式由交叉熵分解和独立训练随机性得到。固定公共分布下即使
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+高度相关，新增经验也可能毫无用处。因此
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>;</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(X;Y)</annotation></semantics></math>
+衡量输入与答案的依赖，通常不能衡量从经验中学到了多少。真实任务若只知道一个共同基准
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">q_0</annotation></semantics></math>，可以报告相对它的编码节省，必须标为经验值。</p>
+</section>
+<section id="残差减半数的适用范围" class="level3">
+<h3>2.4 残差减半数的适用范围</h3>
+<p>可另绘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>−</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>s</mi><mi>A</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r=-\log_2(1-s_A)</annotation></semantics></math>，表示剩余可改进损失减半了几次。它只在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>&gt;</mo><msub><mi>L</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">L_0&gt;L_E</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>A</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_A&lt;1</annotation></semantics></math>
+时取有限值。比基线差时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&lt;0</annotation></semantics></math>，达到理论最优时发散。哪怕真实世界只有
+1 bit 未知规律，完美解答时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+也会趋于无穷，因此不能将它解释为获得的规律 bit。</p>
+<p>准确率 90% 变 99% 只说明错误率缩小到十分之一。若使用 0–1
+损失、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><mn>0.5</mn><mo>,</mo><msub><mi>L</mi><mi>E</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L_0=0.5,L_E=0</annotation></semantics></math>，两次
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+分别是 2.32 与
+5.64，不是由准确率唯一确定的绝对分数。对数损失还需知道概率。回归的可改进均方误差按原定义直接取残差比，换成高斯编码时出现的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+系数需要另外的分布与方差假设。</p>
+<p>在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+上均匀选目标与在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+上均匀选目标不会得到同一把尺，因为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>r</mi><mi>/</mi><mi>d</mi><mi>s</mi><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">dr/ds=1/[(1-s)\ln 2]</annotation></semantics></math>。后者会给接近完美的区域更高权重。固定原生风险阈值并逐个变换可保持达标事件不变，重新按变换后的坐标均匀积分则改变了研究问题。</p>
+</section>
+</section>
+<section id="率失真可以证明什么" class="level2">
+<h2>3　率失真可以证明什么</h2>
+<section id="从观测表现反推最低必要信息" class="level3">
+<h3>3.1 从观测表现反推最低必要信息</h3>
+<p>假定每个世界独立抽取，训练经验与未来测试对在给定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math>
+后独立。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+为训练完成后对所有允许问题的完整响应规则，允许是随机策略。规定</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>ℓ</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi mathvariant="normal">Θ</mi><mo>=</mo><mi>θ</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mrow><mi mathvariant="normal">Θ</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">inf</mi><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>∣</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mspace width="0.167em"></mspace><mi mathvariant="double-struck">𝔼</mi><msub><mi>d</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>d</mi></mrow></munder><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo>;</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d_T(\theta,f)=\mathbb E[\ell_T(Y,f(X))\mid\Theta=\theta],\qquad
+R_{\Theta,T}(d)=\inf_{P(f\mid\Theta):\,\mathbb E d_T(\Theta,f)\le d} I(\Theta;f).
+</annotation></semantics></math></p>
+<p>先考虑
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+只能由已交付的状态和公共知识产生。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>A</mi></msub><mo>≤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">L_A\le d</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">Θ</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo>;</mo><msub><mi>f</mi><mi>A</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo>;</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo>;</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{R_{\Theta,T}(d)\le I(\Theta;f_A)\le I(\Theta;S)\le I(\Theta;E).}
+</annotation></semantics></math></p>
+<p>第一步来自下确界，后两步来自数据处理。另有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo>;</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">I(\Theta;S)\le H(S)\le b</annotation></semantics></math>，其中状态至多有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>b</mi></msup><annotation encoding="application/x-tex">2^b</annotation></semantics></math>
+种取值。它给出<strong>跨世界平均意义的必要信息下界</strong>，单位是 bit
+/ 世界。不能由此断言某一次训练掌握了多少条独立规律。若有以概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math>
+覆盖真实风险的单侧上界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>U</mi></msub><annotation encoding="application/x-tex">d_U</annotation></semantics></math>，用非增函数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">Θ</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>U</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R_{\Theta,T}(d_U)</annotation></semantics></math>
+可给保守下界，前提是该函数本身已知。</p>
+<p>这里的优化允许编码器直接观察
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math>。实际系统只看到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>。更贴近本研究的约束是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>E</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">inf</mi><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>∣</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.167em"></mspace><mi>a</mi><mo>:</mo><mspace width="0.167em"></mspace><mi mathvariant="double-struck">𝔼</mi><msub><mi>ℓ</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>d</mi></mrow></munder><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>;</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_{E,T}(d)=\inf_{P(S\mid E),\,a:\,\mathbb E\ell_T(Y,a(X,S))\le d} I(E;S).
+</annotation></semantics></math></p>
+<p>其中问题
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+在编码后才给出，所有可用旁路必须明示。可行集为空时取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math>。在上述条件下有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">Θ</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>R</mi><mrow><mi>E</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">R_{\Theta,T}(d)\le R_{E,T}(d)\le b</annotation></semantics></math>，最后一步要求确有一个
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+位系统达标。这个版本允许研究为了未来的读出，经验至少需要以多大信息量穿过一个结构边界。互信息下界不保证存在同位数的一次性无误编码，更不保证学习它很便宜。</p>
+</section>
+<section id="用一个例子决定两种-bit-各自的地位" class="level3">
+<h3>3.2 用一个例子决定两种 bit 各自的地位</h3>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个独立均匀二元属性构成世界，经验完整揭示属性，未来均匀抽一个属性询问。输出整个回答表，以每位平均汉明误差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+计分。允许随机重构时</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">Θ</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mrow><mi mathvariant="normal">Θ</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+R_{\Theta,T}(d)=n[1-h_2(d)]\quad(0\le d\le 1/2),\qquad R_{\Theta,T}(d)=0\quad(d\ge1/2),
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>2</mn></msub><annotation encoding="application/x-tex">h_2</annotation></semantics></math>
+是二元熵。逐位条件熵上界与凹性给出下界，逐位独立以概率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+翻转可达到它。对 100 个属性，10% 错误给出约 53.10 bit 的下界。若 100
+个属性是同一个未知位的复制，10% 错误对应约 0.531 bit，完全正确也仅需 1
+bit。两个世界每次单独询问的初始不确定性却都是 1 bit。</p>
+<p>另一个检验更严格。让 100
+个训练标签都是独立随机位，并让测试询问未出现过的独立新位。此时查表可以记住
+100
+bit，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+却为零。要测规律的泛化，必须在任务定义中安排新实例、新组合或新的干预。信息量本身无法区分记忆、压缩和可迁移的规律。</p>
+<p><strong>裁定。</strong> 能精确给出世界分布、失真及响应空间时，报告
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi mathvariant="normal">Θ</mi><mo>,</mo><mi>T</mi></mrow></msub><annotation encoding="application/x-tex">R_{\Theta,T}</annotation></semantics></math>
+或
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>E</mi><mo>,</mo><mi>T</mi></mrow></msub><annotation encoding="application/x-tex">R_{E,T}</annotation></semantics></math>。若文献只给一个准确率，通常不足以恢复其中任一条函数。用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">R(d)/C</annotation></semantics></math>
+可描述固定任务与预算下的下界产出率。不同预算的边际收益、失真和查询分布都会改变它，不作为七十六年总排名。</p>
+</section>
+</section>
+<section id="主指标与两种比较的精确关系" class="level2">
+<h2>4　主指标与两种比较的精确关系</h2>
+<section id="冻结坐标系" class="level3">
+<h3>4.1 冻结坐标系</h3>
+<p>在看到候选模型的测试结果前，发布一张版本化的设计表。每行对应一个任务、经验条件、目标和预算的组合。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>设计项</th>
+<th>规定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+与权重
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>t</mi></msub><annotation encoding="application/x-tex">w_t</annotation></semantics></math></td>
+<td>先按规律族分配，再在族内分。重复拷贝任务要拆分原权重。权重非负且和为
+1</td>
+</tr>
+<tr>
+<td>目标
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mrow><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">d_{tk}</annotation></semantics></math>
+与条件权重
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mrow><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">v_{tk}</annotation></semantics></math></td>
+<td>用原生风险给定，越小越难。每项任务的目标权重和为 1</td>
+</tr>
+<tr>
+<td>预算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mrow><mi>t</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">c_{tj}</annotation></semantics></math></td>
+<td>同一任务所有系统共用。主版每任务
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+档，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>t</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mi>t</mi><mn>0</mn></mrow></msub><msup><mn>2</mn><mrow><mi>h</mi><mi>j</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c_{tj}=c_{t0}2^{hj}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j=0,\ldots,m-1</annotation></semantics></math>，间距
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h&gt;0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>资源与训练协议</td>
+<td>共同数据和权限、成本单位、调用限制、调优规则、失败处理、统计单元与封存方案</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>控制复测按机制首次公开日期标注，历史观测按具体实验首次公开日期标注，另列复测日期</td>
+</tr>
+</tbody>
+</table>
+<p>当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>,</mo><msub><mi>L</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">L_0,L_E</annotation></semantics></math>
+可信时，由预设比例
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\rho_k</annotation></semantics></math>
+生成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>t</mi><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>L</mi><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>ρ</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>E</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d_{tk}=L_{0,t}-\rho_k(L_{0,t}-L_{E,t})</annotation></semantics></math>。未知时，采用领域认可的功能要求，或用<strong>独立开发集</strong>上的固定弱、强参考值生成同一组原生目标。后者只表示相对参考区间的位置。不得用参评模型的最好或最差测试值定义量尺。无法指定有意义目标时，只发布原始曲线。</p>
+<p>训练学习面板另报同一系统在零经验、零训练下的能力，列出哪些目标在训练前已经满足。若预计分布中所有系统在零经验时都能解决该任务，它只适合检查调用协议。零训练本来就能达到的成绩不归因于训练获得的规律。</p>
+<p>建议首轮把比例取为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo>,</mo><mn>0.50</mn><mo>,</mo><mn>0.75</mn><mo>,</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">0.25,0.50,0.75,0.90</annotation></semantics></math>，各占四分之一。用对数均匀预算，使从一百万到两百万的计算增长与从十亿到二十亿具有相同权重。任务权重与预算范围是研究者的选择，登记后才可比较。不同任务若用了不同起点，综合分的含义是按任务分配预算。要称为全体绝对等
+FLOPs，必须连起点都相同。</p>
+</section>
+<section id="一张表同时容纳两个问题" class="level3">
+<h3>4.2 一张表同时容纳两个问题</h3>
+<p>定义达标指示量与固定预算下的能力</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>A</mi><mi>t</mi><mi>k</mi><mi>j</mi></mrow></msub><mo>=</mo><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>c</mi><mrow><mi>t</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>d</mi><mrow><mi>t</mi><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>w</mi><mi>t</mi></msub><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>v</mi><mrow><mi>t</mi><mi>k</mi></mrow></msub><msub><mi>Z</mi><mrow><mi>A</mi><mi>t</mi><mi>k</mi><mi>j</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Z_{Atkj}=\mathbf 1\{L_{A,t}(c_{tj})\le d_{tk}\},\qquad
+Q_A(j)=100\sum_t w_t\sum_k v_{tk}Z_{Atkj}.
+</annotation></semantics></math></p>
+<p>主分是完整设计表中达标的加权百分比</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>Q</mi><mi>A</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>Q</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{Q_A=\frac1m\sum_{j=0}^{m-1}Q_A(j).}
+</annotation></semantics></math></p>
+<p>从预先公开的分布中抽取一个任务、一档要求和一档训练预算，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>A</mi></msub><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">Q_A/100</annotation></semantics></math>
+就是系统的<strong>总体期望风险</strong>满足该要求的概率。该定义也适用于没有概率输出的算法。它的单位是分，1
+分代表增加一个百分点的加权达标覆盖。单项风险曲线必须随总分发布。低于最低目标的损害或高于最高目标的进步，均不会被总分充分呈现。</p>
+<p>从横向读每一行，得到同一质量要求下的达标成本</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">inf</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mo>≥</mo><mn>0</mn><mo>:</mo><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>d</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_A(t,d)=\inf\{c\ge0:L_{A,t}(c)\le d\}.
+</annotation></semantics></math></p>
+<p>此式对应已声明的训练政策。实际只观测有限档，必须报告首个达标档、前一档和证据状态。仅在同一目标下两者成本都可识别且严格为正时，报告</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>A</mi><mo>:</mo><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>C</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_{A:B}(t,d)=\frac{C_B(t,d)}{C_A(t,d)}.
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">M=4</annotation></semantics></math>
+表示 A 用 B
+四分之一的训练计算达到该目标。有共同固定目标集时可报告加权几何平均，必须同时给出该集合占<strong>原设计权重</strong>的比例。禁止因某个模型失败而偷偷改变全体评分范围。</p>
+</section>
+<section id="一个可以证明的等价关系" class="level3">
+<h3>4.3 一个可以证明的等价关系</h3>
+<p>假设每行达标后保持达标。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>A</mi><mi>t</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">r_{Atk}</annotation></semantics></math>
+是第一个达标档的零起始序号，所有档均未达标时规定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">r=m</annotation></semantics></math>。定义计分用的截断成本
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>C</mi><mo accent="true">̃</mo></mover><mrow><mi>A</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mi>t</mi><mn>0</mn></mrow></msub><msup><mn>2</mn><mrow><mi>h</mi><msub><mi>r</mi><mrow><mi>A</mi><mi>t</mi><mi>k</mi></mrow></msub></mrow></msup></mrow><annotation encoding="application/x-tex">\widetilde C_{Atk}=c_{t0}2^{hr_{Atk}}</annotation></semantics></math>。最低档已达标统一记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mrow><mi>t</mi><mn>0</mn></mrow></msub><annotation encoding="application/x-tex">c_{t0}</annotation></semantics></math>，未达标统一记一个虚拟的下一档。虚拟档只承担记分功能。</p>
+<p>一行中恰有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">m-r</annotation></semantics></math>
+个 1。直接交换求和次序可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mfrac><mrow><mi>m</mi><mi>h</mi></mrow><mn>100</mn></mfrac><mo stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mi>A</mi></msub><mo>−</mo><msub><mi>Q</mi><mi>B</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow></munder><msub><mi>w</mi><mi>t</mi></msub><msub><mi>v</mi><mrow><mi>t</mi><mi>k</mi></mrow></msub><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mfrac><msub><mover><mi>C</mi><mo accent="true">̃</mo></mover><mrow><mi>B</mi><mi>t</mi><mi>k</mi></mrow></msub><msub><mover><mi>C</mi><mo accent="true">̃</mo></mover><mrow><mi>A</mi><mi>t</mi><mi>k</mi></mrow></msub></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\frac{mh}{100}(Q_A-Q_B)=
+\sum_{t,k} w_t v_{tk}
+\log_2\frac{\widetilde C_{Btk}}{\widetilde C_{Atk}}.
+}
+</annotation></semantics></math></p>
+<p>因此同一张表既可按列统计固定预算下的能力，也可按行统计平均提前几次算力翻倍。这个恒等式不需要假定幂律、共同斜率或早晚年代遵循相同规律。完整覆盖且没有截断时，右侧给出网格化的平均对数成本差。存在截断时，指数化结果只能叫<strong>计分窗口内的等效倍数</strong>，禁止把虚拟成本当作实测达标成本。</p>
+<p><strong>非单调怎么办？</strong> 保留每个预算的真实交付表现。记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+为首次达标后又未达标的档数，令未达标行的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u=0</annotation></semantics></math>。一行有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mi>r</mi><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">m-r-u</annotation></semantics></math>
+个 1，上式右边再加
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>∑</mo><msub><mi>w</mi><mi>t</mi></msub><msub><mi>v</mi><mrow><mi>t</mi><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mrow><mi>B</mi><mi>t</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>u</mi><mrow><mi>A</mi><mi>t</mi><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h\sum w_tv_{tk}(u_{Btk}-u_{Atk})</annotation></semantics></math>
+就完全成立。一次偶然达标、随后退化的系统会失分。不得在测试集上挑历史最佳检查点制造单调性。若允许保留旧模型，选择规则事先固定且只读验证集。</p>
+<p><strong>连续版本。</strong> 令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>c</mi></mrow><annotation encoding="application/x-tex">x=\log_2 c</annotation></semantics></math>，在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+均匀取样。对单调且有达标边界的行，达标占比等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>b</mi><mo>−</mo><mrow><mi mathvariant="normal">clip</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><msub><mi>C</mi><mi>A</mi></msub><mo>,</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[b-\operatorname{clip}(\log_2 C_A,a,b)]/(b-a)</annotation></semantics></math>，零成本和永不达标分别按两端处理。证明只需计算达标区间的长度。若再在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+上均匀抽取能力目标，固定预算时目标覆盖正好是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">clip</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>A</mi></msub><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{clip}(s_A,0,1)</annotation></semantics></math>。这说明对数预算曲线下面积与达标成本积分何时是同一件事。</p>
+</section>
+<section id="手算例含交叉和未达标" class="level3">
+<h3>4.4 手算例，含交叉和未达标</h3>
+<p>以下数字只为检查定义。一个任务，等权目标
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">s\ge0.50</annotation></semantics></math>
+和
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>0.80</mn></mrow><annotation encoding="application/x-tex">s\ge0.80</annotation></semantics></math>，预算单位为百万训练
+FLOPs，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h=1</annotation></semantics></math>。</p>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">低目标达标成本</th>
+<th style="text-align: right;">高目标达标成本</th>
+<th style="text-align: right;">总分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.62</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">≤1</td>
+<td style="text-align: right;">四档未达</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.81</td>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">网格 2</td>
+<td style="text-align: right;">网格 4</td>
+<td style="text-align: right;">62.5</td>
+</tr>
+</tbody>
+</table>
+<p>A 拿到 4 格，B 拿到 5 格。B 领先 12.5 分，按公式等于 0.5
+个翻倍档。逐目标核对为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">[\log_2(1/2)+\log_2(16/4)]/2=0.5</annotation></semantics></math>。这里的
+16 来自计分约定。不能由此宣称 B 在现实中平均节省了
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt 2</annotation></semantics></math>
+倍算力。若只保留双方达标的低目标，A
+反而领先。这是不可按模型对任意删目标的直接原因。</p>
+</section>
+<section id="未达缺测和不确定必须分开" class="level3">
+<h3>4.5 未达、缺测和不确定必须分开</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>状态</th>
+<th>如何进入总分</th>
+<th>如何报告成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已执行，确认超过风险阈值</td>
+<td>该格 0</td>
+<td>当前档未达。只有在单调条件下才能推出成本高于该档</td>
+</tr>
+<tr>
+<td>已执行，确认达标</td>
+<td>该格 1</td>
+<td>首档即达属于左删失</td>
+</tr>
+<tr>
+<td>训练崩溃、违反调用上限</td>
+<td>按事前失败规则记分并单列原因</td>
+<td>该尝试无有效交付，不能据此证明结构永不可达</td>
+</tr>
+<tr>
+<td>未执行、论文缺列或成本无法定位</td>
+<td>未知，保留设计权重</td>
+<td>不填零、不用邻居成绩插补</td>
+</tr>
+<tr>
+<td>误差区间跨过阈值</td>
+<td>同时报点估计和未决范围</td>
+<td>反演整个带区间，保留所有可能的达标档</td>
+</tr>
+</tbody>
+</table>
+<p>设确认达标格的权重为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>，缺测和未决格的总权重为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>，总分可识别区间为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>100</mn><mi>p</mi><mo>,</mo><mn>100</mn><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[100p,100(p+q)]</annotation></semantics></math>。这首先是最坏情况界。若判断来自联合置信带，才继承相应置信保证。比较两个系统时优先对同一格做配对差。缺测太多就给区间或留空。真实零训练成本不取对数，仍可在正预算下评分，另列零成本表现。</p>
+</section>
+</section>
+<section id="从零训练计算的边界" class="level2">
+<h2>5　从零训练计算的边界</h2>
+<section id="主账" class="level3">
+<h3>5.1 主账</h3>
+<p>采用非计时的算法操作计数。给定从初始化到交付的计算依赖图，每个实际执行事件恰计一次。主账包括必要的祖先训练、预处理与特征学习、模型专用数据生成、前向、反向、更新、重算、在线采样和影响交付选择的验证或搜索。公共且原样提供的原始数据制作成本对全体排除。共享祖先在单系统从零成本中计一次，不能只报最后一次微调。若祖先成本未知，只能进入增量学习面板。</p>
+<p>对最终交付失败的实验，优先执行冻结的回退规则，例如返回预算内最后一个合规状态或公共基线，仍计入已消耗的训练量。若没有定义任何有效回退，视为无有效交付，该格直接记失败。不可从均值中删去失败种子。</p>
+<p>同一条流水线上，既记录最终单次训练成本
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">C_{\mathrm{run}}</annotation></semantics></math>，也记录含失败候选和选择成本的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><annotation encoding="application/x-tex">C_{\mathrm{all}}</annotation></semantics></math>。冻结单配方比较采用前者，并标明已知配方这一条件。声称方法能自行找到配方时采用后者。独立审计用的测试评估不计入训练。把分散在多张卡上的运算相加，不乘硬件峰值，不计等待时间。</p>
+<p>预算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+是单次世界实验的硬上限。操作数因输入而变化时，预先规定剩余额度不足时返回哪个状态。无可交付状态按失败处理。记录上限、实际消耗和浪费比例。只报告期望成本的工作另列。不能在一张表里混用硬上限和平均上限。</p>
+</section>
+<section id="数值计算与跨范式边界" class="level3">
+<h3>5.2 数值计算与跨范式边界</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>记录项</th>
+<th>口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浮点主账
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></td>
+<td>标量加、减、乘、除各 1，融合乘加 2，矩阵乘采用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi><mi>n</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">2mnk</annotation></semantics></math>
+的累加约定。按实际展开的稀疏块、补零、重复循环和重算计数，附精度</td>
+</tr>
+<tr>
+<td>其他算子</td>
+<td>平方根、指数、对数等分别列次数。主版参考计数各记 1
+个标量操作，并另报剔除和按固定实现展开的敏感性，标为参考 FLOPs</td>
+</tr>
+<tr>
+<td>非浮点工作</td>
+<td>整数运算、比较、分支、排序、寻址、读写位数、工作状态容量和串行依赖深度分别列出</td>
+</tr>
+<tr>
+<td>推理及部署</td>
+<td>固定每问题的运算、存储、检索和外部工具上限，单列实际值。测试时更新在调用账，若跨问题保留，改用在线协议</td>
+</tr>
+</tbody>
+</table>
+<p>在有明确数值核算的共同任务上，主轴用从零训练
+FLOPs。对树、符号搜索、低精度位操作和惰性学习，纯浮点计数可能接近零。<strong>同时要求只用原生
+FLOPs
+和全面计入非浮点训练工作，两项要求在一般情形下无法同时满足。</strong>
+典型反例是同一个分类程序用整数比较和浮点比较分别实现。</p>
+<p>跨全范式版本沿用第 4
+节的计分规则，必须另选以下资源协议之一，并在标题里注明。</p>
+<ol type="1">
+<li><strong>联合约束。</strong> 主横轴仍为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>，所有系统同时受相同的非浮点操作、存储和读写上限约束。比较时扫动这些上限。该版本回答给定其他资源时的浮点效率。</li>
+<li><strong>参考机。</strong>
+将算法降到固定字长、舍入、指令、原语展开和读写边界的参考程序，发布版本及逐项权重，以参考操作数计费。改变权重时重算。该版本不能标为实测
+FLOPs。</li>
+</ol>
+<p>若顺序随合理的资源口径改变，报告条件性排序。未冻结参考机或联合上限时，全面跨范式排名不具备发布条件。内存搬运不能用某块
+GPU 的时间换成理论 FLOPs。</p>
+</section>
+<section id="计算审计的三个例子" class="level3">
+<h3>5.3 计算审计的三个例子</h3>
+<ul>
+<li>对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">m\times k</annotation></semantics></math>
+输入与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k\times n</annotation></semantics></math>
+权重的稠密层，前向和两项梯度各约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi><mi>k</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">2mkn</annotation></semantics></math>。第一层不求输入梯度时只有两项。优化器另算。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>N</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">6ND</annotation></semantics></math>
+只在每个有效参数每个样本使用一次等条件下是主项估计。</li>
+<li>对
+MoE，记录实际激活的专家操作、路由、容量填充、丢弃、共享层和全参数更新。总参数不等于每次执行的参数。头数变化时即使矩阵主项相同，逐头归一化成本也会变。</li>
+<li>对
+TTT、世界模型及强化学习，先按阶段划分内部更新、训练所需的模拟、生成与打分。由外层学习反传穿过的内循环照常计入训练。新问题揭示后的思考和自适应单列。零训练的查表器仍受相同的可保存数据和调用限制。</li>
+</ul>
+</section>
+</section>
+<section id="如何控制人为因素" class="level2">
+<h2>6　如何控制人为因素</h2>
+<section id="让架构本身变成可测试的命题" class="level3">
+<h3>6.1 让“架构本身”变成可测试的命题</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>问题</th>
+<th>固定项与允许变化</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通训练下表现如何</td>
+<td>先在独立开发世界定义合理配方分布。各系统可用等价、适配的参数化，不强求同一数值学习率</td>
+<td>主版取配方和种子的期望风险，附中位数、四分位数与崩溃率</td>
+</tr>
+<tr>
+<td>付出同样选择成本能做到多好</td>
+<td>固定搜索算法能获得的反馈、验证数据和总计算上限，嵌套选择后在独立世界或封存测试集评估</td>
+<td>包含搜索成本的达标曲线，另附被选模型的单次成本</td>
+</tr>
+<tr>
+<td>某种机制有何贡献</td>
+<td>预定一对仅改变该机制的实现，交叉改变训练配方、规模和任务结构，配对世界与样本顺序</td>
+<td>配对风险差、达标成本差、交互项及失败率差</td>
+</tr>
+</tbody>
+</table>
+<p>第二行只能估计<strong>可实现的较优水平</strong>。在所有可能训练规则中取下确界属于理论对象。有限搜索观察到的最好结果不足以证明上限。仅在第二行胜出的机制可能依赖调优，只在第一行胜出的机制可能更稳健，两种现象都有研究价值。</p>
+<p>同一问题至少做两种控制。固定可见数据池和 FLOPs
+时，允许每个系统自行分配重复曝光，测整体效率。固定样本序列和曝光次数时，允许
+FLOPs
+不同，测数据利用。参数量是可调设计变量，同时报告等参数的次分析和各架构在预算内自选规模的主分析。用户若关注某一固定规模，就把它列为新实验条件。</p>
+<p>在被动实验中，记录不同样本数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>、实际曝光次数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>e</mi></msub><annotation encoding="application/x-tex">m_e</annotation></semantics></math>、逐次运算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>i</mi></msub><annotation encoding="application/x-tex">f_i</annotation></semantics></math>
+和不能分摊到样本的成本
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><annotation encoding="application/x-tex">C_{\mathrm{other}}</annotation></semantics></math>。当两项计数均为正时</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>+</mo><mi>n</mi><mfrac><msub><mi>m</mi><mi>e</mi></msub><mi>n</mi></mfrac><mover><mi>f</mi><mo accent="true">‾</mo></mover><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C=C_{\mathrm{other}}+\sum_i f_i
+=C_{\mathrm{other}}+n\frac{m_e}{n}\bar f.
+</annotation></semantics></math></p>
+<p>这是记账恒等式。样本相关时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+不等于独立证据量，曝光次数也不等于优化难度。主动探索、缓存和样本重加权能同时改变多项。要识别原因，需独立操纵新数据量、重读机会和执行图，并测交互。</p>
+</section>
+<section id="任务分布与先验控制" class="level3">
+<h3>6.2 任务分布与先验控制</h3>
+<p>首版建议将<strong>局部共享、条件检索、异质切分、层级组合、动态更新</strong>作为五个采样层，层间等权，层内先按生成器等权，再按难度和实例权重汇总。它们可以交叉出现，尚无正交或完备性证明。每个世界只分配一次主权重。用跨层混合和留出新生成器检验结论，真实领域面板独立报告。不要将同时使用一个语料库的十篇论文算成十个世界。</p>
+<p>设计时对成对世界尽量固定原始数据量、信噪比、初始熵和可用预测增益，只改变一个结构属性。再加反方向对照，例如共享有效和共享有害两组。可控任务必须包含训练中未出现的组合、规则实例和访问顺序，不能把所需中间答案直接交给模型。现实任务保留原始协议，列出哪些结构量无法匹配。</p>
+<p>候选实现、特征工程和生成器接口先冻结，再抽取隐藏世界。区分所有系统可用的公共知识、算法内置的一般归纳偏置、人工针对任务写入的规则、外部预训练知识。专门手写的答案或泄漏使该条失效。可复用程序长度和固定知识库大小另报。直接扣减源代码长度需要选定描述语言与摊销规则，不能保证消除人工优势。每次公布删一采样层、改变权重、改变预算窗口后的排序。若某两类任务上优劣反转，把权重集中到其中一类就能反转总排名，这已经排除了无条件的唯一排序。</p>
+</section>
+</section>
+<section id="历史证据怎么进坐标轴" class="level2">
+<h2>7　历史证据怎么进坐标轴</h2>
+<section id="进入正式主图的最低标准" class="level3">
+<h3>7.1 进入正式主图的最低标准</h3>
+<p>为每条记录保存论文及版本、表页行、方法与实现、首次公开日期、数据来源和切分、目标单位、预处理、训练阶段与祖先、预算口径、成本区间、评价条件、调优和选择方式、独立运行标识、误差来源及处置理由。区分原始报告、从计算图重建、从图像读数、经验换算和缺失。论文自己报告的
+FLOPs 也要查清边界。训练时长和推理 MAC 不能直接代替训练总量。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>级别</th>
+<th>证据</th>
+<th>允许发表的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>同协议直接复测或可逐项复核的等价记录，含成本审计和独立评价</td>
+<td>填对应实测格，附不确定性</td>
+</tr>
+<tr>
+<td>B</td>
+<td>共同任务、目标与训练边界可核验，成本有区间或曲线只有局部重叠</td>
+<td>填可确定格，其余给边界，单列插值</td>
+</tr>
+<tr>
+<td>C</td>
+<td>不同语料、协议或任务，靠统计模型和锚点换算</td>
+<td>另画模型估计，须给样本外误差与假设</td>
+</tr>
+<tr>
+<td>D</td>
+<td>只有时间、推理成本、未知祖先或不可恢复结果</td>
+<td>保留史料，禁止直接计分</td>
+</tr>
+</tbody>
+</table>
+<p>同一个模型名不是锚点。有效锚点须规定可复现的配置、训练和评价。对不同语料，优先让同一组早期、中期、现代算法在两种条件下交叉复测，测量方法与条件的交互。若只在旧条件训练
+A、新条件训练
+B，观察差可以任意分配为方法差和条件差，增加同类样本无法解除这种混杂。</p>
+<p><strong>历史论文的最低录入样例。</strong> 若一篇论文只有 1
+个预算下的准确率，第一步检查它究竟落在哪个任务、哪个资源格。一次合规运行的存在可以证明一套训练配置曾在某个预算内交付过该结果。它不能证明最低成本、总体平均达标、其他预算的结果或全家族潜力。在不知道总体波动时，保留单次原值，评级表不凭这个点宣布确认达标。</p>
+<p><strong>可识别性检验。</strong> 设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mrow><mi>a</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">z_{at}</annotation></semantics></math>
+为同一明确目标下方法
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+的对数达标成本，尝试
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>a</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>u</mi><mi>a</mi></msub><mo>+</mo><msub><mi>v</mi><mi>t</mi></msub><mo>+</mo><msub><mi>γ</mi><mrow><mi>a</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">z_{at}=u_a+v_t+\gamma_{at}</annotation></semantics></math>。跨条件搬运要求交互
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>
+足够小或有经过验证的预测规则。四格都观测时直接测</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mrow><mi>A</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>z</mi><mrow><mi>B</mi><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mrow><mi>A</mi><mi>u</mi></mrow></msub><mo>−</mo><msub><mi>z</mi><mrow><mi>B</mi><mi>u</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\delta=(z_{At}-z_{Bt})-(z_{Au}-z_{Bu}).
+</annotation></semantics></math></p>
+<p>允许误差必须事先以倍数规定。只有等效性区间整体落在容差内，才能在该范围内合并。图连通仅能在已接受可加假设后帮助估计相对位置。断开的部分不定原点。来自同一组均值的三个差按代数必然闭合，不能作为独立验证。应保留整篇论文、整套语料或整条直接测量边，先预测，再与独立观测比较。</p>
+</section>
+<section id="对已有材料的具体裁定" class="level3">
+<h3>7.2 对已有材料的具体裁定</h3>
+<p>以下按本次阅读的本地脚本与用户提供的材料判断，不重跑历史分析。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>待审查的主张</th>
+<th>可复核的事实</th>
+<th>本规范的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多头注意力提升 2.14 倍</td>
+<td><a href="https://arxiv.org/pdf/1706.03762">原论文表 3</a>给出开发集
+PPL 5.29 和 4.92。<a
+href="Antigravity-Research/scripts/audit_mechanisms_and_myths.py">换算脚本第
+144–151 行</a>使用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>5.29</mn><mi>/</mi><mn>4.92</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>0.22</mn></mrow></msup><annotation encoding="application/x-tex">10^{\ln(5.29/4.92)/0.22}</annotation></semantics></math></td>
+<td>可直接报告约 0.1046 bit / 评测词元的损失改善。斜率若为
+0.11、0.22、0.44，换算分别为 4.56、2.14、1.46
+倍。缺少两条达标曲线时均属情景</td>
+</tr>
+<tr>
+<td>共同基准能消去所有语料和规模差</td>
+<td><a
+href="Antigravity-Research/scripts/run_unified_bridge_alignment.py">桥接脚本第
+82–107、290–340
+行</a>使用斜率先验、收缩和按来源设定的方差，并由家族中位数构造比较边</td>
+<td>可作为探索性估计。需检验斜率、共同支持和跨条件交互，使用共享同一实验的协方差</td>
+</tr>
+<tr>
+<td>五项特征已能从计算图自动获得</td>
+<td><a
+href="Antigravity-Research/scripts/build_aligned_historical_corpus.py">特征生成脚本第
+64 行起及第 251–265 行</a>按家族字典赋值，包括缺省取 MLP 的路径</td>
+<td>属于专家编码。尚需证明同名异构会被分开、异名同构得到相同值、未知方法可无标签计算</td>
+</tr>
+<tr>
+<td>2016 年前数据已经完成严格时间盲测</td>
+<td><a
+href="Antigravity-Research/scripts/analyze_computational_primitives.py">预测脚本第
+128–164 行</a>读取已汇总的效率表后按家族年份中位数切分</td>
+<td>不能保证早期标签未受后期桥接数据影响。先按原始记录日期切分，再在训练折内重建全流程</td>
+</tr>
+</tbody>
+</table>
+<p>历史总图横轴为 1950 年至 2026 年 12 月 25 日，纵轴用第 4
+节主分。分开绘制“当时论文的可识别成绩”和“今天按共同协议复测的历史机制”。C
+级估计用独立图层，年份空缺不连线。对每个预定年代先合并同一方法的重复报告，再按方法等权画中位数、四分位距、样本最佳值、覆盖率和缺失界。样本最佳值受候选数量影响，附等样本数重抽结果。不得强制曲线上升。主分每增加
+1 分的意义固定，不能把主分翻倍解释为节省一半 FLOPs。</p>
+</section>
+</section>
+<section id="统计与精度验收" class="level2">
+<h2>8　统计与精度验收</h2>
+<ol type="1">
+<li><strong>独立单位。</strong>
+优先以独立世界或独立数据来源为抽样单位，在同一世界配对方法、切分和样本顺序。种子嵌套在世界中。同一条学习轨迹的所有检查点一同重采样。共享数据、共同基线和复用祖先的运行须保留关联。固定的几项真实基准只支持对该面板的结论。</li>
+<li><strong>选择与盲测。</strong>
+开发集决定任务、预算、配方、早停和参考阈值。测试集只评估冻结的输出。输入语料和题目需去重，保存数据谱系、失败运行和排除理由。检查复现不一致、图表舍入、异常成本和选择性报告。无独立证据不推断造假。</li>
+<li><strong>量化不确定性。</strong>
+先估计每格的平均风险，再做阈值判断。默认按独立世界做配对整簇
+bootstrap，簇内保留跨方法与预算关系，重做选择、校准与汇总。以各格标准化偏差绝对值最大值的
+95% 分位构造同时带，再对照第 4.5
+节。若样本极少或方差退化，改用有限样本界或标未决。对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+格、每格
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+个独立且在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+的世界平均损失，可用保守同时半宽
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>K</mi><mi>/</mi><mn>0.05</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\ln(2K/0.05)/(2n)}</annotation></semantics></math>。无界对数损失不能直接套用。概率下限及归一化方式若采用必须预定，并公布其对估计对象的影响。</li>
+<li><strong>成本与逆问题。</strong>
+成本区间与风险带一起传播。离散点之间只在明确单调性、共同支持与插值方法后给次级估计，须遮住中间实际点复核。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+对
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>c</mi></mrow><annotation encoding="application/x-tex">\log_2 c</annotation></semantics></math>
+的局部斜率为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>，小扰动有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="normal">Δ</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>c</mi><mo stretchy="false" form="prefix">|</mo><mo>≈</mo><mo stretchy="false" form="prefix">|</mo><mi mathvariant="normal">Δ</mi><mi>s</mi><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>α</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|\Delta\log_2 c|\approx|\Delta s|/|\alpha|</annotation></semantics></math>。平坦区反推极不稳定。两套不同斜率的曲线不能靠一次纵向差精确推出横向倍数。</li>
+<li><strong>先决定精度指什么。</strong> 建议把原目标“新方法误差不大于
+1%”解释为正且可识别的达标成本上的相对误差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mover><mi>C</mi><mo accent="true">̂</mo></mover><mi>/</mi><mi>C</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|\widehat C/C-1|</annotation></semantics></math>。单点保证、平均误差和
+95 分位误差分别报告。按论文等权的平均绝对相对误差及其单侧 95%
+上界均不超过
+1%，只能声称<strong>平均</strong>达标。还须报告最大误差、可评覆盖、拒判率和不可达分类。若要求任何一篇都达标，则一例超过即可反驳，有限测试无法证明未来全称保证。仅有区间标签时检查最坏端点，缺失或无界时不得宣称通过。</li>
+</ol>
+<p><strong>一个精度下限。</strong> 若只知道真实成本在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>l</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[l,u]</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>l</mi><mo>≤</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">0&lt;l\le u</annotation></semantics></math>，最坏相对误差最小的点取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>l</mi><mi>u</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>l</mi><mo>+</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2lu/(l+u)</annotation></semantics></math>，误差仍为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>l</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u-l)/(u+l)</annotation></semantics></math>。令两端相对误差相等即可得到。要保证
+1%，须有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>/</mi><mi>l</mi><mo>≤</mo><mn>1.01</mn><mi>/</mi><mn>0.99</mn><mo>≈</mo><mn>1.0202</mn></mrow><annotation encoding="application/x-tex">u/l\le 1.01/0.99\approx1.0202</annotation></semantics></math>。相邻预算翻倍只能给
+33.3% 的最坏界。粗网格可以做主分，不能单独验收 1%
+预测。应在可识别的交叉区加密检查点并独立验证曲率与成本计数。</p>
+<p>已有<a href="Training-History/results/inverse_test.csv">五个 OLMo
+尺寸的内部校验</a>提供了一个警告。遮住中间预算，对数直线反推的平均绝对相对误差约
+11.30%，借其他尺寸估计曲率后约 1.58%，最大约
+3.76%。这是同一研究系列内的换算检查，不能代替新论文盲测。</p>
+</section>
+<section id="怎样接到计算元语" class="level2">
+<h2>9　怎样接到计算元语</h2>
+<section id="一条信息分解和一条计算分解" class="level3">
+<h3>9.1 一条信息分解和一条计算分解</h3>
+<p>沿用<a href="神经网络架构元语规范-v0.1.md">元语 v0.1
+的学习展开与附录</a>和<a href="架构元语-v0.2-交互与合并.md">元语 v0.2
+的交互与合并</a>。在展开的图上选一处边界，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+包含到达未来读出的全部状态。满足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>⟂</mo><mi>S</mi><mo>∣</mo><mi>X</mi><mo>,</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">Y\perp S\mid X,E</annotation></semantics></math>
+时，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>A</mi></msub><mo>−</mo><msub><mi>L</mi><mi>E</mi></msub><mo>=</mo><munder><munder><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>;</mo><mi>E</mi><mo>∣</mo><mi>X</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">合并后不再可恢复</mtext></munder><mo>+</mo><munder><munder><mrow><mi mathvariant="double-struck">𝔼</mi><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">‖</mo><msub><mi>q</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">已保留但未兑现</mtext></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_A-L_E=
+\underbrace{I(Y;E\mid X,S)}_{\text{合并后不再可恢复}}
++
+\underbrace{\mathbb E D_{\mathrm{KL}}(P(Y\mid X,S)\Vert q_A(Y\mid X,S))}_{\text{已保留但未兑现}}.
+</annotation></semantics></math></p>
+<p>在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>A</mi></msub><annotation encoding="application/x-tex">L_A</annotation></semantics></math>
+中加减
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(Y\mid X,S)</annotation></semantics></math>
+就得到此式。若有绕过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+的检索路径，必须扩大边界。低维状态未必丢失有用信息，高维状态也可能难以读出。用某个受限探针读不出信息，只能证明该探针没有读出。没有已知后验、可认证的界或充分的干预证据，不给两项分别报精确数值。</p>
+<p>同样可以把读出成本纳入。固定状态生成方式，令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>L</mi><mrow><mi mathvariant="script">𝒱</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>*</mo></msubsup><annotation encoding="application/x-tex">L^*_{\mathcal V(b)}</annotation></semantics></math>
+为预算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+下允许读出类能取得的最低期望对数损失。若实际读出属于此类，则第二项恰等于</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msubsup><mi>L</mi><mrow><mi mathvariant="script">𝒱</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>*</mo></msubsup><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>+</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>L</mi><mi>A</mi></msub><mo>−</mo><msubsup><mi>L</mi><mrow><mi mathvariant="script">𝒱</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>*</mo></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\big[L^*_{\mathcal V(b)}-H(Y\mid X,S)\big]
++\big[L_A-L^*_{\mathcal V(b)}\big].
+</annotation></semantics></math></p>
+<p>前一项刻画调用限制，后一项刻画实际读出离受限最优还有多远。固定调用预算后，训练可以改变
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>，使原有信息更易读出。探针若另行训练，要记录训练代价，禁止把探针成绩回填给原系统。</p>
+<p>对一处必须通过的状态边界，若图结构最多允许
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>G</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b_G(c)</annotation></semantics></math>
+位随经验变化的状态，则在第 3 节前提下</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>G</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><msub><mi>R</mi><mrow><mi>E</mi><mo>,</mo><mi>T</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">在预算 </mtext><mspace width="0.333em"></mspace></mrow><mi>c</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 下无法达标</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+b_G(c)&lt;R_{E,T}(d)\quad\Longrightarrow\quad
+\text{在预算 }c\text{ 下无法达标}.
+</annotation></semantics></math></p>
+<p>这是一条训练前即可使用的必要条件。若多条路径并存，应对其联合状态计容量并避免重复计数。若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>G</mi></msub><annotation encoding="application/x-tex">b_G</annotation></semantics></math>
+不随训练计算变化，它只能排除目标。要给出非平凡的 FLOPs
+下界，还需证明写入、更新或求解的最低工作。v0.2
+的逐步全量重算界依赖每位都重新计算、无旁路的条件，单位为规定的逻辑工作，不能直接作为
+RNN 的训练 FLOPs 定律。</p>
+</section>
+<section id="一个可以训练前预测效率反转的例子" class="level3">
+<h3>9.2 一个可以训练前预测效率反转的例子</h3>
+<p>比较两种学习图。各位置单独估计
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>p</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub><msub><mo stretchy="false" form="postfix">]</mo><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_p=[e_{pi}]_i</annotation></semantics></math>，或共享一个估计
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub><msub><mo stretchy="false" form="postfix">]</mo><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">w=[e_{pi}]_{p,i}</annotation></semantics></math>。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P&gt;1</annotation></semantics></math>
+个位置，每个位置有同样多的观测</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>θ</mi><mi>p</mi></msub><mo>+</mo><msub><mi>ϵ</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+e_{pi}=\theta_p+\epsilon_{pi},\qquad i=1,\dots,n.
+</annotation></semantics></math></p>
+<p>噪声独立、均值为零、方差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma^2&gt;0</annotation></semantics></math>。未来均匀询问某一位置的无噪声均值，以均方误差为损失。固定学习器为简单算术平均。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\theta</annotation></semantics></math>
+是位置均值，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>=</mo><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>p</mi></msub><mo>−</mo><mover><mi>θ</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tau^2=P^{-1}\sum_p(\theta_p-\bar\theta)^2</annotation></semantics></math>
+是真实异质度。忽略舍入，求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+个数的均值按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>
+次加法和 1 次除法计费，不计寻址，两个学习图成本同为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>P</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">C=Pn</annotation></semantics></math>。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac><mo>=</mo><mfrac><mrow><mi>P</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><mi>C</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>L</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>P</mi><mi>n</mi></mrow></mfrac><mo>=</mo><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>C</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_{\mathrm{separate}}=\frac{\sigma^2}{n}=\frac{P\sigma^2}{C},
+\qquad
+L_{\mathrm{share}}=\tau^2+\frac{\sigma^2}{Pn}
+=\tau^2+\frac{\sigma^2}{C}.
+</annotation></semantics></math></p>
+<p>独立估计无偏。共享把噪声方差缩小到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">1/P</annotation></semantics></math>，代价是每个位置的固定偏差。两者之差立即给出预测</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mtext mathvariant="normal">共享更优</mtext><mo>⇔</mo><msup><mi>τ</mi><mn>2</mn></msup><mo>&lt;</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><mi>C</mi></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\text{共享更优}\iff \tau^2&lt;\frac{(P-1)\sigma^2}{C}.}
+</annotation></semantics></math></p>
+<p>在样本可继续取得的协议下，目标
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d&gt;0</annotation></semantics></math>
+的最低预算还有精确整数解</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>d</mi></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>&gt;</mo><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{\mathrm{separate}}=P\left\lceil\frac{\sigma^2}{d}\right\rceil,\qquad
+C_{\mathrm{share}}=P\left\lceil\frac{\sigma^2}{P(d-\tau^2)}\right\rceil\quad(d&gt;\tau^2).
+</annotation></semantics></math></p>
+<p>若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">d\le\tau^2</annotation></semantics></math>，共享在任何有限预算都达不到。若可用池只有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi mathvariant="normal">max</mi></msub><annotation encoding="application/x-tex">n_{\max}</annotation></semantics></math>
+条独立样本每位置，超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>n</mi><mi mathvariant="normal">max</mi></msub></mrow><annotation encoding="application/x-tex">Pn_{\max}</annotation></semantics></math>
+的解在该面板不可用，重复读取不会产生新证据。每一档两种图读取完全相同的数据。</p>
+<p>取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>8</mn><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>,</mo><msup><mi>τ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">P=8,\sigma^2=1,\tau^2=1/16</annotation></semantics></math>。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>112</mn></mrow><annotation encoding="application/x-tex">C=112</annotation></semantics></math>
+时打平。达到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">d=1/8</annotation></semantics></math>，独立估计需
+64 FLOPs，共享需 16 FLOPs，节省 4 倍。改为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">d=1/32</annotation></semantics></math>，独立估计需
+256
+FLOPs，共享无法达标。这里没有按方法名称拟合参数。仅凭图能读出哪些位置共享以及运算次数，反转位置还需要世界异质度和噪声。这个结果只适用于给定的两种估计器。</p>
+<p><strong>给元语的约束。</strong>
+若两个学习图被元语写成同一句，但其风险随同一任务结构变化时反复出现可重现的差异，就应检查丢掉了哪个选择、更新或合并边界。反过来，若细节对所有指定干预都没有可分辨影响，先保留为实现注释。能预言何处反转，比事后解释平均赢家提供更强的检验。</p>
+</section>
+<section id="训练前预测的验收方式" class="level3">
+<h3>9.3 训练前预测的验收方式</h3>
+<p>预测目标为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L_{A,t}(c)</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_A(t,d)</annotation></semantics></math>
+的区间及是否可达。总分由这些对象按第 4
+节生成。禁止用主分的拟合优度代替逐项成本误差。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>训练前可读结构</th>
+<th>独立控制的世界属性</th>
+<th>预先给出的可反驳判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经验写入同一规则的地址集合</td>
+<td>位置间异质度、样本数和噪声</td>
+<td>在第 9.2 节假设下增加异质度会提前出现共享收益反转</td>
+</tr>
+<tr>
+<td>查询出现前必须经过的有限状态</td>
+<td>独立属性数、问法集合、失真</td>
+<td>容量跌破第 3 节下界时，即使增加训练也不能补回缺失状态</td>
+</tr>
+<tr>
+<td>可重读路径和条件计算分支</td>
+<td>相关来源比例、查询次数</td>
+<td>只在定位、保留、更新的新增工作小于省去的工作时降低运算量，能力变化另测</td>
+</tr>
+<tr>
+<td>更新写入路径、读出类、迭代次数</td>
+<td>组合深度、可用调用预算</td>
+<td>作为候选假设，比较上限变化、读出可达性和实际训练差距，暂不规定统一符号</td>
+</tr>
+</tbody>
+</table>
+<p>用新论文预测时只读取方法部分和已公开输入条件。先封存预测，后打开成绩表。若图中隐藏了激活比例、训练数据量或搜索预算，输出情景区间或拒判。架构单独预测时对预先冻结的任务和训练分布积分，不得暗用该论文实测的任务难度、最优超参数和学习曲线斜率。</p>
+<p>验证分别留出整篇论文、整个架构族、整个任务生成器以及未来时间段。祖先、复现实验与同源配置不得分散到训练和验证两侧。归一化、桥接、特征选择、曲率拟合均在训练折内完成。对照至少包括预算与规模、简单成本模型和不带机制的任务均值。报告增量误差改善、方向反转命中率、预测区间覆盖与拒判。已经阅读的材料只用于开发或回顾性检验。</p>
+</section>
+</section>
+<section id="冻结实验前的验收表" class="level2">
+<h2>10　冻结实验前的验收表</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>必须检验的性质</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>量尺独立</td>
+<td>加入新模型不改变既有分数，复制同一任务并平分权重不改变分数</td>
+</tr>
+<tr>
+<td>成本单调</td>
+<td>同表现、预算需求整体下降且无其他退化时不降分</td>
+</tr>
+<tr>
+<td>信息边界</td>
+<td>给当前世界换随机标签或屏蔽经验后，不能继续声称从原经验获得同样的增益</td>
+</tr>
+<tr>
+<td>交叉与失败</td>
+<td>能保留排名反转、退化、零训练、右删失和缺测，未对齐记录无法自动升为 A
+级</td>
+</tr>
+<tr>
+<td>计算审计</td>
+<td>小图手算、逐算子展开和独立实现相符，列出漏计操作与上下界</td>
+</tr>
+<tr>
+<td>跨域搬运</td>
+<td>在预先隔离的交叉复测上通过等效性检验，失败时按域发布</td>
+</tr>
+<tr>
+<td>元语独立</td>
+<td>改名不改特征，同名不同连接可区分，不从结果反填结构值</td>
+</tr>
+<tr>
+<td>精度</td>
+<td>分清成本计数误差、曲线换算误差、统计抽样误差和未知架构预测误差</td>
+</tr>
+</tbody>
+</table>
+<p>后续实测优先选择能区分竞争解释的点。先在同一条件下同时测两类方法，再改变一个信息条件形成四格对照。在接近达标和预期出现反转的位置加密。另留没有用于选点的独立世界检验校正。若跨域误差主要来自交互，增加同一数据上的种子无法消除它。此处是实验设计，不含服务器操作或已完成的标定承诺。</p>
+<p><strong>本稿尚待冻结的选择</strong>包括具体任务生成器和真实任务、各任务经验量、原生阈值、预算上下限、调用资源、训练配方分布、成本参考机和盲测留出清单。冻结前可审查公式，不能把历史图或任何家族倍数标为按本规范验证。</p>
+<hr />
+</section>
+<section id="附录-a-可执行的计分核对" class="level2">
+<h2>附录 A　可执行的计分核对</h2>
+<p>下面的 Python 仅用标准库。每行是一个任务目标在递增预算上的达标结果，1
+为确认达标，0 为确认未达，<code>None</code>
+为未知。第三个输出是已知完整行的平均“首次达标序号加退化档数”，有未知项时不输出。代码不估计总体风险，统计判断先按第
+8 节完成。</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> isclose, log2, ceil</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> score(rows, weights):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> rows <span class="kw">and</span> <span class="bu">len</span>(rows) <span class="op">==</span> <span class="bu">len</span>(weights)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> <span class="bu">len</span>(rows[<span class="dv">0</span>])</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> m <span class="kw">and</span> <span class="bu">min</span>(weights) <span class="op">&gt;=</span> <span class="dv">0</span> <span class="kw">and</span> isclose(<span class="bu">sum</span>(weights), <span class="dv">1</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    lower <span class="op">=</span> upper <span class="op">=</span> penalty <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    complete <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row, w <span class="kw">in</span> <span class="bu">zip</span>(rows, weights):</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> <span class="bu">len</span>(row) <span class="op">==</span> m <span class="kw">and</span> <span class="bu">all</span>(x <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>, <span class="va">None</span>) <span class="cf">for</span> x <span class="kw">in</span> row)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        lower <span class="op">+=</span> w <span class="op">*</span> row.count(<span class="dv">1</span>) <span class="op">/</span> m</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        upper <span class="op">+=</span> w <span class="op">*</span> (m <span class="op">-</span> row.count(<span class="dv">0</span>)) <span class="op">/</span> m</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">None</span> <span class="kw">in</span> row:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>            complete <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> row.index(<span class="dv">1</span>) <span class="cf">if</span> <span class="dv">1</span> <span class="kw">in</span> row <span class="cf">else</span> m</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        u <span class="op">=</span> row[r:].count(<span class="dv">0</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> row.count(<span class="dv">1</span>) <span class="op">==</span> m <span class="op">-</span> r <span class="op">-</span> u</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        penalty <span class="op">+=</span> w <span class="op">*</span> (r <span class="op">+</span> u)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> complete:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">assert</span> isclose(lower, <span class="dv">1</span> <span class="op">-</span> penalty <span class="op">/</span> m, abs_tol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">100</span> <span class="op">*</span> lower, <span class="dv">100</span> <span class="op">*</span> upper, penalty <span class="cf">if</span> complete <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>]]</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> [[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>]]</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>a, _, pa <span class="op">=</span> score(A, [<span class="fl">0.5</span>, <span class="fl">0.5</span>])</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>b, _, pb <span class="op">=</span> score(B, [<span class="fl">0.5</span>, <span class="fl">0.5</span>])</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (a, b) <span class="op">==</span> (<span class="dv">50</span>, <span class="fl">62.5</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">4</span> <span class="op">*</span> (b <span class="op">-</span> a) <span class="op">/</span> <span class="dv">100</span> <span class="op">==</span> pa <span class="op">-</span> pb <span class="op">==</span> <span class="fl">0.5</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> score([[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>]], [<span class="dv">1</span>]) <span class="op">==</span> (<span class="dv">50</span>, <span class="dv">50</span>, <span class="dv">2</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> score([[<span class="dv">0</span>, <span class="va">None</span>, <span class="dv">1</span>, <span class="dv">1</span>]], [<span class="dv">1</span>]) <span class="op">==</span> (<span class="dv">50</span>, <span class="dv">75</span>, <span class="va">None</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> score([A[<span class="dv">0</span>], A[<span class="dv">0</span>], A[<span class="dv">1</span>]], [<span class="fl">0.25</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>])[<span class="dv">0</span>] <span class="op">==</span> a</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> score([[<span class="dv">0</span>, <span class="dv">0</span>]], [<span class="dv">1</span>])[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> score([[<span class="dv">1</span>, <span class="dv">1</span>]], [<span class="dv">1</span>])[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">100</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> p <span class="op">*</span> log2(p) <span class="op">+</span> (<span class="dv">1</span><span class="op">-</span>p) <span class="op">*</span> log2(<span class="dv">1</span><span class="op">-</span>p)), <span class="dv">2</span>) <span class="op">==</span> <span class="fl">53.10</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">8</span> <span class="op">*</span> ceil(<span class="dv">1</span> <span class="op">/</span> (<span class="dv">8</span> <span class="op">*</span> (<span class="dv">1</span><span class="op">/</span><span class="dv">8</span> <span class="op">-</span> <span class="dv">1</span><span class="op">/</span><span class="dv">16</span>))) <span class="op">==</span> <span class="dv">16</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">8</span> <span class="op">*</span> ceil(<span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span><span class="op">/</span><span class="dv">8</span>)) <span class="op">==</span> <span class="dv">64</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="dv">8</span><span class="op">/</span><span class="dv">112</span> <span class="op">==</span> <span class="dv">1</span><span class="op">/</span><span class="dv">16</span> <span class="op">+</span> <span class="dv">1</span><span class="op">/</span><span class="dv">112</span></span></code></pre></div>
+</section>
+<section id="附录-b-理论依据及边界" class="level2">
+<h2>附录 B　理论依据及边界</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1403.4679">Jiao 等，Justification of
+Logarithmic Loss via the Benefit of Side
+Information</a>讨论额外信息带来的最优风险下降与对数损失。本文没有将任意决策损失解释为
+bit。</li>
+<li><a href="https://arxiv.org/abs/2105.04180">Hafez-Kolahi
+等，Rate-Distortion Analysis of Minimum Excess Risk in Bayesian
+Learning</a>讨论贝叶斯学习中世界参数、训练样本与超额风险的率失真界。第 3
+节列出了本文使用的观测和状态假设。</li>
+<li><a href="https://arxiv.org/abs/physics/0004057">Tishby 等，The
+Information Bottleneck Method</a>与 <a
+href="https://arxiv.org/abs/2002.10689">Xu 等，A Theory of Usable
+Information Under Computational
+Constraints</a>分别提供任务相关压缩和受限读出的思想背景。</li>
+<li><a href="https://arxiv.org/abs/2005.04305">Hernandez 与
+Brown，Measuring the Algorithmic Efficiency of Neural
+Networks</a>提供固定能力比较训练计算的历史先例。<a
+href="https://arxiv.org/abs/2406.09347">Bhattamishra
+等</a>研究特定任务下的表示分离，不能直接外推到训练效率。</li>
+<li>本文的主分、权重建议、删失记分和研究验收规则属于设计选择。第 4
+节恒等式及第 9.2
+节推导可在所列假设内独立复核。通用架构定律、跨全部时代的可靠换算及 1%
+预测精度仍是开放问题。</li>
+</ul>
+</section>
+</section>
+</body>
+</html>

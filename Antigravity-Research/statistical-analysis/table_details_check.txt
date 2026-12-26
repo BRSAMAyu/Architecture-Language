@@ -1,0 +1,264 @@
+=== DiT p.5 & p.6 ===
+100K
+200K
+300K
+400K
+Training Steps
+20
+40
+60
+80
+100
+FID-50K
+XL/2 In-Context
+XL/2 Cross-Attention
+XL/2 adaLN
+XL/2 adaLN-Zero
+Figure 5. Comparing different conditioning strategies. adaLN-
+Zero outperforms cross-attention and in-context conditioning at all
+stages of training.
+– Cross-attention block. We concatenate the embeddings
+of t and c into a length-two sequence, separate from
+the image token sequence. The transformer block is
+modiﬁed to include an additional multi-head cross-
+attention layer following the multi-head self-attention
+block, similar to the original design from Vaswani et
+al. [60], and also similar to the one used by LDM for
+conditioning on class labels. Cross-attention adds the
+most Gﬂops to the model, roughly a 15% overhead.
+– Adaptive layer norm (adaLN) block.
+Following
+the widespread usage of adaptive normalization lay-
+ers [40] in GANs [2,28] and diffusion models with U-
+Net backbones [9], we explore replacing standard layer
+norm layers in transformer blocks with adaptive layer
+norm (adaLN). Rather than directly learn dimension-
+wise scale and shift parameters γ and β, we regress
+them from the sum of the embedding vectors of t and
+c. Of the three block designs we explore, adaLN adds
+the least Gﬂops and is thus the most compute-efﬁcient.
+It is also the only conditioning mechanism that is re-
+stricted to apply the same function to all tokens.
+– adaLN-Zero block. Prior work on ResNets has found
+that initializing each residual block as the identity
+function is beneﬁcial. For example, Goyal et al. found
+that zero-initializing the ﬁnal batch norm scale factor γ
+in each block accelerates large-scale training in the su-
+pervised learning setting [13]. Diffusion U-Net mod-
+els use a similar initialization strategy, zero-initializing
+the ﬁnal convolutional layer in each block prior to any
+residual connections.
+We explore a modiﬁcation of
+the adaLN DiT block which does the same. In addi-
+tion to regressing γ and β, we also regress dimension-
+wise scaling parameters α that are applied immediately
+prior to any residual connections within the DiT block.
+Model
+Layers N
+Hidden size d
+Heads
+Gﬂops (I=32, p=4)
+DiT-S
+12
+384
+6
+1.4
+DiT-B
+12
+768
+12
+5.6
+DiT-L
+24
+1024
+16
+19.7
+DiT-XL
+28
+1152
+16
+29.1
+Table 1. Details of DiT models. We follow ViT [10] model con-
+ﬁgurations for the Small (S), Base (B) and Large (L) variants; we
+also introduce an XLarge (XL) conﬁg as our largest model.
+We initialize the MLP to output the zero-vector for all
+α; this initializes the full DiT block as the identity
+function. As with the vanilla adaLN block, adaLN-
+Zero adds negligible Gﬂops to the model.
+We include the in-context, cross-attention, adaptive layer
+norm and adaLN-Zero blocks in the DiT design space.
+Model size.
+We apply a sequence of N DiT blocks, each
+operating at the hidden dimension size d. Following ViT,
+we use standard transformer conﬁgs that jointly scale N,
+d and attention heads [10, 63]. Speciﬁcally, we use four
+conﬁgs: DiT-S, DiT-B, DiT-L and DiT-XL. They cover a
+wide range of model sizes and ﬂop allocations, from 0.3
+to 118.6 Gﬂops, allowing us to gauge scaling performance.
+Table 1 gives details of the conﬁgs.
+We add B, S, L and XL conﬁgs to the DiT design space.
+Transformer decoder.
+After the ﬁnal DiT block, we need
+to decode our sequence of image tokens into an output noise
+prediction and an output diagonal covariance prediction.
+Both of these outputs have shape equal to the original spa-
+tial input. We use a standard linear decoder to do this; we
+apply the ﬁnal layer norm (adaptive if using adaLN) and lin-
+early decode each token into a p×p×2C tensor, where C is
+the number of channels in the spatial input to DiT. Finally,
+we rearrange the decoded tokens into their original spatial
+layout to get the predicted noise and covariance.
+The complete DiT design space we explore is patch size,
+transformer block architecture and model size.
+4. Experimental Setup
+We explore the DiT design space and study the scaling
+properties of our model class. Our models are named ac-
+cording to their conﬁgs and latent patch sizes p; for exam-
+ple, DiT-XL/2 refers to the XLarge conﬁg and p = 2.
+Training.
+We train class-conditional latent DiT models at
+256 × 256 and 512 × 512 image resolution on the Ima-
+geNet dataset [31], a highly-competitive generative mod-
+eling benchmark. We initialize the ﬁnal linear layer with
+zeros and otherwise use standard weight initialization tech-
+niques from ViT. We train all models with AdamW [29,33].
+5
+
+=== DiT p.6 ===
+Figure 6. Scaling the DiT model improves FID at all stages of training. We show FID-50K over training iterations for 12 of our DiT
+models. Top row: We compare FID holding patch size constant. Bottom row: We compare FID holding model size constant. Scaling the
+transformer backbone yields better generative models across all model sizes and patch sizes.
+We use a constant learning rate of 1 × 10−4, no weight de-
+cay and a batch size of 256. The only data augmentation
+we use is horizontal ﬂips. Unlike much prior work with
+ViTs [57, 61], we did not ﬁnd learning rate warmup nor
+regularization necessary to train DiTs to high performance.
+Even without these techniques, training was highly stable
+across all model conﬁgs and we did not observe any loss
+spikes commonly seen when training transformers. Follow-
+ing common practice in the generative modeling literature,
+we maintain an exponential moving average (EMA) of DiT
+weights over training with a decay of 0.9999. All results
+reported use the EMA model. We use identical training hy-
+perparameters across all DiT model sizes and patch sizes.
+Our training hyperparameters are almost entirely retained
+from ADM. We did not tune learning rates, decay/warm-up
+schedules, Adam β1/β2 or weight decays.
+Diffusion.
+We use an off-the-shelf pre-trained variational
+autoencoder (VAE) model [30] from Stable Diffusion [48].
+The VAE encoder has a downsample factor of 8—given an
+RGB image x with shape 256 × 256 × 3, z = E(x) has
+shape 32 × 32 × 4. Across al
+DiT Gflops mention p.5
+DiT Gflops mention p.8
+DiT Gflops mention p.13
+=== MoE FG p.2 ===
+1018 1019 1020 1021 1022 1023 1024 1025 1026
+FLOPs
+1.5
+1.8
+2.2
+2.7
+3.3
+4.1
+Loss
+64 x 1B
+64 x 7B
+64 x 70B
+64 x 1T
+(a)
+8
+16
+32
+64
+1018 1019 1020 1021 1022 1023 1024 1025 1026
+FLOPs
+1
+2
+5
+10
+20
+30
+40
+×Overhead
+(b)
+MoE (optimal scaling)
+MoE (G = 1)
+Dense Transformer
+Figure 1: Mixture-of-Experts can be always considered more efficient than dense Transformers,
+regardless of the model size. (a) Compute Optimal scaling curves for MoE and standard Transformers.
+The dashed line represents a dense Transformer. Colors denote optimal granularity for the given
+FLOPs training budget. (b) Relative number of FLOPs needed to train Transformer and Vanilla MoE
+(MoE with G = 1) to achieve the performance of MoE 
+=== MoE FG p.3 ===
+have proposed to modify the original routing method. Lewis et al. (2021) used a linear assignment
+algorithm to postprocess token-expert mappings and ensure even expert selections. Roller et al. (2021)
+suggested another approach involving deterministic hash functions. Zhou et al. (2022) proposed
+expert choice routing, eliminating the need for additional load balancing losses. Puigcerver et al.
+(2023) designed a fully-differentiable Soft MoE architecture.
+Concurrently to our work, Dai et al. (2024) proposed to modify the MoE layer by segmenting experts
+into smaller ones and adding shared experts to the architecture. Independently, Liu et al. (2023)
+suggested a unified view of sparse feed-forwa
+=== MoE FG p.9 ===
+6.1
+COMPUTATIONAL COST OF GRANULARITY
+It is important to acknowledge that increasing granularity can lead to some challenges in training the
+model, namely higher computational and communication costs and a larger memory footprint. The
+main component responsible for higher costs is the increase in routing operations due to a larger pool
+of granular experts. This increase is proportional to the value of G. For standard, non-granular MoE
+models (G = 1), the routing overhead still exists, although it has been considered negligible.
+Taking into account the routing operation overhead, the number of used FLOPs F is described by the
+following formula:
+F = (12dmodel
+2cf + dmodelEGcr) · D · nblocks,
+(
+=== MoE FG p.10 ===
+Table 2: Compute optimal training hyper-parameters for MoE models. Optimal N and D follow
+approximately similar relation to these of Hoffmann et al. (2022) for active parameters around the
+range of 1B to 10B parameters, requiring comparably longer training for smaller models and shorter
+for bigger ones. Higher granularity is optimal for larger compute budgets.
+N
+D
+G
+FLOPs
+Loss
+64 x 100M
+4.37B
+8
+2.95e+18
+3.133
+64 x 1B
+28.94B
+16
+1.93e+20
+2.491
+64 x 3B
+72.90B
+16
+1.41e+21
+2.245
+64 x 7B
+137.60B
+32
+6.46e+21
+2.076
+64 x 70B
+941.07B
+32
+4.16e+23
+1.694
+64 x 300B
+2.96T
+64
+5.69e+24
+1.503
+64 x 1T
+7.94T
+64
+4.97e+25
+1.367
+7
+DISCUSSION
+Extreme Granularity.
+In Section 5, we argue that model performance improv

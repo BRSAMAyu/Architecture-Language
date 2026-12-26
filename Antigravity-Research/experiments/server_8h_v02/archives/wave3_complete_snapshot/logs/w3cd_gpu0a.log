@@ -1,0 +1,13 @@
+[w3cd_gpu0a] Started on device=cuda:0 (kind=gpu), protocol=wave3_v02, weights_cadence=sparse, total_queue=157, allowed_phases=['W3C', 'W3D'], min_free_gb=8.0, deadline=4.2h
+[w3cd_gpu0a] DONE W3C-W512-13-1709-lr3em3-chinch steps=7797 stop=cap_f F=2000217685092096 wall=321.2s (tr=283.55 ev=27.94 io=1.94)
+[w3cd_gpu0a] DONE W3C-W512-45-1709-lr3em3-chinch steps=7798 stop=cap_f F=2000203006237184 wall=298.8s (tr=278.09 ev=18.51 io=1.3)
+[w3cd_gpu0a] DONE W3C-W512-large-45-1709-lr7em4-chinch steps=687 stop=cap_f F=2001927905111040 wall=112.2s (tr=46.29 ev=59.32 io=2.3)
+[w3cd_gpu0a] DONE W3C-W512-med-16-1709-lr2em3-chinch steps=1736 stop=cap_f F=2000659424268288 wall=136.3s (tr=83.38 ev=48.99 io=1.68)
+[w3cd_gpu0a] DONE W3C-W512-med-45-1709-lr2em3-chinch steps=1555 stop=cap_f F=2000301829977600 wall=107.8s (tr=68.1 ev=36.69 io=1.1)
+[w3cd_gpu0a] DONE W3C-W512-tiny-16-1709-lr3em3-chinch steps=8753 stop=cap_f F=400029700112256 wall=191.8s (tr=183.29 ev=7.27 io=0.83)
+[w3cd_gpu0a] DONE W3D-W2048-11-1709-lr3em3 steps=4139 stop=cap_f F=400064988401152 wall=540.0s (tr=494.57 ev=39.34 io=0.66)
+[w3cd_gpu0a] LOW DISK GUARD triggered (7.95 GB free < 8.00 GB) — exiting cleanly.
+[w3cd_gpu0a] Started on device=cuda:0 (kind=gpu), protocol=wave3_v02, weights_cadence=sparse, total_queue=157, allowed_phases=['W3D'], min_free_gb=8.0, deadline=2.0h
+[w3cd_gpu0a] DONE W3D-W2048-14-2713-lr3em3 steps=7186 stop=cap_f F=400029834086400 wall=133.9s (tr=120.84 ev=5.96 io=0.49)
+[w3cd_gpu0a] DONE W3D-W2048-27-1709-lr3em3 steps=4834 stop=cap_f F=400005506961664 wall=4820.5s (tr=4647.01 ev=159.76 io=1.0)
+[w3cd_gpu0a] Queue exhausted — exiting cleanly.

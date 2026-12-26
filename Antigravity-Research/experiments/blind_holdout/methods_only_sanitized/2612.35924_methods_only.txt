@@ -1,0 +1,108 @@
+Asterism: 3D Parallel Sparse Attention for Large-Scale Graph
+Transformers
+Cunyang Wei
+cunyang@umd.edu
+Department of Computer Science
+University of Maryland
+College Park, Maryland, USA
+Abhinav Bhatele
+bhatele@cs.umd.edu
+Department of Computer Science
+University of Maryland
+College Park, Maryland, USA
+Abstract
+Graph transformers (GTs) have emerged as a promising graph
+neural network approach to learn from graph data. GTs allow nodes
+to attend directly to other nodes, and have improved the state of the
+art in various areas of science from weather forecasting to molecular
+and materials modeling. However, full-graph GT training on graphs
+with millions of nodes exceeds the memory capacity and practical
+runtime limits of a single GPU. Existing distributed GT systems
+rely on suboptimal parallel strategies and kernels, and they fail to
+scale to large GPU counts. We present Asterism, a new library for
+training GTs, which tackles these challenges and scales to graphs
+with billions of edges and millions of nodes, on over a thousand
+GPUs. We employ a custom 3D hybrid parallel approach in Asterism
+to parallelize training. To improve computational efficiency, we
+develop fused graph attention kernels for graphs that are highly
+sparse and have highly uneven node degrees. Furthermore, we
+introduce a performance model to predict the best strategy and
+configuration at any scale. We evaluate Asterism on Perlmutter,
+where it runs up to 3.7× faster than the parallel strategies of prior
+work. Our strong scaling results further demonstrate its parallel
+efficiency.
+1
+Introduction
+Much real-world data can be represented as graphs, such as social
+networks [16], citation and product networks [23], molecules [19],
+and knowledge graphs [55]. Graph neural networks or GNNs [54]
+have shown high accuracy on many tasks [21, 28, 65]. However,
+classic GNNs based on message passing (MPNNs) can suffer from
+over-smoothing [31], over-squashing [1], and a weak ability to
+learn long-range dependencies [15].
+Transformers have demonstrated their strength in many do-
+mains, including language [64] and video [2]. In graph learning,
+graph transformers (GTs) are an effective approach that allows a
+node to attend directly to other nodes, and thereby to gain stronger
+long-range modeling ability and expressiveness [30, 52, 68]. GT-
+based networks have shown unprecedented capabilities in domains
+such as climate science [49], molecular and materials modeling [33],
+and graph foundation models [3].
+Many real-world graphs are extremely large, with more than a
+million nodes and billions of edges. The computation and memory
+complexity of a dense GT are both 𝑂(𝑁2) in the number of nodes
+𝑁, therefore running a dense GT on these graphs is prohibitive.
+Sparse GTs reduce this cost to 𝑂(𝐸) by restricting attention to the
+edges of the graph. Recent works show that sparse GTs can reach
+ML accuracy comparable to that of dense GTs [3, 13, 57–59]. Hence,
+sparse GTs have become a common choice for large-scale graph
+learning tasks. However, the memory and the training time on very
+large datasets are still expensive. This motivates the development
+of distributed training frameworks for sparse GTs.
+Computing the attention of sparse GTs efficiently on a GPU is
+challenging. 1) The adjacency matrix of a real-world graph is usu-
+ally sparse, i.e., it has very few non-zeros. This makes the attention
+in sparse GTs extremely sparse and thus memory bound. A fused
+kernel is important to reduce the memory traffic [9, 10, 32]. 2) Real-
+world graphs are skewed, i.e., a few nodes have far more neighbors
+than the others. The attention work thus differs by orders of mag-
+nitude from one node to another. The attention kernel therefore
+has to take load balance into account.
+When we distribute the training across multiple GPUs, the fol-
+lowing challenges arise. 1) Sparse graph attention involves a sam-
+pled dense-dense matrix multiplication (SDDMM) [4], which is
+harder to parallelize than a regular matrix multiplication. This is be-
+cause parallel GTs have to jointly partition the feature matrices and
+the sparse attention matrix. 2) The number of nodes 𝑁is very large.
+The commonly used 1D partition can neither relieve the memory
+pressure nor scale efficiently to many GPUs. A framework must
+therefore decompose the GT along multiple dimensions.
+Existing distributed GT frameworks do not address these chal-
+lenges. They either rely on attention-head parallelism [34, 69],
+which cannot scale beyond the number of heads, or on all-gather-
+based 1D parallelism [34], which stops scaling on a very large
+number of GPUs. Moreover, none of them optimizes the sparse
+attention kernel. These gaps motivate us to build a framework that
+shards the tensors and graph along multiple dimensions to scale to
+a large number of GPUs, and that optimizes both computation and
+communication according to the graph structure.
+In this paper, we present Asterism, which supports several pop-
+ular GT variants, namely Exphormer [59], UniMP [57], and Graph-
+Transformer [14]. Our key idea is to arrange the GPUs along three
+dimensions, which lets us decompose the graph attention compu-
+tation over the rows and the columns of the attention matrix and
+over the attention heads. We develop a combined memory, com-
+putation, and communication model that selects the best parallel
+configuration for the given hardware and dataset. To further im-
+prove the efficiency, we fuse SDDMM, online softmax, and SpMM
+into a single GPU kernel and optimize it for highly sparse and
+skewed graphs. We evaluate Asterism on the Perlmutter supercom-
+puter, where Asterism substantially outperforms prior distributed
+GT frameworks.
+Our key contributions are summarized as follows:
+• We present Asterism, a hybrid parallel training system for
+sparse graph transformers that supports several common
+arXiv:2612.35924v1  [cs.LG]  21 Dec 2026
+C. Wei and A. Bhatele
+GT models. To the best of our knowledge, it is the first
+framework to scale GT training to over 

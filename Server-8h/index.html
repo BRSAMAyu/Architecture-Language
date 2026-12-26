@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>双 RTX 4090 首轮八小时实验方案</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+<style>
+html{background:#f6f6f3;color:#193246;font:17px/1.84 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
+body{max-width:56em;margin:0 auto;padding:3em;background:white}
+h1,h2,h3{line-height:1.45;color:#102c42}h1{font-size:2em}h2{border-top:1px solid #c8dcdf;padding-top:1.4em;font-size:1.55em}h3{font-size:1.15em;color:#0a626d}
+a,a:visited{color:#0d6379;text-underline-offset:.2em}
+table{width:100%;display:table;font-size:.91em}thead{background:#e2f2f1}tr:nth-child(even){background:#f3f6f8}td,th{padding:.6em .7em;vertical-align:top;border-bottom:1px solid #d9e4e5}td:first-child{min-width:5em}
+math[display=block]{display:block;overflow-x:auto;padding:.75em .4em;background:#f7f9fc}
+#TOC{line-height:1.55;font-size:.88em;padding:1em;background:#f1f6f6}#TOC a{text-decoration:none}#TOC ul{list-style:none;padding-left:.75em}
+@media screen and (max-width:750px){body{padding:1.1em}table{display:block;overflow:auto}h1{font-size:1.6em}}
+</style></head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#双-rtx-4090-首轮八小时实验方案"
+id="toc-双-rtx-4090-首轮八小时实验方案">双 RTX 4090
+首轮八小时实验方案</a>
+<ul>
+<li><a href="#总共测什么" id="toc-总共测什么">1　总共测什么</a></li>
+<li><a href="#首轮实际运行矩阵"
+id="toc-首轮实际运行矩阵">2　首轮实际运行矩阵</a></li>
+<li><a href="#数据怎样产生怎样隔离测试集"
+id="toc-数据怎样产生怎样隔离测试集">3　数据怎样产生，怎样隔离测试集</a></li>
+<li><a href="#可直接实现的训练规格"
+id="toc-可直接实现的训练规格">4　可直接实现的训练规格</a></li>
+<li><a href="#统一的评价方案"
+id="toc-统一的评价方案">5　统一的评价方案</a></li>
+<li><a href="#八小时怎样持续供给有效工作"
+id="toc-八小时怎样持续供给有效工作">6　八小时怎样持续供给有效工作</a></li>
+<li><a href="#一次训练多次使用"
+id="toc-一次训练多次使用">7　一次训练，多次使用</a></li>
+<li><a href="#本轮完成边界"
+id="toc-本轮完成边界">8　本轮完成边界</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="双-rtx-4090-首轮八小时实验方案">双 RTX 4090
+首轮八小时实验方案</h1>
+<p><strong>审阅版 0.1 · 仅设计与离线校验。</strong>
+服务器尚未连接，运行时间尚未测量。8
+小时指实验包完成本地预检后，从开始占用服务器到导出校验完毕的墙钟时间，两张卡合计上限为
+16 GPU 小时。时钟只管排程。科学比较使用训练运算量。</p>
+<p><strong>实验结论的最小单位</strong>是某种方法在规定经验、规模、训练规则和任务上，从零达到某项未见数据表现所需的训练计算范围。先比较真实曲线，单独报告未达标、与无关经验的差值、换数据后是否反转。旧规范的
+0–100
+总分仅供另行检验对目标和窗口的敏感性。首轮不发布跨任务唯一总榜。</p>
+<p><a href="models.csv">40 项清单</a> · <a
+href="matrix.csv">逐次运行矩阵</a> · <a
+href="timing-template.csv">耗时输入表</a> · <a
+href="schedule.py">离线排程</a> · <a href="worlds.py">可控世界生成器</a>
+· <a href="verify_plan.py">排程校验</a> · <a
+href="../单位训练算力智能度量规范-v0.1.md">原度量规范</a></p>
+<h2 id="总共测什么">1　总共测什么</h2>
+<p>共 <strong>40
+项候选方法或对照配置</strong>，包含同骨干的受控变体。先测 19
+项，有余量增加 14 项，另有 7
+项应单独立项。首轮重训小型实现，只代表相应的机制与规模，不能回填成历史原论文成绩。编号按排程固定。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>批次</th>
+<th>编号与方法</th>
+<th>主要比较</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>01 多类感知机、02 线性 SVM、03 CART、04 直方图 GBDT</td>
+<td>经典学习器与小网络使用同一份数字数据</td>
+</tr>
+<tr>
+<td>A</td>
+<td>05 Softmax 回归、06 MLP、07 Plain20、08 ResNet20、09 小型 ViT</td>
+<td>线性、非线性、局部共享、残差与全局混合</td>
+</tr>
+<tr>
+<td>A</td>
+<td>10 Elman RNN、11 LSTM、12 GRU、13 四头 Transformer</td>
+<td>递归、门控、注意力，11 与 13 横跨三个真实任务</td>
+</tr>
+<tr>
+<td>B</td>
+<td>14 TCN、15 单头 Transformer、16 Mamba-2、17 稀疏 MoE、18
+权重绑定循环 Transformer、19 动态深度 Transformer</td>
+<td>相同字节流上比较上下文处理、头数、稀疏容量和深度分配</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>20 MQA、21 GQA、22 潜在 KV 压缩、23 SwiGLU、24 RoPE、25 Post-LN</td>
+<td>分别从 13 改一处，拆开现代 Transformer 内部差异</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>31 ConvNeXt、32 MLP-Mixer、33 LeNet、34 AlexNet 的小图适配版</td>
+<td>同一视觉任务增加历史和近期参照</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>26 TTT-Linear、27 Gated DeltaNet、28 RWKV、29 SSM
+与注意力交替的混合模型</td>
+<td>额外的序列状态与混合路线</td>
+</tr>
+<tr>
+<td>专项</td>
+<td>30 扩散语言模型、35 I-JEPA、36 世界模型</td>
+<td>需分别定义生成评价、冻结读出与控制实验，不混入因果字节损失榜</td>
+</tr>
+<tr>
+<td>专项</td>
+<td>37 随机森林、38 RBF-SVM、39 高斯朴素贝叶斯、40 k-NN</td>
+<td>补独立表格任务和非浮点核算，k-NN 保留零训练对照</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么把 MoE 和 KV 压缩分开。</strong> 先测
+13→17、13→22。只有追加两者并用的第四格，才可以区分单独贡献与交互。同样，18
+与 19 分开测。绝不把一个 MoE + MLA 的联合结果归给某个单独改动。</p>
+<h2 id="首轮实际运行矩阵">2　首轮实际运行矩阵</h2>
+<p>每行代表成组对照。一次训练从零开始，沿一条轨迹取多个检查点。一个检查点不算一次独立训练。不同任务各训一个专用模型，绝不把多次专用训练解释成一个通用模型的表现。</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>包</th>
+<th>任务与条件</th>
+<th style="text-align: right;">GPU 训练条数</th>
+<th style="text-align: right;">累计</th>
+<th>可回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>O 数字 05–13 共 9 项，V 图像 06/07/08/09/11/13 共 6 项，W 语言 10–13
+共 4 项。种子 1709</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
+<td>一套覆盖全部主比较的曲线，只有单次证据</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>同上，再用 2713、3911</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">57</td>
+<td>哪些方向在 3 次训练中一致</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>S 可控任务 05/06/08/13，每项 4 个世界</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">73</td>
+<td>使用正确经验能否优于无关经验及零训练</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>W 增加 14–19，每项 3 次</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">91</td>
+<td>近期路线与 13 的差异，至此含 CPU 共 19 项</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>VP 固定置换图像 06/08/09，每项 3 次</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">100</td>
+<td>与原图配对，结构改变是否使相对优势反转</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>O 上 01–04，各自独立拟合 512、1536、3072 条样本</td>
+<td style="text-align: right;">另 12 次</td>
+<td style="text-align: right;">100 GPU + 12 CPU</td>
+<td>不同数据量的经典参照，3 个规模不当作 3 个种子</td>
+</tr>
+</tbody>
+</table>
+<p>A 是优先保护的 13 项，B 是首个 8 小时的扩展目标。若 A1
+都放不下，依次优先完整保留 W 的 11/13 和 V 的 11/13 四格、V 的 07/08、O
+的
+05/06/08/11/13。其余按原编号补齐。不得按中途成绩砍掉表现差的模型。缩减时发布实际覆盖和原计划缺失表，未成对的运行只作单点记录。</p>
+<p><strong>三个主要对照提前锁定。</strong> V 的 07 与 08，W 的 11 与
+13，以及 S 上 06、08 的相关与无关经验差。第二层才检验 11 与 13 跨 O/V/W
+的相对次序，W 的 13 与
+15/17/18/19，及图像置换交互。条件未齐的比较留空。多个目标来自同一轨迹，不把它们当独立复现。</p>
+<h2 id="数据怎样产生怎样隔离测试集">3　数据怎样产生，怎样隔离测试集</h2>
+<h3
+id="o-手写数字统一输入和旧实验复核">O　手写数字，统一输入和旧实验复核</h3>
+<p>使用 <a
+href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits">UCI
+Optical Digits</a>，优先复用现有<a
+href="../Training-History/data/optdigits.npz">固定切分</a>，SHA-256 为
+<code>4bda60fc04f1b1d884fe77fe4939f12e39879b4bccbcf60acdb83a7f437ea6f3</code>。8×8
+灰度除以 16，训练 3072、验证 512、测试 1536。CPU 取训练集用种子 1709
+打乱后的嵌套前缀。GPU
+同种子的首轮顺序与之相同，后续每轮按记录的种子重排。这个切分曾参与旧研究，定位为已知诊断集。旧结果用过不同的计数和优化配方，不能复制到新表。</p>
+<p>CPU 和 MLP 读 64 个标量，CNN 读 8×8，ViT 读 16 个不重叠的 2×2
+块，递归和 13 读 8 行、每步 8
+个数。模型适配层计费。固定读法不同是系统差异，不能把差距全部归给骨干。</p>
+<h3 id="v-vp-真实图像及可逆变换">V / VP　真实图像及可逆变换</h3>
+<p><a href="https://www.cs.toronto.edu/~kriz/cifar.html">CIFAR-10
+官方数据</a>的 5 万训练图按类别分层，种子 702，每类预留 500 张验证，剩余
+45,000 张训练，官方 10,000
+张测试。只用训练集的逐通道均值和标准差。主版不做裁剪、翻转、Mixup、蒸馏或外部预训练。避免增强与架构捆绑。此设置测量统一配方下的表现。</p>
+<p>VP 对每张标准化图使用同一个 1024 项空间双射，三个色彩通道一起移动。用
+NumPy PCG64 种子 708
+生成，保存置换表及逆映射，训练、验证、测试均用同一张表。对照使用相同初始权重和相同图像顺序。训练从零重启。不得先训练原图再微调。MLP
+另做一次无训练的输入层列重排等价检查，排除索引错误。一个置换只能证明该置换下的差异。扩展时换置换种子。</p>
+<h3 id="w-真实语料逐字节学习">W　真实语料，逐字节学习</h3>
+<p>使用 <a
+href="https://huggingface.co/datasets/Salesforce/wikitext/viewer/wikitext-2-raw-v1">WikiText-2
+raw</a> 的官方 train / validation / test，固定原始文件版本和 SHA-256。各
+split 依原行序取非空文本，用单个 LF 连接，UTF-8
+原样编码，不做外部分词或大小写归一化。缓存字节流和源行对应表。核查跨集重复段落及其占比。若另跑去重，另开条件。下载失败则记录
+W 缺失，不能临时以其他语料同名顶替。</p>
+<p>训练与评价均用长度 128 的字节块，输入为 BOS 和前 127
+个字节，目标为当前 128 个字节。每块重置状态，词表 256 个输出，BOS
+只用于输入。每轮打乱完整训练块，尾部不满 128
+的训练残块丢弃并记录。验证测试尾块用掩码，所有真实字节各计一次。对相同前缀改变未来字节，前缀输出必须保持不变。只比较这一上下文长度。不能据此判断长上下文优劣。</p>
+<h3
+id="s-可计算最佳预测的世界以及无关经验对照">S　可计算最佳预测的世界，以及无关经验对照</h3>
+<p><a href="worlds.py">worlds.py</a> 已给出独立生成器。8×8 格点含 64
+个独立公平正负位。世界均匀抽一条水平或垂直相邻边与一个符号，共
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>112</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>224</mn></mrow><annotation encoding="application/x-tex">112\times2=224</annotation></semantics></math>
+条规则。干净标签由两端乘积和符号确定，随后独立翻转
+10%。模型只拿原始格点和训练标签。每世界 1024 条训练、1024 条验证、4096
+条测试。检查跨集是否有完整输入碰撞。若有，整对世界用预登记的下一组种子重抽并留痕。</p>
+<p>一对世界共用输入和样本顺序，独立抽取规则及噪声，模型初始化相同。世界
+0/1 及 2/3 各成一对。开发根种子 74101
+不得用于正式世界。冻结配置后生成正式根种子，先保存承诺散列，运行结束公开。独立抽取偶然相同也保留。运行
+A 和 B
+后都在两份测试标签上评分，无须为无关经验再训练两个模型。对于固定预算，用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mi>a</mi><mo>→</mo><mi>b</mi></mrow></msub><annotation encoding="application/x-tex">L_{a\to b}</annotation></semantics></math>
+表示在世界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+学习并在世界
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+评分的平均二元对数损失。报告</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mrow><mi>A</mi><mo>→</mo><mi>B</mi></mrow></msub><mo>+</mo><msub><mi>L</mi><mrow><mi>B</mi><mo>→</mo><mi>A</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>A</mi><mo>→</mo><mi>A</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>B</mi><mo>→</mo><mi>B</mi></mrow></msub></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta_{\mathrm{experience}}=
+\frac{L_{A\to B}+L_{B\to A}-L_{A\to A}-L_{B\to B}}{2}.
+</annotation></semantics></math></p>
+<p>正值表示正确经验比同量无关经验更有帮助。还要分别比较零训练同初始化模型和常数
+0.5
+的损失。若仅因错误经验造成严重负迁移才有正差，不能据此判定学习有效。这里独立单元只有两对世界，首轮主要用于诊断。</p>
+<p>每个候选规则在可见训练集上错
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+次，后验权重正比于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>9</mn><mrow><mi>−</mi><mi>e</mi></mrow></msup><annotation encoding="application/x-tex">9^{-e}</annotation></semantics></math>。对测试输入按后验混合概率
+0.1 和
+0.9，得到有限经验下的最佳预测。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L_0=1</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>E</mi></msub><annotation encoding="application/x-tex">L_E</annotation></semantics></math>
+用该后验预测的二元熵在测试输入上平均，报告
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>L</mi><mi>A</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>L</mi><mi>E</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s=(1-L_A)/(1-L_E)</annotation></semantics></math>。后验计算精确，测试输入及世界平均有抽样误差。主版固定完整许可经验池计算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>E</mi></msub><annotation encoding="application/x-tex">L_E</annotation></semantics></math>，重复读同一条记录不重复更新后验。另按实际读过的不同样本前缀计算诊断值。该实验有意包含局部关系，不能用它的排名定义通用智能。</p>
+<h2 id="可直接实现的训练规格">4　可直接实现的训练规格</h2>
+<h3 id="输入规模与预算">4.1 输入、规模与预算</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>面板</th>
+<th style="text-align: right;">逻辑批量</th>
+<th style="text-align: right;">单次训练上限</th>
+<th style="text-align: right;">曝光硬上限</th>
+<th>主评价单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td style="text-align: right;">128 张</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>12</mn></msup><annotation encoding="application/x-tex">10^{12}</annotation></semantics></math></td>
+<td style="text-align: right;">61,440 张，20 轮</td>
+<td>分类错误率，另报概率损失</td>
+</tr>
+<tr>
+<td>V、VP</td>
+<td style="text-align: right;">128 张，含末批</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mn>14</mn></msup></mrow><annotation encoding="application/x-tex">3\times10^{14}</annotation></semantics></math></td>
+<td style="text-align: right;">2,160,000 张，48 轮</td>
+<td>分类错误率，另报 bit / 图</td>
+</tr>
+<tr>
+<td>W</td>
+<td style="text-align: right;">32 块 × 128 字节</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mn>14</mn></msup></mrow><annotation encoding="application/x-tex">2\times10^{14}</annotation></semantics></math></td>
+<td style="text-align: right;">33,554,432 字节</td>
+<td>bit / 原文 byte</td>
+</tr>
+<tr>
+<td>S</td>
+<td style="text-align: right;">64 张</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>12</mn></msup><annotation encoding="application/x-tex">10^{12}</annotation></semantics></math></td>
+<td style="text-align: right;">32,768 张，32 轮</td>
+<td>bit / 标签，另报经验对照与提取率</td>
+</tr>
+</tbody>
+</table>
+<p>任何一个上限先到即停止。曝光是含重复的累计量，另报不同样本数。重复时不产生新的独立证据。预算是许可上限，真实消耗按已执行运算记。不同模型到达曝光上限的时间不同，报告停止原因，停止后不把未执行的
+FLOPs 补记为已花费。</p>
+<p><strong>主设计用小模型。对应结果仅代表所列配置。</strong></p>
+<ul>
+<li>01 批感知机按错误类别差更新，权重初始化为零，批量 128，步长 0.1，20
+轮。02 用 LinearSVC，平方
+hinge，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C=1</annotation></semantics></math>，单对其余，tol
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>，最多
+5000 次迭代。03 Gini，最大深度 12，叶节点至少 2 个样本。04
+HistGradientBoosting，100 轮，学习率 0.1，最多 15
+叶，关闭自动早停。软件版本、实际迭代数和收敛标记均保存。</li>
+<li>05 展平后线性分类。06 两隐层 ReLU，O/S 宽 128，V 宽 512。07/08 用
+CIFAR 型 3×3 stem，三个阶段各三个双卷积块，每次卷积后 BN，首卷积后
+ReLU，第二次 BN 后在块出口 ReLU，阶段间步幅 2，最后全局均值。08
+加恒等捷径，降采样时隔点取样和补零。07 去掉捷径。宽度 V 为 16/32/64，O/S
+为 8/16/32。</li>
+<li>09 用非重叠块线性投影，学习位置嵌入，双向注意力，均值读出。V 上块
+4×4、宽 192、4 层 4 头。O 上宽 64、2 层 4 头。11/13 做 V 时也读 64 个
+4×4 块，顺序为行优先，宽 192、均值读出，11 用两层 LSTM，13
+用四层因果自注意力。O/S 的序列方法投影到宽 64，均用 2
+层、全位置均值读出。</li>
+<li>W 上 10/11/12 分别为 tanh RNN、LSTM、GRU，输入嵌入 128，2 层、隐状态
+256。13 为因果 Transformer，宽 192，4 层 4 头，FFN 宽
+768，Pre-LN、GELU、学习位置嵌入，独立输出矩阵。14 取 7 层宽 192
+的因果卷积，每层卷积核 2，膨胀率 1 到 64 逐层翻倍，残差和 GELU。15 只把
+13 改成单头，总宽不变。16 用官方 Mamba-2 模块，宽 192，4 层，扩张
+2，状态 64，头宽 64，因果卷积宽 4，保存代码提交号和实际参数。</li>
+<li>17 在 13 的第 2、4 层把 FFN 换成 8 个宽 384 的专家，每字节选 2
+个，选中后归一化，负载均衡损失系数 0.01，不丢
+token。必须执行真实稀疏分发，记载边际负载和填充。18 把 13
+的四层绑定为同一块执行四次，固定执行深度。19 使用 13 的未绑定四层，在第
+2 层由逐 token sigmoid 门决定是否继续，阈值
+0.5，训练时使用直通估计，附加
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.01</mn><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">‾</mo></mover><mo>−</mo><mn>0.5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">0.01(\bar p-0.5)^2</annotation></semantics></math>。退出位置保留第
+2 层表示供后续 K/V 读取，继续位置才计算新增查询与
+FFN，记录实际反向路径。若实现只能全算后遮罩，按全量核算并改标为模拟，不声称节省了
+FLOPs。</li>
+<li>拓展模型只在通过相同检查后上线。20/21 分别为 1/2 个 KV 头，22
+先将共享 KV 压到 64 维再展开，称低秩 KV 对照，不能标为完整 DeepSeek
+MLA。23 采用宽 512 的 SwiGLU，24 用 RoPE 替换学习位置，25 改
+Post-LN。26–29、31–34
+进入队列前另存参考实现、缩小配置和差分清单，无法核验则跳过，不能以不同方法冒名。所有配置报告总参数、活跃参数和实测每步成本，首轮以同预算比较系统，接受参数不同。</li>
+</ul>
+<h3 id="训练规则与配方敏感性">4.2 训练规则与配方敏感性</h3>
+<p>主轮所有神经实现从独立随机初始化开始，AdamW，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.9</mn><mo>,</mo><mn>0.999</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta=(0.9,0.999)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\epsilon=10^{-8}</annotation></semantics></math>，矩阵权重衰减
+0.01，偏置、归一化参数不衰减，梯度全局范数裁剪 1。O/S 学习率 0.003，V/W
+学习率 0.001。前 32
+次更新线性预热，之后固定，避免同一条轨迹的前半受预定终点影响。分类和字节预测用交叉熵，S
+用二元交叉熵。无 dropout、标签平滑、早停或现成权重。BF16
+混合精度，梯度归约、损失、优化器状态和主权重
+FP32，记录实际算子精度和确定性例外。激活、初始化、规范化、位置表示和参数共享写入配置。卷积
+Kaiming、普通线性 Xavier、循环隐矩阵逐门正交，LSTM 遗忘门总偏置
+1，嵌入正态标准差 0.02，其他偏置 0。专用模块需要作者初始化时单列。</p>
+<p>每个条件共用数据索引流，初始化和取样用不同的随机流。对只改一个部件的配对，按语义地址初始化未改的同形张量并核对散列。显存不足先缩物理批量并累积到同一逻辑批量。含
+BN
+时该操作会改变统计量，须保证原批统计或改标新协议。不得把运行不稳定的实验悄悄换配方。失败要保存轨迹、预算和诊断。</p>
+<p>上述配方固定了首轮要研究的系统，但可能偏袒某些模型。若有余量，在独立开发划分上对
+07/08 和 11/13 等额增加学习率乘 1/3、乘 3
+两项，锁定新协议号，原学习率的现有曲线直接复用。按同一验证规则在同预算候选中选择，报告单次训练和含选择的总成本。先报告固定配方，再报告选择后差异，不把这轮称为性能上限。</p>
+<h2 id="统一的评价方案">5　统一的评价方案</h2>
+<h3 id="到底统一什么">5.1 到底统一什么</h3>
+<p><strong>用“从经验中获得、能在未见数据上兑现的能力，达到同一要求需要多少从零训练计算”作为比较对象。</strong>
+每个参评系统同时交付三条记录。第一条是实际预测质量。第二条是它相对无经验或无关经验到底多学到了什么。第三条才是为这个结果付出的训练代价。只对其中一条做除法会漏掉其他两条的含义。</p>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L_{A,t}(c)</annotation></semantics></math>
+为任务
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+上训练预算不超过
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+时冻结交付政策的平均测试风险。主记录保留所有原始损失，不取跨种子最低值。设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">L_{0,t}</annotation></semantics></math>
+为事前基准，另测同初始化的零训练损失
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L_{A,t}(0)</annotation></semantics></math>。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>L</mi><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>g</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_{A,t}(c)=L_{0,t}-L_{A,t}(c),\qquad
+g^{\mathrm{train}}_{A,t}(c)=L_{A,t}(0)-L_{A,t}(c).
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+统一表现参照，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>g</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msup><annotation encoding="application/x-tex">g^{\mathrm{train}}</annotation></semantics></math>
+检查训练的增益。初始系统很差时，第二项可很大，因此两者必须并列。S
+还必须报告
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow></msub><annotation encoding="application/x-tex">\Delta_{\mathrm{experience}}</annotation></semantics></math>。真实任务没有成对重抽世界，不能把初始化差当作严格因果的经验贡献。S
+的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+和 W 的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+都是预测编码节省，分母事件不同，绝不能相加作为独立知识量。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>任务</th>
+<th>主风险和基准</th>
+<th>预设的原生目标，越低越好</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>10 类错误率，固定常数类基准，类别从训练集多数类确定</td>
+<td>20%、10%、5%、2%</td>
+</tr>
+<tr>
+<td>V、VP</td>
+<td>10 类错误率，同上，另报交叉熵</td>
+<td>60%、50%、40%、30%、20%</td>
+</tr>
+<tr>
+<td>W</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>∑</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>N</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">-\sum\log_2 p(y_i\mid x_i)/N_{\mathrm{byte}}</annotation></semantics></math>，固定均匀字节基准
+8 bit，另报按训练词频加一平滑的 unigram</td>
+<td>4.0、3.5、3.0、2.5、2.0、1.75 bit / byte</td>
+</tr>
+<tr>
+<td>S</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L_0=1</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>E</mi></msub><annotation encoding="application/x-tex">L_E</annotation></semantics></math>
+见第 3 节。对每世界算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+再等权平均，保留负值</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>0.25</mn><mo>,</mo><mn>0.50</mn><mo>,</mo><mn>0.75</mn><mo>,</mo><mn>0.875</mn><mo>,</mo><mn>0.9375</mn></mrow><annotation encoding="application/x-tex">s\ge 0.25,0.50,0.75,0.875,0.9375</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>所有方法按以下两个方向报告。这一主分析不依赖某个算法恰好能解决全部任务。</p>
+<ol type="1">
+<li><strong>同预算。</strong> 报
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>L</mi><mrow><mi>A</mi><mo>:</mo><mi>B</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>L</mi><mrow><mi>B</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Delta L_{A:B,t}(c)=L_{B,t}(c)-L_{A,t}(c)</annotation></semantics></math>，正值表示
+A
+更好。实际消耗不足时同时列出利用的预算比例和曝光数。另在相同曝光点重读两条曲线，分辨每步更省与相同数据下学得更好。若首次更新已超该档，则只能交付初始化。超过曝光上限后的平台标注为协议停止。</li>
+<li><strong>同能力。</strong> 报
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">inf</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>c</mi><mo>:</mo><msub><mi>L</mi><mrow><mi>A</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>d</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C_A(t,d)=\inf\{c:L_{A,t}(c)\le d\}</annotation></semantics></math>，核心比较量
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>A</mi><mo>:</mo><mi>B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mfrac><mrow><msub><mi>C</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>C</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+e_{A:B}(t,d)=\log_2\frac{C_B(t,d)}{C_A(t,d)}.
+</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">e=+1</annotation></semantics></math>
+表示达到同一要求所需训练计算减半，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">e=-1</annotation></semantics></math>
+表示加倍。单位可以跨任务解释，每行必须同时显示任务、经验池、目标、规模与训练政策。不能把在不同目标上得到的倍数首尾相乘。零训练已达标的单列为先验可解，不给无限倍率。</li>
+</ol>
+<p><strong>怎样给一个可信的跨任务判断。</strong>
+对同一对模型按预先固定的任务与目标列表逐列显示
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+的区间。下界全部为正才称在这一范围内稳定节省，优势有正有负则标出在哪一档反转。另报已达标目标数、可比目标数、未达标与未知数，分母永远是原列表。可选的汇总列为每任务先平均各目标的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>，再以任务等权平均并取
+2
+的幂。只在固定列表全部可识别时才给点数，有区间就传播区间。覆盖不全只发子表，标明适用范围。比较同一任务时可用共同对数预算段的连续损失曲线面积作辅助，同时改变两端各一档做敏感性检查。排名随权重或窗口改变，就明确报告条件。综合数不能替代完整曲线，更不能声称发现了脱离世界分布的智能常数。</p>
+<h3 id="如何从一条轨迹得到有用的成本区间">5.2
+如何从一条轨迹得到有用的成本区间</h3>
+<ul>
+<li>训练前保存零点。每个 GPU 面板用上限
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi mathvariant="normal">max</mi></msub><annotation encoding="application/x-tex">F_{\max}</annotation></semantics></math>
+的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>k</mi><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">2^{-k/2}</annotation></semantics></math>
+倍作为公共预算，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>24</mn><mo>,</mo><mn>23</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=24,23,\ldots,0</annotation></semantics></math>，共
+25 档。每档交付不超额的最后完整更新，重复命中同一步只存一次。额外保留第
+1、2、4、8、16、32、64 步和终点。按共同曝光保存第 1、2、4、8、16、32、48
+轮中能到达的点，W 改为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>16</mn></msup><mo>,</mo><msup><mn>2</mn><mn>17</mn></msup><mo>,</mo><mi>…</mi><mo>,</mo><msup><mn>2</mn><mn>25</mn></msup></mrow><annotation encoding="application/x-tex">2^{16},2^{17},\ldots,2^{25}</annotation></semantics></math>
+个有效字节。各面板补 CPU 前缀数量对应的 O 训练点。运行中按完整步记录累计
+FLOPs，不能用卡时定位。</li>
+<li>数据依赖执行若下一步成本不确定，先留上一步快照引用，以实际累计量匹配各档。硬上限处用可信的下一步工作上界决定是否还能提交。预估与实际分列。提前停止时保存实际预算和理由。</li>
+<li>用固定开发子集做便宜的穿越预警，缓存最近一段权重，在目标附近按实际
+FLOPs 比不超过 1.02
+加存权重。若单步已超过间距，保留相邻整步并标记不可细分。实际实现优先每次跨过
+1.02
+倍就异步存压缩无损权重增量，覆盖整段以免遗漏。存储不够先做体积预检再决定密度，保证
+25
+档、共同曝光和终点。不得根据已打开的测试集重新训练。密集存档可以晚些补评，计作额外评价，不重训。</li>
+<li>评价先封存所有模型权重和选择规则，再用只读进程计算独立测试结果。可在训练中并行提前计算并隔离测试文件，调度进程和配方选择只读运行状态与验证结果。实际交付风险先按同一预算跨种子平均，再寻找第一次穿越。另报每个种子的穿越档与下一档是否回退。训练有回退时列出所有过线片段，不做测试集最优包络。</li>
+<li>对满足单调近似且能括住目标的局部区间，若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>l</mi><mi>A</mi></msub><mo>,</mo><msub><mi>u</mi><mi>A</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C_A\in[l_A,u_A]</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>B</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>l</mi><mi>B</mi></msub><mo>,</mo><msub><mi>u</mi><mi>B</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C_B\in[l_B,u_B]</annotation></semantics></math>
+且端点正，则倍率范围为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>l</mi><mi>B</mi></msub><mi>/</mi><msub><mi>u</mi><mi>A</mi></msub><mo>,</mo><msub><mi>u</mi><mi>B</mi></msub><mi>/</mi><msub><mi>l</mi><mi>A</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[l_B/u_A,u_B/l_A]</annotation></semantics></math>。例如
+A 落在 4–5，B 落在 8–10，只能支持 1.6–2.5
+倍。非单调时只报告离散首次命中档和之前未达档。只有单点的对照只报告损失差。未达上限不能证明永不可达。</li>
+<li>记录三次训练各自的差、均值、范围及方向。V 以相同测试图像配对，W
+以来源文章或连续文本块聚类，S
+以独立世界对为单元。在同一个预算和同一门槛上成对重采样，整条轨迹一同抽取，种子和测试样本不互相冒充。三种子或两对世界只能作探索性证据。未知样本波动、计数误差、目标穿越离散度、跨配方差异分别报告。2%
+间距最多控制单条成本的离散误差，不能保证倍率或预测误差在 1% 内。</li>
+</ul>
+<h3 id="训练计算核算与审计">5.3 训练计算核算与审计</h3>
+<p>主数值账含每个实际前向、反向、优化更新、重算、动态路由与训练必需的额外操作。矩阵乘采用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi><mi>n</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">2mnk</annotation></semantics></math>，元素四则各一，非线性按类别单列次数及展开约定。除普通
+FLOPs 外，另报加上特殊算子每次计 1 的参考
+FLOPs，矩阵主项与参考全项两种口径均保留。表中数值预算用参考全项。记录每一步在实际形状下发生的操作和未计项。训练、调优、审计测试、探针、在线适应单列，避免一次付费多处计算。外部评估不参与模型选择才可以从主训练成本中排除。</p>
+<p>在第一条正式轨迹上同时做手算小图、PyTorch
+算子计数和模块公式复核。抽查首个更新、稳定步、末批和动态分支极端负载，记录算子覆盖、融合内核、跳过的输入梯度、padding
+和重算。<code>FlopCounterMode</code>
+只是核对渠道。未支持的选择扫描、稀疏分发、CPU
+树搜索不得按零计。两种计数对重叠操作差超过 2%
+或有关键未计项时暂停该项倍率发布，保留轨迹，之后从形状和路径记录重算成本。</p>
+<p>CPU
+经典模型先报同样本数的达标表现、样本遍历、比较、整数、浮点、排序、读写和内存。未插桩的库内部工作标为未知。可附非浮点标量相对权重
+0.25、1、4 的情景，不能当作统一实测 FLOPs。就算同一个 CPU
+程序很快也不能据此给它极低的训练成本。调用预算独立限制为每个样本或每个
+128 字节块至多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>10</mn></msup><annotation encoding="application/x-tex">10^{10}</annotation></semantics></math>
+参考标量操作、持久模型和可读索引合计 256
+MiB、不得读外部训练集，检索数据若使用必须计入索引。跨问题状态每样本清零。报告改变上限是否影响入选。</p>
+<h2 id="八小时怎样持续供给有效工作">6　八小时怎样持续供给有效工作</h2>
+<h3 id="按剩余时间调度两张卡互不等待">6.1
+按剩余时间调度，两张卡互不等待</h3>
+<p><strong>目标为零可避免的设备空档。</strong> 训练时间占比、GPU
+实际算术活跃度、CPU 有效工作占比和科学指标分别记账。一个很小的模型独占
+4090、显示进程存在，不等于跑满。也不能用无用运算或改变实验批量把监视器刷到
+100%。编译、检查点、数据落盘、硬件限频和故障使每秒 100%
+无法事先保证。</p>
+<p>正式占用前应准备可离线安装的环境、切分和任务队列，验证模型接口、计数覆盖、续跑等价性、归档吞吐与可用持久盘。服务器计时包括启动、数据传入、审计与收尾。若依赖尚未就绪，先做已具备条件的工作，按剩余分钟重算。以下是检查时刻，不是等齐所有任务再启动的屏障。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>墙钟</th>
+<th>两张 GPU</th>
+<th>CPU 和数据管道</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00:00–00:15</td>
+<td>先分开投放 11 与 13 的首条可用 V/W 轨迹，若语料未到先用
+O。原轨迹前段完成设备、精度和计数检查，接着训练同一条</td>
+<td>校验快照、数据散列、盘速、CPU 配额、内存、两卡并发降速。启动 CPU
+基线和缓存</td>
+</tr>
+<tr>
+<td>00:15–02:00</td>
+<td>优先 A1，已空设备立即取 A2
+或其他已就绪任务。各配置第一次运行时测真实每步耗时与评估写盘开销</td>
+<td>准备下一批数据，异步落盘、核对操作计数、并行做只读评估</td>
+</tr>
+<tr>
+<td>02:00–05:30</td>
+<td>优先完成 A2、A3、B1，若提前完成立即推进。每 15 分钟更新余量</td>
+<td>主 CPU
+拟合完成后进入额外任务。校验跨世界预测是否配齐，检查恢复包</td>
+</tr>
+<tr>
+<td>05:30–07:45</td>
+<td>补齐 B1/B2 后推进
+C。长任务若不能完整落盘，优先能完成的配对或已有权重的补评</td>
+<td>持续计算逐例损失、汇总、成本区间及归档校验，检查清单缺口</td>
+</tr>
+<tr>
+<td>07:45–08:00</td>
+<td>不开无望落盘的长训练。做可中断的密集补评和探针，按写盘实测速率提前提交最后状态</td>
+<td>导出数据库、校验和与报告，核验持久存储副本。最终封存优先于新任务</td>
+</tr>
+</tbody>
+</table>
+<p><strong>每张卡独立取任务。</strong> 首轮不使用同步
+DDP。两卡共享一条有优先级的就绪队列，任务一旦认领就不能被另一张卡重复领取。优先补齐配对和种子，不看分数。每卡常驻一个主进程，预取下一份配置，数据尽量常驻显存或用固定页内存双缓冲。CPU
+计算和写盘用后台队列，不让每一步的统计触发 GPU
+同步。设备分配随种子交叉，避免模型与某张卡完全绑定。记录设备 UUID
+和同卡共跑内容。</p>
+<p><strong>小任务填空。</strong>
+每秒采集两卡利用率、显存、功耗、温度、频率，能读时记录 SM
+活跃度与内存带宽。每 15 秒采集 CPU 核时、可运行队列、I/O
+等待、样本队列、检查点积压、磁盘剩余量和每卡进度。连续 60 秒 GPU
+利用率低于 85%
+触发排查。优先查数据等待、同步和写盘。若计算过小且剩余显存充分，加入另一条独立的小模型轨迹或批量补评。允许向量化独立种子，但权重、BN、梯度、优化器和随机数完全隔离。并发只有在合法工作吞吐提高且配对输出通过容差复核时才保留。显存预留至少
+15%。若显存或带宽已饱和，不强塞更多进程。</p>
+<p><strong>CPU 持续工作。</strong>
+以容器实际可用核数为准，每卡优先保证数据准备和一个非阻塞提交路径。剩余核开独立单线程经典拟合、逐例统计、预测缓存压缩、散列与备份。数据队列低于两批、写盘积压超过两轮快照或
+GPU
+明显等数据时，先把核还给供给管道。小任务期间优先尝试提高有效并发。记录空档原因和秒数，目标为就绪队列非空时每卡无任务空档低于
+1%，持续负载时可用 CPU 核时利用率目标 90%
+以上。这些是验收目标，不是实测结果。</p>
+<h3 id="能不能在八小时完成">6.2 能不能在八小时完成</h3>
+<p>A 的 GPU 上限合计
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.843</mn><mo>×</mo><msup><mn>10</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">7.843\times10^{15}</annotation></semantics></math>
+参考 FLOPs，A+B 是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.4143</mn><mo>×</mo><msup><mn>10</mn><mn>16</mn></msup></mrow><annotation encoding="application/x-tex">1.4143\times10^{16}</annotation></semantics></math>，全部含
+C 是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.9775</mn><mo>×</mo><msup><mn>10</mn><mn>16</mn></msup></mrow><annotation encoding="application/x-tex">3.9775\times10^{16}</annotation></semantics></math>，均未算测试和归档。曝光上限可能先触发。不能除以厂商峰值估工期，逐步调度、循环实现、扫描核和密集评测都会改变实际时间。</p>
+<p>按 450 分钟主调度窗口、两卡各一主任务和 25%
+余量估计。第一轮每个配置的前 10 步用于启动，接下来最多 50
+步测两卡同时工作下的步耗时分布。短任务用实际完成时间。以稳态每步耗时的
+90
+分位乘预计剩余步数，另加启动、数据、评估和保存代价。对未见配置优先投入原定第一条，禁止按别的模型耗时认定已经可行。首条有进度的任务不从头重来。边界处按实际剩余时间和已经排队的工作扣减，保留可续跑状态。</p>
+<table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 36%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th
+style="text-align: right;">假如每条轨迹连同附加开销都用这么久，未加余量</th>
+<th style="text-align: right;">模拟可完成 GPU 条数</th>
+<th>完整覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">180 秒</td>
+<td style="text-align: right;">214</td>
+<td>A、B 和全部 C</td>
+</tr>
+<tr>
+<td style="text-align: right;">300 秒</td>
+<td style="text-align: right;">144</td>
+<td>A、B、C1–C3，另有 2 条</td>
+</tr>
+<tr>
+<td style="text-align: right;">380 秒</td>
+<td style="text-align: right;">112</td>
+<td>A、B，另有 12 条</td>
+</tr>
+<tr>
+<td style="text-align: right;">400 秒</td>
+<td style="text-align: right;">108</td>
+<td>A、B，另有 8 条</td>
+</tr>
+<tr>
+<td style="text-align: right;">500 秒</td>
+<td style="text-align: right;">86</td>
+<td>A，另有 13 条</td>
+</tr>
+<tr>
+<td style="text-align: right;">600 秒</td>
+<td style="text-align: right;">72</td>
+<td>A1、A2，另有 15 条</td>
+</tr>
+</tbody>
+</table>
+<p>这些是离线容量情景。100 条每卡正好 50 条，同长时每条最多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>450</mn><mo>×</mo><mn>60</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>50</mn><mo>×</mo><mn>1.25</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>432</mn></mrow><annotation encoding="application/x-tex">450\times60/(50\times1.25)=432</annotation></semantics></math>
+秒。真实任务长短不一，以两卡分别装箱为准，亦不能承诺 CPU
+工作一定在窗口内完成。</p>
+<p><a href="schedule.py">排程脚本</a>仅用 Python
+标准库，输入每种配置的端到端秒数，按优先级和预计任务长度将下一条分给先释放的设备。放不下长任务则检查短任务，空白耗时留待首条校准。无运行信息时不要将空白填零。它模拟静态排程，不会连接服务器、启动训练或读取测试分数。实际执行器还需负责资源令牌、动态并发、租约和已开始任务的余量。</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verify_plan.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verify_archive.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> worlds.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 把 timing-template.csv 复制为 timing.csv，在副本填写实测秒数</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> schedule.py <span class="at">--times</span> timing.csv <span class="at">--minutes</span> 450 <span class="at">--margin</span> 1.25 <span class="at">--output</span> plan-01.csv</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 以后在两卡释放或扣除在途任务预留后重算，已完成的 job 每行一个</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> schedule.py <span class="at">--times</span> timing.csv <span class="at">--minutes</span> 180 <span class="at">--done</span> completed.txt <span class="at">--output</span> plan-02.csv</span></code></pre></div>
+<h3 id="有富余时做哪些额外实验">6.3 有富余时做哪些额外实验</h3>
+<p>C1–C3 的优先级按第 1 节，共 42 条 GPU 轨迹，覆盖 14
+项新配置。接下来的 72 条分别为 C4 的 32 条新世界训练、C5 的 12
+条语料量对照、C6 的 12 条尺度对照、C7 的 16 条额外种子。A+B+C 最多 214
+条 GPU 轨迹，共 29 项 GPU 配置，含 4 项基础 CPU 方法合计 33 项。</p>
+<ul>
+<li>C4 将 S 从 2 对补到 6 对。旧 2 对直接读取。</li>
+<li>C5 即 WN，将 W 的训练块按固定种子 732 抽
+1/4，允许重读到原曝光上限。11/13/17/18
+各跑三个种子，验证和测试不变，与全池条件比较新增经验和重复计算的差别。</li>
+<li>C6 即 W2，同四种方法的嵌入、隐藏宽度和 FFN
+中间宽度加倍，头数与层数不变，预算上限乘 4，曝光上限不变。先比较与 W
+重叠的 FLOPs 区间。两个规模不能建立大模型外推律。</li>
+<li>C7 为原始 V、W 的指定基线补种子
+5101、6211。全部队列提前完成后，优先补未评快照和配方敏感性，之后成组增加新世界或不同置换，新增运行先登记唯一身份。</li>
+</ul>
+<p><a href="cpu-extra.csv">CPU 备用表</a>还可给 01–04 和 37–40 分配 240
+个不同的任务。O 与 <a
+href="https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits">UCI
+PenDigits</a> 使用<a
+href="../Training-History/data/pendigits.npz">已有固定切分</a>，每池五个不同种子各自乱序抽
+512、1536、2560 个嵌套训练样本。保留二者原测试集。37 随机森林 200
+棵、每次候选特征数取平方根，38 RBF-SVM 用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C=1</annotation></semantics></math>
+和 scale 核宽，39 高斯 NB 用方差平滑
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math>，40
+欧氏距离 5 近邻。每项一次一线程。CPU
+备用完成后优先做已归档结果的分层统计、缺失核对、采样校准和独立校验。若这四个额外方法也完成，最多覆盖
+37 项。30、35、36 需独立的任务和评价，不能为了凑数挪入本轮。</p>
+<h2 id="一次训练多次使用">7　一次训练，多次使用</h2>
+<p><strong>执行原则。</strong>
+已经完成并封存的训练永远先查库。同一实验被不同报告引用只挂接新索引。计数规则、阈值、统计程序和图表变化都不触发重新训练。运行失败先恢复最近一次已提交状态，缺少证据时显式标缺。换数据、换训练目标、改变前向或更新、增加独立随机种子属于新实验，另立身份。任何有限日志都不能保证恢复每个未来可能想看的瞬时张量。</p>
+<h3 id="必采字段及频率">7.1 必采字段及频率</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>何时</th>
+<th>采集什么</th>
+<th>为什么要留</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每个实现版本</td>
+<td>可执行源码快照、依赖锁、镜像摘要、数值精度、确定性选项、硬件与驱动、模型配置、前向和更新规则、初始化、损失、调度器、优化器、早停与裁剪</td>
+<td>以后知道究竟训练了哪个系统，区分同名不同实现</td>
+</tr>
+<tr>
+<td>每个数据版本</td>
+<td>数据许可及来源、原始和处理后文件散列、编解码器、样本主键、分割索引、置换表、标签和掩码、世界种子及真规则的受限审计副本、去重报告</td>
+<td>恢复同一个世界和配对顺序。测试答案与训练程序隔离</td>
+</tr>
+<tr>
+<td>每个模型与每种新执行形状</td>
+<td>可导出时保存原始前向、损失、反向与更新计算图，张量形状、步幅、类型、父子关系、参数和缓冲区别名、共享地址、循环次数、分支条件、可训练掩码。导出失败时保留源码、算子事件和失败原因</td>
+<td>便于以后重建执行结构、核对共享与重算。保存原事实，不在此阶段设计元语</td>
+</tr>
+<tr>
+<td>每个更新</td>
+<td>step、批样本 ID
+或可逆重建所需的索引流、有效标签数、累计独立样本和曝光、长度、有效位与填充、损失和分母、学习率、全局梯度范数、裁剪、NaN、跳步、随机状态引用</td>
+<td>拆开数据效率、训练稳定性与每步成本，不拿 epoch 数代替训练量</td>
+</tr>
+<tr>
+<td>每个更新的计算账</td>
+<td>逐阶段操作分类次数与形状表
+ID、实际活跃参数、总参数、分支与重复次数、缓存命中、路由数、每专家负载、丢弃、退出深度、有效注意力位置对、累计训练
+FLOPs 和未计项</td>
+<td>日后可换口径重算。固定形状只存一次字典，每步记次数和差分。按真实执行而非理论稀疏率计</td>
+</tr>
+<tr>
+<td>初始化、前 8 步、公共预算点和末步</td>
+<td>按层保存权重、梯度、实际更新范数与相对量、梯度与更新夹角、激活均值方差与稀疏率、饱和率、溢出、BN
+状态、各层梯度流。全量逐层梯度与更新张量仅在每轮指定的首个和末个完整快照附近保存</td>
+<td>研究优化异常及不同方法同算力差异。训练态瞬时信息要在更新时抓取</td>
+</tr>
+<tr>
+<td>固定探针样本</td>
+<td>每面板从验证集冻结最多 64 个样本，W 用 16
+块。初始化、中间和终点保留逐层输入输出、隐藏与单元状态、投影前后表示、注意力概率或可重算的
+Q/K/V、路由分数与选中
+ID、递归深度与状态变化，必要时存奇异谱、有效秩和二阶统计摘要</td>
+<td>同一批输入可比较信息保留、选择和复用。探针用独立随机流，禁写训练状态，成本另记</td>
+</tr>
+<tr>
+<td>每个交付检查点</td>
+<td>精确权重、缓冲区、零点、步号、实际 FLOPs、预算上界、停止原因。O/V/S
+全类别 logits，W 各字节真实类别的 log 概率、预测类别、置信度、位置、样本
+ID、有效掩码和损失。W 的完整 logits 仅对固定探针保留</td>
+<td>更换聚合、阈值、分层和置信区间不用重训。若要 W
+全词表分布可重新前向</td>
+</tr>
+<tr>
+<td>每 2 分钟或每个公共预算点，以先到者为准，另含暂停与终点</td>
+<td>完整恢复包含主权重、缓冲、优化器一二阶矩、学习率调度、AMP、全局及各设备
+RNG、数据采样器与已提交游标、累计成本、最后提交
+step。只在完整更新边界提交</td>
+<td>中断从已提交更新继续，不能把预取队列游标当已训练进度</td>
+</tr>
+<tr>
+<td>CPU 非神经方法</td>
+<td>预处理器、类别映射、迭代日志、支持向量和系数、树结构、各节点样本量与分裂统计、逐轮提升结果、近邻索引、实际可见特征和访问次数。不能导出的项写明原因</td>
+<td>为后续核算保留真实路径。库未提供安全续训时只在单次完整拟合边界切换</td>
+</tr>
+<tr>
+<td>运行环境及异常</td>
+<td>每卡利用率和功耗、CPU
+核时、队列等待、显存与磁盘、数据加载耗时、异常栈、重启与排除事件</td>
+<td>只做执行质量和偏差审计，禁止混入能力分母</td>
+</tr>
+</tbody>
+</table>
+<p>冻结一份逐样本校验集和对应预测摘要，确认快照载入后输出在指定容差内。所有抽样记录带采样频率和权重。不能从摘要假装重建逐步完整激活。设备指标日志不保存口令、令牌、环境密钥或无关个人数据。</p>
+<h3 id="唯一身份断点和持久化">7.2 唯一身份、断点和持久化</h3>
+<p><a href="archive.sql">archive.sql</a>
+定义了运行、任务槽、内容文件、更新事件、检查点、评价、探针和审计表，<a
+href="verify_archive.py">verify_archive.py</a>
+可在内存库验证关键约束。它们是执行器应遵守的接口，尚未接入实际训练进程。</p>
+<ol type="1">
+<li>按键排序的规范 JSON
+写入代码与数值语义、输入及切分散列、随机流、配置和停止政策，计算 SHA-256
+作为 <code>run_id</code>。用状态字典的有序张量内容确定
+<code>checkpoint_id</code>，再用检查点、数据切分、评价器版本与目标世界确定评价身份。GPU
+编号、运行日期、输出目录、画图方法和展示名称不参与训练身份。若只延长同一预算无关轨迹，校验旧前缀的配置与样本游标，建立父子快照引用，不能重做前缀。</li>
+<li>先检索既有记录和可用权重。唯一协调进程以事务认领任务，租约心跳续期，重启先确认旧工作进程确实退出。重复提交返回同一身份，封存结果不得覆盖。代码版本不一致但声称等价时要人工列明差分和证据。</li>
+<li>文件先写临时名，再刷盘、校验、同卷原子改名并同步目录，最后提交数据库事务。事件按恢复包边界成批提交，游标以前一包为准。断电可能丢失最后尚未提交的一小段，必须把丢失与补算的运算另记，不能承诺物理上绝无重算。已完成实验不从头再跑。</li>
+<li>封存前核对每档权重、计算账、样本输出和恢复包能关联，核对每个对象散列，抽载每个终点和至少一个中间点。用
+SQLite 一致备份导出索引，不能只复制运行中的主库而漏掉
+WAL。已封存结果允许追加新评价版本，原结果只读。仅使用授权的持久卷和工作区保留校验副本，临时租用实例的系统盘不能作为唯一存储。未经授权不传第三方服务。</li>
+<li>如果发现归档滞后，优先迁移已校验文件、压缩、去重、暂停产生大量可选张量的探针。不得静默删除原始证据或覆盖旧实验。若必需数据无法安全提交，暂停领取新训练，设备转入补评和核验，发布缺口。任意一张卡故障不会中断另一张卡的队列。</li>
+</ol>
+<p><strong>存储预估。</strong> 按实际可训练参数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>，FP32
+权重每份约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>P</mi></mrow><annotation encoding="application/x-tex">4P</annotation></semantics></math>
+字节，Adam 主权重及两矩约
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>P</mi></mrow><annotation encoding="application/x-tex">12P</annotation></semantics></math>
+字节，另计缓冲和采样状态。假设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">P=2</annotation></semantics></math>
+百万，25 份权重加 3 份完整包约 272 MB，若保存 400 份权重则仅权重就要 3.2
+GB。不能把 25
+个节点的预算当作密集保存的预算。开始时用首条轨迹真实文件体积推算全队列的权重、梯度、预测、日志和双副本需求，预留
+20%
+余量。优先保护全量计算账和足够密的原权重。中间滚动恢复包至少保留最近两份，初始化、终点和预定关键包永久留存，完整包的权重与同一时刻交付权重共用对象。若无法密集保存，在开始前锁定最大档距和可达到的成本分辨率。</p>
+<h3 id="八小时结束必须交付什么">7.3 八小时结束必须交付什么</h3>
+<ul>
+<li>每个任务的损失对训练
+FLOPs、独立样本量、累计曝光三组曲线。每个点可定位到训练记录、权重和预测文件。</li>
+<li>同算力风险差、同要求达标成本区间、成对胜负与反转位置、正确经验与无关经验差。总目标表同时显示达标、未达、未决和缺失。</li>
+<li>按模型、层和阶段汇总的计算量、状态、稀疏执行、训练稳定性、探针与测量覆盖表。原始事件比汇总表优先保存。</li>
+<li>两卡和 CPU
+的每分钟负载、可避免空档、等待原因、实际完成矩阵、失败与续跑表。明确首轮哪些比较有三种子、哪些仅单次、哪些只能用作探索。</li>
+<li>只读运行索引、文件散列、软件与数据清单、可恢复训练包及后续只读重评分入口。重评分验收必须能只读旧预测复算两个新阈值，且训练作业数保持不变。</li>
+</ul>
+<h2 id="本轮完成边界">8　本轮完成边界</h2>
+<p>现有 <a href="../Training-History/lab.py">CPU 小实验</a> 和 <a
+href="../Antigravity-Research/experiments/mps_isoflop_lab.py">MPS
+对照脚本</a>
+用于参考。此前代码采用不同的模型尺寸、操作计数和评价设置，不能直接作为本方案的双卡执行器。已交付的工具能生成矩阵、计算容量、生成合成样本并测试归档约束。尚需实现和集成
+CUDA
+训练、数据装载、算子计数、异步采集、动态任务租约与实际持久卷写入。正式上机前必须通过数据隔离、同输入输出复核、算子对账、一次暂停恢复、封存后重评分及磁盘容量检查。</p>
+<p>即使所有项目跑完，证据也只覆盖这些任务、数据量、训练配方、规模和目标。要把结果用于跨年代标定，先检验同一模型对在多个条件下的倍率是否相容。不能把小模型的差异直接乘到前沿大模型上。</p>
+</body>
+</html>

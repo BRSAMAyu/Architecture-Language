@@ -1,0 +1,138 @@
+{
+  "full_abc_bridge": {
+    "n_nodes": 56,
+    "n_edges": 3498,
+    "anchor": "Linear",
+    "tau2": 0.543429289183701,
+    "tau_mult": 5.459797883214332,
+    "i2_pct": 69.99484448869921,
+    "cycle_closure": {
+      "n_triangles": 650,
+      "median_abs_err_log10": 0.12357614943701967,
+      "p90_abs_err_log10": 0.8487049501192986,
+      "max_abs_err_log10": 4.044316215546517,
+      "within_0p3_dec_2x_pct": 66.46153846153847,
+      "within_0p5_dec_pct": 79.38461538461539,
+      "n_multi_benchmark_pairs": 125,
+      "median_pair_range_log10": 1.3154775908812315
+    }
+  },
+  "ab_controlled_bridge": {
+    "n_nodes": 54,
+    "n_edges": 3351,
+    "anchor": "Linear",
+    "tau_mult": 5.380570517511028,
+    "i2_pct": 69.65561119081914,
+    "cycle_closure": {
+      "n_triangles": 595,
+      "median_abs_err_log10": 0.10575595533633753,
+      "p90_abs_err_log10": 0.7664311715032266,
+      "max_abs_err_log10": 3.2763535617504065,
+      "within_0p3_dec_2x_pct": 69.07563025210084,
+      "within_0p5_dec_pct": 82.35294117647058,
+      "n_multi_benchmark_pairs": 102,
+      "median_pair_range_log10": 1.1346012554843274
+    }
+  },
+  "domain_stratified_ab": {
+    "Vision_AB": {
+      "n_nodes": 15,
+      "n_edges": 107,
+      "anchor": "ConvNeXt",
+      "i2_pct": 66.0227677994434,
+      "tau_mult": 2.2219115925975066,
+      "cycle_closure_med_dec": 0.03584001318340192
+    },
+    "Language_AB": {
+      "n_nodes": 33,
+      "n_edges": 487,
+      "anchor": "Linear",
+      "i2_pct": 69.87991160887987,
+      "tau_mult": 2.3078400258646607,
+      "cycle_closure_med_dec": 0.11310395219168759
+    },
+    "Tabular_AB": {
+      "n_nodes": 6,
+      "n_edges": 2730,
+      "anchor": "Linear",
+      "i2_pct": 68.70183707637253,
+      "tau_mult": 18.245093612497513,
+      "cycle_closure_med_dec": 0.31885825085521524
+    },
+    "Seq_Synthetic_AB": {
+      "n_nodes": 5,
+      "n_edges": 10,
+      "anchor": "CNN_Seq",
+      "i2_pct": 0.0,
+      "tau_mult": 1.0,
+      "cycle_closure_med_dec": 0.0
+    }
+  },
+  "cross_domain_4cell_audit": {
+    "n_4cell_tests": 9,
+    "unique_family_pairs": 7,
+    "median_abs_delta_log10": 0.5312105294280043,
+    "p90_abs_delta_log10": 1.0297681623927215,
+    "median_interaction_mult": 3.3978994990191924,
+    "p90_interaction_mult": 11.286942823492087,
+    "sign_reversal_count": 1,
+    "sign_reversal_rate_pct": 11.11111111111111,
+    "passes_2x_equiv_count": 2,
+    "passes_2x_equiv_pct": 22.22222222222222
+  },
+  "leakfree_temporal_forecast": {
+    "train_cut": "year <= 2016 (pure subset bridge, ZERO post-2017 rows)",
+    "train_families": [
+      "CNN_LeNet",
+      "CNN_Seq",
+      "DecisionTree_CART",
+      "GBDT",
+      "Kernel_Poly",
+      "LSTM_Seq2Seq",
+      "Linear",
+      "MLP",
+      "NaiveBayes",
+      "Ngram_KN",
+      "RBF_Net",
+      "RNN_Vanilla",
+      "RandomForest",
+      "SVM_Kernel"
+    ],
+    "n_train_families": 14,
+    "pre_bridge_edges": 2755,
+    "post_bridge_edges": 705,
+    "beta_standardized_ridge05": {
+      "intercept": 1.299894322041969,
+      "phi_share": 0.755127568106872,
+      "phi_depth": -0.16894047157794043,
+      "phi_route": 0.5193565712671957,
+      "phi_mem": 0.10521804569239333,
+      "phi_sparse": -0.4811858056407673
+    },
+    "eval_vs_post_only_bridge": {
+      "n_test_families": 41,
+      "spearman_rho": 0.11794425087108015,
+      "spearman_pval": 0.4626892771966372,
+      "pearson_r": 0.14419214594424004,
+      "pairwise_dir_acc_pct": 53.90243902439025,
+      "n_pairs": 820,
+      "rmse_log10_raw": 3.622602239556631,
+      "rmse_log10_centered": 0.9099480630765985
+    },
+    "eval_vs_full_corpus_ref": {
+      "n_test_families": 41,
+      "spearman_rho": 0.14738675958188158,
+      "spearman_pval": 0.3577890265172693,
+      "pearson_r": 0.18809879012030345,
+      "pairwise_dir_acc_pct": 54.75609756097561,
+      "n_pairs": 820,
+      "rmse_log10_raw": 1.340665436007777,
+      "rmse_log10_centered": 0.9258211773069355
+    },
+    "comparison_old_leaky_cycle3": {
+      "spearman_rho": 0.7088709677419356,
+      "pairwise_dir_acc_pct": 76.22222222222223,
+      "reason_leaky": "Cycle 3 fit WLS bridge on full 1950-2026 graph before splitting by year_median <= 2016."
+    }
+  }
+}

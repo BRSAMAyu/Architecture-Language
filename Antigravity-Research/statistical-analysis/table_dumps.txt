@@ -1,0 +1,767 @@
+
+================ DiT (2212.09748, 25 pp) ================
+--- p.5 ---
+ops (I=32, p=4)
+DiT-S
+12
+384
+6
+1.4
+DiT-B
+12
+768
+12
+5.6
+DiT-L
+24
+1024
+16
+19.7
+DiT-XL
+28
+1152
+16
+29.1
+Table 1. Details of DiT models. We follow ViT [10] model con-
+ﬁgurations for the Small (S), Base (B) and Large (L) variants; we
+also introduce an XLarge (XL) conﬁg as our largest model.
+We initialize the MLP to output the zero-vector for all
+α; this initializes the full DiT block as the identity
+function. As with the vanilla adaLN block, adaLN-
+Zero adds negligible Gﬂops to the model.
+We include the in-context, cross-attention, adaptive layer
+norm and adaLN-Zero blocks in the DiT design space.
+Model size.
+We apply a sequence of N DiT blocks, each
+operating at the hidden dimension size d. Following ViT,
+we use standard transformer conﬁgs that jointly scale N,
+d and attention heads [10, 63]. Speciﬁcally, we use four
+conﬁgs: DiT-S, DiT-B, DiT-L and DiT-XL. They cover a
+wide range of model sizes and ﬂop allocations, from 0.3
+to 118.6 Gﬂops, allowing us to gauge scaling performance.
+Table 1 gives details of the conﬁgs.
+We add B, S, L and XL conﬁgs to the DiT design space.
+Transformer decoder.
+After the ﬁnal DiT block, we need
+to decode our sequence of image tokens into an output noise
+prediction and an output diagonal covariance prediction.
+Both of these outputs have shape equal to the 
+--- p.8 ---
+,
+and we compare against state-of-the-art class-conditional
+generative models. We report results in Table 2. When us-
+ing classiﬁer-free guidance, DiT-XL/2 outperforms all prior
+diffusion models, decreasing the previous best FID-50K of
+3.60 achieved by LDM to 2.27. Figure 2 (right) shows that
+DiT-XL/2 (118.6 Gﬂops) is compute-efﬁcient relative to la-
+tent space U-Net models like LDM-4 (103.6 Gﬂops) and
+substantially more efﬁcient than pixel space U-Net mod-
+els such as ADM (1120 Gﬂops) or ADM-U (742 Gﬂops).
+8
+
+
+================ UViT (2209.12152, 21 pp) ================
+--- p.4 ---
+ of depth, width and patch size. The one marked with * corresponds to the setting of U-ViT-S/2 (see Table 2).
+lutional block after the transformer. (1) The ﬁrst way is to
+add a 3×3 convolutional block after the linear projection
+that maps the token embeddings to image patches, as illus-
+trated in Figure 1. (2) The second way is to add a 3×3 con-
+volutional block before this linear projection, which needs
+to ﬁrst rearrange the 1D sequence of token embeddings
+h ∈RL×D to a 2D feature of shape H/P × W/P × D,
+where P is the patch size. (3) We also compare with the case
+where we drop the extra convolutional block. As shown in
+Figure 2 (c), the ﬁrst way that adds a 3×3 convolutional
+block after the linear projection performs slightly better
+than other two choices.
+Variants of the patch embedding. We consider two
+variants of the patch embedding. (1) The original patch
+embedding adopts a linear projection that maps a patch to
+a token embedding, as illustrated in Figure 1. (2) Alter-
+natively, [73] use a stack of 3×3 convolutional blocks fol-
+lowed by a 1×1 convolutional block to map an image to
+token embeddings. We compare them in Figure 2 (d), and
+the original patch embedding performs better.
+Variants of the position embedding. We consider two
+variants of the position embedding.
+(1) The 
+--- p.5 ---
+eanwhile has a comparable performance if not supe-
+rior to a CNN-based U-Net of a similar size (see Table 1
+and Table 4).
+Improvements of diffusion models. In addition to the
+backbone, there are also improvements on other aspects,
+such as fast sampling [3, 44, 58, 63, 74], improved training
+methodology [2,15,30,32,33,43,49,64,71] and controllable
+generation [4,10,13,22,27,45,60,80].
+5. Experiments
+We evaluate the proposed U-ViT in unconditional and
+class-conditional image generation (Section 5.2), as well as
+text-to-image generation (Section 5.3). Before presenting
+these results, we list main experimental setup below, and
+more details such as the sampling hyperparameters are pro-
+vided in Appendix A.
+5.1. Experimental Setup
+Datasets. For unconditional learning, we consider CI-
+FAR10 [36], which contain 50K training images, and
+CelebA 64×64 [41], which contain 162,770 training im-
+ages of human faces. For class-conditional learning, we
+consider ImageNet [12] at 64×64, 256×256 and 512×512
+resolutions, which contains 1,281,167 training images from
+1K different classes. For text-to-image learning, we con-
+sider MS-COCO [40] at 256×256 resolution, which con-
+tains 82,783 training images and 40,504 validation images.
+Each image is annotated with 5 captions.
+High resolution image genera
+
+================ SiT (2401.08740, 35 pp) ================
+--- p.2 ---
+2
+N.Ma et al.
+Table 1: Scalable Interpolant Transformers. We systematically vary the following
+aspects of a generative model: time discretization, model prediction, interpolant,
+and sampler. The resulting Scalable Interpolant Transformer (SiT) model, under
+identical training compute, consistently outperforms the Diffusion Transformer (DiT)
+in generating 256×256 ImageNet images. All models employ a patch size of 2. In this
+work, we ask the question: What is the source of the performance gain?
+Model
+Params(M) Training Steps FID ↓
+DiT-S
+33
+400K
+68.4
+SiT-S
+33
+400K
+57.6
+DiT-B
+130
+400K
+43.5
+SiT-B
+130
+400K
+33.0
+DiT-L
+458
+400K
+23.3
+SiT-L
+458
+400K
+18.8
+DiT-XL
+675
+400K
+19.5
+SiT-XL
+675
+400K
+17.2
+DiT-XL
+675
+7M
+9.6
+SiT-XL
+675
+7M
+8.3
+DiT-XL (cfg=1.5)
+675
+7M
+2.27
+SiT-XL (cfg=1.5)
+675
+7M
+2.06
+Vision Transformer (ViT) [21] can be incorporated into the standard diffusion
+model pipeline to improve performance [50].
+Orthogonally, significant research effort has gone into exploring the structure
+of the noising process, which has been shown to lead to performance benefits [33,
+36,37,60]. Yet, many of these efforts do not move past the notion of passing data
+through a diffusion process with an equilibrium distribution
+--- p.9 ---
+he model
+size (Sec. 2.5).
+3
+Experiments
+To provide a more detailed answer to the question raised in Table 1 and make a
+fair comparison between DiT and SiT, we gradually transition from a DiT model
+(discrete, score prediction, VP interpolant) to a SiT model (continuous, velocity
+prediction, Linear interpolant) and present the impacts on performance.
+Experimental setup. In the transition experiments, we use SiT-B models trained
+on 256 × 256 image resolution on the ImageNet as our backbone. We fix training
+steps to be 400K throughout the transition. For solving the ODE (2), we adopt
+a fixed step second-order Heun integrator; for solving the SDE (4), we used a
+first-order Euler-Maruyama integrator. With both solver choices we limit the
+number of function evaluations (NFE) to be 250 to match the number of sampling
+steps used in DiT. All metrics presented are FID-50K scores evaluated on the
+ImageNet training set unless otherwise stated.
+We also scale up our SiT model to the XL configuration and train on both
+256 × 256 and 512 × 512 resolution on ImageNet. We strictly follow the training
+settings of DiT and did not tune any hyperparameters.
+
+
+================ RetNet (2307.08621, 14 pp) ================
+--- p.6 ---
+O(N)
+✘
+RWKV
+✘
+O(1)
+O(N)
+✔
+H3/S4
+✔
+O(1)
+O(N log N)
+✔
+Hyena
+✔
+O(N)
+O(N log N)
+✔
+RetNet
+✔
+O(1)
+O(N)
+✔✔
+Table 1: Model comparison from various perspectives. RetNet achieves training parallelization,
+constant inference cost, linear long-sequence memory complexity, and good performance.
+Inference
+The recurrent representation (Equation (6)) is employed during the inference, which
+nicely fits autoregressive decoding. The O(1) complexity reduces memory and inference latency
+while achieving equivalent results.
+2.4
+Relation to and Differences from Previous Methods
+Table 1 compares RetNet with previous methods from various perspectives. The comparison results
+echo the “impossible triangle” presented in Figure 2. Moreover, RetNet has linear memory complexity
+for long sequences due to the chunkwise recurrent representation. We also summarize the comparisons
+with specific methods as follows.
+Transformer
+The parallel representation of retention shares similar spirits as Transform-
+ers [VSP+17]. The most related Transformer variant is Lex Transformer [SDP+22] which im-
+plements xPos as position embeddings. As described in Equation (3), the derivation of retention
+aligns with xPos. In comparison with attention, retention removes softmax and enables recurrent
+formulation, which significantly benefi
+--- p.7 ---
+ning Rate
+1.3B
+2048
+24
+4M
+100B
+6 × 10−4
+2.7B
+2560
+32
+4M
+100B
+3 × 10−4
+6.7B
+4096
+32
+4M
+100B
+3 × 10−4
+Table 2: Sizes, and learning hyper-parameters of the models in language modeling experiments.
+1.3B
+2.7B
+6.7B
+Model Size
+12.5
+13.0
+13.5
+14.0
+14.5
+15.0
+Validation PPL
+RetNet
+Transformer
+Figure 5: Perplexity decreases along with scaling up the model size. We empirically observe that
+RetNet tends to outperform Transformer when the model size is larger than 2B.
+3.1
+Setup
+Parameter Allocation
+We re-allocate the parameters in MSR and FFN for fair comparisons. Let d
+denote dmodel for simplicity here. In Transformers, there are about 4d2 parameters in self-attention
+where WQ, WK, WV , WO ∈Rd×d, and 8d2 parameters in FFN where the intermediate dimension is
+4d. In comparison, RetNet has 8d2 parameters in retention, where WQ, WK ∈Rd×d, WG, WV ∈
+Rd×2d, WO ∈R2d×d. Notice that the head dimension of V is twice Q, K. The widened dimension
+is projected back to d by WO. In order to keep the parameter number the same as Transformer, the
+FFN intermediate dimension in RetNet is 2d. Meanwhile, we set the head dimension to 256 in our
+experiments, i.e., 256 for queries and keys, and 512 for values. For fair comparison, we keep γ
+identical among different model sizes, where γ = 1 −elinspace(log 1/32,log 1/5
+
+================ GLA (2312.06635, 23 pp) ================
+--- p.4 ---
+recurrent form
+is very general and encompasses many recent RNNs with
+2D hidden states, as listed in Table 1.
+Central to the design of gated linear attention is the
+parameterization of Gt which requires a balance between
+parameter-efficiency, state size, and training efficiency. A
+3This can be viewed as linear attention with ALiBi position en-
+codings (Press et al., 2021). In practice these works also incorporate
+rotary position embeddings (RoPE; Su et al., 2021).
+4
+
+--- p.5 ---
+α))
+Wα ∈Rd×dk
+Gated Linear Attention (GLA)
+Gt =α
+T
+t 1,
+αt =σ(xtWα1Wα2)
+1
+τ
+Wα1 ∈Rd×16,
+Wα2 ∈R16×dk
+Table 1: Gated linear attention formulation of recent models, which vary in their parameterization of Gt. The bias terms are omitted.
+na¨ıve mapping xt 7→Gt to obtain a data-dependent gating
+matrix would require a matrix of size d · dk · dv, which
+would be parameter-inefficient. Mao (2022) propose a more
+efficient outer-product-based low-rank parameterization
+(Gt =α⊤
+t βt), which requires d·dv+d·dk parameters.4
+In Mamba (Gu & Dao, 2023), Gt is obtained by combining a
+data-independent learnable matrix A with a data-dependent
+vector αt, which allows the matrix to be full rank. However,
+this prevents the use of tensor cores because it cannot be
+reformulated into a matrix-multiply format, as discussed in
+Dao & Gu (2024). The lack of a compact matrix-multiply
+form necessitates the materialization of each time step’s
+hidden states. To reduce high I/O costs, Gu & Dao (2023)
+develop a hardware-aware algorithm that materializes the
+hidden states exclusively in SRAM rather than in HBM.
+Due to limited SRAM capacity, this approach cannot
+scale to larger hidden states, which, as we will show in
+our experiments, results in suboptimal performance on
+recall-intensive tasks. Mamba-2 (Dao & Gu, 2024
+
+================ Titans (2501.00663, 27 pp) ================
+--- p.12 ---
+ans’
+variants and also baselines with three different sizes of 340M, 400M, and 760M are reported in Table 1. Among non-hybrid
+models, including Transformer++, our neural memory module achieves the best performance in both perplexity and
+accuracy measures. Comparing our neural memory module and TTT, which is also a gradient-based recurrent model can
+show us the importance of our weight decay as well as the momentum. As discussed earlier, the weight decay can be
+interpreted as a gating mechanism to forget the past data, when it is needed. Also, momentum can help us better manage
+the memory by providing additional memory for the surprise metric. While some baselines also take advantage of gating
+mechanism, e.g., Mamba, Mamba2, and Gated DeltaNet, the superior performance of our neural memory module shows
+the importance of both our surprise mechanism and having deep and non-linear memory. We further discuss the later in
+Section 5.5.
+Comparing the hybrid models, we found that all three variants of Titans (MAC, MAG, and MAL) outperform both Samba
+(Mamba + attention) and Gated DeltaNet-H2 (Gated DeltaNet + atttention). We attribute the superior performance of Titans
+(MAL) to the power of neural memory module as the architecture design and used attention are all the same. Comparing
+Titan
+--- p.13 ---
+Table 1: Performance of Titans and recurrent- and Transformer-based baselines on language modeling and common-sense
+reasoning tasks. Hybrid models are marked with ∗. The best results among simple and hybrid models are highlighted.
+Model
+Wiki.
+LMB.
+LMB.
+PIQA
+Hella.
+Wino.
+ARC-e
+ARC-c
+SIQA
+BoolQ
+Avg.
+ppl ↓
+ppl ↓
+acc ↑
+acc ↑
+acc_n ↑
+acc ↑
+acc ↑
+acc_n ↑
+acc ↑
+acc ↑
+↑
+340M params / 15B tokens
+Transformer++
+31.52
+41.08
+30.76
+62.98
+34.76
+50.53
+45.21
+24.05
+36.81
+58.24
+42.92
+RetNet
+32.50
+49.73
+28.24
+62.61
+34.15
+50.91
+44.27
+23.62
+36.79
+59.72
+42.54
+GLA
+28.51
+43.02
+28.73
+64.05
+35.96
+50.00
+54.19
+24.29
+37.13
+58.39
+44.09
+Mamba
+30.83
+40.21
+29.94
+63.79
+35.88
+49.82
+49.24
+24.56
+35.41
+60.07
+43.59
+DeltaNet
+28.65
+47.30
+28.43
+63.52
+35.95
+49.63
+52.68
+25.37
+37.96
+58.79
+44.04
+TTT
+27.44
+34.19
+30.06
+63.97
+35.71
+50.08
+53.01
+26.11
+37.32
+59.83
+44.51
+Gated DeltaNet
+27.01
+30.94
+34.11
+63.08
+38.12
+51.60
+55.28
+26.77
+34.89
+59.54
+45.42
+Titans (LMM)
+26.18
+29.97
+34.98
+64.73
+39.61
+51.85
+55.60
+28.14
+34.52
+59.99
+46.17
+Titans (MAC)∗
+25.43
+28.13
+36.00
+65.32
+40.35
+51.21
+58.17
+29.00
+38.63
+60.18
+47.36
+Titans (MAG)∗
+25.07
+28.72
+36.71
+64.88
+40.56
+52.49
+57.72
+28.16
+39.75
+60.01
+47.54
+Titans (MAL)∗
+24.69
+28.80
+35.74
+64.97
+39.44
+51.97
+
+
+================ MoE_FG (2402.07871, 20 pp) ================
+--- p.7 ---
+ients α, β, A and B in Eq. 1. We observe a good fit,
+with RMSE = 0.015. The values are presented in Table 1. We depict the results in Figure 4.
+7
+
+--- p.8 ---
+d cost of routing by measuring FLOPs for each configuration.
+5.4
+FITTING THE PARAMETRIC SCALING LAW
+Table 1: Values of the fitted coefficients.
+Model
+a
+α
+b
+β
+g
+γ
+c
+MoE
+18.1
+0.115
+30.8
+0.147
+2.1
+0.58
+0.47
+Dense
+16.3
+0.126
+26.7
+0.127
+-
+-
+0.47
+We validate the stability of the fit by excluding the top 20% of models with the lowest perplexity and
+finding the coefficients based on the remaining experiments. We observe that the formula remains
+almost unchanged in this scenario (see Table 5 in Appendix B). The validation RMSE is 0.019.
+Results are depicted in Figure 5 (a).
+5.5
+MOE SCALING PROPERTIES
+Comparing the part of the formula that approximates underfitting (that is, dependent on training
+tokens) in MoE (30.8D−0.147) and Transformer (26.7D−0.127), we can infer that MoE models need
+longer training to perform competitively but scale better after reaching that point. Nonetheless, this
+moment may still precede the compute optimal for both models. On the other hand, we can see that
+the exponent on dense models α = −0.126 scales better with a total number of parameters than the
+MoE counterpart α = −0.115. This should not be surprising since dense models use all parameters
+on each token contrary to MoE, which gains a computational advantage by activating only a subset of
+them. Therefore, 
+
+================ FTTrans (2106.11959, 25 pp) ================
+--- p.6 ---
+anking problems (Microsoft, Yahoo) as regression problems. The dataset properties are summarized
+in Table 1.
+Table 1: Dataset properties. Notation: “RMSE” ~ root-mean-square error, “Acc.” ~ accuracy.
+CA
+AD
+HE
+JA
+HI
+AL
+EP
+YE
+CO
+YA
+MI
+#objects
+20640 48842 65196 83733 98050 108000 500000 515345 581012 709877 1200192
+#num. features
+8
+6
+27
+54
+28
+128
+2000
+90
+54
+699
+136
+#cat. features
+0
+8
+0
+0
+0
+0
+0
+0
+0
+0
+0
+metric
+RMSE
+Acc.
+Acc.
+Acc.
+Acc.
+Acc.
+Acc.
+RMSE
+Acc.
+RMSE
+RMSE
+#classes
+–
+2
+100
+4
+2
+1000
+2
+–
+7
+–
+–
+4.3
+Implementation details
+Data preprocessing. Data preprocessing is known to be vital for DL models. For each dataset, the
+same preprocessing was used for all deep models for a fair comparison. By default, we used the
+quantile transformation from the Scikit-learn library (Pedregosa et al., 2011). We apply standard-
+ization (mean subtraction and scaling) to Helena and ALOI. The latter one represents image data,
+and standardization is a common practice in computer vision. On the Epsilon dataset, we observed
+preprocessing to be detrimental to deep models’ performance, so we use the raw features on this
+dataset. We apply standardization to regression targets for all algorithms.
+Tuning. For every dataset, we carefully tune each model’s hyperparameters. The best hyperparameters
+are the ones th
+--- p.7 ---
+Table 2: Results for DL models. The metric values averaged over 15 random seeds are reported. See
+supplementary for standard deviations. For each dataset, top results are in bold. “Top” means “the
+gap between this result and the result with the best score is not statistically significant”. For each
+dataset, ranks are calculated by sorting the reported scores; the “rank” column reports the average
+rank across all datasets. Notation: FT-T ~ FT-Transformer, ↓~ RMSE, ↑~ accuracy
+CA ↓
+AD ↑
+HE ↑
+JA ↑
+HI ↑
+AL ↑
+EP ↑
+YE ↓
+CO ↑
+YA ↓
+MI ↓
+rank (std)
+TabNet
+0.510
+0.850
+0.378
+0.723
+0.719
+0.954
+0.8896
+8.909
+0.957
+0.823
+0.751 7.5 (2.0)
+SNN
+0.493
+0.854
+0.373
+0.719 0.722
+0.954
+0.8975
+8.895
+0.961
+0.761
+0.751 6.4 (1.4)
+AutoInt
+0.474 0.859 0.372
+0.721 0.725
+0.945
+0.8949
+8.882
+0.934
+0.768
+0.750 5.7 (2.3)
+GrowNet 0.487 0.857
+–
+–
+0.722
+–
+0.8970
+8.827
+–
+0.765
+0.751 5.7 (2.2)
+MLP
+0.499
+0.852
+0.383
+0.719 0.723
+0.954
+0.8977
+8.853
+0.962
+0.757
+0.747 4.8 (1.9)
+DCN2
+0.484
+0.853
+0.385
+0.716 0.723
+0.955
+0.8977
+8.890
+0.965
+0.757
+0.749 4.7 (2.0)
+NODE
+0.464 0.858 0.359
+0.727 0.726
+0.918
+0.8958 8.784 0.958 0.753 0.745 3.9 (2.8)
+ResNet
+0.486
+0.854 0.396 0.728 0.727 0.963 0.8969
+8.846
+0.964
+0.757
+0.748 3.3 (1.8)
+FT-T
+0
+
+================ Conformer (2005.08100, 5 pp) ================
+--- p.3 ---
+ one within
+model parameter size constraints. We use a single-LSTM-layer
+decoder in all our models. Table 1 describes their architecture
+hyper-parameters.
+For regularization, we apply dropout [29] in each residual
+unit of the conformer, i.e, to the output of each module, before
+it is added to the module input. We use a rate of Pdrop = 0.1.
+Variational noise [5, 30] is introduced to the model as a regu-
+larization. A ℓ2 regularization with 1e −6 weight is also added
+to all the trainable weights in the network. We train the models
+with the Adam optimizer [31] with β1 = 0.9, β2 = 0.98 and
+ϵ = 10−9 and a transformer learning rate schedule [6], with
+10k warm-up steps and peak learning rate 0.05/
+√
+d where d is
+the model dimension in conformer encoder.
+We use a 3-layer LSTM language model (LM) with width
+4096 trained on the LibriSpeech langauge model corpus with
+the LibriSpeech960h transcripts added, tokenized with the 1k
+WPM built from LibriSpeech 960h. The LM has word-level
+perplexity 63.9 on the dev-set transcripts. The LM weight λ
+for shallow fusion is tuned on the dev-set via grid search. All
+models are implemented with Lingvo toolkit [32].
+3.3. Results on LibriSpeech
+Table 2 compares the (WER) result of our model on Lib-
+riSpeech test-clean/test-other with a few state-of-the-art 

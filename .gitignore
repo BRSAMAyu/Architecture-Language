@@ -1,0 +1,54 @@
+# OS, Python & tooling caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.sqlite-wal
+*.sqlite-shm
+*.duckdb.wal
+
+# Secrets & credentials (defense in depth)
+*.pem
+*.key
+*id_ed25519*
+*id_rsa*
+.env
+.env.*
+
+# Large binary weights, archives & raw serialization formats
+*.zip
+*.tar.gz
+*.tgz
+*.tfrecord
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# Antigravity bulk binary offloads, temp runs, broken remote symlinks & blind holdout PDFs
+Antigravity-Research/experiments/server_8h_v02/archives/primary_180_sample_outputs/
+Antigravity-Research/experiments/server_8h_v02/archives/primary_intermediate_weights_offload/
+Antigravity-Research/experiments/server_8h_v02/smoke_out/
+Antigravity-Research/experiments/server_8h_v02/live_sync/
+Antigravity-Research/experiments/server_8h_v02/archives/*/logs/hw_telemetry.jsonl
+Antigravity-Research/experiments/blind_holdout/sealed_pdfs/
+# Deterministically rebuildable from Shared-Data/normalized/ (~26 MB)
+Antigravity-Research/data/universal_ice.sqlite
+
+# Raw downloaded public corpora & PDFs (URLs & SHA-256 preserved in manifests & catalogs)
+Shared-Data/raw/
+
+# Codex bulk binary data, raw downloads & large rebuildable databases
+# (All Codex reports, protocols, src/, results/, figures/, SHA256SUMS remain tracked!)
+Neural-Efficiency/data/
+Unified-Study/data/
+Unified-Study/study.duckdb
+Design-Evidence/raw/
+Design-Evidence/pdf/
+Design-Evidence/design.duckdb
+Empirical-Atlas/sources/
+Structure-Test/sources/
+Transfer-Scale/raw/
+Transfer-Scale/index.sqlite
+Training-History/raw/

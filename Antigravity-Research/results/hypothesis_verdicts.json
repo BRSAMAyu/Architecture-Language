@@ -1,0 +1,26 @@
+{
+  "H1_Universal_ArchOnly_1pct": {
+    "verdict": "FALSIFIED",
+    "evidence": "Unified LOMO L0 MdAPE=93.30%, LOFO L0 MdAPE=60.82% (far above 1.0% threshold)."
+  },
+  "H2_Inductive_Alignment_Factorization": {
+    "verdict": "SUPPORTED",
+    "evidence": "LCDB LODO L0->L4 MdAPE: 51.10% -> 42.47% (16.9% rel); Unified LOFO L0->L4: 60.82% -> 40.68% (33.1% rel)."
+  },
+  "H3_Residual_Credit_Assignment_NB201": {
+    "verdict": "PARTIALLY_SUPPORTED",
+    "evidence": "NB201 CIFAR-100 r(r_res, log_err)=0.469, r(n_conv3, log_err)=-0.528; LODO L0=270.84% -> L3=277.58%."
+  },
+  "H4_Working_State_Bottleneck_Sequence": {
+    "verdict": "SUPPORTED",
+    "evidence": "Titans CE loss r(kappa_adapt, loss)=-0.480, r(gamma_mem, loss)=-0.322; Titans LOFO L0=1.68% -> L3=1.60%."
+  },
+  "H5_Conditional_Sparsity_Decoupling": {
+    "verdict": "PARTIALLY_SUPPORTED",
+    "evidence": "LCDB r(log_s_act, log_err)=0.047 (positive means lower active parameter fraction s_act correlates with lower error)."
+  },
+  "H6_Observational_1pct_Floor_Bound": {
+    "verdict": "SUPPORTED",
+    "evidence": "7/9 empirical regimes show implied noise floor >1% on M_eff; LLM FLOP convention spread median=10.8%."
+  }
+}

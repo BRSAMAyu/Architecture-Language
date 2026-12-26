@@ -1,0 +1,78 @@
+[INFO] Found 45 arXiv IDs already in Codex manifests (will skip duplicates).
+[PDF] 2212.09748 (DiT, Diffusion)
+  -> OK (43,824,062 B, text=56,353 chars)
+[PDF] 2209.12152 (U-ViT, Diffusion)
+  -> OK (13,780,768 B, text=60,121 chars)
+[PDF] 2401.08740 (SiT, Diffusion)
+  -> OK (18,937,524 B, text=74,150 chars)
+[PDF] 2006.11239 (DDPM, Diffusion)
+  -> OK (10,267,274 B, text=54,459 chars)
+[PDF] 2210.02747 (FlowMatching, Diffusion)
+  -> OK (25,147,129 B, text=63,409 chars)
+[PDF] 2212.07143 (OpenCLIP_Scaling, Multimodal)
+  -> OK (2,795,187 B, text=108,753 chars)
+[PDF] 2303.15343 (SigLIP, Multimodal)
+  -> OK (614,960 B, text=64,931 chars)
+[PDF] 2111.06377 (MAE, SSL_Vision)
+  -> OK (7,445,748 B, text=60,775 chars)
+[PDF] 2103.00020 (CLIP, Multimodal)
+  -> OK (6,813,639 B, text=225,112 chars)
+[PDF] 2106.11959 (FT_Transformer, TabularDL)
+  -> OK (1,676,287 B, text=74,352 chars)
+[PDF] 2305.02997 (TabZilla, TabularDL)
+  -> OK (931,034 B, text=128,911 chars)
+[PDF] 2207.01848 (TabPFN, TabularDL)
+  -> OK (3,793,138 B, text=114,176 chars)
+[PDF] 2207.08815 (Grinsztajn_TreeVsDL, TabularDL)
+  -> OK (26,436,552 B, text=70,445 chars)
+[PDF] 2011.08843 (GraphGym, GNN)
+  -> OK (6,269,162 B, text=57,519 chars)
+[PDF] 2205.12454 (GPS_GraphTransformer, GNN)
+  -> OK (1,250,069 B, text=93,453 chars)
+[PDF] 1609.02907 (GCN, GNN)
+  -> OK (873,897 B, text=43,568 chars)
+[PDF] 1710.10903 (GAT, GNN)
+  -> OK (1,637,828 B, text=43,711 chars)
+[PDF] 2203.15556 (Chinchilla, LLM_Scaling)
+  -> OK (6,004,349 B, text=97,327 chars)
+[PDF] 2402.07871 (FineGrained_MoE_Scaling, MoE)
+  -> OK (607,873 B, text=60,746 chars)
+[PDF] 2401.04088 (Mixtral, MoE)
+  -> OK (2,475,990 B, text=32,364 chars)
+[PDF] 2405.04434 (DeepSeek_V2, MoE)
+  -> OK (1,586,880 B, text=110,199 chars)
+[PDF] 2412.19437 (DeepSeek_V3, MoE)
+  -> OK (1,887,366 B, text=151,309 chars)
+[PDF] 2307.08621 (RetNet, Sequence)
+  -> OK (778,073 B, text=40,934 chars)
+[PDF] 2312.06635 (GLA, Sequence)
+  -> OK (803,395 B, text=92,123 chars)
+[PDF] 2403.19887 (Jamba, Hybrid_Sequence)
+  -> OK (1,287,281 B, text=49,681 chars)
+[PDF] 2501.00663 (Titans, TestTimeMemory)
+  -> OK (3,657,065 B, text=107,652 chars)
+[PDF] 2005.08100 (Conformer, Audio)
+  -> OK (412,099 B, text=28,037 chars)
+[PDF] 2212.04356 (Whisper, Audio)
+  -> OK (1,008,644 B, text=112,338 chars)
+[PDF] 1911.08265 (MuZero, RL)
+  -> OK (2,701,361 B, text=66,171 chars)
+[PDF] 2104.03113 (RL_Scaling_BoardGames, RL)
+  -> OK (465,709 B, text=38,684 chars)
+
+[BLIND HOLDOUT] Collecting quarantined 2025-2026 papers...
+  [SEALED] 2612.41051 (2026-12-24): Mamba-oil: A Compact State-Space Network with Physical Priors for Oil 
+  [SEALED] 2612.41004 (2026-12-24): Efficient Filtering and Selection of Text-to-Image Diffusion Outputs w
+  [SEALED] 2612.40613 (2026-12-24): Certifying Multiple Instance Learning under Sparse Attention Score Per
+  [SEALED] 2612.40371 (2026-12-24): Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tas
+  [SEALED] 2612.39043 (2026-12-23): SERESA: Selective Recurrence Restriction for State Space Duality Accel
+  [SEALED] 2612.38631 (2026-12-23): ConvT3: Structured State Kernels for Convolutional State Space Models
+  [SEALED] 2612.38217 (2026-12-23): Self-Sampling Guess-Verify-Refine: Fast and Exact Top-K Selection for 
+  [SEALED] 2612.37545 (2026-12-22): Basil 1B: Building a Reasoning Diffusion Language Model with Resource-
+  [SEALED] 2612.37444 (2026-12-22): GICE: Generalized Image Contrast Enhancement with Diffusion Priors
+  [SEALED] 2612.36664 (2026-12-22): Masked Generative Pretraining Improves Cross-Dataset Transfer in Pixel
+  [SEALED] 2612.36394 (2026-12-22): Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Para
+  [SEALED] 2612.36086 (2026-12-22): MicroAgent: Agentic Learning for Microstructure Quantification from Di
+  [SEALED] 2612.36051 (2026-12-22): End-to-End Scaling Ladders via Item-Response Scaling Laws
+  [SEALED] 2612.35924 (2026-12-21): Asterism: 3D Parallel Sparse Attention for Large-Scale Graph Transform
+[DONE] Downloaded 30 new PDFs; quarantined 14 blind-holdout PDFs.

@@ -1,0 +1,695 @@
+
+================ Switch (2101.03961.pdf, 40 pp) ================
+--- p.7 ---
+Switch Transformers
+Distributed Switch Implementation. All of our tensor shapes are statically deter-
+mined at compilation time, but our computation is dynamic due to the routing decisions at
+training and inference. Because of this, one important technical consideration is how to set
+the expert capacity. The expert capacity—the number of tokens each expert computes—is
+set by evenly dividing the number of tokens in the batch across the number of experts, and
+then further expanding by a capacity factor,
+expert capacity =
+ tokens per batch
+number of experts
+
+× capacity factor.
+(3)
+A capacity factor greater than 1.0 creates additional buﬀer to accommodate for when to-
+kens are not perfectly balanced across experts. If too many tokens are routed to an expert
+(referred to later as dropped tokens), computation is skipped and the token representa-
+tion is passed directly to the next layer through the residual connection. Increasing the
+expert capacity is not without drawbacks, however, since high values will result in wasted
+computation and memory. This trade-oﬀis explained in Figure 3. Empirically we ﬁnd en-
+suring lower rates of dropped tokens are important for the scaling of sparse expert-models.
+Throughout our experiments we didn’t notice any dependency on the number of experts
+for the number of tokens dropped (typically < 1%). Using the auxiliary load balancing loss
+(next section) with a high enough coeﬃcient ensured good load balancing. We study the
+impact that these design decisions have on model quality and speed in Table 1.
+A Diﬀerentiable Load Balancing Loss. To encourage a balanced load across experts
+we add an auxiliary loss (Shazeer et al., 2017, 2018; Lepikhin et al., 2020). As in Shazeer
+et al. (2018); Lepikhin et al. (2020), Switch Transformers simpliﬁes the original design in
+Shazeer et al. (2017) which had separate load-balancing and importance-weighting losses.
+For each Switch layer, this auxiliary loss is added to the total model loss during training.
+Given N experts indexed by i = 1 to N and a batch B with T tokens, the auxiliary loss is
+computed as the scaled dot-product between vectors f and P,
+loss = α · N ·
+N
+X
+i=1
+fi · Pi
+(4)
+where fi is the 
+--- p.8 ---
+Fedus, Zoph and Shazeer
+the P-vector is diﬀerentiable, but the f-vector is not. The ﬁnal loss is multiplied by expert
+count N to keep the loss constant as the number of experts varies since under uniform
+routing PN
+i=1(fi · Pi) = PN
+i=1( 1
+N · 1
+N ) = 1
+N . Finally, a hyper-parameter α is a multiplicative
+coeﬃcient for these auxiliary losses; throughout this work we use an α = 10−2 which was
+suﬃciently large to ensure load balancing while small enough to not to overwhelm the
+primary cross-entropy objective. We swept hyper-parameter ranges of α from 10−1 to 10−5
+in powers of 10 and found 10−2 balanced load quickly without interfering with training loss.
+2.3 Putting It All Together: The Switch Transformer
+Our ﬁrst test of the Switch Transformer starts with pre-training on the “Colossal Clean
+Crawled Corpus” (C4), introduced in (Raﬀel et al., 2019). For our pre-training objective,
+we use a masked language modeling task (Taylor, 1953; Fedus et al., 2018; Devlin et al.,
+2018) where the model is trained to predict missing tokens. In our pre-training setting, as
+determined in Raﬀel et al. (2019) to be optimal, we drop out 15% of tokens and then replace
+the masked sequence with a single sentinel token. To compare our models, we record the
+negative log perplexity.4 Throughout all tables in the paper, ↑indicates that a higher value
+for that metric is better and vice-versa for ↓. A comparison of all the models studied in
+this work are in Table 9.
+A head-to-head comparison of the Switch Transformer and the MoE Transformer is
+presented in Table 1. Our Switch Transformer model is FLOP-matched to ‘T5-Base’ (Raﬀel
+et al., 2019) (same amount of computation per token is applied). The MoE Transformer,
+using top-2 routing, has two experts which each apply a separate FFN to each token and
+thus its FLOPS are larger. All models were trained for the same number of steps on identical
+hardware. Note that the MoE model going from capacity factor 2.0 to 1.25 actually slows
+down (840 to 790) in the above experiment setup, which is unexpected.5
+We highlight three key ﬁndings from Table 1: (1) Switch Transformers outperform
+both carefully tuned dense models and MoE Transformers on a speed-qua
+
+================ Mamba (2312.00752.pdf, 36 pp) ================
+........................................
+================ Mamba (2312.00752.pdf, 36 pp) ================
+--- p.11 ---
+Model
+Arch.
+Layer
+Acc.
+S4
+No gate
+S4
+18.3
+-
+No gate
+S6
+97.0
+H3
+H3
+S4
+57.0
+Hyena
+H3
+Hyena
+30.1
+-
+H3
+S6
+99.7
+-
+Mamba
+S4
+56.4
+-
+Mamba
+Hyena
+28.4
+Mamba
+Mamba
+S6
+99.8
+Table 1: (Selective Copying.)
+Accuracy for combinations of architectures
+and inner sequence layers.
+102
+103
+104
+105
+106
+Test Sequence Length
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Accuracy
+Induction Heads Extrapolation
+MHA-Absolute
+MHA-RoPE
+MHA-xPos
+H3
+Hyena
+Mamba
+Random
+Train Length
+Table 2: (Induction Heads.) Models are trained on sequence length 28 =
+256, and tested on increasing sequence lengths of 26 = 64 up to 220 =
+1048576. Full numbers in Table 11.
+1019
+1020
+FLOPs (log scale)
+101
+6 × 100
+2 × 101
+Perplexity (log scale)
+Scaling Laws on The Pile (Sequence Length 2048)
+Hyena
+RWKV
+Transformer
+RetNet
+H3++
+Transformer++
+Mamba
+1019
+1020
+FLOPs (log scale)
+101
+6 × 100
+2 × 101
+Perplexity (log scale)
+Scaling Laws on The Pile (Sequence Length 8192)
+Hyena
+RWKV
+Transformer
+RetNet
+H3++
+Transformer++
+Mamba
+Figure 4: (Scaling Laws.) Models of size ≈125𝑀to ≈1.3𝐵parameters, trained on the Pile. Mamba scales better than all other
+attention-free models and is the first to match the performance of a very strong “Transformer++” recipe that has now become standard,
+particularly as the sequence length grows.
+Out of positional encoding variants for attention models, xPos (which was designed for length extrapolation) is slightly
+better than the others; also note that all attention models were only tested up to sequence length 214 = 16384 due to
+memory limitations. Out of other SSMs, H3 and Hyena are similar, contrary to the findings in Poli et al. (2023).
+4.2
+Language Modeling
+We evaluate the Mamba architecture on standard autoregressive language modeling against other architectures, on both
+pretraining metrics (perplexity) and zero-shot evaluations. We set the model sizes (depth and width) to mirror GPT3
+specifications. We use the Pile dataset (L. Gao, Biderman, et al. 2020), and follow the training recipe described in Brown
+et al. (2020). All training details are in Appendix E.2.
+4.2.1
+Scaling Laws
+For baselines, we compare against the standard Transformer architecture (GPT3 architecture), as well as the strongest
+Transformer recipe we
+--- p.14 ---
+........................................
+================ Mamba2 (2405.21060.pdf, 52 pp) ================
+--- p.29 ---
+1019
+1020
+FLOPs (log scale)
+101
+6 × 100
+7 × 100
+8 × 100
+9 × 100
+Perplexity (log scale)
+Scaling Laws on The Pile (Sequence Length 8192)
+Transformer++
+Mamba
+Mamba-2
+Figure 9: (Scaling Laws.) Models of size ≈125𝑀to ≈1.3𝐵parameters, trained on the Pile. Mamba-2 matches or exceeds
+the performance of Mamba as well as a strong “Transformer++” recipe. Compared to our Transformer baseline, Mamba-2
+is Pareto dominant on performance (perplexity), theoretical FLOPs, and actual wall-clock time.
+Table 1: (Zero-shot Evaluations.) Best results for each size in bold, second best unlined. We compare against open source LMs with
+various tokenizers, trained for up to 300B tokens. Pile refers to the validation split, comparing only against models trained on the same
+dataset and tokenizer (GPT-NeoX-20B). For each model size, Mamba-2 outperforms Mamba, and generally matches Pythia at twice the
+model size. Full results in Table 10.
+Model
+Token.
+Pile
+LAMBADA
+LAMBADA
+HellaSwag
+PIQA
+Arc-E
+Arc-C
+WinoGrande
+OpenbookQA
+Average
+ppl ↓
+ppl ↓
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+Pythia-1B
+NeoX
+7.82
+7.92
+56.1
+47.2
+70.7
+57.0
+27.1
+53.5
+31.4
+49.0
+Mamba-790M
+NeoX
+7.33
+6.02
+62.7
+55.1
+72.1
+61.2
+29.5
+56.1
+34.2
+53.0
+Mamba-2-780M
+NeoX
+7.26
+5.86
+61.7
+54.9
+72.0
+61.0
+28.5
+60.2
+36.2
+53.5
+Hybrid H3-1.3B
+GPT2
+—
+11.25
+49.6
+52.6
+71.3
+59.2
+28.1
+56.9
+34.4
+50.3
+Pythia-1.4B
+NeoX
+7.51
+6.08
+61.7
+52.1
+71.0
+60.5
+28.5
+57.2
+30.8
+51.7
+RWKV4-1.5B
+NeoX
+7.70
+7.04
+56.4
+52.5
+72.4
+60.5
+29.4
+54.6
+34.0
+51.4
+Mamba-1.4B
+NeoX
+6.80
+5.04
+65.0
+59.1
+74.2
+65.5
+32.8
+61.5
+36.4
+56.4
+Mamba-2-1.3B
+NeoX
+6.66
+5.02
+65.7
+59.9
+73.2
+64.3
+33.3
+60.9
+37.8
+56.4
+Hybrid H3-2.7B
+GPT2
+—
+7.92
+55.7
+59.7
+73.3
+65.6
+32.3
+61.4
+33.6
+54.5
+Pythia-2.8B
+NeoX
+6.73
+5.04
+64.7
+59.3
+74.0
+64.1
+32.9
+59.7
+35.2
+55.7
+RWKV4-3B
+NeoX
+7.00
+5.24
+63.9
+59.6
+73.7
+........................................
+================ FineGrainedMoE (2402.07871.pdf, 20 pp) ================
+--- p.7 ---
+1
+2
+4
+8
+16
+Granularity
+3 × 100
+4 × 100
+Loss
+16B training tokens
+1
+2
+4
+8
+16
+Granularity
+33B training tokens
+1
+2
+4
+8
+16
+Granularity
+66B training tokens
+Model size
+64x3M
+64x7M
+64x13M
+64x25M
+64x49M
+Figure 4: Fit of the scaling laws compared to the experimental results.
+L(N, D, G) =
+LN,D(G)
+=
+LG(N, D)
+(6)
+= gN,D
+GγN,D + hN,D = cG + aG
+N αG + bG
+DβG
+In the subsequent sections, we aim to determine which of these parameters remain independent of G
+and identify their functional form. Furthermore, we present some rationale for the structure of our
+formula.
+Lower Bound. Consider the limit of Eq. 5 for N and D growing to infinity:
+lim
+N→∞
+D→∞
+L(N, D, G) = cG.
+(7)
+with the constant term cG dependent on granularity. This is contradictory to the fact that it captures
+the inherent entropy of the dataset. Lower bound of the achievable loss when training bigger models
+on more samples should not depend on the architecture, therefore parameter cG = c is constant for
+all granularities.
+Granularity and Number of Tokens D. As seen in Figure 3(c), the benefit of training a model on a
+larger dataset is almost the same for each granularity value. This suggests that there is no interaction
+between D and G. Therefore, we can assume that
+bG
+DβG =
+b
+Dβ .
+(8)
+Granularity and Model Size N. We consider α to be a constant that describes how the function
+scales with N. In this work, we assume polynomial functional forms that rule out the potential
+dependency of α on G given the form of Eq. 4. Therefore, the only element dependent on G is aG:
+L(N, D, G) = c +
+ g
+Gγ + a
+ 1
+N α +
+b
+Dβ .
+(9)
+Finally, one could consider omitting the constant a in the equation above, and it would still reduce to
+4 for constant N and D. However, this would mean that a model with infinite granularity and a small
+number of active parameters can achieve the perfect perplexity of the lower bound. We assume that
+a sparse MoE (Mixture of Experts) model is unlikely to surpass the performance of an equivalent
+dense model that has a matching total number of parameters, all of which are active. This means that
+constant a can act as a marginal improvement due to granularity.
+Subsequently, we fit parameters in Eq. 9 to describe t
+--- p.8 ---
+3.0
+3.2
+3.4
+3.6
+3.8
+Predicted loss
+3.0
+3.2
+3.4
+3.6
+3.8
+Observed loss
+(a)
+fitted points
+validation
+0
+20
+........................................
+--- p.8 ---
+HS
+BoolQ
+COPA
+PIQA
+Winograd
+Winogrande
+SC
+Avg
+Zero-Shot
+Transformer
+55.9
+62.0
+69.0
+74.6
+69.5
+56.5
+75.0
+66.07
+RetNet
+60.7
+62.2
+77.0
+75.4
+77.2
+58.1
+76.0
+69.51
+4-Shot
+Transformer
+55.8
+58.7
+71.0
+75.0
+71.9
+57.3
+75.4
+66.44
+RetNet
+60.5
+60.1
+78.0
+76.0
+77.9
+59.9
+75.9
+69.76
+Table 3: Zero-shot and few-shot learning with Transformer and RetNet. The model size is 6.7B.
+Model Size
+Memory (GB) ↓
+Throughput (wps) ↑
+Trm
+Trm+FlashAttn
+RetNet
+Trm
+Trm+FlashAttn
+RetNet
+1.3B
+74.8
+38.8
+34.5
+10832.4
+63965.2
+73344.8
+2.7B
+69.6
+42.1
+42.0
+5186.0
+34990.2
+38921.2
+6.7B
+69.0
+51.4
+48.0
+2754.4
+16230.1
+17458.6
+13B
+61.4
+46.3
+45.9
+1208.9
+7945.1
+8642.2
+Table 4: Training cost of Transformer (Trm), Transformer with FlashAttention (Trm+FlashAttn), and
+RetNet. We report memory consumption and training throughput (word per second; wps).
+Zero-Shot and Few-Shot Evaluation on Downstream Tasks
+We also compare the language
+models on a wide range of downstream tasks.
+We evaluate zero-shot and 4-shot learning
+with the 6.7B models. As shown in Table 3, the datasets include HellaSwag (HS) [ZHB+19],
+BoolQ [CLC+19], COPA [WPN+19], PIQA [BZB+20], Winograd, Winogrande [LDM12], and Sto-
+ryCloze (SC) [MRL+17]. The accuracy numbers are consistent with language modeling perplexity
+presented in Figure 5. RetNet achieves comparable performance with Transformer on zero-shot and
+in-context learning settings.
+3.3
+Training Cost
+As shown in Table 4, we compare the training speed and memory consumption of Transformer and
+RetNet, where the training sequence length is 8192. We also compare with FlashAttention [DFE+22],
+which improves speed and reduces GPU memory IO by recomputation and kernel fusion. In compari-
+son, we implement RetNet using vanilla PyTorch code, and leave kernel fusion or FlashAttention-like
+acceleration for future work. We use chunkwise recurrent representation of retention as described in
+Equation (7). The chunk size is set to 512. We evaluate the results with eight Nvidia A100-80GB
+GPUs, because FlashAttention is highly optimized for A100. Tensor parallelism is enabled for 6.7B
+and 13B models.
+Experimental results show that RetNet is more memory-efficient and has higher throughput than
+Transformers during tra
+
+........................................
+recipes and (ii) recent linear-time models.
+We use the
+SlimPajama dataset (Soboleva et al., 2023) and tokenize it
+using the Mistral tokenizer (Jiang et al., 2023). The original
+dataset contains 627B tokens; we use a 100B subset.
+Baselines.
+We evaluate GLA against three baselines:
+Transformer++ (Touvron et al., 2023), RetNet (Sun et al.,
+2023a), and Mamba (Gu & Dao, 2023). Transformer++
+is the LLaMA architecture with Rotary Positional Em-
+beddings (Su et al., 2021), SWiGLU (Shazeer, 2020), and
+RMSNorm (Zhang & Sennrich, 2019); we also use SwiGLU
+in the RetNet to replace its original FFN for fair comparison.
+For Mamba, we use the open source code. All our baselines
+are trained for the exact same number o
+--- p.8 ---
+Gated Linear Attention Transformers with Hardware-Efficient Training
+0
+5
+10
+15
+20
+25
+30
+10
+15
+20
+25
+Position bucket (K)
+Perplexity
+PG19
+5
+10
+15
+20
+6
+7
+8
+9
+10
+Position bucket (K)
+SlimPajama
+Transformer++ (2K)
+RetNet (2K)
+RetNet∗(12x2K)
+Mamba (2K)
+Mamba (8K)
+GLA (2K)
+GLA∗(12x2K)
+GLA (8K)
+Figure 5: Length extrapolation on the test set of SlimPajama and PG19. We pretrain 1.3B models from scratch on SlimPajama for 100B
+tokens with different training length. ∗indicates models using truncated BPTT with over 12 segments that are each of 2K-length.
+Scale
+Model
+FDA
+SWDE
+SQUAD
+340M Params
+Transformer++
+21.4
+42.2
+22.1
+15B Tokens
+RetNet
+2.9
+13.3
+27.6
+Mamba
+2.1
+12.4
+23.0
+GLA
+8.1
+18.6
+27.2
+1.3B Params
+Transformer++
+27.4
+66.6
+31.5
+100B Tokens
+RetNet
+14.3
+42.8
+34.7
+Mamba
+6.2
+41.4
+35.2
+GLA
+19.9
+50.6
+42.6
+Table 3: Comparison of different models in three recall-intensive
+tasks tested in Arora et al. (2024). Higher is better for all tasks.
+in Figure 4. Standard quadratic attention achieves perfect
+scores in all settings and is thus omitted. We find that models
+with matrix-valued hidden states (i.e., Mamba/RetNet/GLA)
+outperform Hyena/RWKV, and our GLA outperforms Ret-
+Net, confirming the benefits of using data-dependent gates.
+Following Arora et al. (2024), we also test our models on
+three real recall-intensive tasks: FDA (Arora et al., 2023b),
+SWDE (Lockard et al., 2019), and SQUAD (Rajpurkar et al.,
+2018). These tasks focus on information extraction or read-
+ing comprehension. As illustrated in Table 3, subquadratic
+models significantly underperform Transformers on the FDA
+and SWDE, both of which are information extraction tasks.
+However, GLA outperforms other subquadractic models,
+likely due to its larger recurrent state (compared to Mamba)
+and selection mechanism (compared to RetNet).
+Long sequence training and length extrapolation.
+One
+advantage of linear attention models is that they allow for
+efficient long sequence training in linear time. To showcase
+this feature, we consider two training settings: (i) direct
+training on 8K-length contexts, (ii) training on 24K-length
+contexts through truncated backpropagation through time
+(TBPP) over 2K-length segments.8 In the latter case
+
+================ RL_Board (2104.03113.pdf, 8 pp) ================
+
+........................................

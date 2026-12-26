@@ -1,0 +1,65 @@
+year,panel,model,metric,value,exposure,unit,FLOP,scenario_low,scenario_high,boundary,source,location
+1989,ZIP89,shared-local,test_acc_pct,96.6,295200,images,,116240313600,174360470400,4 or 6 per connection; scenarios only,https://proceedings.neurips.cc/paper_files/paper/1989/file/53c3bce66e43be4f209556518c2fcb54-Paper.pdf,§5
+1998,MNIST,LeNet5,test_acc_pct,99.05,1200000,images,,1.6574784e+12,2.4862176e+12,4 or 6 per connection; scenarios only,https://princetonuniversity.github.io/NEU-PSY-502/_static/pdf/Class%204/LeCunn1998.pdf,Fig.2 + training
+2014,PTB,LSTM-200,test_PPL,114.5,12077000,words,1.9129968e+14,,,2 layers; hidden=embedding; dense core,https://arxiv.org/pdf/1409.2329,§4/Table 1
+2014,PTB,LSTM-650,test_PPL,82.7,36231000,words,2.88253836e+15,,,2 layers; hidden=embedding; dense core,https://arxiv.org/pdf/1409.2329,§4/Table 1
+2014,PTB,LSTM-1500,test_PPL,78.4,51095000,words,1.563507e+16,,,2 layers; hidden=embedding; dense core,https://arxiv.org/pdf/1409.2329,§4/Table 1
+2017,WMT14,heads-1,dev_PPL,5.29,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,WMT14,heads-1,dev_BLEU,24.9,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,WMT14,heads-4,dev_PPL,5,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,WMT14,heads-4,dev_BLEU,25.5,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,WMT14,heads-8,dev_PPL,4.92,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,WMT14,heads-8,dev_BLEU,25.8,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,WMT14,heads-16,dev_PPL,4.91,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,WMT14,heads-16,dev_BLEU,25.8,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,WMT14,heads-32,dev_PPL,5.01,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,WMT14,heads-32,dev_BLEU,25.4,2500000000,target_tokens,9.624576e+17,9.5361024e+17,9.8015232e+17,dense core; T=32/64/128; no head-wise scalar ops,https://arxiv.org/pdf/1706.03762,Table 3
+2017,1BW,4xLSTM,test_PPL,46,8100000000,words,4.0824e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 7
+2017,1BW,MoE-1-Wide,test_PPL,46.1,8100000000,words,4.0824e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 7
+2017,1BW,MoE-1-Deep,test_PPL,45.7,8100000000,words,4.0824e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 7
+2017,1BW,MoE-4,test_PPL,45,8100000000,words,4.0824e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 7
+2017,1BW,MoE-32,test_PPL,39.7,8100000000,words,4.0824e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 7
+2017,1BW,MoE-256,test_PPL,35.7,8100000000,words,4.1796e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 7
+2017,1BW,MoE-256-h,test_PPL,36,8100000000,words,4.0824e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 7
+2017,1BW,MoE-1024-h,test_PPL,34.6,8100000000,words,4.131e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 7
+2017,1BW,MoE-4096-h,test_PPL,34.1,8100000000,words,4.3254e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 7
+2017,News,4xLSTM,test_PPL,54.5,10000000000,words,5.04e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,4xLSTM,test_PPL,47,100000000000,words,5.04e+18,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-32,test_PPL,48.5,10000000000,words,5.04e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-32,test_PPL,40.4,100000000000,words,5.04e+18,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-256-h,test_PPL,42.8,10000000000,words,5.04e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-256-h,test_PPL,35.3,100000000000,words,5.04e+18,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-1024-h,test_PPL,40.3,10000000000,words,5.1e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-1024-h,test_PPL,32.7,100000000000,words,5.1e+18,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-4096-h,test_PPL,38.9,10000000000,words,5.16e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-4096-h,test_PPL,30.9,100000000000,words,5.16e+18,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-16384-h,test_PPL,38.2,10000000000,words,5.28e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-16384-h,test_PPL,29.7,100000000000,words,5.28e+18,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-65536-h,test_PPL,38.2,10000000000,words,5.52e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-65536-h,test_PPL,28.9,100000000000,words,5.52e+18,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-131072-h,test_PPL,39.8,10000000000,words,5.82e+17,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2017,News,MoE-131072-h,test_PPL,29.2,100000000000,words,5.82e+18,,,core only; excludes sampled softmax,https://arxiv.org/pdf/1701.06538,Table 8
+2021,C4,T5-Base,log_PPL,1.599,250000,updates,1.90464e+20,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,T5-Base,log_PPL,1.556,500000,updates,3.80928e+20,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,Switch-Base,log_PPL,1.37,250000,updates,1.90464e+20,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,Switch-Base,log_PPL,1.306,500000,updates,3.80928e+20,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,T5-Large,log_PPL,1.402,250000,updates,6.528e+20,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,T5-Large,log_PPL,1.35,500000,updates,1.3056e+21,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,Switch-Large,log_PPL,1.248,250000,updates,6.528e+20,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,Switch-Large,log_PPL,1.177,500000,updates,1.3056e+21,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,T5-XXL,log_PPL,1.147,250000,updates,9.6768e+21,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,T5-XXL,log_PPL,1.095,500000,updates,1.93536e+22,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,Switch-XXL,log_PPL,1.086,250000,updates,9.6768e+21,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2021,C4,Switch-XXL,log_PPL,1.008,500000,updates,1.93536e+22,,,scenario 2048 seq/update incl XXL; compare within size only,https://arxiv.org/pdf/2101.03961,Table 9
+2024,Pile,(HA)x12,PPL,9.52,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,(2H2A)x6,PPL,9.32,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,(3H3A)x4,PPL,9.33,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,(4H4A)x3,PPL,9.37,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,(6H6A)x2,PPL,9.28,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,12H12A,PPL,9.41,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,(2H4A4H2A)x2,PPL,9.25,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,(H5A5HA)x2,PPL,9.31,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,4H10A8H2A,PPL,9.33,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,4H12A8H,PPL,9.31,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2024,Pile,6H12A6H,PPL,9.3,,,2e+19,,,reported nominal,https://arxiv.org/pdf/2403.17844,D.1
+2026,Basil,Basil 1B-TSD bf16 EBS,4_suite_avg_pct,50.9,89000000000,pretrain_packed_tokens,,1.92e+21,2e+21,pretrain+sft+post; no teacher generation,https://arxiv.org/pdf/2612.37545,App J/Table 13

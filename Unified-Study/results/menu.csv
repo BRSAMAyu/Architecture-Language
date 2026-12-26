@@ -1,0 +1,397 @@
+pool,mode,year,threshold,n,winner,F,second
+all,mean_score,2024,0.4,8,Qwen2-72B,3.02e+24,3.3e+24
+all,mean_score,2024,0.45,5,DeepSeek-V3,3.3e+24,3.51e+24
+all,mean_score,2024,0.5,2,DeepSeek-V3,3.3e+24,3.8e+25
+all,mean_score,2024,0.55,1,DeepSeek-V3,3.3e+24,
+all,mean_score,2024,0.6,0,,,
+all,mean_score,2024,0.65,0,,,
+all,mean_score,2024,0.7,0,,,
+all,mean_score,2024,0.75,0,,,
+all,mean_score,2024,0.8,0,,,
+all,mean_score,2024,0.85,0,,,
+all,mean_score,2024,0.9,0,,,
+all,mean_score,2025,0.4,25,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,mean_score,2025,0.45,22,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,mean_score,2025,0.5,19,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,mean_score,2025,0.55,15,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,mean_score,2025,0.6,14,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,mean_score,2025,0.65,14,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,mean_score,2025,0.7,9,DeepSeek-R1 (May 2025),3.3e+24,4.2e+24
+all,mean_score,2025,0.75,6,DeepSeek-R1 (May 2025),3.3e+24,4.2e+24
+all,mean_score,2025,0.8,4,Kimi K2 Thinking,4.2e+24,4.42e+24
+all,mean_score,2025,0.85,1,Grok 4,5.0000000000001e+26,
+all,mean_score,2025,0.9,0,,,
+all,mean_score,2026,0.4,40,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,mean_score,2026,0.45,37,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,mean_score,2026,0.5,34,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,mean_score,2026,0.55,30,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,mean_score,2026,0.6,29,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,mean_score,2026,0.65,29,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,mean_score,2026,0.7,24,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,mean_score,2026,0.75,21,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,mean_score,2026,0.8,19,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,mean_score,2026,0.85,16,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,mean_score,2026,0.9,9,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,min_perf,2024,0.4,8,Qwen2-72B,3.02e+24,3.3e+24
+all,min_perf,2024,0.45,5,DeepSeek-V3,3.3e+24,3.51e+24
+all,min_perf,2024,0.5,2,DeepSeek-V3,3.3e+24,3.8e+25
+all,min_perf,2024,0.55,1,DeepSeek-V3,3.3e+24,
+all,min_perf,2024,0.6,0,,,
+all,min_perf,2024,0.65,0,,,
+all,min_perf,2024,0.7,0,,,
+all,min_perf,2024,0.75,0,,,
+all,min_perf,2024,0.8,0,,,
+all,min_perf,2024,0.85,0,,,
+all,min_perf,2024,0.9,0,,,
+all,min_perf,2025,0.4,25,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,min_perf,2025,0.45,22,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,min_perf,2025,0.5,19,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,min_perf,2025,0.55,15,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,min_perf,2025,0.6,14,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,min_perf,2025,0.65,14,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,min_perf,2025,0.7,9,DeepSeek-R1 (May 2025),3.3e+24,4.2e+24
+all,min_perf,2025,0.75,6,DeepSeek-R1 (May 2025),3.3e+24,4.2e+24
+all,min_perf,2025,0.8,4,Kimi K2 Thinking,4.2e+24,4.42e+24
+all,min_perf,2025,0.85,1,Grok 4,5.0000000000001e+26,
+all,min_perf,2025,0.9,0,,,
+all,min_perf,2026,0.4,40,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,min_perf,2026,0.45,37,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,min_perf,2026,0.5,34,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,min_perf,2026,0.55,30,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,min_perf,2026,0.6,29,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,min_perf,2026,0.65,29,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,min_perf,2026,0.7,24,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,min_perf,2026,0.75,20,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,min_perf,2026,0.8,18,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,min_perf,2026,0.85,14,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,min_perf,2026,0.9,8,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,max_perf,2024,0.4,8,Qwen2-72B,3.02e+24,3.3e+24
+all,max_perf,2024,0.45,5,DeepSeek-V3,3.3e+24,3.51e+24
+all,max_perf,2024,0.5,2,DeepSeek-V3,3.3e+24,3.8e+25
+all,max_perf,2024,0.55,1,DeepSeek-V3,3.3e+24,
+all,max_perf,2024,0.6,0,,,
+all,max_perf,2024,0.65,0,,,
+all,max_perf,2024,0.7,0,,,
+all,max_perf,2024,0.75,0,,,
+all,max_perf,2024,0.8,0,,,
+all,max_perf,2024,0.85,0,,,
+all,max_perf,2024,0.9,0,,,
+all,max_perf,2025,0.4,25,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,max_perf,2025,0.45,22,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,max_perf,2025,0.5,19,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,max_perf,2025,0.55,17,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,max_perf,2025,0.6,16,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,max_perf,2025,0.65,15,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,max_perf,2025,0.7,9,DeepSeek-R1 (May 2025),3.3e+24,4.2e+24
+all,max_perf,2025,0.75,7,DeepSeek-R1 (May 2025),3.3e+24,4.2e+24
+all,max_perf,2025,0.8,5,DeepSeek-V3.2,4.2e+24,4.2e+24
+all,max_perf,2025,0.85,1,Grok 4,5.0000000000001e+26,
+all,max_perf,2025,0.9,0,,,
+all,max_perf,2026,0.4,40,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,max_perf,2026,0.45,37,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,max_perf,2026,0.5,34,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,max_perf,2026,0.55,32,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,max_perf,2026,0.6,31,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,max_perf,2026,0.65,30,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,max_perf,2026,0.7,24,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,max_perf,2026,0.75,22,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,max_perf,2026,0.8,20,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,max_perf,2026,0.85,16,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,max_perf,2026,0.9,10,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,score_low,2024,0.4,5,DeepSeek-V3,3.3e+24,3.51e+24
+all,score_low,2024,0.45,2,DeepSeek-V3,3.3e+24,3.8e+25
+all,score_low,2024,0.5,1,DeepSeek-V3,3.3e+24,
+all,score_low,2024,0.55,0,,,
+all,score_low,2024,0.6,0,,,
+all,score_low,2024,0.65,0,,,
+all,score_low,2024,0.7,0,,,
+all,score_low,2024,0.75,0,,,
+all,score_low,2024,0.8,0,,,
+all,score_low,2024,0.85,0,,,
+all,score_low,2024,0.9,0,,,
+all,score_low,2025,0.4,22,Qwen3-30B-A3B,6.48e+23,2.244000000001e+24
+all,score_low,2025,0.45,18,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,score_low,2025,0.5,15,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,score_low,2025,0.55,14,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,score_low,2025,0.6,13,Llama 4 Maverick,2.244000000001e+24,3.3e+24
+all,score_low,2025,0.65,8,DeepSeek-R1 (May 2025),3.3e+24,4.2e+24
+all,score_low,2025,0.7,6,DeepSeek-R1 (May 2025),3.3e+24,4.2e+24
+all,score_low,2025,0.75,3,Kimi K2 Thinking,4.2e+24,4.42e+24
+all,score_low,2025,0.8,2,Kimi K2 Thinking,4.2e+24,5.0000000000001e+26
+all,score_low,2025,0.85,0,,,
+all,score_low,2025,0.9,0,,,
+all,score_low,2026,0.4,37,Qwen3-30B-A3B,6.48e+23,8.44e+23
+all,score_low,2026,0.45,33,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,score_low,2026,0.5,30,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,score_low,2026,0.55,29,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,score_low,2026,0.6,28,Mistral 5 Nano Preview,8.44e+23,2.244000000001e+24
+all,score_low,2026,0.65,23,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,score_low,2026,0.7,21,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,score_low,2026,0.75,18,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,score_low,2026,0.8,17,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,score_low,2026,0.85,11,Mistral 5 Nano Preview,8.44e+23,2.496e+24
+all,score_low,2026,0.9,3,DeepSeek V4.1 Flash 1017,4.32e+24,4.34e+24
+ops,mean_score,2024,0.4,4,Qwen2-72B,3.02e+24,3.51e+24
+ops,mean_score,2024,0.45,3,Qwen2.5-32B,3.51e+24,7.8e+24
+ops,mean_score,2024,0.5,1,Llama 3.1-405B,3.8e+25,
+ops,mean_score,2024,0.55,0,,,
+ops,mean_score,2024,0.6,0,,,
+ops,mean_score,2024,0.65,0,,,
+ops,mean_score,2024,0.7,0,,,
+ops,mean_score,2024,0.75,0,,,
+ops,mean_score,2024,0.8,0,,,
+ops,mean_score,2024,0.85,0,,,
+ops,mean_score,2024,0.9,0,,,
+ops,mean_score,2025,0.4,10,Qwen3-30B-A3B,6.48e+23,3.02e+24
+ops,mean_score,2025,0.45,9,Qwen3-30B-A3B,6.48e+23,3.3e+24
+ops,mean_score,2025,0.5,7,Qwen3-30B-A3B,6.48e+23,3.3e+24
+ops,mean_score,2025,0.55,4,DeepSeek-R1,3.3e+24,3.3e+24
+ops,mean_score,2025,0.6,4,DeepSeek-R1,3.3e+24,3.3e+24
+ops,mean_score,2025,0.65,4,DeepSeek-R1,3.3e+24,3.3e+24
+ops,mean_score,2025,0.7,3,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+ops,mean_score,2025,0.75,2,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+ops,mean_score,2025,0.8,1,Qwen3-235B-A22B-Thinking (Jul 2025),4.752e+24,
+ops,mean_score,2025,0.85,0,,,
+ops,mean_score,2025,0.9,0,,,
+ops,mean_score,2026,0.4,12,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,mean_score,2026,0.45,11,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,mean_score,2026,0.5,9,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,mean_score,2026,0.55,6,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,mean_score,2026,0.6,6,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,mean_score,2026,0.65,6,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,mean_score,2026,0.7,5,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,mean_score,2026,0.75,4,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,mean_score,2026,0.8,3,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,mean_score,2026,0.85,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,mean_score,2026,0.9,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,min_perf,2024,0.4,4,Qwen2-72B,3.02e+24,3.51e+24
+ops,min_perf,2024,0.45,3,Qwen2.5-32B,3.51e+24,7.8e+24
+ops,min_perf,2024,0.5,1,Llama 3.1-405B,3.8e+25,
+ops,min_perf,2024,0.55,0,,,
+ops,min_perf,2024,0.6,0,,,
+ops,min_perf,2024,0.65,0,,,
+ops,min_perf,2024,0.7,0,,,
+ops,min_perf,2024,0.75,0,,,
+ops,min_perf,2024,0.8,0,,,
+ops,min_perf,2024,0.85,0,,,
+ops,min_perf,2024,0.9,0,,,
+ops,min_perf,2025,0.4,10,Qwen3-30B-A3B,6.48e+23,3.02e+24
+ops,min_perf,2025,0.45,9,Qwen3-30B-A3B,6.48e+23,3.3e+24
+ops,min_perf,2025,0.5,7,Qwen3-30B-A3B,6.48e+23,3.3e+24
+ops,min_perf,2025,0.55,4,DeepSeek-R1,3.3e+24,3.3e+24
+ops,min_perf,2025,0.6,4,DeepSeek-R1,3.3e+24,3.3e+24
+ops,min_perf,2025,0.65,4,DeepSeek-R1,3.3e+24,3.3e+24
+ops,min_perf,2025,0.7,3,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+ops,min_perf,2025,0.75,2,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+ops,min_perf,2025,0.8,1,Qwen3-235B-A22B-Thinking (Jul 2025),4.752e+24,
+ops,min_perf,2025,0.85,0,,,
+ops,min_perf,2025,0.9,0,,,
+ops,min_perf,2026,0.4,12,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,min_perf,2026,0.45,11,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,min_perf,2026,0.5,9,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,min_perf,2026,0.55,6,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,min_perf,2026,0.6,6,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,min_perf,2026,0.65,6,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,min_perf,2026,0.7,5,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,min_perf,2026,0.75,4,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,min_perf,2026,0.8,3,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,min_perf,2026,0.85,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,min_perf,2026,0.9,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,max_perf,2024,0.4,4,Qwen2-72B,3.02e+24,3.51e+24
+ops,max_perf,2024,0.45,3,Qwen2.5-32B,3.51e+24,7.8e+24
+ops,max_perf,2024,0.5,1,Llama 3.1-405B,3.8e+25,
+ops,max_perf,2024,0.55,0,,,
+ops,max_perf,2024,0.6,0,,,
+ops,max_perf,2024,0.65,0,,,
+ops,max_perf,2024,0.7,0,,,
+ops,max_perf,2024,0.75,0,,,
+ops,max_perf,2024,0.8,0,,,
+ops,max_perf,2024,0.85,0,,,
+ops,max_perf,2024,0.9,0,,,
+ops,max_perf,2025,0.4,10,Qwen3-30B-A3B,6.48e+23,3.02e+24
+ops,max_perf,2025,0.45,9,Qwen3-30B-A3B,6.48e+23,3.3e+24
+ops,max_perf,2025,0.5,7,Qwen3-30B-A3B,6.48e+23,3.3e+24
+ops,max_perf,2025,0.55,6,Qwen3-30B-A3B,6.48e+23,3.3e+24
+ops,max_perf,2025,0.6,6,Qwen3-30B-A3B,6.48e+23,3.3e+24
+ops,max_perf,2025,0.65,5,DeepSeek-R1,3.3e+24,3.3e+24
+ops,max_perf,2025,0.7,3,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+ops,max_perf,2025,0.75,2,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+ops,max_perf,2025,0.8,1,Qwen3-235B-A22B-Thinking (Jul 2025),4.752e+24,
+ops,max_perf,2025,0.85,0,,,
+ops,max_perf,2025,0.9,0,,,
+ops,max_perf,2026,0.4,12,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,max_perf,2026,0.45,11,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,max_perf,2026,0.5,9,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,max_perf,2026,0.55,8,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,max_perf,2026,0.6,8,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,max_perf,2026,0.65,7,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,max_perf,2026,0.7,5,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,max_perf,2026,0.75,4,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,max_perf,2026,0.8,3,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,max_perf,2026,0.85,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,max_perf,2026,0.9,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,score_low,2024,0.4,3,Qwen2.5-32B,3.51e+24,7.8e+24
+ops,score_low,2024,0.45,1,Llama 3.1-405B,3.8e+25,
+ops,score_low,2024,0.5,0,,,
+ops,score_low,2024,0.55,0,,,
+ops,score_low,2024,0.6,0,,,
+ops,score_low,2024,0.65,0,,,
+ops,score_low,2024,0.7,0,,,
+ops,score_low,2024,0.75,0,,,
+ops,score_low,2024,0.8,0,,,
+ops,score_low,2024,0.85,0,,,
+ops,score_low,2024,0.9,0,,,
+ops,score_low,2025,0.4,9,Qwen3-30B-A3B,6.48e+23,3.3e+24
+ops,score_low,2025,0.45,6,DeepSeek-R1,3.3e+24,3.3e+24
+ops,score_low,2025,0.5,4,DeepSeek-R1,3.3e+24,3.3e+24
+ops,score_low,2025,0.55,4,DeepSeek-R1,3.3e+24,3.3e+24
+ops,score_low,2025,0.6,4,DeepSeek-R1,3.3e+24,3.3e+24
+ops,score_low,2025,0.65,3,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+ops,score_low,2025,0.7,2,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+ops,score_low,2025,0.75,0,,,
+ops,score_low,2025,0.8,0,,,
+ops,score_low,2025,0.85,0,,,
+ops,score_low,2025,0.9,0,,,
+ops,score_low,2026,0.4,11,Qwen3-30B-A3B,6.48e+23,8.44e+23
+ops,score_low,2026,0.45,8,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,score_low,2026,0.5,6,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,score_low,2026,0.55,6,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,score_low,2026,0.6,6,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,score_low,2026,0.65,5,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,score_low,2026,0.7,4,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+ops,score_low,2026,0.75,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,score_low,2026,0.8,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,score_low,2026,0.85,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+ops,score_low,2026,0.9,1,Mistral 5 Flash Preview,4.34e+24,
+disclosed_or_counted,mean_score,2024,0.4,8,Qwen2-72B,3.02e+24,3.3e+24
+disclosed_or_counted,mean_score,2024,0.45,5,DeepSeek-V3,3.3e+24,3.51e+24
+disclosed_or_counted,mean_score,2024,0.5,2,DeepSeek-V3,3.3e+24,3.8e+25
+disclosed_or_counted,mean_score,2024,0.55,1,DeepSeek-V3,3.3e+24,
+disclosed_or_counted,mean_score,2024,0.6,0,,,
+disclosed_or_counted,mean_score,2024,0.65,0,,,
+disclosed_or_counted,mean_score,2024,0.7,0,,,
+disclosed_or_counted,mean_score,2024,0.75,0,,,
+disclosed_or_counted,mean_score,2024,0.8,0,,,
+disclosed_or_counted,mean_score,2024,0.85,0,,,
+disclosed_or_counted,mean_score,2024,0.9,0,,,
+disclosed_or_counted,mean_score,2025,0.4,15,Qwen3-30B-A3B,6.48e+23,3.02e+24
+disclosed_or_counted,mean_score,2025,0.45,12,Qwen3-30B-A3B,6.48e+23,3.3e+24
+disclosed_or_counted,mean_score,2025,0.5,9,Qwen3-30B-A3B,6.48e+23,3.3e+24
+disclosed_or_counted,mean_score,2025,0.55,6,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,mean_score,2025,0.6,5,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,mean_score,2025,0.65,5,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,mean_score,2025,0.7,3,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+disclosed_or_counted,mean_score,2025,0.75,2,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+disclosed_or_counted,mean_score,2025,0.8,1,Qwen3-235B-A22B-Thinking (Jul 2025),4.752e+24,
+disclosed_or_counted,mean_score,2025,0.85,0,,,
+disclosed_or_counted,mean_score,2025,0.9,0,,,
+disclosed_or_counted,mean_score,2026,0.4,17,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,mean_score,2026,0.45,14,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,mean_score,2026,0.5,11,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,mean_score,2026,0.55,8,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,mean_score,2026,0.6,7,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,mean_score,2026,0.65,7,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,mean_score,2026,0.7,5,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,mean_score,2026,0.75,4,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,mean_score,2026,0.8,3,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,mean_score,2026,0.85,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,mean_score,2026,0.9,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,min_perf,2024,0.4,8,Qwen2-72B,3.02e+24,3.3e+24
+disclosed_or_counted,min_perf,2024,0.45,5,DeepSeek-V3,3.3e+24,3.51e+24
+disclosed_or_counted,min_perf,2024,0.5,2,DeepSeek-V3,3.3e+24,3.8e+25
+disclosed_or_counted,min_perf,2024,0.55,1,DeepSeek-V3,3.3e+24,
+disclosed_or_counted,min_perf,2024,0.6,0,,,
+disclosed_or_counted,min_perf,2024,0.65,0,,,
+disclosed_or_counted,min_perf,2024,0.7,0,,,
+disclosed_or_counted,min_perf,2024,0.75,0,,,
+disclosed_or_counted,min_perf,2024,0.8,0,,,
+disclosed_or_counted,min_perf,2024,0.85,0,,,
+disclosed_or_counted,min_perf,2024,0.9,0,,,
+disclosed_or_counted,min_perf,2025,0.4,15,Qwen3-30B-A3B,6.48e+23,3.02e+24
+disclosed_or_counted,min_perf,2025,0.45,12,Qwen3-30B-A3B,6.48e+23,3.3e+24
+disclosed_or_counted,min_perf,2025,0.5,9,Qwen3-30B-A3B,6.48e+23,3.3e+24
+disclosed_or_counted,min_perf,2025,0.55,6,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,min_perf,2025,0.6,5,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,min_perf,2025,0.65,5,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,min_perf,2025,0.7,3,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+disclosed_or_counted,min_perf,2025,0.75,2,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+disclosed_or_counted,min_perf,2025,0.8,1,Qwen3-235B-A22B-Thinking (Jul 2025),4.752e+24,
+disclosed_or_counted,min_perf,2025,0.85,0,,,
+disclosed_or_counted,min_perf,2025,0.9,0,,,
+disclosed_or_counted,min_perf,2026,0.4,17,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,min_perf,2026,0.45,14,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,min_perf,2026,0.5,11,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,min_perf,2026,0.55,8,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,min_perf,2026,0.6,7,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,min_perf,2026,0.65,7,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,min_perf,2026,0.7,5,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,min_perf,2026,0.75,4,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,min_perf,2026,0.8,3,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,min_perf,2026,0.85,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,min_perf,2026,0.9,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,max_perf,2024,0.4,8,Qwen2-72B,3.02e+24,3.3e+24
+disclosed_or_counted,max_perf,2024,0.45,5,DeepSeek-V3,3.3e+24,3.51e+24
+disclosed_or_counted,max_perf,2024,0.5,2,DeepSeek-V3,3.3e+24,3.8e+25
+disclosed_or_counted,max_perf,2024,0.55,1,DeepSeek-V3,3.3e+24,
+disclosed_or_counted,max_perf,2024,0.6,0,,,
+disclosed_or_counted,max_perf,2024,0.65,0,,,
+disclosed_or_counted,max_perf,2024,0.7,0,,,
+disclosed_or_counted,max_perf,2024,0.75,0,,,
+disclosed_or_counted,max_perf,2024,0.8,0,,,
+disclosed_or_counted,max_perf,2024,0.85,0,,,
+disclosed_or_counted,max_perf,2024,0.9,0,,,
+disclosed_or_counted,max_perf,2025,0.4,15,Qwen3-30B-A3B,6.48e+23,3.02e+24
+disclosed_or_counted,max_perf,2025,0.45,12,Qwen3-30B-A3B,6.48e+23,3.3e+24
+disclosed_or_counted,max_perf,2025,0.5,9,Qwen3-30B-A3B,6.48e+23,3.3e+24
+disclosed_or_counted,max_perf,2025,0.55,8,Qwen3-30B-A3B,6.48e+23,3.3e+24
+disclosed_or_counted,max_perf,2025,0.6,7,Qwen3-30B-A3B,6.48e+23,3.3e+24
+disclosed_or_counted,max_perf,2025,0.65,6,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,max_perf,2025,0.7,3,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+disclosed_or_counted,max_perf,2025,0.75,2,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+disclosed_or_counted,max_perf,2025,0.8,1,Qwen3-235B-A22B-Thinking (Jul 2025),4.752e+24,
+disclosed_or_counted,max_perf,2025,0.85,0,,,
+disclosed_or_counted,max_perf,2025,0.9,0,,,
+disclosed_or_counted,max_perf,2026,0.4,17,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,max_perf,2026,0.45,14,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,max_perf,2026,0.5,11,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,max_perf,2026,0.55,10,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,max_perf,2026,0.6,9,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,max_perf,2026,0.65,8,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,max_perf,2026,0.7,5,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,max_perf,2026,0.75,4,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,max_perf,2026,0.8,3,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,max_perf,2026,0.85,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,max_perf,2026,0.9,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,score_low,2024,0.4,5,DeepSeek-V3,3.3e+24,3.51e+24
+disclosed_or_counted,score_low,2024,0.45,2,DeepSeek-V3,3.3e+24,3.8e+25
+disclosed_or_counted,score_low,2024,0.5,1,DeepSeek-V3,3.3e+24,
+disclosed_or_counted,score_low,2024,0.55,0,,,
+disclosed_or_counted,score_low,2024,0.6,0,,,
+disclosed_or_counted,score_low,2024,0.65,0,,,
+disclosed_or_counted,score_low,2024,0.7,0,,,
+disclosed_or_counted,score_low,2024,0.75,0,,,
+disclosed_or_counted,score_low,2024,0.8,0,,,
+disclosed_or_counted,score_low,2024,0.85,0,,,
+disclosed_or_counted,score_low,2024,0.9,0,,,
+disclosed_or_counted,score_low,2025,0.4,12,Qwen3-30B-A3B,6.48e+23,3.3e+24
+disclosed_or_counted,score_low,2025,0.45,8,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,score_low,2025,0.5,6,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,score_low,2025,0.55,5,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,score_low,2025,0.6,5,DeepSeek-R1,3.3e+24,3.3e+24
+disclosed_or_counted,score_low,2025,0.65,3,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+disclosed_or_counted,score_low,2025,0.7,2,DeepSeek-R1 (May 2025),3.3e+24,4.752e+24
+disclosed_or_counted,score_low,2025,0.75,0,,,
+disclosed_or_counted,score_low,2025,0.8,0,,,
+disclosed_or_counted,score_low,2025,0.85,0,,,
+disclosed_or_counted,score_low,2025,0.9,0,,,
+disclosed_or_counted,score_low,2026,0.4,14,Qwen3-30B-A3B,6.48e+23,8.44e+23
+disclosed_or_counted,score_low,2026,0.45,10,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,score_low,2026,0.5,8,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,score_low,2026,0.55,7,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,score_low,2026,0.6,7,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,score_low,2026,0.65,5,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,score_low,2026,0.7,4,Mistral 5 Nano Preview,8.44e+23,3.3e+24
+disclosed_or_counted,score_low,2026,0.75,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,score_low,2026,0.8,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,score_low,2026,0.85,2,Mistral 5 Nano Preview,8.44e+23,4.34e+24
+disclosed_or_counted,score_low,2026,0.9,1,Mistral 5 Flash Preview,4.34e+24,

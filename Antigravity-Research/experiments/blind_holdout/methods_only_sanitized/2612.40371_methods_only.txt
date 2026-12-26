@@ -1,0 +1,156 @@
+Continuous Diffusion Language Models
+Can Beat GPTs on Intelligence Tasks
+Yujian Chen∗1,2, Hao Jiang1,4, Mingzhi Zhang1,3, Yimeng Chen6
+Guang Cheng7, Weijian Luo†5 and Tianyang Hu‡1,4
+1Polyadic Research Group
+2School of Computer Science, Peking University
+3School of Mathematical Sciences, Peking University
+4SAGA Lab, The Chinese University of Hong Kong, Shenzhen
+5Dots Studio, Xiaohongshu
+6King Abdullah University of Science and Technology (KAUST)
+7Dept of Statistics and Data Science, University of California, Los Angeles
+Continuous diffusion language models (CDLMs) generate multiple text tokens by jointly denoising
+continuous token representation sequences. This multi-token prediction property distinguishes CDLMs
+from autoregressive (AR) GPT-style large language models, which generate one token at a time. In this
+paper, we show CDLMs can outperform the AR baseline without next-token prediction (NTP) verification.
+We adapt a pretrained Qwen3-0.6B checkpoint into FloMoT (Flow Mixture-of-Transformers), a double-
+stream architecture that pairs a causal prefix encoder with a dedicated Transformer for jointly denoising
+the continuous representations of the next token block. At inference, we introduce Intrinsic Adaptive
+Commitment (IAC) as a decoding strategy, which uses confidence along the denoising trajectory to
+decide how many leading tokens to commit. Without NTP verification, FloMoT with IAC achieves 52.44%
+respectively), an AR baseline obtained by supervised fine-tuning the same checkpoint on the same
+instruction data. Moreover, a CDLM trained to beat AR on its own naturally serves as a strong drafter for
+speculative decoding. Trained at block size 𝐵= 64 (10 denoising steps), FloMoT averages 15.97/13.98
+accepted draft tokens per proposal on HumanEval/GSM8K under strict greedy verification with its own
+NTP head, and 28.33/25.78 under top-𝑝verification with single-token repair—revealing substantial
+parallel efficiency potential.
+1. Introduction
+Autoregressive (AR) language models generate sequences by committing to one token at a time, with
+each prediction conditioned on the context and previously generated tokens. In contrast, blockwise
+continuous diffusion language models (CDLMs) jointly refine the noisy representations of multiple
+consecutive token positions through iterative denoising before emitting tokens. This allows provisional
+predictions at different positions to inform one another before the corresponding tokens are finalized.
+For example, when a function name and its arguments fall within the same block, tentative information
+about the arguments can inform the choice of function. Such joint refinement offers two potential
+advantages over autoregressive generation: improved generation quality through mutual refinement
+across token positions, and greater parallelism through simultaneous prediction of multiple tokens.
+Early work established the feasibility of text generation through denoising continuous token represen-
+tations (Li et al., 2022; Strudel et al., 2022). Subsequent studies have improved continuous language
+∗Email: yj_chen@stu.pku.edu.cn
+†Corresponding author: pkulwj1994@icloud.com
+‡Corresponding author: hutianyang@cuhk.edu.cn
+1
+arXiv:2612.40371v1  [cs.CL]  24 Dec 2026
+CDLMs Beat GPT
+2
+ELF-R-L
+(0.65B)
+Lafa
+(0.5B)
+Lafa*
+(0.5B)
+CEDR-L
+(0.64B)
+Lafa*
+(0.6B)
+FloMoT
+(ours)
+0
+15
+30
+45
+60
+(a) HumanEval pass@1 (%)
+22.26
+32.9
+39.6
+40.98
+36.59
+52.44
+Qwen-SFT (AR): 50.61
+Published ~0.6B
+Controlled (Qwen3-0.6B)
+ELF-R-L
+(0.65B)
+Lafa
+(0.5B)
+Lafa*
+(0.5B)
+CEDR-L
+(0.64B)
+Lafa*
+(0.6B)
+FloMoT
+(ours)
+0
+20
+40
+60
+80
+(b) GSM8K accuracy (%)
+55.96
+29.6
+36.7
+68.97
+72.71
+78.85
+Qwen-SFT (AR): 78.01
+Published ~0.6B
+Controlled (Qwen3-0.6B)
+Published continuous (no AR verif.)
+AR-verified self-spec. (*)
+Matched AR baseline (Qwen-SFT)
+FloMoT + IAC (ours, no AR verif.)
+Figure 1 | Intelligence-task performance across ∼0.6B-scale models (Table 1). Left of the divider: published
+∼0.5B–0.65B continuous diffusion/flow baselines under their original protocols. Shaded region: controlled
+comparison from the same Qwen3-0.6B initialization and SFT data. Dashed lines mark the matched AR baseline
+(Qwen-SFT); hatched bars (∗) use inference-time AR self-speculative verification. Without any AR verification,
+FloMoT + IAC surpasses both all ∼0.6B continuous baselines and Qwen-SFT on HumanEval and GSM8K.
+(a)  Prefix encoder
+(b)  Denoiser
+(c)  Adaptive commitment
+clean K/V
+...
+f(x)
+:
+Prefix
+Noisy block
+CDLM head
+zk →zk+1
+K steps
+return
+return
+x
+x
++
++
+0
+1
+NLL gates
+return
+x
++
+...
+Emit
+Regenerate
+... f(x):
+return
+x
++
+Figure 2 | Overview of FloMoT and its verifier-free continuous generation pipeline. (a) A causal Transformer
+encodes prompt and accepted text. (b) A separate denoising Transformer receives clean keys and values at
+every layer and jointly refines noisy token embeddings. The local loop repeats denoising for 𝐾steps; stacked
+boxes denote Transformer layers. The two parameter sets form a MoT-style backbone. (c) IAC reads terminal
+and recent-step confidence from the denoising trajectory to commit a supported prefix; the remaining suffix is
+regenerated. The illustrated code pieces and prediction changes are schematic. The auxiliary training head is
+omitted.
+CDLMs Beat GPT
+3
+modeling (Chen et al., 2026b; Yang et al., 2026b; Luo et al., 2026; Jiang et al., 2026) and extended
+continuous diffusion and flow models to code generation and reasoning (Yang et al., 2026a; Li et al.,
+2026; Cheng, 2026; Chavan et al., 2026). However, the generation capabilities of continuous diffusion
+on challenging tasks remain insufficiently established. Existing continuous generators have either
+underperformed comparable AR baselines or relied on an AR next-token prediction (NTP) verifier at
+inference to correct draft errors. The latter makes it difficult to assess the capabilities of continuous
+diffusion itself. This motivates our central research question: Can a continuous diffusion language
+model outperform comparable autoregressive generat

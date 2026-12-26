@@ -1,0 +1,886 @@
+=== TITANS p.13 ===
+Table 1: Performance of Titans and recurrent- and Transformer-based baselines on language modeling and common-sense
+reasoning tasks. Hybrid models are marked with ∗. The best results among simple and hybrid models are highlighted.
+Model
+Wiki.
+LMB.
+LMB.
+PIQA
+Hella.
+Wino.
+ARC-e
+ARC-c
+SIQA
+BoolQ
+Avg.
+ppl ↓
+ppl ↓
+acc ↑
+acc ↑
+acc_n ↑
+acc ↑
+acc ↑
+acc_n ↑
+acc ↑
+acc ↑
+↑
+340M params / 15B tokens
+Transformer++
+31.52
+41.08
+30.76
+62.98
+34.76
+50.53
+45.21
+24.05
+36.81
+58.24
+42.92
+RetNet
+32.50
+49.73
+28.24
+62.61
+34.15
+50.91
+44.27
+23.62
+36.79
+59.72
+42.54
+GLA
+28.51
+43.02
+28.73
+64.05
+35.96
+50.00
+54.19
+24.29
+37.13
+58.39
+44.09
+Mamba
+30.83
+40.21
+29.94
+63.79
+35.88
+49.82
+49.24
+24.56
+35.41
+60.07
+43.59
+DeltaNet
+28.65
+47.30
+28.43
+63.52
+35.95
+49.63
+52.68
+25.37
+37.96
+58.79
+44.04
+TTT
+27.44
+34.19
+30.06
+63.97
+35.71
+50.08
+53.01
+26.11
+37.32
+59.83
+44.51
+Gated DeltaNet
+27.01
+30.94
+34.11
+63.08
+38.12
+51.60
+55.28
+26.77
+34.89
+59.54
+45.42
+Titans (LMM)
+26.18
+29.97
+34.98
+64.73
+39.61
+51.85
+55.60
+28.14
+34.52
+59.99
+46.17
+Titans (MAC)∗
+25.43
+28.13
+36.00
+65.32
+40.35
+51.21
+58.17
+29.00
+38.63
+60.18
+47.36
+Titans (MAG)∗
+25.07
+28.72
+36.71
+64.88
+40.56
+52.49
+57.72
+28.16
+39.75
+60.01
+47.54
+Titans (MAL)∗
+24.69
+28.80
+35.74
+64.97
+39.44
+51.97
+56.58
+28.21
+38.14
+57.32
+46.55
+400M params / 15B tokens
+Transformer++
+30.63
+37.37
+29.64
+64.27
+37.72
+51.53
+54.95
+27.36
+38.07
+61.59
+45.64
+RetNet
+29.92
+46.83
+29.16
+65.23
+36.97
+51.85
+56.01
+27.55
+37.30
+59.66
+45.47
+HGRN2
+32.33
+47.14
+26.12
+64.52
+35.45
+52.24
+55.97
+25.51
+37.35
+59.02
+44.52
+GLA
+27.96
+36.66
+27.86
+65.94
+37.41
+49.56
+56.01
+26.36
+38.94
+59.84
+45.24
+Mamba
+29.22
+39.88
+29.82
+65.72
+37.93
+50.11
+58.37
+26.70
+37.76
+61.13
+45.94
+Mamba2
+26.34
+33.19
+32.03
+65.77
+39.73
+52.48
+59.00
+27.64
+37.92
+60.72
+46.91
+DeltaNet
+27.69
+44.04
+29.96
+64.52
+37.03
+50.82
+56.77
+27.13
+38.22
+60.09
+45.57
+TTT
+26.11
+31.52
+33.25
+65.70
+39.11
+51.68
+58.04
+28.99
+38.26
+59.87
+46.86
+Gated DeltaNet
+25.47
+29.24
+34.40
+65.94
+40.46
+51.46
+59.80
+28.58
+37.43
+60.03
+47.26
+Samba∗
+25.32
+29.47
+36.86
+66.09
+39.24
+51.45
+60.12
+27.20
+38.68
+58.22
+47.23
+Gated DeltaNet-H2∗
+24.19
+28.09
+36.77
+66.43
+40.79
+52.17
+59.55
+29.09
+39.04
+58.56
+47.69
+Titans (LMM)
+25.03
+28.99
+35.21
+65.85
+40.91
+52.19
+59.97
+29.20
+38.74
+60.85
+47.83
+Titans (MAC)∗
+25.61
+27.73
+36.92
+66.39
+41.18
+52.80
+60.24
+29.69
+40.07
+61.93
+48.65
+Titans (MAG)∗
+23.59
+27.81
+37.24
+66.80
+40.92
+53.21
+60.01
+29.45
+39.91
+61.28
+48.60
+Titans (MAL)∗
+23.93
+27.89
+36.84
+66.29
+40.74
+52.26
+59.85
+29.71
+38.92
+58.40
+47.87
+760M params / 30B tokens
+Transformer++
+25.21
+27.64
+35.78
+66.92
+42.19
+51.95
+60.38
+32.46
+39.51
+60.37
+48.69
+RetNet
+26.08
+24.45
+34.51
+67.19
+41.63
+52.09
+63.17
+32.78
+38.36
+57.92
+48.46
+Mamba
+28.12
+23.96
+32.80
+66.04
+39.15
+52.38
+61.49
+30.34
+37.96
+57.62
+47.22
+Mamba2
+22.94
+28.37
+33.54
+67.90
+42.71
+49.77
+63.48
+31.09
+40.06
+58.15
+48.34
+DeltaNet
+24.37
+24.60
+37.06
+66.93
+41.98
+50.65
+64.87
+31.39
+39.88
+59.02
+48.97
+TTT
+24.17
+23.51
+34.74
+67.25
+43.92
+50.99
+64.53
+33.81
+40.16
+59.58
+47.32
+Gated DeltaNet
+21.18
+22.09
+35.54
+68.01
+44.95
+50.73
+66.87
+33.09
+39.21
+59.14
+49.69
+Samba∗
+20.63
+22.71
+39.72
+69.19
+47.35
+52.01
+66.92
+33.20
+38.98
+61.24
+51.08
+Gated DeltaNet-H2∗
+19.88
+20.83
+39.18
+68.95
+48.22
+52.57
+67.01
+35.49
+39.39
+61.11
+51.49
+Titans (LMM)
+20.04
+21.96
+37.40
+69.28
+48.46
+52.27
+66.31
+35.84
+40.13
+62.76
+51.56
+Titans (MAC)
+19.93
+20.12
+39.62
+70.46
+49.01
+53.18
+67.86
+36.01
+41.87
+62.05
+52.51
+Titans (MAG)
+18.61
+19.86
+40.98
+70.25
+48.94
+52.89
+68.23
+36.19
+40.38
+62.11
+52.50
+Titans (MAL)
+19.07
+20.33
+40.05
+69.99
+48.82
+53.02
+67.54
+35.65
+30.98
+61.72
+50.97
+the “haystack”). In this part, we use Single NIAH (S-NIAH) task from RULER benchmark (Hsieh et al. 2024) and evaluate
+Titans and baselines on sequences with length 2K, 4K, 8K, and 16K. The results are reported in Table 2. Neural Memory
+module achieves the best results compare to baselines in all three tasks. We attribute this superior performance to three
+key differences of Titans with existing sequence models: (1) Compared to TTT, our Neural Memory can better handle the
+memory capacity by using momentum and also the forgetting mechanism (i.e., weight decay). Therefore, with increasing
+the sequence length, the performance of Neural Memory does not drop and show a consistent trend; (2) Compared to
+Mamba2, which has the gating (forgetting) mechanism, Titans have deep non-linear memory, resulting in better memory
+management. Also, contrary to our neural memory and DeltaNet, Mamba2 is not capable of removing a memory and so
+13
+
+=== DiT p.5 top & p.8-9 ===
+100K
+200K
+300K
+400K
+Training Steps
+20
+40
+60
+80
+100
+FID-50K
+XL/2 In-Context
+XL/2 Cross-Attention
+XL/2 adaLN
+XL/2 adaLN-Zero
+Figure 5. Comparing different conditioning strategies. adaLN-
+Zero outperforms cross-attention and in-context conditioning at all
+stages of training.
+– Cross-attention block. We concatenate the embeddings
+of t and c into a length-two sequence, separate from
+the image token sequence. The transformer block is
+modiﬁed to include an additional multi-head cross-
+attention layer following the multi-head self-attention
+block, similar to the original design from Vaswani et
+al. [60
+Class-Conditional ImageNet 256×256
+Model
+FID↓
+sFID↓
+IS↑
+Precision↑
+Recall↑
+BigGAN-deep [2]
+6.95
+7.36
+171.4
+0.87
+0.28
+StyleGAN-XL [53]
+2.30
+4.02
+265.12
+0.78
+0.53
+ADM [9]
+10.94
+6.02
+100.98
+0.69
+0.63
+ADM-U
+7.49
+5.13
+127.49
+0.72
+0.63
+ADM-G
+4.59
+5.25
+186.70
+0.82
+0.52
+ADM-G, ADM-U
+3.94
+6.14
+215.84
+0.83
+0.53
+CDM [20]
+4.88
+-
+158.71
+-
+-
+LDM-8 [48]
+15.51
+-
+79.03
+0.65
+0.63
+LDM-8-G
+7.76
+-
+209.52
+0.84
+0.35
+LDM-4
+10.56
+-
+103.49
+0.71
+0.62
+LDM-4-G (cfg=1.25)
+3.95
+-
+178.22
+0.81
+0.55
+LDM-4-G (cfg=1.50)
+3.60
+-
+247.67
+0.87
+0.48
+DiT-XL/2
+9.62
+6.85
+121.50
+0.67
+0.67
+DiT-XL/2-G (cfg=1.25)
+3.22
+5.28
+201.77
+0.76
+0.62
+DiT-XL/2-G (cfg=1.50)
+2.27
+4.60
+278.24
+0.83
+0.57
+Table 2. Benchmarking class-conditional image generation on
+ImageNet 256×256. DiT-XL/2 achieves state-of-the-art FID.
+Class-Conditional ImageNet 512×512
+Model
+FID↓
+sFID↓
+IS↑
+Precision↑
+Recall↑
+BigGAN-deep [2]
+8.43
+8.13
+177.90
+0.88
+0.29
+StyleGAN-XL [53]
+2.41
+4.06
+267.75
+0.77
+0.52
+ADM [9]
+23.24
+10.19
+58.06
+0.73
+0.60
+ADM-U
+9.96
+5.62
+121.78
+0.75
+0.64
+ADM-G
+7.72
+6.57
+172.71
+0.87
+0.42
+ADM-G, ADM-U
+3.85
+5.86
+221.72
+0.84
+0.53
+DiT-XL/2
+12.03
+7.12
+105.25
+0.75
+0.64
+DiT-XL/2-G (cfg=1.25)
+4.64
+5.77
+174.77
+0.81
+0.57
+DiT-XL/2-G (cfg=1.50)
+3.04
+5.02
+240.82
+0.84
+0.54
+Table 3. Benchmarking class-conditional image generation on
+ImageNet 512×512. Note that prior work [9] measures Precision
+and Recall using 1000 real samples for 512 × 512 resolution; for
+consistency, we do the same.
+Our method achieves the lowest FID of all prior generative
+models, including th
+=== MoE FG p.8 ===
+ormer (26.7D−0.127), we can infer that MoE models need
+longer training to perform competitively but scale better after reaching that point. Nonetheless, this
+moment may still precede the compute optimal for both models. On the other hand, we can see that
+the exponent on dense models α = −0.126 scales better with a total number of parameters than the
+MoE counterpart α = −0.115. This should not be surprising since dense models use all parameters
+on each token contrary to MoE, which gains a computational advantage by activating only a subset of
+them. Therefore, the fair comparison of the performance has to take into account FLOPs used by
+each model type. In the next section, we find compute-optimal granularity for a given FLOP budget.
+6
+OPTIMAL ALLOCATION OF COMPUTATIONAL BUDGET
+In Section 5, we show that higher granularity leads to lower loss for the same number of training
+steps. This is not always the case if we consider the wall-clock time. As depicted in Figure 5 (b), in
+practice for too high values of G (relative to dmodel), training can be bottlenecked by the routing cost.
+Practical modeling of this situation is possible by measuring FLOPs in routing. In this section we find
+optimal N, D, G for a given computational budget F by solving the following optimization problem,
+minimize
+N,D,G
+L(N, D, G)
+subject to
+FLOPs(N, D, G) = F.
+8
+
+=== FT-Transformer p.6-7 ===
+Table 2: Results for DL models. The metric values averaged over 15 random seeds are reported. See
+supplementary for standard deviations. For each dataset, top results are in bold. “Top” means “the
+gap between this result and the result with the best score is not statistically significant”. For each
+dataset, ranks are calculated by sorting the reported scores; the “rank” column reports the average
+rank across all datasets. Notation: FT-T ~ FT-Transformer, ↓~ RMSE, ↑~ accuracy
+CA ↓
+AD ↑
+HE ↑
+JA ↑
+HI ↑
+AL ↑
+EP ↑
+YE ↓
+CO ↑
+YA ↓
+MI ↓
+rank (std)
+TabNet
+0.510
+0.850
+0.378
+0.723
+0.719
+0.954
+0.8896
+8.909
+0.957
+0.823
+0.751 7.5 (2.0)
+SNN
+0.493
+0.854
+0.373
+0.719 0.722
+0.954
+0.8975
+8.895
+0.961
+0.761
+0.751 6.4 (1.4)
+AutoInt
+0.474 0.859 0.372
+0.721 0.725
+0.945
+0.8949
+8.882
+0.934
+0.768
+0.750 5.7 (2.3)
+GrowNet 0.487 0.857
+–
+–
+0.722
+–
+0.8970
+8.827
+–
+0.765
+0.751 5.7 (2.2)
+MLP
+0.499
+0.852
+0.383
+0.719 0.723
+0.954
+0.8977
+8.853
+0.962
+0.757
+0.747 4.8 (1.9)
+DCN2
+0.484
+0.853
+0.385
+0.716 0.723
+0.955
+0.8977
+8.890
+0.965
+0.757
+0.749 4.7 (2.0)
+NODE
+0.464 0.858 0.359
+0.727 0.726
+0.918
+0.8958 8.784 0.958 0.753 0.745 3.9 (2.8)
+ResNet
+0.486
+0.854 0.396 0.728 0.727 0.963 0.8969
+8.846
+0.964
+0.757
+0.748 3.3 (1.8)
+FT-T
+0.459 0.859 0.391 0.732 0.729 0.960 0.8982 8.855 0.970 0.756
+0.746 1.8 (1.2)
+4.4
+Comparing DL models
+Table 2 reports the results for deep architectures.
+The main takeaways:
+• MLP is still a good sanity check
+• ResNet turns out to be an effective baseline that none of the competitors can consistently
+
+=== Conformer p.4 ===
+important feature, while having a Macaron-style FFN pair is
+also more effective than a single FFN of the same number of
+parameters. Using swish activations led to faster convergence
+in the Conformer models.
+Table 3: Disentangling Conformer. Starting from a Conformer
+block, we remove its features and move towards a vanilla Trans-
+former block: (1) replacing SWISH with ReLU; (2) remov-
+ing the convolution sub-block; (3) replacing the Macaron-style
+FFN pairs with a single FFN; (4) replacing self-attention with
+relative positional embedding [20] with a vanilla self-attention
+layer [6]. All ablation study results are evaluated without the
+external LM.
+Model
+Architecture
+dev
+clean
+dev
+other
+test
+clean
+test
+other
+Conformer Model
+1.9
+4.4
+2.1
+4.3
+– SWISH + ReLU
+1.9
+4.4
+2.0
+4.5
+– Convolution Block
+2.1
+4.8
+2.1
+4.9
+– Macaron FFN
+2.1
+5.1
+2.1
+5.0
+– Relative Pos. Emb.
+2.3
+5.8
+2.4
+5.6
+3.4.2. Combinations of Convolution and Transformer Modules
+We study the effects of various different ways of combining the
+multi-headed self-attention (MHSA) module with the convolu-
+tion module. First, we try replacing the depthwise convolution
+in the convolution module with a lightweight convolution [35],
+see a signiﬁcant drop in the performance especially on the dev-
+other dataset. Second, we study placing the convolution mod-
+ule before the MHSA module in our Conformer model and ﬁnd
+that it degrades the results by 0.1 on dev-other. Another pos-
+sible way of the architecture is to split the input into parallel
+branches of multi-headed self attention module and a convolu-
+tion module with their output conca

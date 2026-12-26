@@ -1,0 +1,80 @@
+2026-12-23
+End-to-End Scaling Ladders
+via Item-Response Scaling Laws
+Cole Hawkins, Tijmen Blankevoort
+NVIDIA
+{chawkins, tblankevoort}@nvidia.com
+Scaling ladders provide a strong methodology for hill-climbing in pretraining but are uncommon in post-
+training. This is a major development efficiency challenge as relative post-training compute allocations grow
+and base model sizes increase. Inspired by observational scaling laws [1] and Item Response Scaling Laws [2],
+we pretrain and post-train a ladder of 16 models at five sizes and fit item-response capabilities [3] to their
+answers on 15 benchmarks. From 470M to 8B, we observe that latent capability is log-linear in compute.
+When fitting held-out models’ benchmark scores, item-response capability estimation reduces mean absolute
+error 1.7–2.5× relative to the best bits-per-byte (BpB) link function. More importantly, scaling ladders based
+on latent capability enable us to measure post-training effects across scales, which base-model BpB cannot.
+For instance, SFT+GRPO acts as a 1.84× compute multiplier over SFT alone.
+1. Introduction
+Scaling ladder ablations [4] are standard during the pretraining stage of foundation model development
+but uncommon during the post-training stage. In pretraining, predictive scaling can reliably forecast
+bits-per-byte from small ladders using 300× to 10,000× less compute than the target run [5, 6, 7].
+However, models with the same pretraining loss can differ in downstream accuracy [8, 9]. For instance,
+during recent development of Mistral Large 4, architectural variants which performed equally well
+on language-modeling loss scored up to 10% differently on agentic coding tasks after midtraining [9].
+Downstream task scores are harder to extrapolate due to thresholding effects and large changes
+in signal-to-noise ratio across compute scales [10, 11]. We note recent work in end-to-end scaling
+targets aggregate pass@1 and shows approximate log-linear scaling across a similar compute range
+of slightly more than two orders of magnitude [12]. In post-training, generative pass/fail evaluations
+of fixed, frontier-level difficulty are informative only at high compute: small models score near 0 on
+them, which leaves nothing to forecast from.
+To address these challenges in capability forecasting, we apply Item Response Scaling Laws [2] to
+post-trained models by modeling per-item scores in [0, 1] as a response to latent model capabilities and
+to each item’s latent slope and difficulty. We demonstrate that latent capabilities scale log-linearly
+with both model size and training tokens, so ladder comparisons can be used to estimate both
+pre-training and post-training treatment effects on final models across scales.
+Section 2 reviews Item Response Theory and Item Response Scaling Laws. Section 3 describes
+our scaling ladder (Section 3.1) and the evaluation suite (Section 3.2). Section 4 fits capability
+as a function of model size and training tokens on 16 models from 470M to 8B with tokens-per-
+parameter values ranging from 40 to 640. In Section 4.2 we test functional forms which expand
+from one capability per model to several, shared across benchmarks. In Section 4.3 we show that
+per-domain bits-per-byte (BpB) link functions predict per-task accuracy worse than item-response
+scaling fits, and cannot test post-training interventions. Finally, we compare simple RL post-training
+interventions on a ladder (Section 4.4) using our approach. Section 5 provides an overview of the
+difficulty profiles and scaling suitability of the benchmarks we tested.
+The main contribution of this work is the extension of pretraining scaling ladder methodology to
+© 2026 NVIDIA. All rights reserved.
+arXiv:2612.36051v1  [cs.LG]  22 Dec 2026
+End-to-End Scaling Ladders
+the post-training setting. We present an approach based on latent capability scaling [1, 2] and
+demonstrate that it can be used to characterize end-to-end scaling ladders across training stages.
+2. Background and Formulation
+2.1. Item Response Theory
+Item Response Theory (IRT) models the probability that a test taker answers an item correctly as a
+function of the test taker’s ability and the item’s difficulty [13]. We index models by 𝑚= 1, . . . , 𝑀
+and evaluation units by 𝑖= 1, . . . , 𝑁, where a unit can be a single item or a whole benchmark,
+and model scores 𝑦𝑚𝑖∈[0, 1] are pass/fail or partial credit with a Bernoulli likelihood. With one
+capability 𝜃𝑚∈R per model, the two-parameter logistic model is
+E[𝑦𝑚𝑖] = 𝜎
+(︀𝑏𝑖(𝜃𝑚−𝑑𝑖)
+)︀,
+(1)
+where 𝜎(𝑥) = 1/(1 + 𝑒−𝑥), the difficulty 𝑑𝑖is the capability at which unit 𝑖is passed half the time,
+and the slope 𝑏𝑖> 0 (called the discrimination in the IRT literature) sets how sharply the unit
+separates models with capabilities near 𝑑𝑖.
+One capability tracks aggregate scores closely in prior work and in our results [14]. The model must
+also capture that a treatment may affect only some groups of evaluations. For example, more code
+data may positively impact coding capabilities more than chat capabilities. Prior work finds that
+language models have several distinct latent capabilities [15, 1]. Multidimensional IRT [3, 16] has
+already been used to predict language model performance on held-out tasks [17]. Multi-dimensional
+IRT gives each model 𝐾capabilities 𝜃𝑚∈R𝐾and each unit one slope per capability, b𝑖∈R𝐾, and
+one difficulty 𝑑𝑖, and generalizes Equation 1 to
+E[𝑦𝑚𝑖] = 𝑓(𝜃𝑚, b𝑖, 𝑑𝑖) = 𝜎
+(︀⟨b𝑖, 𝜃𝑚⟩−𝑑𝑖
+)︀,
+(2)
+which is equivalent to Equation 1 at 𝐾= 1, with the slope folded into the difficulty (𝑏𝑖𝑑𝑖there is 𝑑𝑖
+here). We vary 𝐾in Section 4.2.
+2.2. Scaling Laws and Item-Response Theory
+Prior work has shown that latent capabilities scale linearly in log-compute within a model family.
+Observational Scaling Laws [1] report one line per capability, 𝜃𝑚𝑘≈𝛼𝑘+ 𝛽𝑘log2 𝐶𝑚, for benchmark-
+derived capabilities within a model family, where 𝐶𝑚is the compute used to train model 𝑚. Item
+Response Scaling Laws (IRSL) [2] find similar trends for one capability, estimated from a few

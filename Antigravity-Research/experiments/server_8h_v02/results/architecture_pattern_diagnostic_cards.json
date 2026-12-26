@@ -1,0 +1,474 @@
+{
+  "rename_max_abs_diff": 0.0,
+  "cards": [
+    {
+      "model_id": 10,
+      "family": "RNN",
+      "merged_family": "RNN",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.1764,
+        "phi_res_dilution": 1.548,
+        "phi_shift_equivariance": 1.0,
+        "phi_grad_horizon": -0.338,
+        "phi_key_coupling_mag": 0.0216,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Length extrapolation (shift-equivariant kernel)"
+      ],
+      "predicted_blind_spots": []
+    },
+    {
+      "model_id": 11,
+      "family": "RNN",
+      "merged_family": "RNN",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.1764,
+        "phi_res_dilution": 4.019,
+        "phi_shift_equivariance": 1.0,
+        "phi_grad_horizon": -0.683,
+        "phi_key_coupling_mag": 0.0138,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": 0.6842
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Length extrapolation (shift-equivariant kernel)",
+        "Low spatial bias (input-agnostic V\u2194VP robustness)"
+      ],
+      "predicted_blind_spots": []
+    },
+    {
+      "model_id": 12,
+      "family": "RNN",
+      "merged_family": "RNN",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.1764,
+        "phi_res_dilution": 5.008,
+        "phi_shift_equivariance": 1.0,
+        "phi_grad_horizon": -14.142,
+        "phi_key_coupling_mag": 0.0004,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Length extrapolation (shift-equivariant kernel)"
+      ],
+      "predicted_blind_spots": [
+        "Vanishing gradient saddle at \u0394t=125 (horizon=-14.14)",
+        "Weak key-selective overwrite (additive decay interference risk)"
+      ]
+    },
+    {
+      "model_id": 13,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2811,
+        "phi_res_dilution": 5.0,
+        "phi_shift_equivariance": 0.7329,
+        "phi_grad_horizon": 0.661,
+        "phi_key_coupling_mag": 0.0073,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": 0.5611
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Low spatial bias (input-agnostic V\u2194VP robustness)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.733)"
+      ]
+    },
+    {
+      "model_id": 14,
+      "family": "TCN",
+      "merged_family": "TCN",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.283,
+        "phi_res_dilution": 3.0,
+        "phi_shift_equivariance": 1.0,
+        "phi_grad_horizon": -1.609,
+        "phi_key_coupling_mag": 0.082,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Exact overwrite / bijective associative KV binding",
+        "Length extrapolation (shift-equivariant kernel)"
+      ],
+      "predicted_blind_spots": [
+        "Vanishing gradient saddle at \u0394t=125 (horizon=-1.61)"
+      ]
+    },
+    {
+      "model_id": 15,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2811,
+        "phi_res_dilution": 5.0,
+        "phi_shift_equivariance": 0.7041,
+        "phi_grad_horizon": 0.679,
+        "phi_key_coupling_mag": 0.0163,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.704)"
+      ]
+    },
+    {
+      "model_id": 16,
+      "family": "SSM",
+      "merged_family": "SSM",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2718,
+        "phi_res_dilution": 5.875,
+        "phi_shift_equivariance": 1.0,
+        "phi_grad_horizon": -8.551,
+        "phi_key_coupling_mag": 0.0001,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Length extrapolation (shift-equivariant kernel)"
+      ],
+      "predicted_blind_spots": [
+        "Vanishing gradient saddle at \u0394t=125 (horizon=-8.55)",
+        "Weak key-selective overwrite (additive decay interference risk)"
+      ]
+    },
+    {
+      "model_id": 17,
+      "family": "Transformer_MoE",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2811,
+        "phi_res_dilution": 6.211,
+        "phi_shift_equivariance": 0.7834,
+        "phi_grad_horizon": 0.431,
+        "phi_key_coupling_mag": 0.014,
+        "phi_sparse": 0.0175,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.783)"
+      ]
+    },
+    {
+      "model_id": 18,
+      "family": "Transformer_Tied",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2811,
+        "phi_res_dilution": 5.0,
+        "phi_shift_equivariance": 0.8219,
+        "phi_grad_horizon": 0.972,
+        "phi_key_coupling_mag": 0.0148,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.822)"
+      ]
+    },
+    {
+      "model_id": 20,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2811,
+        "phi_res_dilution": 5.842,
+        "phi_shift_equivariance": 0.6656,
+        "phi_grad_horizon": 0.852,
+        "phi_key_coupling_mag": 0.0128,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.666)"
+      ]
+    },
+    {
+      "model_id": 21,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2811,
+        "phi_res_dilution": 5.842,
+        "phi_shift_equivariance": 0.75,
+        "phi_grad_horizon": 0.867,
+        "phi_key_coupling_mag": 0.0225,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.750)"
+      ]
+    },
+    {
+      "model_id": 22,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2736,
+        "phi_res_dilution": 4.652,
+        "phi_shift_equivariance": 0.835,
+        "phi_grad_horizon": 0.691,
+        "phi_key_coupling_mag": 0.0095,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.835)"
+      ]
+    },
+    {
+      "model_id": 23,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2811,
+        "phi_res_dilution": 5.211,
+        "phi_shift_equivariance": 0.7791,
+        "phi_grad_horizon": 0.822,
+        "phi_key_coupling_mag": 0.0297,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.779)"
+      ]
+    },
+    {
+      "model_id": 24,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2792,
+        "phi_res_dilution": 5.65,
+        "phi_shift_equivariance": 0.8318,
+        "phi_grad_horizon": 0.684,
+        "phi_key_coupling_mag": 0.0331,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.832)"
+      ]
+    },
+    {
+      "model_id": 25,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2811,
+        "phi_res_dilution": 5.0,
+        "phi_shift_equivariance": 0.7978,
+        "phi_grad_horizon": 0.505,
+        "phi_key_coupling_mag": 0.0064,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.798)"
+      ]
+    },
+    {
+      "model_id": 27,
+      "family": "GDN",
+      "merged_family": "GDN",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2924,
+        "phi_res_dilution": 17.083,
+        "phi_shift_equivariance": 1.0,
+        "phi_grad_horizon": -15.274,
+        "phi_key_coupling_mag": 0.1692,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Exact overwrite / bijective associative KV binding",
+        "Length extrapolation (shift-equivariant kernel)"
+      ],
+      "predicted_blind_spots": [
+        "Vanishing gradient saddle at \u0394t=125 (horizon=-15.27)",
+        "Non-param DAG overhead / dilution (res_dilution=17.08)"
+      ]
+    },
+    {
+      "model_id": 29,
+      "family": "Hybrid",
+      "merged_family": "Hybrid",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2754,
+        "phi_res_dilution": 5.955,
+        "phi_shift_equivariance": 0.7896,
+        "phi_grad_horizon": 0.11,
+        "phi_key_coupling_mag": 0.0112,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.790)"
+      ]
+    },
+    {
+      "model_id": 41,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2811,
+        "phi_res_dilution": 8.789,
+        "phi_shift_equivariance": 0.742,
+        "phi_grad_horizon": 0.446,
+        "phi_key_coupling_mag": 0.012,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.742)",
+        "Non-param DAG overhead / dilution (res_dilution=8.79)"
+      ]
+    },
+    {
+      "model_id": 45,
+      "family": "Transformer",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2792,
+        "phi_res_dilution": 5.85,
+        "phi_shift_equivariance": 0.8083,
+        "phi_grad_horizon": 0.692,
+        "phi_key_coupling_mag": 0.0391,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.808)"
+      ]
+    },
+    {
+      "model_id": 46,
+      "family": "Transformer_MoE",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2792,
+        "phi_res_dilution": 6.95,
+        "phi_shift_equivariance": 0.6465,
+        "phi_grad_horizon": 0.857,
+        "phi_key_coupling_mag": 0.0608,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.646)"
+      ]
+    },
+    {
+      "model_id": 47,
+      "family": "SSM",
+      "merged_family": "SSM",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2718,
+        "phi_res_dilution": 5.875,
+        "phi_shift_equivariance": 1.0,
+        "phi_grad_horizon": -0.578,
+        "phi_key_coupling_mag": 0.0001,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Length extrapolation (shift-equivariant kernel)"
+      ],
+      "predicted_blind_spots": [
+        "Weak key-selective overwrite (additive decay interference risk)"
+      ]
+    },
+    {
+      "model_id": 48,
+      "family": "GDN",
+      "merged_family": "GDN",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2924,
+        "phi_res_dilution": 17.083,
+        "phi_shift_equivariance": 1.0,
+        "phi_grad_horizon": -0.185,
+        "phi_key_coupling_mag": 0.2331,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Exact overwrite / bijective associative KV binding",
+        "Length extrapolation (shift-equivariant kernel)"
+      ],
+      "predicted_blind_spots": [
+        "Non-param DAG overhead / dilution (res_dilution=17.08)"
+      ]
+    },
+    {
+      "model_id": 49,
+      "family": "Hybrid",
+      "merged_family": "Hybrid",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2754,
+        "phi_res_dilution": 5.955,
+        "phi_shift_equivariance": 0.7882,
+        "phi_grad_horizon": 0.101,
+        "phi_key_coupling_mag": 0.0108,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)"
+      ],
+      "predicted_blind_spots": [
+        "Context-extrapolation fragility (shift_eq=0.788)"
+      ]
+    }
+  ]
+}

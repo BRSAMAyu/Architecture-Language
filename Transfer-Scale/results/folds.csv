@@ -1,0 +1,56 @@
+model,split,test,n,beta
+equal,study,ArchSpace,57,{}
+equal,study,Griffin,60,{}
+equal,study,MAD,57,{}
+equal,study,TTT,15,{}
+equal,family,ArchSpace,27,{}
+equal,family,Griffin,26,{}
+equal,family,MAD,9,{}
+equal,family,TTT,1,{}
+equal,chronology,ArchSpace,57,{}
+equal,chronology,MAD,3,{}
+equal,chronology,TTT,9,{}
+read,study,ArchSpace,57,"{""select"": 0.410061909381461}"
+read,study,Griffin,60,"{""select"": 0.3957370239928717}"
+read,study,MAD,57,"{""select"": 0.4165923004623765}"
+read,study,TTT,15,"{""select"": 0.39171609975130905}"
+read,family,ArchSpace,27,"{""select"": 0.07586873908957423}"
+read,family,Griffin,26,"{""select"": 0.04489738627703316}"
+read,family,MAD,9,"{""select"": 0.08407886530435243}"
+read,family,TTT,1,"{""select"": 0.8642546581774343}"
+read,chronology,ArchSpace,57,"{""select"": 0.410061909381461}"
+read,chronology,MAD,3,"{""select"": 0.6296184725507187}"
+read,chronology,TTT,9,"{""select"": 0.39571140637160296}"
+work,study,ArchSpace,57,"{""paircost"": 0.8248060663505963}"
+work,study,Griffin,60,"{""paircost"": 0.9879862341784663}"
+work,study,MAD,57,"{""paircost"": 0.6845314331660448}"
+work,study,TTT,15,"{""paircost"": 0.6360357782431304}"
+work,family,ArchSpace,27,"{""paircost"": -0.19503910987972858}"
+work,family,Griffin,26,"{""paircost"": 0.0}"
+work,family,MAD,9,"{""paircost"": -0.29183203665318147}"
+work,family,TTT,1,"{""paircost"": -0.5793472974075161}"
+work,chronology,ArchSpace,57,"{""paircost"": 0.8248060663505963}"
+work,chronology,MAD,3,"{""paircost"": -0.7832404463129872}"
+work,chronology,TTT,9,"{""paircost"": 0.6197845770175016}"
+both,study,ArchSpace,57,"{""select"": 0.22543090736314728, ""paircost"": 0.6865790153782068}"
+both,study,Griffin,60,"{""select"": 0.1674275727059112, ""paircost"": 0.8451743424596841}"
+both,study,MAD,57,"{""select"": 0.2970259895849555, ""paircost"": 0.44977641590624}"
+both,study,TTT,15,"{""select"": 0.2989171648172607, ""paircost"": 0.40059698737900473}"
+both,family,ArchSpace,27,"{""select"": 0.07570653591272199, ""paircost"": -0.194465789885404}"
+both,family,Griffin,26,"{""select"": 0.044897386277033054, ""paircost"": 0.0}"
+both,family,MAD,9,"{""select"": 0.08356083199679623, ""paircost"": -0.29088519418584585}"
+both,family,TTT,1,"{""select"": 0.8518934728833439, ""paircost"": -0.5601841745892939}"
+both,chronology,ArchSpace,57,"{""select"": 0.22543090736314728, ""paircost"": 0.6865790153782068}"
+both,chronology,MAD,3,"{""select"": 0.5657127757562933, ""paircost"": -0.7434144712959875}"
+both,chronology,TTT,9,"{""select"": 0.29191935200075614, ""paircost"": 0.4649338465361052}"
+extended,study,ArchSpace,57,"{""select"": 0.6232740256638781, ""paircost"": 0.7868673993421988, ""span"": 0.3621807033707918, ""write"": -0.276915501627436, ""fast_mlp"": 0.30407377313999373, ""attention"": -0.07219902443500674}"
+extended,study,Griffin,60,"{""select"": 0.0031465811940763404, ""paircost"": 0.575182079445493, ""span"": -0.09811375868603485, ""write"": 0.017093226936344273, ""fast_mlp"": 0.03534723431465584, ""attention"": -0.2541323032545286}"
+extended,study,MAD,57,"{""select"": 0.6183401394438258, ""paircost"": 0.6591717240989132, ""span"": 0.3040300035454025, ""write"": -0.13735717938084643, ""fast_mlp"": 0.3383682108198226, ""attention"": 0.1373571793808473}"
+extended,study,TTT,15,"{""select"": 0.6596961669745997, ""paircost"": 0.4989497414912784, ""span"": 0.3322924999821696, ""write"": -0.35013283514414756, ""fast_mlp"": 0.0, ""attention"": -0.13828989634373479}"
+extended,family,ArchSpace,27,"{""select"": 0.6016257136772628, ""paircost"": -0.08676596776069506, ""span"": 0.3934986278981133, ""write"": -0.33440186375976666, ""fast_mlp"": 0.28130657770835593, ""attention"": 1.0555865725115818}"
+extended,family,Griffin,26,"{""select"": 0.025091651225351442, ""paircost"": 0.0, ""span"": -0.007983323888328828, ""write"": 0.03547900671389589, ""fast_mlp"": 0.027843452593542754, ""attention"": 0.0}"
+extended,family,MAD,9,"{""select"": 0.13341990002077264, ""paircost"": -0.07396967953748788, ""span"": 0.7172039017310307, ""write"": -0.8999081380398981, ""fast_mlp"": -0.02850230844702683, ""attention"": 0.8999081380398978}"
+extended,family,TTT,1,"{""select"": 0.1280801967911019, ""paircost"": -0.08422238414131245, ""span"": 0.838420599075694, ""write"": -1.0246415743288155, ""fast_mlp"": 0.0, ""attention"": 1.024641574328816}"
+extended,chronology,ArchSpace,57,"{""select"": 0.6232740256638781, ""paircost"": 0.7868673993421988, ""span"": 0.3621807033707918, ""write"": -0.276915501627436, ""fast_mlp"": 0.30407377313999373, ""attention"": -0.07219902443500674}"
+extended,chronology,MAD,3,"{""select"": 0.22434273482134204, ""paircost"": 0.1787003731911499, ""span"": 0.025856988291247635, ""write"": -0.3519456353598588, ""fast_mlp"": 0.0, ""attention"": 0.3519456353598595}"
+extended,chronology,TTT,9,"{""select"": 0.7735081479929719, ""paircost"": 0.5763272114016302, ""span"": 0.37837618144352597, ""write"": -0.40664168724778055, ""fast_mlp"": 0.0, ""attention"": -0.1661892497456492}"

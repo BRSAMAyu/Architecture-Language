@@ -1,0 +1,601 @@
+model,org,truth,pred,mode,spec
+DBRX,databricks,0.32891414141414144,0.6740129148184176,mean_score,compute
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.6230301845326409,mean_score,compute
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.709224461321648,mean_score,compute
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.6578576461237048,mean_score,compute
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.6578576461237048,mean_score,compute
+DeepSeek-R1,deepseek,0.6922348484848484,0.6407581845609661,mean_score,compute
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.6407581845609661,mean_score,compute
+DeepSeek-V3,deepseek,0.5653409090909091,0.6407581845609661,mean_score,compute
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.6407581845609661,mean_score,compute
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.6560691280204276,mean_score,compute
+DeepSeek-V4-Pro,deepseek,0.8964646464646465,0.709224461321648,mean_score,compute
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.6797142211566224,mean_score,compute
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.7081320487876104,mean_score,compute
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.6595020119019366,mean_score,compute
+Inkling,thinking machines,0.8825757575757576,0.7444676497929692,mean_score,compute
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.6750900358665618,mean_score,compute
+Kimi K2.5,moonshot,0.876,0.68816366828463,mean_score,compute
+Kimi K3,moonshot,0.9191919191919192,0.7383046289813152,mean_score,compute
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.7383046289813152,mean_score,compute
+Llama 3-70B,meta ai,0.40561868686868685,0.8054468463675143,mean_score,compute
+Llama 3.1-405B,meta ai,0.5091540404040404,1.0026641688266005,mean_score,compute
+Llama 3.1-70B,meta ai,0.44191919191919193,0.8065248956418539,mean_score,compute
+Llama 3.3 70B,meta ai,0.4744318181818182,0.7884894929734114,mean_score,compute
+Llama 4 Maverick,meta ai,0.6698232323232324,0.6485346206624165,mean_score,compute
+Llama 4 Scout,meta ai,0.5183080808080808,0.7233622418266127,mean_score,compute
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.6738823298777237,mean_score,compute
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.5231835521097138,mean_score,compute
+Mistral Large 4,mistral ai,0.9015151515151515,0.7491482724041203,mean_score,compute
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.6688668537854449,mean_score,compute
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.7153572190674506,mean_score,compute
+QwQ-32B,alibaba,0.6534090909090909,0.7347055203950726,mean_score,compute
+Qwen1.5-72B,alibaba,0.2881944444444444,0.710482973995152,mean_score,compute
+Qwen2-72B,alibaba,0.4078282828282828,0.7310386929650484,mean_score,compute
+Qwen2.5-32B,alibaba,0.46085858585858586,0.7347055203950726,mean_score,compute
+Qwen2.5-72B,alibaba,0.4914772727272727,0.7541788203658428,mean_score,compute
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.7420935861402219,mean_score,compute
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.7420935861402219,mean_score,compute
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.6935039602022371,mean_score,compute
+Qwen3-32B,alibaba,0.5410353535353535,0.7518334604419074,mean_score,compute
+gpt-oss-120b,openai,0.7575757575757576,0.6995784052042899,mean_score,compute
+DBRX,databricks,0.32891414141414144,0.6357076917658296,mean_score,cost_size
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.7318721771742298,mean_score,cost_size
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9043168085901107,mean_score,cost_size
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.7971238410800237,mean_score,cost_size
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.7971238410800237,mean_score,cost_size
+DeepSeek-R1,deepseek,0.6922348484848484,0.8330640925666357,mean_score,cost_size
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.8330640925666357,mean_score,cost_size
+DeepSeek-V3,deepseek,0.5653409090909091,0.8330640925666357,mean_score,cost_size
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.8330640925666357,mean_score,cost_size
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.8236678750191673,mean_score,cost_size
+DeepSeek-V4-Pro,deepseek,0.8964646464646465,0.9043168085901107,mean_score,cost_size
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7172934769069255,mean_score,cost_size
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.7927366545695443,mean_score,cost_size
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.7110704596850502,mean_score,cost_size
+Inkling,thinking machines,0.8825757575757576,0.8201280450863322,mean_score,cost_size
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.853105435794234,mean_score,cost_size
+Kimi K2.5,moonshot,0.876,0.8491456064036019,mean_score,cost_size
+Kimi K3,moonshot,0.9191919191919192,0.9349726143403279,mean_score,cost_size
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.9349726143403279,mean_score,cost_size
+Llama 3-70B,meta ai,0.40561868686868685,0.5983745617194479,mean_score,cost_size
+Llama 3.1-405B,meta ai,0.5091540404040404,0.8019213053561879,mean_score,cost_size
+Llama 3.1-70B,meta ai,0.44191919191919193,0.5985638645722682,mean_score,cost_size
+Llama 3.3 70B,meta ai,0.4744318181818182,0.595396891356699,mean_score,cost_size
+Llama 4 Maverick,meta ai,0.6698232323232324,0.7385416305025212,mean_score,cost_size
+Llama 4 Scout,meta ai,0.5183080808080808,0.6265750256547984,mean_score,cost_size
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.7303653626216271,mean_score,cost_size
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.5540161817134692,mean_score,cost_size
+Mistral Large 4,mistral ai,0.9015151515151515,0.8227574115744767,mean_score,cost_size
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.6481104324529146,mean_score,cost_size
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.76609458958669,mean_score,cost_size
+QwQ-32B,alibaba,0.6534090909090909,0.4147684538566769,mean_score,cost_size
+Qwen1.5-72B,alibaba,0.2881944444444444,0.5781656257015556,mean_score,cost_size
+Qwen2-72B,alibaba,0.4078282828282828,0.532707487413225,mean_score,cost_size
+Qwen2.5-32B,alibaba,0.46085858585858586,0.4147684538566769,mean_score,cost_size
+Qwen2.5-72B,alibaba,0.4914772727272727,0.48001189818679924,mean_score,cost_size
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.6671997923828235,mean_score,cost_size
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.6671997923828235,mean_score,cost_size
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.49766721464893404,mean_score,cost_size
+Qwen3-32B,alibaba,0.5410353535353535,0.3770284354539366,mean_score,cost_size
+gpt-oss-120b,openai,0.7575757575757576,0.5840315217051749,mean_score,cost_size
+DBRX,databricks,0.32891414141414144,0.5635739017220882,mean_score,cost_size_sparse
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.7878734520293349,mean_score,cost_size_sparse
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9220535481813209,mean_score,cost_size_sparse
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.878925197548853,mean_score,cost_size_sparse
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.878925197548853,mean_score,cost_size_sparse
+DeepSeek-R1,deepseek,0.6922348484848484,0.7822044865174453,mean_score,cost_size_sparse
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.7822044865174453,mean_score,cost_size_sparse
+DeepSeek-V3,deepseek,0.5653409090909091,0.7822044865174453,mean_score,cost_size_sparse
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.7822044865174453,mean_score,cost_size_sparse
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.7968745082400346,mean_score,cost_size_sparse
+DeepSeek-V4-Pro,deepseek,0.8964646464646465,0.9220535481813209,mean_score,cost_size_sparse
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7180707407561959,mean_score,cost_size_sparse
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.8068991923188943,mean_score,cost_size_sparse
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.7586549167589716,mean_score,cost_size_sparse
+Inkling,thinking machines,0.8825757575757576,0.8846839663411332,mean_score,cost_size_sparse
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.840130875135497,mean_score,cost_size_sparse
+Kimi K2.5,moonshot,0.876,0.8718821348486108,mean_score,cost_size_sparse
+Kimi K3,moonshot,0.9191919191919192,0.9218743441699213,mean_score,cost_size_sparse
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.9218743441699213,mean_score,cost_size_sparse
+Llama 3-70B,meta ai,0.40561868686868685,0.5118678002337711,mean_score,cost_size_sparse
+Llama 3.1-405B,meta ai,0.5091540404040404,0.6043572234028647,mean_score,cost_size_sparse
+Llama 3.1-70B,meta ai,0.44191919191919193,0.5127355203784395,mean_score,cost_size_sparse
+Llama 3.3 70B,meta ai,0.4744318181818182,0.4982188534828574,mean_score,cost_size_sparse
+Llama 4 Maverick,meta ai,0.6698232323232324,0.7719180442249464,mean_score,cost_size_sparse
+Llama 4 Scout,meta ai,0.5183080808080808,0.6950918970255094,mean_score,cost_size_sparse
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.767516713504515,mean_score,cost_size_sparse
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.6026117436227405,mean_score,cost_size_sparse
+Mistral Large 4,mistral ai,0.9015151515151515,0.8633571879243236,mean_score,cost_size_sparse
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.5536588972785359,mean_score,cost_size_sparse
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.7291638209254732,mean_score,cost_size_sparse
+QwQ-32B,alibaba,0.6534090909090909,0.3690415430728588,mean_score,cost_size_sparse
+Qwen1.5-72B,alibaba,0.2881944444444444,0.27885624943667753,mean_score,cost_size_sparse
+Qwen2-72B,alibaba,0.4078282828282828,0.3412564771012626,mean_score,cost_size_sparse
+Qwen2.5-32B,alibaba,0.46085858585858586,0.3690415430728588,mean_score,cost_size_sparse
+Qwen2.5-72B,alibaba,0.4914772727272727,0.41173290246051264,mean_score,cost_size_sparse
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.7254775539726989,mean_score,cost_size_sparse
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.7254775539726989,mean_score,cost_size_sparse
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.6095398584854991,mean_score,cost_size_sparse
+Qwen3-32B,alibaba,0.5410353535353535,0.4210153066508644,mean_score,cost_size_sparse
+gpt-oss-120b,openai,0.7575757575757576,0.9046904208744848,mean_score,cost_size_sparse
+DBRX,databricks,0.32891414141414144,0.4238142694501625,mean_score,cost_size_date
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.8766738018840806,mean_score,cost_size_date
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9434506948942096,mean_score,cost_size_date
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.9208167399169472,mean_score,cost_size_date
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.9407362445112705,mean_score,cost_size_date
+DeepSeek-R1,deepseek,0.6922348484848484,0.6126684646703808,mean_score,cost_size_date
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.6797657433038904,mean_score,cost_size_date
+DeepSeek-V3,deepseek,0.5653409090909091,0.5995635274372735,mean_score,cost_size_date
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.6456929064978113,mean_score,cost_size_date
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.7789167918470659,mean_score,cost_size_date
+DeepSeek-V4-Pro,deepseek,0.8964646464646465,0.8852647735792131,mean_score,cost_size_date
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7677152722580846,mean_score,cost_size_date
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.8187861684109774,mean_score,cost_size_date
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.8851903187007758,mean_score,cost_size_date
+Inkling,thinking machines,0.8825757575757576,0.9134078170454176,mean_score,cost_size_date
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.7834911360237196,mean_score,cost_size_date
+Kimi K2.5,moonshot,0.876,0.8289066622167693,mean_score,cost_size_date
+Kimi K3,moonshot,0.9191919191919192,0.9575132247336208,mean_score,cost_size_date
+Kimi K3.1 Pro,moonshot,0.9419191919191919,1.0085146806420797,mean_score,cost_size_date
+Llama 3-70B,meta ai,0.40561868686868685,0.41981672626886624,mean_score,cost_size_date
+Llama 3.1-405B,meta ai,0.5091540404040404,0.5330603120903922,mean_score,cost_size_date
+Llama 3.1-70B,meta ai,0.44191919191919193,0.4685465655688534,mean_score,cost_size_date
+Llama 3.3 70B,meta ai,0.4744318181818182,0.5363507649150782,mean_score,cost_size_date
+Llama 4 Maverick,meta ai,0.6698232323232324,0.6401953746092827,mean_score,cost_size_date
+Llama 4 Scout,meta ai,0.5183080808080808,0.6062494261730611,mean_score,cost_size_date
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.9643401410872938,mean_score,cost_size_date
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.9137968901375572,mean_score,cost_size_date
+Mistral Large 4,mistral ai,0.9015151515151515,0.970312091541526,mean_score,cost_size_date
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.43364683489822387,mean_score,cost_size_date
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.8712485698954651,mean_score,cost_size_date
+QwQ-32B,alibaba,0.6534090909090909,0.5206029219385143,mean_score,cost_size_date
+Qwen1.5-72B,alibaba,0.2881944444444444,0.3785485148938532,mean_score,cost_size_date
+Qwen2-72B,alibaba,0.4078282828282828,0.426507625101745,mean_score,cost_size_date
+Qwen2.5-32B,alibaba,0.46085858585858586,0.43794140381198765,mean_score,cost_size_date
+Qwen2.5-72B,alibaba,0.4914772727272727,0.462586993785967,mean_score,cost_size_date
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.6310221565524774,mean_score,cost_size_date
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.6740648405473552,mean_score,cost_size_date
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.5702364250086247,mean_score,cost_size_date
+Qwen3-32B,alibaba,0.5410353535353535,0.5369744914746395,mean_score,cost_size_date
+gpt-oss-120b,openai,0.7575757575757576,0.6566690580656174,mean_score,cost_size_date
+DBRX,databricks,0.32891414141414144,0.42991919302138915,mean_score,full
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.8763336740543312,mean_score,full
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9441378833056813,mean_score,full
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.9306962301933185,mean_score,full
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.9482621474233572,mean_score,full
+DeepSeek-R1,deepseek,0.6922348484848484,0.6234800052326248,mean_score,full
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.6826494106390711,mean_score,full
+DeepSeek-V3,deepseek,0.5653409090909091,0.6119234807391782,mean_score,full
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.65260244695611,mean_score,full
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.776181406778842,mean_score,full
+DeepSeek-V4-Pro,deepseek,0.8964646464646465,0.8928269145547787,mean_score,full
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7616385952966739,mean_score,full
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.8195081749106066,mean_score,full
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.8768052459070625,mean_score,full
+Inkling,thinking machines,0.8825757575757576,0.9197797304920449,mean_score,full
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.7878365517077253,mean_score,full
+Kimi K2.5,moonshot,0.876,0.8366155149687602,mean_score,full
+Kimi K3,moonshot,0.9191919191919192,0.951899914524852,mean_score,full
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.9974065420994749,mean_score,full
+Llama 3-70B,meta ai,0.40561868686868685,0.41722009890948025,mean_score,full
+Llama 3.1-405B,meta ai,0.5091540404040404,0.5090987791118169,mean_score,full
+Llama 3.1-70B,meta ai,0.44191919191919193,0.45985206500883236,mean_score,full
+Llama 3.3 70B,meta ai,0.4744318181818182,0.5150638586939836,mean_score,full
+Llama 4 Maverick,meta ai,0.6698232323232324,0.6629027364848985,mean_score,full
+Llama 4 Scout,meta ai,0.5183080808080808,0.62929936196295,mean_score,full
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.9414488486837707,mean_score,full
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.8761130618248043,mean_score,full
+Mistral Large 4,mistral ai,0.9015151515151515,0.9643159018744363,mean_score,full
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.43273280256849656,mean_score,full
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.8487480319242589,mean_score,full
+QwQ-32B,alibaba,0.6534090909090909,0.49592133356820506,mean_score,full
+Qwen1.5-72B,alibaba,0.2881944444444444,0.3195331511863544,mean_score,full
+Qwen2-72B,alibaba,0.4078282828282828,0.3862902320254923,mean_score,full
+Qwen2.5-32B,alibaba,0.46085858585858586,0.4227582963877152,mean_score,full
+Qwen2.5-72B,alibaba,0.4914772727272727,0.4458939920482661,mean_score,full
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.6511361186321248,mean_score,full
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.6892328480515515,mean_score,full
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.5925291421051186,mean_score,full
+Qwen3-32B,alibaba,0.5410353535353535,0.5306393003330458,mean_score,full
+gpt-oss-120b,openai,0.7575757575757576,0.7131883072665582,mean_score,full
+DBRX,databricks,0.32891414141414144,0.6734680344400659,min_perf,compute
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.6236256985353449,min_perf,compute
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.7039013834380018,min_perf,compute
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.6560617074769525,min_perf,compute
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.6560617074769525,min_perf,compute
+DeepSeek-R1,deepseek,0.6922348484848484,0.6401363927164884,min_perf,compute
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.6401363927164884,min_perf,compute
+DeepSeek-V3,deepseek,0.5653409090909091,0.6401363927164884,min_perf,compute
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.6401363927164884,min_perf,compute
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.654395999253043,min_perf,compute
+DeepSeek-V4-Pro,deepseek,0.7323232323232324,0.7039013834380018,min_perf,compute
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.6740386659781546,min_perf,compute
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.6985570374638166,min_perf,compute
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.656599948934494,min_perf,compute
+Inkling,thinking machines,0.8825757575757576,0.730403785635303,min_perf,compute
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.6708012979444089,min_perf,compute
+Kimi K2.5,moonshot,0.876,0.6817874190249998,min_perf,compute
+Kimi K3,moonshot,0.8484848484848485,0.7239222020520668,min_perf,compute
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.7239222020520668,min_perf,compute
+Llama 3-70B,meta ai,0.40561868686868685,0.7912902368917935,min_perf,compute
+Llama 3.1-405B,meta ai,0.5091540404040404,0.9687547238120657,min_perf,compute
+Llama 3.1-70B,meta ai,0.44191919191919193,0.7922603112187337,min_perf,compute
+Llama 3.3 70B,meta ai,0.4744318181818182,0.7760312931941145,min_perf,compute
+Llama 4 Maverick,meta ai,0.6698232323232324,0.6500939805028548,min_perf,compute
+Llama 4 Scout,meta ai,0.5183080808080808,0.7174270384299719,min_perf,compute
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.6690398982487152,min_perf,compute
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.5341154237116967,min_perf,compute
+Mistral Large 4,mistral ai,0.9015151515151515,0.7338182732305875,min_perf,compute
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.6693411454034103,min_perf,compute
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.706312069382319,min_perf,compute
+QwQ-32B,alibaba,0.6534090909090909,0.7316176119895168,min_perf,compute
+Qwen1.5-72B,alibaba,0.2881944444444444,0.7181434304523062,min_perf,compute
+Qwen2-72B,alibaba,0.4078282828282828,0.7295778801775908,min_perf,compute
+Qwen2.5-32B,alibaba,0.46085858585858586,0.7316176119895168,min_perf,compute
+Qwen2.5-72B,alibaba,0.4914772727272727,0.7424499487142624,min_perf,compute
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.7357273425444891,min_perf,compute
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.7357273425444891,min_perf,compute
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.7086985805842805,min_perf,compute
+Qwen3-32B,alibaba,0.5410353535353535,0.7411453044847313,min_perf,compute
+gpt-oss-120b,openai,0.7575757575757576,0.6932063878429864,min_perf,compute
+DBRX,databricks,0.32891414141414144,0.6369329451861881,min_perf,cost_size
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.7301755628151013,min_perf,cost_size
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.8948852364433812,min_perf,cost_size
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.7923950638517963,min_perf,cost_size
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.7923950638517963,min_perf,cost_size
+DeepSeek-R1,deepseek,0.6922348484848484,0.8283924867194021,min_perf,cost_size
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.8283924867194021,min_perf,cost_size
+DeepSeek-V3,deepseek,0.5653409090909091,0.8283924867194021,min_perf,cost_size
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.8283924867194021,min_perf,cost_size
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.8184652459910844,min_perf,cost_size
+DeepSeek-V4-Pro,deepseek,0.7323232323232324,0.8948852364433812,min_perf,cost_size
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7097750219095549,min_perf,cost_size
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.7790126038472623,min_perf,cost_size
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.7056394620385371,min_perf,cost_size
+Inkling,thinking machines,0.8825757575757576,0.8024753757915212,min_perf,cost_size
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.8406129292789947,min_perf,cost_size
+Kimi K2.5,moonshot,0.876,0.8353505688339087,min_perf,cost_size
+Kimi K3,moonshot,0.8484848484848485,0.9115268218696184,min_perf,cost_size
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.9115268218696184,min_perf,cost_size
+Llama 3-70B,meta ai,0.40561868686868685,0.5937643672337186,min_perf,cost_size
+Llama 3.1-405B,meta ai,0.5091540404040404,0.7772664773186413,min_perf,cost_size
+Llama 3.1-70B,meta ai,0.44191919191919193,0.5938866679915669,min_perf,cost_size
+Llama 3.3 70B,meta ai,0.4744318181818182,0.5918406173453199,min_perf,cost_size
+Llama 4 Maverick,meta ai,0.6698232323232324,0.7359515008571877,min_perf,cost_size
+Llama 4 Scout,meta ai,0.5183080808080808,0.6251018917855813,min_perf,cost_size
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.7228717855181629,min_perf,cost_size
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.5635008614337734,min_perf,cost_size
+Mistral Large 4,mistral ai,0.9015151515151515,0.803893677193517,min_perf,cost_size
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.6495811723063796,min_perf,cost_size
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.7546914746995084,min_perf,cost_size
+QwQ-32B,alibaba,0.6534090909090909,0.43082233578671164,min_perf,cost_size
+Qwen1.5-72B,alibaba,0.2881944444444444,0.5937426107629169,min_perf,cost_size
+Qwen2-72B,alibaba,0.4078282828282828,0.5431128031577122,min_perf,cost_size
+Qwen2.5-32B,alibaba,0.46085858585858586,0.43082233578671164,min_perf,cost_size
+Qwen2.5-72B,alibaba,0.4914772727272727,0.48468639547926595,min_perf,cost_size
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.6653144340844779,min_perf,cost_size
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.6653144340844779,min_perf,cost_size
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.5245787203670371,min_perf,cost_size
+Qwen3-32B,alibaba,0.5410353535353535,0.38876481217961095,min_perf,cost_size
+gpt-oss-120b,openai,0.7575757575757576,0.5827569514037562,min_perf,cost_size
+DBRX,databricks,0.32891414141414144,0.5653500484929732,min_perf,cost_size_sparse
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.786280742588779,min_perf,cost_size_sparse
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9126548848297525,min_perf,cost_size_sparse
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.8743481947812074,min_perf,cost_size_sparse
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.8743481947812074,min_perf,cost_size_sparse
+DeepSeek-R1,deepseek,0.6922348484848484,0.777438515618008,min_perf,cost_size_sparse
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.777438515618008,min_perf,cost_size_sparse
+DeepSeek-V3,deepseek,0.5653409090909091,0.777438515618008,min_perf,cost_size_sparse
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.777438515618008,min_perf,cost_size_sparse
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.7916221667259292,min_perf,cost_size_sparse
+DeepSeek-V4-Pro,deepseek,0.7323232323232324,0.9126548848297525,min_perf,cost_size_sparse
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7105457589384342,min_perf,cost_size_sparse
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.7930562162918277,min_perf,cost_size_sparse
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.7528243441096814,min_perf,cost_size_sparse
+Inkling,thinking machines,0.8825757575757576,0.8663890469046363,min_perf,cost_size_sparse
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.827738368046982,min_perf,cost_size_sparse
+Kimi K2.5,moonshot,0.876,0.85791185898993,min_perf,cost_size_sparse
+Kimi K3,moonshot,0.8484848484848485,0.8985295045979321,min_perf,cost_size_sparse
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.8985295045979321,min_perf,cost_size_sparse
+Llama 3-70B,meta ai,0.40561868686868685,0.5070120112903808,min_perf,cost_size_sparse
+Llama 3.1-405B,meta ai,0.5091540404040404,0.579141506913048,min_perf,cost_size_sparse
+Llama 3.1-70B,meta ai,0.44191919191919193,0.5078146553805855,min_perf,cost_size_sparse
+Llama 3.3 70B,meta ai,0.4744318181818182,0.49438668904281924,min_perf,cost_size_sparse
+Llama 4 Maverick,meta ai,0.6698232323232324,0.7694226708979175,min_perf,cost_size_sparse
+Llama 4 Scout,meta ai,0.5183080808080808,0.6938132839495335,min_perf,cost_size_sparse
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.7597579407719333,min_perf,cost_size_sparse
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.6117495360749754,min_perf,cost_size_sparse
+Mistral Large 4,mistral ai,0.9015151515151515,0.844073859967494,min_perf,cost_size_sparse
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.5561057818538024,min_perf,cost_size_sparse
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.7179733905652856,min_perf,cost_size_sparse
+QwQ-32B,alibaba,0.6534090909090909,0.38586781504238327,min_perf,cost_size_sparse
+Qwen1.5-72B,alibaba,0.2881944444444444,0.2994889790692354,min_perf,cost_size_sparse
+Qwen2-72B,alibaba,0.4078282828282828,0.3548956621555378,min_perf,cost_size_sparse
+Qwen2.5-32B,alibaba,0.46085858585858586,0.38586781504238327,min_perf,cost_size_sparse
+Qwen2.5-72B,alibaba,0.4914772727272727,0.41756072533962724,min_perf,cost_size_sparse
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.7226078046056326,min_perf,cost_size_sparse
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.7226078046056326,min_perf,cost_size_sparse
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.6345616823005482,min_perf,cost_size_sparse
+Qwen3-32B,alibaba,0.5410353535353535,0.4320086849845974,min_perf,cost_size_sparse
+gpt-oss-120b,openai,0.7575757575757576,0.9005070537360564,min_perf,cost_size_sparse
+DBRX,databricks,0.32891414141414144,0.4255085407835138,min_perf,cost_size_date
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.8749685632113002,min_perf,cost_size_date
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9340167919524316,min_perf,cost_size_date
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.9160805956004139,min_perf,cost_size_date
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.9359989137988265,min_perf,cost_size_date
+DeepSeek-R1,deepseek,0.6922348484848484,0.6080099854785027,min_perf,cost_size_date
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.6751032678310501,min_perf,cost_size_date
+DeepSeek-V3,deepseek,0.5653409090909091,0.5949058287690208,min_perf,cost_size_date
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.6410324603863972,min_perf,cost_size_date
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.7737168281715183,min_perf,cost_size_date
+DeepSeek-V4-Pro,deepseek,0.7323232323232324,0.8758343361623319,min_perf,cost_size_date
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.759989109900059,min_perf,cost_size_date
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.80495480941598,min_perf,cost_size_date
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.8790420523393765,min_perf,cost_size_date
+Inkling,thinking machines,0.8825757575757576,0.8953905135868305,min_perf,cost_size_date
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.7710704165663982,min_perf,cost_size_date
+Kimi K2.5,moonshot,0.876,0.8151324952765779,min_perf,cost_size_date
+Kimi K3,moonshot,0.8484848484848485,0.9340441881290316,min_perf,cost_size_date
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.9849930507559195,min_perf,cost_size_date
+Llama 3-70B,meta ai,0.40561868686868685,0.41391405447274854,min_perf,cost_size_date
+Llama 3.1-405B,meta ai,0.5091540404040404,0.5064593542032784,min_perf,cost_size_date
+Llama 3.1-70B,meta ai,0.44191919191919193,0.46292824865873144,min_perf,cost_size_date
+Llama 3.3 70B,meta ai,0.4744318181818182,0.5323670900086359,min_perf,cost_size_date
+Llama 4 Maverick,meta ai,0.6698232323232324,0.636893373071109,min_perf,cost_size_date
+Llama 4 Scout,meta ai,0.5183080808080808,0.6046291669980075,min_perf,cost_size_date
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.9568828528905984,min_perf,cost_size_date
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.9233373709517693,min_perf,cost_size_date
+Mistral Large 4,mistral ai,0.9015151515151515,0.9504709454649547,min_perf,cost_size_date
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.43653819542315603,min_perf,cost_size_date
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.8594907695470312,min_perf,cost_size_date
+QwQ-32B,alibaba,0.6534090909090909,0.5366839262304521,min_perf,cost_size_date
+Qwen1.5-72B,alibaba,0.2881944444444444,0.3940743437712273,min_perf,cost_size_date
+Qwen2-72B,alibaba,0.4078282828282828,0.43688572484418775,min_perf,cost_size_date
+Qwen2.5-32B,alibaba,0.46085858585858586,0.4540012243095462,min_perf,cost_size_date
+Qwen2.5-72B,alibaba,0.4914772727272727,0.46725702557138427,min_perf,cost_size_date
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.6291275269557582,min_perf,cost_size_date
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.6721812415654607,min_perf,cost_size_date
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.5971665281498744,min_perf,cost_size_date
+Qwen3-32B,alibaba,0.5410353535353535,0.5487518578220789,min_perf,cost_size_date
+gpt-oss-120b,openai,0.7575757575757576,0.6552645764669242,min_perf,cost_size_date
+DBRX,databricks,0.32891414141414144,0.43141899768465475,min_perf,full
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.8746252872540505,min_perf,full
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9347103407865054,min_perf,full
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.9260515276592757,min_perf,full
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.943594474350921,min_perf,full
+DeepSeek-R1,deepseek,0.6922348484848484,0.6189215946184593,min_perf,full
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.678013625579791,min_perf,full
+DeepSeek-V3,deepseek,0.5653409090909091,0.6073801823213242,min_perf,full
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.6480059536072397,min_perf,full
+DeepSeek-V3.2,deepseek,0.7121212121212122,0.7709561251486794,min_perf,full
+DeepSeek-V4-Pro,deepseek,0.7323232323232324,0.8834664701872256,min_perf,full
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7540835163522512,min_perf,full
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.8056564884673368,min_perf,full
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.8708930537826136,min_perf,full
+Inkling,thinking machines,0.8825757575757576,0.9015128849822571,min_perf,full
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.7752201896327642,min_perf,full
+Kimi K2.5,moonshot,0.876,0.8224942741831481,min_perf,full
+Kimi K3,moonshot,0.8484848484848485,0.9286836046517721,min_perf,full
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.9743850312950355,min_perf,full
+Llama 3-70B,meta ai,0.40561868686868685,0.4113577608181008,min_perf,full
+Llama 3.1-405B,meta ai,0.5091540404040404,0.4828700184106949,min_perf,full
+Llama 3.1-70B,meta ai,0.44191919191919193,0.45436880075351915,min_perf,full
+Llama 3.3 70B,meta ai,0.4744318181818182,0.511410835695374,min_perf,full
+Llama 4 Maverick,meta ai,0.6698232323232324,0.6592480189414944,min_perf,full
+Llama 4 Scout,meta ai,0.5183080808080808,0.6273210655435364,min_perf,full
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.9349595050466168,min_perf,full
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.8872469807007493,min_perf,full
+Mistral Large 4,mistral ai,0.9015151515151515,0.9446404082627163,min_perf,full
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.43564941441414734,min_perf,full
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.8373962628373587,min_perf,full
+QwQ-32B,alibaba,0.6534090909090909,0.514353476641122,min_perf,full
+Qwen1.5-72B,alibaba,0.2881944444444444,0.34068071348722234,min_perf,full
+Qwen2-72B,alibaba,0.4078282828282828,0.40049939284523606,min_perf,full
+Qwen2.5-32B,alibaba,0.46085858585858586,0.44026444165762596,min_perf,full
+Qwen2.5-72B,alibaba,0.4914772727272727,0.4521541793442449,min_perf,full
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.6473254569075265,min_perf,full
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.6859043626977492,min_perf,full
+Qwen3-30B-A3B,alibaba,0.5037878787878788,0.6173356675044264,min_perf,full
+Qwen3-32B,alibaba,0.5410353535353535,0.5430201494610275,min_perf,full
+gpt-oss-120b,openai,0.7575757575757576,0.708122738874776,min_perf,full
+DBRX,databricks,0.32891414141414144,0.6880699928559935,max_perf,compute
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.6361125008764317,max_perf,compute
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.7121960813495917,max_perf,compute
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.6668546577266594,max_perf,compute
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.6668546577266594,max_perf,compute
+DeepSeek-R1,deepseek,0.6922348484848484,0.6517609843608396,max_perf,compute
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.6517609843608396,max_perf,compute
+DeepSeek-V3,deepseek,0.5653409090909091,0.6517609843608396,max_perf,compute
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.6517609843608396,max_perf,compute
+DeepSeek-V3.2,deepseek,0.8342352092352093,0.6652759350305866,max_perf,compute
+DeepSeek-V4-Pro,deepseek,0.9090909090909091,0.7121960813495917,max_perf,compute
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.6903930372603573,max_perf,compute
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.71579611540213,max_perf,compute
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.6723250716937439,max_perf,compute
+Inkling,thinking machines,0.8825757575757576,0.7483695496663421,max_perf,compute
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.6855202626944961,max_perf,compute
+Kimi K2.5,moonshot,0.876,0.6961135069701021,max_perf,compute
+Kimi K3,moonshot,0.9311868686868687,0.7367414998559563,max_perf,compute
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.7367414998559563,max_perf,compute
+Llama 3-70B,meta ai,0.40561868686868685,0.8122268435749129,max_perf,compute
+Llama 3.1-405B,meta ai,0.5091540404040404,0.9977931192975285,max_perf,compute
+Llama 3.1-70B,meta ai,0.44191919191919193,0.8132412047192095,max_perf,compute
+Llama 3.3 70B,meta ai,0.4744318181818182,0.7962712830986839,max_perf,compute
+Llama 4 Maverick,meta ai,0.6698232323232324,0.6645845524395487,max_perf,compute
+Llama 4 Scout,meta ai,0.5183080808080808,0.7349915674394772,max_perf,compute
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.6849719276904753,max_perf,compute
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.5483925621575221,max_perf,compute
+Mistral Large 4,mistral ai,0.9015151515151515,0.752176617273064,max_perf,compute
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.6837509694090715,max_perf,compute
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.7227415625307276,max_perf,compute
+QwQ-32B,alibaba,0.6534090909090909,0.7395607756759301,max_perf,compute
+Qwen1.5-72B,alibaba,0.2881944444444444,0.7156300864912754,max_perf,compute
+Qwen2-72B,alibaba,0.4078282828282828,0.7359381298123241,max_perf,compute
+Qwen2.5-32B,alibaba,0.46085858585858586,0.7395607756759301,max_perf,compute
+Qwen2.5-72B,alibaba,0.4914772727272727,0.7587994420533667,max_perf,compute
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.7468598226920417,max_perf,compute
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.7468598226920417,max_perf,compute
+Qwen3-30B-A3B,alibaba,0.6167929292929293,0.6988556526629002,max_perf,compute
+Qwen3-32B,alibaba,0.6571969696969697,0.7564823413473059,max_perf,compute
+gpt-oss-120b,openai,0.7575757575757576,0.7089492208578616,max_perf,compute
+DBRX,databricks,0.32891414141414144,0.6512065715405143,max_perf,cost_size
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.7390489961231086,max_perf,cost_size
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.8967032002461792,max_perf,cost_size
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.7985646132982208,max_perf,cost_size
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.7985646132982208,max_perf,cost_size
+DeepSeek-R1,deepseek,0.6922348484848484,0.8336328492992038,max_perf,cost_size
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.8336328492992038,max_perf,cost_size
+DeepSeek-V3,deepseek,0.5653409090909091,0.8336328492992038,max_perf,cost_size
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.8336328492992038,max_perf,cost_size
+DeepSeek-V3.2,deepseek,0.8342352092352093,0.8237811884266246,max_perf,cost_size
+DeepSeek-V4-Pro,deepseek,0.9090909090909091,0.8967032002461792,max_perf,cost_size
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7266346234934509,max_perf,cost_size
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.797389139397506,max_perf,cost_size
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.7220578913018976,max_perf,cost_size
+Inkling,thinking machines,0.8825757575757576,0.8212775031961136,max_perf,cost_size
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.8561477579489596,max_perf,cost_size
+Kimi K2.5,moonshot,0.876,0.8504144544926729,max_perf,cost_size
+Kimi K3,moonshot,0.9311868686868687,0.9252474704190876,max_perf,cost_size
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.9252474704190876,max_perf,cost_size
+Llama 3-70B,meta ai,0.40561868686868685,0.6199753121164069,max_perf,cost_size
+Llama 3.1-405B,meta ai,0.5091540404040404,0.8114179943157167,max_perf,cost_size
+Llama 3.1-70B,meta ai,0.44191919191919193,0.6201645369518739,max_perf,cost_size
+Llama 3.3 70B,meta ai,0.4744318181818182,0.6169988689404484,max_perf,cost_size
+Llama 4 Maverick,meta ai,0.6698232323232324,0.7481495042300323,max_perf,cost_size
+Llama 4 Scout,meta ai,0.5183080808080808,0.6451316879956324,max_perf,cost_size
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.739436733118346,max_perf,cost_size
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.5781234935650501,max_perf,cost_size
+Mistral Large 4,mistral ai,0.9015151515151515,0.8230438646637939,max_perf,cost_size
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.6637677110515139,max_perf,cost_size
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.7716463970787343,max_perf,cost_size
+QwQ-32B,alibaba,0.6534090909090909,0.4118182182141742,max_perf,cost_size
+Qwen1.5-72B,alibaba,0.2881944444444444,0.580084597512752,max_perf,cost_size
+Qwen2-72B,alibaba,0.4078282828282828,0.5327682463245448,max_perf,cost_size
+Qwen2.5-32B,alibaba,0.46085858585858586,0.4118182182141742,max_perf,cost_size
+Qwen2.5-72B,alibaba,0.4914772727272727,0.47794368120455527,max_perf,cost_size
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.6701388482527848,max_perf,cost_size
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.6701388482527848,max_perf,cost_size
+Qwen3-30B-A3B,alibaba,0.6167929292929293,0.49824108640749587,max_perf,cost_size
+Qwen3-32B,alibaba,0.6571969696969697,0.3725332142012869,max_perf,cost_size
+gpt-oss-120b,openai,0.7575757575757576,0.5977178600843621,max_perf,cost_size
+DBRX,databricks,0.32891414141414144,0.5754775135174938,max_perf,cost_size_sparse
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.7992290429840461,max_perf,cost_size_sparse
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9157634416874858,max_perf,cost_size_sparse
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.8864699239955119,max_perf,cost_size_sparse
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.8864699239955119,max_perf,cost_size_sparse
+DeepSeek-R1,deepseek,0.6922348484848484,0.7789781386111295,max_perf,cost_size_sparse
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.7789781386111295,max_perf,cost_size_sparse
+DeepSeek-V3,deepseek,0.5653409090909091,0.7789781386111295,max_perf,cost_size_sparse
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.7789781386111295,max_perf,cost_size_sparse
+DeepSeek-V3.2,deepseek,0.8342352092352093,0.7949885212507004,max_perf,cost_size_sparse
+DeepSeek-V4-Pro,deepseek,0.9090909090909091,0.9157634416874858,max_perf,cost_size_sparse
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7274527506694602,max_perf,cost_size_sparse
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.8122962485147993,max_perf,cost_size_sparse
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.7721440203871083,max_perf,cost_size_sparse
+Inkling,thinking machines,0.8825757575757576,0.8891065174313443,max_perf,cost_size_sparse
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.8424986832890714,max_perf,cost_size_sparse
+Kimi K2.5,moonshot,0.876,0.874332996508477,max_perf,cost_size_sparse
+Kimi K3,moonshot,0.9311868686868687,0.911468254908551,max_perf,cost_size_sparse
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.911468254908551,max_perf,cost_size_sparse
+Llama 3-70B,meta ai,0.40561868686868685,0.5292064977835937,max_perf,cost_size_sparse
+Llama 3.1-405B,meta ai,0.5091540404040404,0.6041202390226461,max_perf,cost_size_sparse
+Llama 3.1-70B,meta ai,0.44191919191919193,0.5301075644698753,max_perf,cost_size_sparse
+Llama 3.3 70B,meta ai,0.4744318181818182,0.5150330211210467,max_perf,cost_size_sparse
+Llama 4 Maverick,meta ai,0.6698232323232324,0.7831703216578998,max_perf,cost_size_sparse
+Llama 4 Scout,meta ai,0.5183080808080808,0.7170242784625989,max_perf,cost_size_sparse
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.7787087891798977,max_perf,cost_size_sparse
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.6294930288925673,max_perf,cost_size_sparse
+Mistral Large 4,mistral ai,0.9015151515151515,0.8656853860208268,max_perf,cost_size_sparse
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.5645662494563195,max_perf,cost_size_sparse
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.7329092326425222,max_perf,cost_size_sparse
+QwQ-32B,alibaba,0.6534090909090909,0.36681109940134354,max_perf,cost_size_sparse
+Qwen1.5-72B,alibaba,0.2881944444444444,0.2854866806966706,max_perf,cost_size_sparse
+Qwen2-72B,alibaba,0.4078282828282828,0.3443308859114673,max_perf,cost_size_sparse
+Qwen2.5-32B,alibaba,0.46085858585858586,0.36681109940134354,max_perf,cost_size_sparse
+Qwen2.5-72B,alibaba,0.4914772727272727,0.4107394721207167,max_perf,cost_size_sparse
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.7274992536477966,max_perf,cost_size_sparse
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.7274992536477966,max_perf,cost_size_sparse
+Qwen3-30B-A3B,alibaba,0.6167929292929293,0.608352731536158,max_perf,cost_size_sparse
+Qwen3-32B,alibaba,0.6571969696969697,0.4158276835680082,max_perf,cost_size_sparse
+gpt-oss-120b,openai,0.7575757575757576,0.9406808756850475,max_perf,cost_size_sparse
+DBRX,databricks,0.32891414141414144,0.4325842716930302,max_perf,cost_size_date
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.8913948034439789,max_perf,cost_size_date
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9378759668815491,max_perf,cost_size_date
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.9287019275095021,max_perf,cost_size_date
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.9496592407643408,max_perf,cost_size_date
+DeepSeek-R1,deepseek,0.6922348484848484,0.6017545818479624,max_perf,cost_size_date
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.6723476370221562,max_perf,cost_size_date
+DeepSeek-V3,deepseek,0.5653409090909091,0.5879668757592525,max_perf,cost_size_date
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.6364996011915108,max_perf,cost_size_date
+DeepSeek-V3.2,deepseek,0.8342352092352093,0.7766985682695775,max_perf,cost_size_date
+DeepSeek-V4-Pro,deepseek,0.9090909090909091,0.8766585518476779,max_perf,cost_size_date
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7790281086235764,max_perf,cost_size_date
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.8244572913066734,max_perf,cost_size_date
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.9029865191039271,max_perf,cost_size_date
+Inkling,thinking machines,0.8825757575757576,0.9177254114235858,max_perf,cost_size_date
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.7842987349256952,max_perf,cost_size_date
+Kimi K2.5,moonshot,0.876,0.8295258098946531,max_perf,cost_size_date
+Kimi K3,moonshot,0.9311868686868687,0.9485116681549685,max_perf,cost_size_date
+Kimi K3.1 Pro,moonshot,0.9419191919191919,1.0011503471600964,max_perf,cost_size_date
+Llama 3-70B,meta ai,0.40561868686868685,0.436498902236601,max_perf,cost_size_date
+Llama 3.1-405B,meta ai,0.5091540404040404,0.5351509255721583,max_perf,cost_size_date
+Llama 3.1-70B,meta ai,0.44191919191919193,0.4865657666530593,max_perf,cost_size_date
+Llama 3.3 70B,meta ai,0.4744318181818182,0.5563262511890085,max_perf,cost_size_date
+Llama 4 Maverick,meta ai,0.6698232323232324,0.6470941911944635,max_perf,cost_size_date
+Llama 4 Scout,meta ai,0.5183080808080808,0.6242461972404751,max_perf,cost_size_date
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.9874495736509181,max_perf,cost_size_date
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.959490391528254,max_perf,cost_size_date
+Mistral Large 4,mistral ai,0.9015151515151515,0.975374111925273,max_perf,cost_size_date
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.4423630571876863,max_perf,cost_size_date
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.8804593662261951,max_perf,cost_size_date
+QwQ-32B,alibaba,0.6534090909090909,0.5169268424586851,max_perf,cost_size_date
+Qwen1.5-72B,alibaba,0.2881944444444444,0.38183651942502006,max_perf,cost_size_date
+Qwen2-72B,alibaba,0.4078282828282828,0.4272967338312365,max_perf,cost_size_date
+Qwen2.5-32B,alibaba,0.46085858585858586,0.4348322412790061,max_perf,cost_size_date
+Qwen2.5-72B,alibaba,0.4914772727272727,0.46063828191112877,max_perf,cost_size_date
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.6342093292646398,max_perf,cost_size_date
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.6769568139025792,max_perf,cost_size_date
+Qwen3-30B-A3B,alibaba,0.6167929292929293,0.5703125958284101,max_perf,cost_size_date
+Qwen3-32B,alibaba,0.6571969696969697,0.5313823132365063,max_perf,cost_size_date
+gpt-oss-120b,openai,0.7575757575757576,0.6729398403514042,max_perf,cost_size_date
+DBRX,databricks,0.32891414141414144,0.43948647186807205,max_perf,full
+DeepSeek V4 Flash 0731,deepseek,0.9103535353535354,0.890999696106962,max_perf,full
+DeepSeek V4 Pro 0813,deepseek,0.9166666666666666,0.9386742349429585,max_perf,full
+DeepSeek V4.1 Flash,deepseek,0.8983585858585859,0.94017837475305,max_perf,full
+DeepSeek V4.1 Flash 1017,deepseek,0.9318181818181818,0.9584016581679189,max_perf,full
+DeepSeek-R1,deepseek,0.6922348484848484,0.6143137393968927,max_perf,full
+DeepSeek-R1 (May 2025),deepseek,0.7632575757575758,0.675697430899609,max_perf,full
+DeepSeek-V3,deepseek,0.5653409090909091,0.6023247371502684,max_perf,full
+DeepSeek-V3 (Mar 2025),deepseek,0.6761363636363636,0.6445260250583859,max_perf,full
+DeepSeek-V3.2,deepseek,0.8342352092352093,0.7735210255474249,max_perf,full
+DeepSeek-V4-Pro,deepseek,0.9090909090909091,0.8854430649679467,max_perf,full
+GLM-4.7,z.ai (zhipu ai),0.8333333333333334,0.7722539404300652,max_perf,full
+GLM-5,z.ai (zhipu ai),0.8781725888324873,0.8252621709302499,max_perf,full
+GLM-5.3-Flash,z.ai (zhipu ai),0.9015151515151515,0.893638993510554,max_perf,full
+Inkling,thinking machines,0.8825757575757576,0.9249362687158588,max_perf,full
+Kimi K2 Thinking,moonshot,0.8421717171717171,0.7893530500999208,max_perf,full
+Kimi K2.5,moonshot,0.876,0.8384922642625678,max_perf,full
+Kimi K3,moonshot,0.9311868686868687,0.9419826175349683,max_perf,full
+Kimi K3.1 Pro,moonshot,0.9419191919191919,0.9882300566111533,max_perf,full
+Llama 3-70B,meta ai,0.40561868686868685,0.43353879389542543,max_perf,full
+Llama 3.1-405B,meta ai,0.5091540404040404,0.5078352102921628,max_perf,full
+Llama 3.1-70B,meta ai,0.44191919191919193,0.4766541928813958,max_perf,full
+Llama 3.3 70B,meta ai,0.4744318181818182,0.5320595621567463,max_perf,full
+Llama 4 Maverick,meta ai,0.6698232323232324,0.6729801740449242,max_perf,full
+Llama 4 Scout,meta ai,0.5183080808080808,0.6505227081724655,max_perf,full
+Mistral 5 Flash Preview,"mistral ai,nvidia",0.9362373737373737,0.9635731756238055,max_perf,full
+Mistral 5 Nano Preview,"mistral ai,nvidia",0.9141414141414141,0.9201848744731234,max_perf,full
+Mistral Large 4,mistral ai,0.9015151515151515,0.9685755442089887,max_perf,full
+Mixtral 8x22B,mistral ai,0.34059343434343436,0.4413267139374668,max_perf,full
+Nemotron 3 Ultra,nvidia,0.8535353535353535,0.8552226624074677,max_perf,full
+QwQ-32B,alibaba,0.6534090909090909,0.4936357396174342,max_perf,full
+Qwen1.5-72B,alibaba,0.2881944444444444,0.3261459015967654,max_perf,full
+Qwen2-72B,alibaba,0.4078282828282828,0.3893450662119503,max_perf,full
+Qwen2.5-32B,alibaba,0.46085858585858586,0.42050450389181704,max_perf,full
+Qwen2.5-72B,alibaba,0.4914772727272727,0.4448857130582392,max_perf,full
+Qwen3-235B-A22B,alibaba,0.7070707070707071,0.6531901319712292,max_perf,full
+Qwen3-235B-A22B-Thinking (Jul 2025),alibaba,0.8005050505050505,0.6912703020532074,max_perf,full
+Qwen3-30B-A3B,alibaba,0.6167929292929293,0.5913494091288845,max_perf,full
+Qwen3-32B,alibaba,0.6571969696969697,0.5254040274720722,max_perf,full
+gpt-oss-120b,openai,0.7575757575757576,0.7480788069496571,max_perf,full

@@ -1,0 +1,217 @@
+{
+  "created_at": "2026-12-25",
+  "protocol": "Cycle 2 Prospective Blind Test — PDFs downloaded and hashed only; zero result/table extraction in Cycle 1.",
+  "count": 14,
+  "papers": [
+    {
+      "arxiv_id": "2612.41051",
+      "published": "2026-12-24T14:27:31Z",
+      "categories": [
+        "cs.CV"
+      ],
+      "title": "Mamba-oil: A Compact State-Space Network with Physical Priors for Oil Spill Segmentation in SAR Imagery",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.41051.pdf",
+      "pdf_sha256": "2a5b3e01209e7d9c46464eb40a45a3ef9c49b168a4e4c039db43e4487bd10538",
+      "size_bytes": 11023705,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.41004",
+      "published": "2026-12-24T13:54:13Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "title": "Efficient Filtering and Selection of Text-to-Image Diffusion Outputs with Conformal Guarantees",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.41004.pdf",
+      "pdf_sha256": "efba52c5dbc3abc426403238d80861637413ccbf2a0bac8e8466d312ffb6bb45",
+      "size_bytes": 11274957,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.40613",
+      "published": "2026-12-24T08:54:29Z",
+      "categories": [
+        "cs.LG",
+        "cs.CV"
+      ],
+      "title": "Certifying Multiple Instance Learning under Sparse Attention Score Perturbations",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.40613.pdf",
+      "pdf_sha256": "026c2b1997fe9379d438e7ddc2058184a874f453b10e11f008936ab6d27495d4",
+      "size_bytes": 5093738,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.40371",
+      "published": "2026-12-24T05:45:26Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "title": "Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.40371.pdf",
+      "pdf_sha256": "d7a35e6a354b0c51e526a4d699e913dd2b954bf84908ee3d35fe8c411ac038ae",
+      "size_bytes": 827818,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.39043",
+      "published": "2026-12-23T13:00:14Z",
+      "categories": [
+        "cs.LG",
+        "cs.NE"
+      ],
+      "title": "SERESA: Selective Recurrence Restriction for State Space Duality Acceleration",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.39043.pdf",
+      "pdf_sha256": "f57d2b2d32e2801d94ef5d05a92c214dde4ae6c02e5791673a7963b68c285d43",
+      "size_bytes": 1871506,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.38631",
+      "published": "2026-12-23T09:01:33Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "title": "ConvT3: Structured State Kernels for Convolutional State Space Models",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.38631.pdf",
+      "pdf_sha256": "ab5586971c381b1b4348f77d515819922a3cecb697ebb55af682854b2ac7abef",
+      "size_bytes": 829745,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.38217",
+      "published": "2026-12-23T03:03:53Z",
+      "categories": [
+        "cs.DC",
+        "cs.LG",
+        "cs.PF"
+      ],
+      "title": "Self-Sampling Guess-Verify-Refine: Fast and Exact Top-K Selection for Long-Context Sparse Attention across GPU Generations",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.38217.pdf",
+      "pdf_sha256": "ef0606ac295040fb314df51bb7493995316a31b02f1cd9cb288a2428fa7a3d29",
+      "size_bytes": 838032,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.37545",
+      "published": "2026-12-22T17:32:39Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.37545.pdf",
+      "pdf_sha256": "80ea132f886f945ba5b196b1d19145038acf93dda0b612078304bae3ce45efc6",
+      "size_bytes": 1181750,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.37444",
+      "published": "2026-12-22T16:42:59Z",
+      "categories": [
+        "cs.CV"
+      ],
+      "title": "GICE: Generalized Image Contrast Enhancement with Diffusion Priors",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.37444.pdf",
+      "pdf_sha256": "242e384928c7e163f5b78f21512bebb4fd621ff64d081aeb1a3bc03094d7f75c",
+      "size_bytes": 7127559,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.36664",
+      "published": "2026-12-22T09:49:22Z",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "title": "Masked Generative Pretraining Improves Cross-Dataset Transfer in Pixel-Space Diffusion",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.36664.pdf",
+      "pdf_sha256": "4f01545b7e4458ded50d4b0056c643c0af79151fd24e92dd4b6e834957627101",
+      "size_bytes": 1939683,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.36394",
+      "published": "2026-12-22T06:39:08Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.AR",
+        "cs.NE"
+      ],
+      "title": "Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.36394.pdf",
+      "pdf_sha256": "6a6053bdcbb5f4f899739953aba87e27cdfb3939f88dbe0c8508d1a839cc91e3",
+      "size_bytes": 1001130,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.36086",
+      "published": "2026-12-22T01:18:18Z",
+      "categories": [
+        "physics.med-ph",
+        "cs.LG"
+      ],
+      "title": "MicroAgent: Agentic Learning for Microstructure Quantification from Diffusion MRI",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.36086.pdf",
+      "pdf_sha256": "62558663b378e16950513a1fdf496582f16ae799700142d98cd7517cd2920db9",
+      "size_bytes": 21381174,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.36051",
+      "published": "2026-12-22T00:31:53Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "title": "End-to-End Scaling Ladders via Item-Response Scaling Laws",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.36051.pdf",
+      "pdf_sha256": "8de29aa31caba896b93a33358d04a88c3911ac9fb478fef066de5851156430a7",
+      "size_bytes": 978005,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    },
+    {
+      "arxiv_id": "2612.35924",
+      "published": "2026-12-21T22:04:14Z",
+      "categories": [
+        "cs.LG",
+        "cs.DC"
+      ],
+      "title": "Asterism: 3D Parallel Sparse Attention for Large-Scale Graph Transformers",
+      "abstract_quarantined_note": "Sealed for Cycle 2 Prospective Blind Test — PDF NOT parsed in Cycle 1",
+      "pdf_rel_path": "Antigravity-Research/experiments/blind_holdout/sealed_pdfs/2612.35924.pdf",
+      "pdf_sha256": "903765b7124245c17e84a64a345c6c490cd6d936e06dc1e232d29d41b2b6fd42",
+      "size_bytes": 1197746,
+      "quarantined_date": "2026-12-25",
+      "status": "SEALED_UNREAD"
+    }
+  ]
+}

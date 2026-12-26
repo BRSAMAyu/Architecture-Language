@@ -1,0 +1,18 @@
+[w3cd_gpu1b] Started on device=cuda:0 (kind=gpu), protocol=wave3_v02, weights_cadence=sparse, total_queue=157, allowed_phases=['W3C', 'W3D'], min_free_gb=8.0, deadline=4.2h
+[w3cd_gpu1b] DONE W3C-W512-29-1709-lr3em3-chinch steps=8296 stop=cap_f F=2000201837989888 wall=403.6s (tr=346.45 ev=46.58 io=2.15)
+[w3cd_gpu1b] DONE W3C-W512-large-11-1709-lr7em4-chinch steps=2407 stop=cap_f F=2000708366289408 wall=194.0s (tr=121.5 ev=67.3 io=1.62)
+[w3cd_gpu1b] DONE W3C-W512-large-29-1709-lr7em4-chinch steps=757 stop=cap_f F=2000055179359232 wall=120.0s (tr=54.43 ev=59.13 io=2.95)
+[w3cd_gpu1b] DONE W3C-W512-med-13-1709-lr2em3-chinch steps=1555 stop=cap_f F=2000462245071360 wall=85.0s (tr=54.35 ev=28.13 io=1.03)
+[w3cd_gpu1b] DONE W3C-W512-med-29-1709-lr2em3-chinch steps=1671 stop=cap_f F=2000400212113920 wall=106.0s (tr=67.0 ev=36.12 io=1.23)
+[w3cd_gpu1b] DONE W3C-W512-tiny-11-1709-lr3em3-chinch steps=15518 stop=cap_f F=400013257206272 wall=199.2s (tr=192.8 ev=4.57 io=1.43)
+[w3cd_gpu1b] DONE W3C-W512-tiny-45-1709-lr3em3-chinch steps=9163 stop=cap_f F=400024759026816 wall=219.0s (tr=213.06 ev=4.64 io=0.9)
+[w3cd_gpu1b] DONE W3D-W2048-13-1709-lr1em3 steps=818 stop=cap_f F=400226060068352 wall=38.8s (tr=22.83 ev=11.02 io=0.42)
+[w3cd_gpu1b] DONE W3D-W2048-13-1709-lr3em3 steps=818 stop=cap_f F=400226060068352 wall=34.6s (tr=23.03 ev=10.45 io=0.32)
+[w3cd_gpu1b] DONE W3D-W2048-13-2713-lr3em3 steps=818 stop=cap_f F=400226060068352 wall=34.5s (tr=22.91 ev=10.54 io=0.36)
+[w3cd_gpu1b] LOW DISK GUARD triggered (7.96 GB free < 8.00 GB) — exiting cleanly.
+[w3cd_gpu1b] Started on device=cuda:0 (kind=gpu), protocol=wave3_v02, weights_cadence=sparse, total_queue=157, allowed_phases=['W3D'], min_free_gb=8.0, deadline=2.0h
+[w3cd_gpu1b] DONE W3D-W2048-14-1709-lr3em3 steps=7186 stop=cap_f F=400029834086400 wall=143.2s (tr=126.24 ev=9.51 io=0.74)
+[w3cd_gpu1b] DONE W3D-W2048-45-1709-lr1em3 steps=818 stop=cap_f F=400194715041280 wall=49.6s (tr=31.24 ev=17.05 io=0.35)
+[w3cd_gpu1b] DONE W3D-W2048-45-1709-lr3em3 steps=818 stop=cap_f F=400194715041280 wall=48.8s (tr=31.66 ev=15.8 io=0.33)
+[w3cd_gpu1b] DONE W3D-W2048-45-2713-lr3em3 steps=818 stop=cap_f F=400194715041280 wall=48.0s (tr=31.59 ev=15.08 io=0.36)
+[w3cd_gpu1b] Queue exhausted — exiting cleanly.

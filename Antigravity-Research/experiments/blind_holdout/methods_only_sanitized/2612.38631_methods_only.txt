@@ -1,0 +1,77 @@
+Published as a conference paper at ICLR 2026
+CONVT3: STRUCTURED STATE KERNELS FOR CONVO-
+LUTIONAL STATE SPACE MODELS
+Jaeyoung Hong∗,1,2, Yun Young Choi∗,1, Joohwan Ko3, Minseon Gwak†,4
+1 SolverX, 2 Seoul National University, 3 University of Massachusetts Amherst,
+4 Pohang University of Science and Technology
+ABSTRACT
+Modeling long spatiotemporal sequences requires capturing both complex spa-
+tial correlations and temporal dependencies. Convolutional State Space Models
+(ConvSSMs) have been proposed to incorporate spatial modeling in State Space
+Models (SSMs) using the convolution of tensor-valued states and kernels. Yet,
+existing implementations remain limited to 1 × 1 state kernels for computational
+feasibility, which limits the modeling capacity of ConvSSMs. We introduce a novel
+spatiotemporal model, ConvT3 (ConvSSM using Tridiagonal Toeplitz Tensors),
+designed to equivalently realize ConvSSMs with extended 3 × 3 state kernels.
+ConvT3 structures a state kernel for its corresponding tensor to be composed as a
+structured SSM matrix on hidden state dimensions and a constrained tridiagonal
+Toeplitz tensor on spatial dimensions. We show that the structured tensor can
+be diagonalized, which enables efficient parallel training while leveraging 3 × 3
+state convolutions. We demonstrate that ConvT3 effectively embeds rich spatial
+and temporal information into the dynamics of tensor-valued states, achieving
+state-of-the-art performance on most metrics in long-range video generation and
+physical system modeling.
+1
+INTRODUCTION
+Modeling spatiotemporal dynamics is foundational for numerous domains, including videos (Finn
+et al., 2016; Ho et al., 2022; Wasim et al., 2024), physical systems (Nguyen et al., 2023; Li et al.,
+2024; Choi et al., 2020), and weather forecasting (Lam et al., 2023; Bodnar et al., 2024; Pathak et al.,
+2022). In video generation, maintaining long-term memory and consistency is crucial for ensuring
+realistic outputs. Similarly, modeling physical systems such as fluid flow or thermodynamic processes
+requires fine-grained spatial reasoning within temporal dynamics, as spatial interactions evolve in
+such systems. Consequently, spatiotemporal modeling has drawn intense interest as a key challenge
+for domains that require capturing intricate dependencies across space and time.
+Across visual and physical domains, sequence models offer a compelling paradigm for spatiotemporal
+modeling, capturing the underlying dynamics that link input sequences to output sequences. The
+primary objective of spatiotemporal sequence modeling is to integrate spatial feature extraction
+with temporal representation. Early approaches like Convolutional Recurrent Neural Networks
+(ConvRNNs), exemplified by ConvLSTM (Shi et al., 2015), introduced tensor-valued hidden states,
+updated with convolutions, to capture spatial patterns. However, ConvRNNs inherit limitations of
+RNNs, including serial training and difficulty in modeling long-range dependencies. Transformer-
+based models (Yan et al., 2023; Park et al., 2023; P˘atr˘aucean et al., 2024) have also been adapted to
+video domains, employing factorized attention or patched-base processing to handle spatiotemporal
+inputs. Although powerful, the quadratic-time computational cost of attention restricts the feasible
+spatiotemporal context, especially as the data dimensionality and spatial/temporal resolution increase.
+Convolutional State Space Models (ConvSSMs) (Smith et al., 2023) combine tensor-valued states
+from ConvRNN with State Space Models (SSMs), providing expressive modeling capability with
+linear-time efficiency. Although ConvSSMs conceptually allow arbitrary kernel sizes for the state,
+∗Equal contribution
+†Corresponding author: minseon25@postech.ac.kr
+1
+arXiv:2612.38631v1  [cs.LG]  23 Dec 2026
+Published as a conference paper at ICLR 2026
+input, output, and feedthrough convolutions, ConvS5 (Smith et al., 2023), the practical implementation
+of ConvSSM, restricts the state kernels to pointwise 1 × 1 convolutions. This constraint is necessary
+to avoid exploding computation in parallel scans with larger kernels, but it fundamentally limits the
+learned state dynamics from effectively capturing spatiotemporal context. Such limitations motivate
+alternative designs that can leverage extended state kernels while maintaining efficient training.
+In this paper, we propose a ConvSSM using Tridiagonal Toeplitz Tensors (ConvT3), which equiva-
+lently implements a ConvSSM with 3 × 3 state convolution. We first reformulate the convolution
+operations in a ConvSSM as tensor contractions, where state, input, output, and feedthrough tensors
+correspond to their respective kernels. The key idea of ConvT3 is to structure the state tensor using
+two components: a diagonalizable SSM matrix and a constrained tridiagonal Toeplitz tensor. The
+proposed structuring rule ensures ConvT3’s diagonalizability and correspondence to the extended
+3 × 3 kernels. Finally, we develop an efficient training algorithm using linear-complexity parallel
+scans with stable parameterization, which naturally generalizes to higher-dimensional data.
+We empirically validate the effectiveness of ConvT3 on modeling videos and physical dynamics. On
+the long-range Moving-MNIST benchmark (Srivastava et al., 2015), ConvT3 consistently outperforms
+existing sequence models and achieves state-of-the-art results in video generation. On PDEBench
+datasets (Takamoto et al., 2022), ConvT3 attains the best accuracy in physical system modeling,
+while also exhibiting superior training stability compared to ConvS5. Ablation studies further confirm
+that the modeling performance of ConvT3 arises from its structured 3 × 3 state kernels rather than
+parameter growth. Together, these results demonstrate that ConvT3 provides a scalable, stable, and
+effective framework for modeling complex spatiotemporal dynamics.
+2
+PRELIMINARIES
+Before introducing the equations, we summarize in Table 7 the symbols used for values and operations,
+with not

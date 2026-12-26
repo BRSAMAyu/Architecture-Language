@@ -1,0 +1,109 @@
+Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel
+On-Device Deployment
+Si Yong Lee1, Hawon Park1, Ryangjin Lee1, Yoon Seok Yang2∗
+1Department of Computer Science, Stony Brook University
+2Department of Computer Science, The State University of New York, Korea
+siyong.lee@stonybrook.edu, yoonseok.yang@sunykorea.ac.kr
+Abstract
+Spiking neural networks promise multiplier-free inference,
+but in practice their recurrences and projections still perform
+real multiplies, and the claimed efficiency is simulated rather
+than measured on hardware. We present Firefly, a spike-driven
+state-space model that we deploy as a fully multiplier-free
+integer pipeline, bit-exact on a real neuromorphic system-
+on-chip (SoC). Every heavy weight layer consumes binary
+spikes and the inter-block residual is itself a spike stream,
+so the backbone is accumulate-only; two-term additive pow-
+ers of two then remove the last scalar multiplies, leaving no
+multiplier anywhere in the spike core, without retraining and
+curacy. Two design choices make this deployment exact and
+parallel: a gated soft-reset core written as a fixed-point iter-
+ate, so the parallel scan used in training and the sequential
+sweep used at inference evaluate the same recurrence (zero
+label-level train–deploy gap, bit-exact in integer arithmetic);
+and an input-projected gate, decoupled from the recurrent
+state, whose integer logit reduces consistently across channel-
+partitioned cores. Across PTB, ADFTD, and PTB-XL, trained
+FP32 Firefly matches the strongest transformer baselines at
+11–110× fewer parameters and one to three orders of magni-
+tude lower estimated energy by op count (while outperforming
+a prior spike-based SSM by +6.8 pp on PTB), and we verify
+the hardware claims directly: the on-device integer firmware
+is bit-exact against the integer reference on every full test set
+(PTB, ADFTD, PTB-XL) and stays within 0.2–0.9 pp of FP32
+accuracy on each (on PTB, 87.18% FP32; 86.99% multiply-
+using int8, 87.41% multiplier-free); the channel-parallel map-
+ping that the input-projected gate makes possible runs at
+0.44 s/sample, an 8.38× end-to-end speedup over the scalar
+layer-partitioned baseline (2.40–2.66× from parallel mapping
+alone).
+Code — https://github.com/Brain-Inspired-Computing-
+Lab/Firefly
+Introduction
+Spiking neural networks (SNNs) compute with binary events,
+replacing the multiply–accumulate of conventional networks
+∗Corresponding author.
+Preprint. To appear in Proceedings of the 41st AAAI Conference on
+Artificial Intelligence (AAAI-27). Copyright © 2027, Association
+for the Advancement of Artificial Intelligence (www.aaai.org). All
+rights reserved.
+with an accumulate of active inputs. On neuromorphic hard-
+ware this is naturally multiplier-free and event-sparse, which
+is attractive for always-on biomedical monitoring (contin-
+uous ECG or EEG on wearable and implantable devices),
+where energy and latency budgets are tight and signals are
+long. Clinical streams in our benchmarks arrive at 250–
+256 Hz with cues in sparse events such as heartbeat peaks
+and EEG bursts. Dense transformers need 0.8–8 MB of int8
+weights (2–20× our 384 KiB prototype RAM), whereas Fire-
+fly fits in 73 KiB (16% firing, 14% gated off) while per-
+window normalization suppresses baseline wander and mus-
+cle noise.
+Realizing this promise on a recurrent sequence model,
+however, runs into two practical obstacles. First, a train–
+deploy gap: efficient training of a spiking recurrence uses par-
+allel approximations of the neuron dynamics, but a stream-
+ing device runs the exact sequential dynamics; when the two
+differ, accuracy trained in simulation is lost at deployment.
+Second, an evaluation gap: efficiency is typically estimated
+from synaptic-operation counts, not measured on real hard-
+ware, and the integer pipeline that the deployed hardware
+actually executes is rarely shown to reproduce the trained
+network exactly.
+We address both with Firefly, a spike-driven state-space
+model (SSM) for physiological time series, together with
+a bit-exact deployment on MindCore, an FPGA-prototyped
+neuromorphic system-on-chip (SoC) (Park et al. 2025). The
+model keeps every heavy weight layer in the accumulate-
+only regime by carrying a binary spike stream through the
+residual path, and resolves the coupling between spikes and
+membrane state with a fixed-pass fixed-point iterate that eval-
+uates the same recurrence whether the sequence is evaluated
+by a parallel scan over time (training) or swept one timestep
+at a time (on-device inference). An input-projected gate pro-
+vides event selectivity while remaining independent of the
+recurrent state, which makes it computable in one parallel
+pass (no time recurrence) and cheap to reduce across cores.
+A power-of-two integer pipeline then turns every rescaling
+into a shift, with its scarce state precision set by calibration
+rather than by hand. The deployed pipeline is finally made
+fully multiplier-free: two-term additive powers of two re-
+move the backbone’s last scalar multiplies (the leak, the gate,
+and the input/output projections), so no multiplier remains
+anywhere in the spike core, with no retraining and within
+arXiv:2612.36394v1  [cs.LG]  22 Dec 2026
+Our contributions are:
+• A spike-driven SSM in which the residual stream is binary
+and all heavy weight layers are accumulate-only (98.6%
+of weight operations), with a soft-reset state-space core
+that is schedule-invariant: the same iterate is trained by
+a parallel scan and deployed as a sequential sweep, giv-
+ing zero label-level train–deploy gap (vs. −20.3 pp under
+ideal LIF deployment on PTB) and no retraining.
+• A parallel input-projected gate, decoupled from the re-
+current state so that the whole gate sequence has constant
+temporal parallel depth and its logit is an associative inte-
+ger sum, turning the per-timestep cross-channel coupling
+of a state-dependent gate (1,200 syncs/PTB sample) into
+a single per-block integer all-reduce and making bit-exact
+channel-pa

@@ -1,0 +1,88 @@
+MicroAgent: Agentic Learning for Microstructure Quantification
+from Diffusion MRI
+Jialan Zhenga,†, Zihan Lia,†,*, Xun Yuanb, Mingxuan Liua, Ziang Wanga, Kasidit Anmahaponga, Hongjia Yanga,
+Yifei Chena, Rui Lia, Yi Liaob, Haibo Qub, Ziyu Lic,*, and Qiyuan Tiana,*
+aSchool of Biomedical Engineering, Tsinghua Medicine, Tsinghua University, Beijing 100084, China
+bDepartment of Radiology, West China Second University Hospital, Sichuan University, Chengdu, China
+cOxford Center for Integrative Neuroimaging, FMRIB, Nuffield Department of Clinical Neurosciences, University of Oxford, UK
+†These authors contributed equally to this work.
+*Correspondence to: Qiyuan Tian (qiyuantian@tsinghua.edu.cn), Ziyu Li (ziyu.li@ndcn.ox.ac.uk), and
+Zihan Li (zihan-li18@outlook.com).
+Abstract. Diffusion magnetic resonance imaging (dMRI) provides a unique view of brain tissue microstructure and connectivity
+in vivo. By exploiting shared structure in the acquired diffusion signals, self-supervised methods can improve microstructure
+quantification from sparsely sampled data, making quantitative dMRI more practical under clinical scan-time constraints.
+However, their performance depends strongly on data-specific configuration of the input representation, network architecture,
+and training strategy. We present MicroAgent, a physics-informed agentic framework that learns to design self-supervised
+microstructure quantification algorithms conditioned on data characteristics and target diffusion model. Through in-context
+reinforcement learning (ICRL), MicroAgent iteratively proposes and refines candidate designs in response to multidimensional
+reward feedback. Configuration-search experience, contextualized by physics-informed acquisition and image metadata, is
+consolidated across quantification tasks into transferable skills that guide autonomous algorithm design for unseen data. Across
+four heterogeneous, highly accelerated acquisition settings, MicroAgent achieved lower diffusion tensor imaging (DTI) metric
+errors than conventional fitting and self-supervised methods. On the highly accelerated CHCP dataset, MicroAgent also
+reduced all evaluated neurite orientation dispersion and density imaging (NODDI) parameter errors. A qualitative tumor-data
+experiment showed improved recovery of peritumoral white-matter trajectories from fivefold accelerated data. ICRL achieved
+the highest search efficiency on a representative configuration-search task. On the multi-resolution phantom, the learned skills
+reduced DTI metric errors by more than 70% relative to the skill-free agent and generated configurations that adapted to
+spatial resolution. MicroAgent addresses the configuration bottleneck in self-supervised microstructure quantification and
+provides a more accurate and automated approach to estimating microstructural parameters from heterogeneous datasets. Code:
+https://github.com/zjl21/MicroAgent.
+Keywords: self-supervised learning, automated deep learning, large language models.
+1
+Introduction
+Diffusion magnetic resonance imaging (dMRI) is the only
+noninvasive technique for probing tissue microstructure
+and connectivity in vivo. By modeling the diffusion of
+water molecules [1], dMRI enables the estimation of lo-
+cal microstructural properties, including fiber orienta-
+tion [2], orientation dispersion [3], neurite density [3],
+axonal diameter [4], and membrane integrity [5]. These
+measurements have been widely used to study biological
+development [6,7], aging [8,9], and disease processes [10].
+However, accurate microstructure quantification typically
+requires dense diffusion sampling and high signal qual-
+ity, limiting routine clinical and large-scale use under
+scan-time constraints, subject motion, and protocol het-
+erogeneity.
+Self-supervised deep learning reduces these acquisition
+requirements by learning directly from the target acqui-
+sition without separate high-quality reference data. Its
+training objective can be constructed in two common
+ways. Signal-reconstruction objectives use a subset of the
+acquired measurements as training targets and predict
+them from the remaining measurements by exploiting spa-
+tial and q-space correlations [11]. Model-based objectives
+instead enforce consistency between the acquired signals
+and signals synthesized from network-predicted parame-
+ters through a diffusion forward model [12,13,14]. Despite
+eliminating the need for reference data during training,
+self-supervised microstructure quantification remains sen-
+sitive to dataset-specific choices of input representation,
+network architecture and optimization strategy [15,16].
+These choices are difficult to validate when reference pa-
+rameter maps are unavailable at deployment, motivating
+the use of automated deep learning (AutoDL) for config-
+uration selection.
+Existing AutoDL approaches do not offer a practical
+route to zero-shot configuration of self-supervised mi-
+crostructure quantification for unseen dMRI data. Con-
+ventional AutoDL searches candidate configurations by
+evaluating their performance on the target data [17,18],
+which is infeasible without reference parameter maps.
+Meta-learning and zero-shot AutoDL avoid direct evalua-
+tion on the target data by using historical performance
+records to learn mappings from acquisition and image
+characteristics to effective configurations [19,20]. Build-
+ing such records requires a large-scale collection of sparsely
+sampled dMRI data across diverse acquisition settings,
+which is prohibitively costly and time-consuming in medi-
+cal imaging.
+Agentic large language models (LLMs) offer a promis-
+1
+arXiv:2612.36086v1  [physics.med-ph]  22 Dec 2026
+ing approach to efficient configuration search. Pretrained
+foundation models can reason over descriptions of deep-
+learning tasks, while tool-use frameworks allow them to
+generate structured configurations, execute experiments,
+and revise decisions based on feedback [21,22,23,24]. This
+capability may support learning from fewer configuration
+trials [25,

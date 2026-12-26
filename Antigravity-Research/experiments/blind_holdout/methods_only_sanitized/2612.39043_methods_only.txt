@@ -1,0 +1,82 @@
+Published as a conference paper at ICLR 2027
+SERESA: SELECTIVE RECURRENCE RESTRICTION
+FOR STATE SPACE DUALITY ACCELERATION
+Byoungchan Ko1∗
+Minseok Kang1∗
+Keonyoung Lee1
+Chanyoung Kim2
+Hyunwoo Kim1
+†Dahuin Jung1†
+1Department of Artificial Intelligence, Chung-Ang University
+2School of Computer Science and Engineering, Soongsil University
+ABSTRACT
+Mamba-2’s State Space Duality (SSD) enables hardware-efficient chunk-wise re-
+currence, yet its computational efficiency does not translate proportionally into
+prefill latency. Despite accounting for less than 5% of FLOPs, SSD consumes
+nearly 20% of prefill latency, motivating us to examine temporal dependencies
+across SSD heads. While SSD applies full recurrence uniformly, recurrent contri-
+butions to the SSD output vary substantially in temporal range across heads. We
+quantify this heterogeneity by defining the effective recurrence distribution and
+its expected lag, Effective Recurrence Length (ERL). Our ERL analysis reveals
+that most heads concentrate their contributions at short temporal lags, whereas
+long-range recurrence is confined to a small subset of heads. The head-wise
+ERL ordering also remains stable across input distributions, revealing a quasi-
+static recurrence structure. Building on this, we propose SERESA, a training-free
+framework that selectively restricts recurrence. SERESA determines the num-
+ber of restricted heads from the ERL distribution and selects heads that re-
+tain the most contribution within a prescribed recurrence length. It reduces their
+intra- and inter-chunk computation while recovering boundary-crossing contri-
+butions through boundary correction, leaving full recurrence for the remaining
+heads. Without additional training or input-dependent reselection, SERESA re-
+stricts 78–83% of heads across Mamba-2 and Nemotron-H while closely match-
+ing full-recurrence baseline perplexity and downstream accuracy. It accelerates
+with projection quantization and 1.06–1.22× on its own. Code is available at
+https://github.com/cau-hai-lab/SERESA.git.
+1
+INTRODUCTION
+Scaling sequence models to long contexts requires efficient sequence processing. Despite their
+strong modeling capacity, attention-based Transformers incur quadratic complexity with sequence
+length (Vaswani et al., 2017), making such scaling computationally expensive (Dao et al., 2022).
+Mamba reduces this complexity to linear through input-dependent state space recurrence (Gu &
+Dao, 2024), while Mamba-2 recasts the recurrence as chunk-wise structured computation via State
+Space Duality (SSD) (Dao & Gu, 2024). SSD evaluates intra-chunk recurrent contributions through
+matrix multiplication while propagating information across chunks via recurrent states, efficiently
+exploiting modern accelerators (Dao & Gu, 2024). Mamba-3 further generalizes this recurrence
+through exponential-trapezoidal discretization while preserving the SSD formulation (Lahoti et al.,
+2026). Yet, SSD’s hardware-efficient design does not fully translate into proportional latency sav-
+ings during prefill. Our profiling reveals a striking disparity: SSD accounts for only 4.74% of total
+FLOPs and 3.81% of the memory footprint, yet consumes nearly 20% of the total prefill latency.
+This discrepancy between computational cost and actual latency warrants a closer examination of
+SSD computation, suggesting substantial room for prefill optimization.
+Prior work has explored SSD optimization along distinct computational dimensions. SSDi8 quan-
+tizes SSD activations to INT8, executing the original computation at lower precision (Kim et al.,
+∗Equal Contribution
+†Corresponding Authors
+1
+arXiv:2612.39043v1  [cs.LG]  23 Dec 2026
+Published as a conference paper at ICLR 2027
+2026). While this reduces per-operation execution cost, it leaves the structure and volume of full
+SSD computation unchanged. Accordingly, our prefill evaluation shows only a 1.26–1.31× SSD
+core speedup. GHOST, in contrast, applies structured pruning to the recurrent state dimension, re-
+ducing state-update cost (Menezes & Kyrillidis, 2026). Pruning 50% of the state dimensions yields
+a 1.50–1.66× SSD core speedup, but reduces state capacity and increases perplexity by 3.6–13.0%
+across the evaluated models and datasets. These results indicate substantial headroom for further
+reducing SSD inference latency beyond precision reduction and state pruning.
+To explore an alternative optimization axis, we shift our focus to the head-wise recurrence structure
+of SSD layers. SSD partitions its hidden representation across multiple SSD heads, each with an
+independent recurrent state and head-specific transition dynamics (Dao & Gu, 2024). Consequently,
+the dynamics governing the retention and decay of past information can vary substantially across
+heads. Yet, SSD applies full recurrence computation uniformly to all heads, irrespective of their
+contribution to the output. This motivates our central question: Does every SSD head require full
+recurrence to preserve model performance?
+We formalize this question through the effective recurrence distribution, which characterizes how
+recurrent contributions to the SSD output are distributed over temporal lags. Specifically, we aggre-
+gate and normalize the contribution of the value at position j to the output at position i through the
+recurrent path as a function of temporal lag i −j, thereby defining the effective recurrence distri-
+bution over temporal lags, whose expected lag we use as the Effective Recurrence Length (ERL).
+Our analysis reveals pronounced head-wise heterogeneity: most low-ERL heads concentrate their
+contributions at short temporal lags, whereas long-range recurrent contributions are concentrated in
+a small subset of high-ERL heads. This imbalance suggests that applying full recurrence uniformly
+across all heads may be unnecessary.
+Motivated by this head-wise heterogeneity, we propose SERESA (SElective REcurrence restric-
+tion for State space duality Acceleration), a training-free framework for SS

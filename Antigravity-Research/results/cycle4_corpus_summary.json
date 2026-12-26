@@ -1,0 +1,243 @@
+{
+  "built_at_utc": "2026-12-25T18:37:53.910990+00:00",
+  "schema_version": "0.2.0",
+  "raw_rows_before_dedup": 72253,
+  "dedup_rows": 72016,
+  "rows_with_exact_or_analytical_train_flops": 68866,
+  "rows_with_ref_ops_v02": 68866,
+  "lazy_knn_excluded_from_train_flops": 2940,
+  "unique_models": 2851,
+  "unique_benchmarks": 390,
+  "unique_arch_families": 59,
+  "year_min": 1950,
+  "year_max": 2026,
+  "max_pub_date": "2026-12-25",
+  "by_evidence_grade": {
+    "A": 6497,
+    "B": 61102,
+    "C": 1267,
+    "D": 3150
+  },
+  "by_track": {
+    "T10_MPS_CausalLab": {
+      "rows": 22,
+      "with_train_flops": 22,
+      "year_min": 2026,
+      "year_max": 2026,
+      "benchmarks": 4,
+      "grades": {
+        "A": 22
+      }
+    },
+    "T11_Frontier_2017_2026_PDFs": {
+      "rows": 372,
+      "with_train_flops": 317,
+      "year_min": 2014,
+      "year_max": 2026,
+      "benchmarks": 56,
+      "grades": {
+        "A": 217,
+        "B": 82,
+        "D": 55,
+        "C": 18
+      }
+    },
+    "T1_Epoch_Pre2012": {
+      "rows": 99,
+      "with_train_flops": 99,
+      "year_min": 1950,
+      "year_max": 2012,
+      "benchmarks": 1,
+      "grades": {
+        "C": 99
+      }
+    },
+    "T2_Classical_LCDB": {
+      "rows": 63566,
+      "with_train_flops": 60627,
+      "year_min": 1950,
+      "year_max": 2006,
+      "benchmarks": 248,
+      "grades": {
+        "B": 60627,
+        "D": 2939
+      }
+    },
+    "T2_FTTrans_TabBridge": {
+      "rows": 137,
+      "with_train_flops": 0,
+      "year_min": 2021,
+      "year_max": 2021,
+      "benchmarks": 11,
+      "grades": {
+        "D": 137
+      }
+    },
+    "T3_MNIST_Bridge": {
+      "rows": 18,
+      "with_train_flops": 17,
+      "year_min": 1998,
+      "year_max": 1998,
+      "benchmarks": 1,
+      "grades": {
+        "B": 17,
+        "D": 1
+      }
+    },
+    "T4_ImageNet_Historic": {
+      "rows": 102,
+      "with_train_flops": 102,
+      "year_min": 2012,
+      "year_max": 2022,
+      "benchmarks": 1,
+      "grades": {
+        "B": 102
+      }
+    },
+    "T5_Vision_Controlled": {
+      "rows": 41,
+      "with_train_flops": 41,
+      "year_min": 2012,
+      "year_max": 2022,
+      "benchmarks": 5,
+      "grades": {
+        "A": 36,
+        "B": 5
+      }
+    },
+    "T5_Vision_NAS_NB201": {
+      "rows": 1500,
+      "with_train_flops": 1500,
+      "year_min": 2020,
+      "year_max": 2020,
+      "benchmarks": 1,
+      "grades": {
+        "A": 1500
+      }
+    },
+    "T5_Vision_NAS_NDS": {
+      "rows": 4662,
+      "with_train_flops": 4662,
+      "year_min": 2019,
+      "year_max": 2019,
+      "benchmarks": 1,
+      "grades": {
+        "A": 4662
+      }
+    },
+    "T6_Language_Ho2024": {
+      "rows": 279,
+      "with_train_flops": 279,
+      "year_min": 2012,
+      "year_max": 2023,
+      "benchmarks": 3,
+      "grades": {
+        "C": 206,
+        "B": 73
+      }
+    },
+    "T7_SeqMoE_Controlled": {
+      "rows": 274,
+      "with_train_flops": 256,
+      "year_min": 2017,
+      "year_max": 2025,
+      "benchmarks": 38,
+      "grades": {
+        "B": 196,
+        "A": 60,
+        "D": 18
+      }
+    },
+    "T8_Frontier_Bench2026": {
+      "rows": 265,
+      "with_train_flops": 265,
+      "year_min": 2023,
+      "year_max": 2026,
+      "benchmarks": 6,
+      "grades": {
+        "C": 265
+      }
+    },
+    "T8_Frontier_Stitched": {
+      "rows": 667,
+      "with_train_flops": 667,
+      "year_min": 2019,
+      "year_max": 2024,
+      "benchmarks": 8,
+      "grades": {
+        "C": 667
+      }
+    },
+    "T9_Dec2026_Papers": {
+      "rows": 12,
+      "with_train_flops": 12,
+      "year_min": 2025,
+      "year_max": 2026,
+      "benchmarks": 6,
+      "grades": {
+        "C": 12
+      }
+    }
+  },
+  "by_arch_family": {
+    "Linear": 21264,
+    "MLP": 19309,
+    "RandomForest": 5933,
+    "DecisionTree_CART": 5879,
+    "NaiveBayes": 4871,
+    "GBDT": 3606,
+    "CNN_NAS": 3304,
+    "KNN": 2940,
+    "ResNet": 1818,
+    "PlainCNN": 1137,
+    "Transformer_PP": 446,
+    "Frontier_Dense_LLM": 429,
+    "Transformer": 292,
+    "Looped_TF": 86,
+    "LSTM_Seq2Seq": 82,
+    "Frontier_MoE_LLM": 53,
+    "Mamba_SSM": 43,
+    "RNN_Vanilla": 39,
+    "Titans_Hybrid": 36,
+    "AttnRes_TF": 29,
+    "ViT": 28,
+    "Reasoning_MoE_LLM": 28,
+    "RetNet": 25,
+    "Gated_DeltaNet": 25,
+    "DeltaNet_TTT": 24,
+    "Mamba2_SSD": 24,
+    "MoE_FineGrained": 23,
+    "Hybrid_Mamba_TF": 20,
+    "MLA_MoE": 19,
+    "CNN_LeNet": 18,
+    "RWKV": 18,
+    "GLA": 18,
+    "Diffusion_DiT": 17,
+    "xLSTM": 13,
+    "CNN_EfficientNet": 12,
+    "CNN_Seq": 11,
+    "MetaFormer_Conv": 10,
+    "gMLP": 9,
+    "Vision_Transformer": 8,
+    "MoE_RNN": 7,
+    "CNN_AlexNet": 6,
+    "Vision_MLP_Mixer": 6,
+    "ConvNeXt": 5,
+    "Griffin_Hybrid": 5,
+    "Diffusion_UNet": 5,
+    "Linear_RNN_Min": 5,
+    "Fourier_FNet": 5,
+    "Static_RetNet": 4,
+    "Ngram_KN": 3,
+    "CNN_Inception": 3,
+    "CNN_Mobile": 3,
+    "Hawk_GLR": 3,
+    "SVM_Kernel": 2,
+    "MoE_Switch": 2,
+    "MoE_SSM": 2,
+    "Kernel_Poly": 1,
+    "RBF_Net": 1,
+    "LSTM_Attn": 1,
+    "Conformer_Audio": 1
+  }
+}

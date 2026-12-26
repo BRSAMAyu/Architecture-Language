@@ -1,0 +1,158 @@
+          min  median    max
+rule                        
+K2      1.236   1.302  1.347
+K4      1.245   1.292  1.334
+K8      1.245   1.280  1.325
+best    1.236   1.278  1.324
+mean    1.238   1.313  1.357
+median  1.200   1.312  1.367
+paper   1.236   1.278  1.324
+  domain        budget       TF    Hyena  TF_gain_bits
+0    DNA  8.000000e+18   3.4574   3.3169       -0.0598
+1    DNA  2.000000e+19   3.4225   3.2548       -0.0724
+2    DNA  4.000000e+19   3.3441   3.2046       -0.0615
+3    DNA  8.000000e+19   3.3014   3.1393       -0.0726
+4   Pile  8.000000e+18  11.2688  13.6670        0.2784
+5   Pile  2.000000e+19   9.7776  11.0470        0.1761
+6   Pile  4.000000e+19   8.8061   9.9496        0.1761
+7   Pile  8.000000e+19   7.8550   8.8712        0.1755
+mode  quant              score      test  n  raw_sign  fitted_sign  MAE_log2  typical_factor  skill
+ log    0.5            density ArchSpace  6     1.000        1.000     0.192           1.142  0.790
+ log    0.5            density   Griffin  3     0.667        0.667     0.943           1.923  0.046
+ log    0.5            density       MAD  6     0.667        0.667     1.322           2.500  0.069
+ log    0.5            density       TTT 48     0.708        0.708     0.552           1.466  0.287
+ log    0.5            density     macro 63     0.760        0.760     0.752           1.685  0.133
+ log    0.5               rank     macro 63     0.589        0.505     0.967           1.955 -0.364
+ log    0.5              slots     macro 63     0.323        0.490     1.010           2.013 -0.322
+ log    0.5             pooled     macro 63     0.844        0.844     0.800           1.741  0.103
+ log    0.5        log_density     macro 63     0.760        0.760     0.812           1.756  0.075
+ log    0.5       density+rank     macro 63     0.760        0.677     0.878           1.838 -0.293
+ log    0.5 density+rank+slots     macro 63     0.760        0.641     1.353           2.554 -1.833
+  mode  quant   score  test  n  raw_sign  fitted_sign  MAE_log2  typical_factor  skill
+linear   0.25 density macro 63     0.786        0.786     0.875           1.834  0.078
+linear   0.50 density macro 63     0.745        0.745     0.669           1.590  0.143
+linear   0.75 density macro 63     0.797        0.797     0.700           1.624  0.152
+   log   0.25 density macro 63     0.771        0.771     0.842           1.792  0.104
+   log   0.50 density macro 63     0.760        0.760     0.752           1.685  0.133
+   log   0.75 density macro 63     0.786        0.786     0.720           1.647  0.140
+                                   min  median    max
+paper     A          B                               
+ArchSpace O          Q          -0.859  -0.416 -0.198
+Griffin   Griffin    Hawk        1.440   1.440  1.440
+                     MQA         0.164   0.164  0.164
+          Hawk       MQA        -1.280  -1.280 -1.280
+MAD       Hyena      Mamba      -1.716  -0.186  1.343
+                     TF         -1.161   0.907  2.976
+          Mamba      TF          0.557   0.925  1.294
+TTT       Mamba      TF          0.175   0.722  2.595
+                     TTT-Linear -0.290  -0.023  0.108
+                     TTT-MLP    -0.359  -0.026  0.303
+          TF         TTT-Linear -2.736  -0.833 -0.138
+                     TTT-MLP    -2.817  -0.840  0.058
+          TTT-Linear TTT-MLP    -0.147  -0.025  0.195
+mode  quant            score  test  n  raw_sign  fitted_sign  MAE_log2  typical_factor  skill
+ log    0.5          density macro 63     0.760        0.760     0.752           1.685  0.133
+ log    0.5         neg_attn macro 63     0.682        0.682     0.884           1.845 -0.140
+ log    0.5             work macro 63     0.682        0.682     0.694           1.618  0.227
+ log    0.5     work+density macro 63     0.682        0.677     0.717           1.644  0.212
+ log    0.5 neg_attn+density macro 63     0.682        0.677     0.880           1.840 -0.221
+ log    0.5    work+neg_attn macro 63     0.682        0.396     0.853           1.806  0.083
+fixed 27 0.0438 dist
+0.0    25
+1.0     2
+Name: count, dtype: int64
+fixed frontier          budget  loss_est_Q  loss_est_O
+0  1.000000e+18    3.493655    3.544957
+1  3.000000e+18    3.255300    3.297500
+2  1.000000e+19    3.034600    3.083700
+3  3.000000e+19    2.877517    2.908300
+4  1.000000e+20    2.720585    2.753252
+fixed ratios [1.281 1.251 1.322 1.311 1.278 1.222 1.235]
+   depth        tokens  q_loss  ...        o_cost     gap   ratio
+0      8  8.339724e+09  3.2617  ...  5.299805e+18  0.0673  1.0652
+1     12  7.090867e+09  3.0794  ...  9.503147e+18  0.0559  1.1068
+2     16  3.642746e+09  3.0261  ...  9.397191e+18  0.0697  1.1330
+3     20  2.084610e+09  3.0474  ...  9.312472e+18  0.0668  1.1554
+4     24  2.242320e+09  2.9881  ...  1.604119e+19  0.0701  1.1676
+5     28  1.361855e+09  3.0619  ...  1.799387e+19  0.0551  0.9258
+
+[6 rows x 8 columns]
+intact 18 architecture    0.375782
+recipe          0.609751
+interaction     0.014467
+dtype: float64
+independent upper/lower [np.float64(1.0), np.float64(0.9978118161925602), np.float64(0.9956236323851203), np.float64(0.9846827133479212)]
+joint       min  median    max  size
+K                             
+1   1.326   1.353  1.414     6
+2   1.306   1.326  1.344     7
+4   1.304   1.309  1.320     7
+8   1.289   1.300  1.317     7
+16  1.273   1.290  1.321     7
+32  1.255   1.281  1.326     7
+48  1.243   1.277  1.325     7
+score      MAD128  density  pooled  work1024
+sample                                      
+all         0.132    0.133   0.103     0.227
+max4K_TTT   0.093    0.094   0.055     0.053
+max8K       0.112    0.113   0.080     0.122
+no2point    0.026    0.028  -0.037     0.248
+noArch      0.097    0.098   0.104     0.192
+noDNA       0.285    0.285   0.287    -0.332
+noGriffin   0.161    0.162   0.118     0.401
+noMAD       0.202    0.202 -17.628     0.000
+noTTT       0.101    0.102 -12.392    -0.003
+stronger    0.177    0.178   0.126     0.306
+       density  pooled    work
+quant                         
+0.25    0.7708  0.8542  0.6875
+0.50    0.7604  0.8438  0.6823
+0.75    0.7812  0.8646  0.6719
+raw 63 2.9756412025081858 1.2224370739622654 0
+density 0.7301587301587301 0.2267315916468413 {'ArchSpace': 6, 'Griffin': 3, 'MAD': 6, 'TTT': 48}
+slopes {'ArchSpace': 0.7003938050409158, 'Griffin': 0.6368211368622694, 'MAD': 0.70728272883247, 'TTT': 0.6314418277975943}
+pooled 0.746031746031746 0.21295711013676577 {'ArchSpace': 6, 'Griffin': 3, 'MAD': 6, 'TTT': 48}
+slopes {'ArchSpace': 0.7384553543987203, 'Griffin': 0.6813307508448218, 'MAD': 0.9665130505624111, 'TTT': 0.7747737950051111}
+work1024 0.7301587301587301 0.6292258419351029 {'ArchSpace': 6, 'Griffin': 3, 'MAD': 6, 'TTT': 48}
+slopes {'ArchSpace': 1.1847458609105341, 'Griffin': 1.3835891286791462, 'MAD': 1.2014783736990555, 'TTT': 1.000696278825263}
+per-study median paper
+ArchSpace    1.334033
+Griffin      2.427958
+MAD          2.494191
+TTT          1.144200
+Name: log_gain, dtype: float64
+          train_n   beta     mse   null  correct    mae  skill  factor
+score                                                                 
+density     27.75  0.507   1.138  1.298    0.760  0.777  0.123   1.714
+pooled      27.75  2.998  12.960  1.298    0.844  2.161 -8.983   4.473
+work1024    27.75  1.098   1.053  1.298    0.682  0.715  0.189   1.641
+calibration
+density 0.6644989292876443
+pooled 0.7608187711025177
+work1024 1.2189731442985225
+schedule     original  stronger
+K                     
+4   1.532353  1.117756
+8   2.334974  1.101089
+16  3.886927  1.108583
+32  6.660525  1.182193
+quality range checks
+median ratios comparable K
+1     1.353052
+2     1.330329
+4     1.311059
+8     1.298417
+16    1.286395
+32    1.276228
+48    1.271058
+Name: ratio, dtype: float64
+             data   feature   sign  factor  skill  ties
+0         scratch   density  0.760   1.685  0.133     0
+1         scratch  work1024  0.682   1.618  0.227     0
+2         scratch    pooled  0.844   1.741  0.103     0
+3  alternative_TF   density  0.755   1.633  0.076     0
+4  alternative_TF  work1024  0.677   1.691 -0.020     0
+5  alternative_TF    pooled  0.839   1.718  0.032     0
+6            grid   density  0.703   1.753  0.011     6
+7            grid  work1024  0.448   1.795  0.105     6
+8            grid    pooled  0.620   1.721 -0.023     6

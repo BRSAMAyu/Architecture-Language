@@ -1,0 +1,176 @@
+{
+  "anchor_architectures": [
+    "Linear",
+    "DecisionTree_CART",
+    "GBDT",
+    "MLP",
+    "CNN_LeNet",
+    "PlainCNN",
+    "ResNet",
+    "LSTM_Seq2Seq",
+    "Transformer",
+    "MoE_FineGrained",
+    "Mamba2_SSD",
+    "Titans_Hybrid"
+  ],
+  "calibration_suites": {
+    "CAL_CIFAR10_3seed": {
+      "architectures": [
+        "Linear",
+        "MLP",
+        "CNN_LeNet",
+        "PlainCNN",
+        "ResNet",
+        "ViT"
+      ],
+      "budgets_flops": [
+        "1e14",
+        "1e15",
+        "1e16"
+      ],
+      "seeds": 3,
+      "est_a100_hours": 1.8
+    },
+    "CAL_WT103_3seed": {
+      "architectures": [
+        "Linear",
+        "MLP",
+        "RNN_Vanilla",
+        "LSTM_Seq2Seq",
+        "Transformer",
+        "Mamba2_SSD",
+        "MoE_FineGrained",
+        "Titans_Hybrid"
+      ],
+      "budgets_flops": [
+        "1e15",
+        "1e16",
+        "1e17"
+      ],
+      "seeds": 3,
+      "est_a100_hours": 9.5
+    },
+    "CAL_OpenML_3seed": {
+      "architectures": [
+        "Linear",
+        "DecisionTree_CART",
+        "RandomForest",
+        "GBDT",
+        "SVM_Kernel",
+        "MLP",
+        "Transformer"
+      ],
+      "datasets": 15,
+      "seeds": 3,
+      "est_cpu_gpu_hours": 0.7
+    }
+  },
+  "total_est_a100_hours": 12.0,
+  "est_cost_usd_range": [
+    18,
+    36
+  ],
+  "se_reduction_all_median_pct": 62.979249929107084,
+  "progressive_curve": [
+    {
+      "stage": "0_Literature_Only",
+      "n_cal_edges": 0,
+      "all_families_median_se_log10": 0.34566982836401006,
+      "all_families_mean_se_log10": 0.35076324513348617,
+      "anchor_families_median_se_log10": 0.33191169622342565,
+      "anchor_families_factor_95ci": 4.472464732113024
+    },
+    {
+      "stage": "1_Add_Vision_Suite",
+      "n_cal_edges": 15,
+      "all_families_median_se_log10": 0.22470898599257075,
+      "all_families_mean_se_log10": 0.23542557033488232,
+      "anchor_families_median_se_log10": 0.20666815762026133,
+      "anchor_families_factor_95ci": 2.541379889524679
+    },
+    {
+      "stage": "2_Add_Vision+Lang",
+      "n_cal_edges": 43,
+      "all_families_median_se_log10": 0.1654904037290074,
+      "all_families_mean_se_log10": 0.16950975548227168,
+      "anchor_families_median_se_log10": 0.1260677418470194,
+      "anchor_families_factor_95ci": 1.7664151221174886
+    },
+    {
+      "stage": "3_Add_All_3_Suites",
+      "n_cal_edges": 64,
+      "all_families_median_se_log10": 0.12796956322912467,
+      "all_families_mean_se_log10": 0.14282712278064286,
+      "anchor_families_median_se_log10": 0.10716155682260212,
+      "anchor_families_factor_95ci": 1.621946972397525
+    }
+  ],
+  "per_anchor_se_comparison": [
+    {
+      "arch_family": "DecisionTree_CART",
+      "se_before_log10": 0.28761037784898374,
+      "se_after_log10": 0.12083607604223985,
+      "se_drop_pct": 57.98619057282852
+    },
+    {
+      "arch_family": "GBDT",
+      "se_before_log10": 0.28811178168842994,
+      "se_after_log10": 0.1210311721985534,
+      "se_drop_pct": 57.99159219061751
+    },
+    {
+      "arch_family": "MLP",
+      "se_before_log10": 0.22642999988277213,
+      "se_after_log10": 0.0859447073703509,
+      "se_drop_pct": 62.04358635567443
+    },
+    {
+      "arch_family": "CNN_LeNet",
+      "se_before_log10": 0.2857376883635338,
+      "se_after_log10": 0.125481600746048,
+      "se_drop_pct": 56.08503678156651
+    },
+    {
+      "arch_family": "PlainCNN",
+      "se_before_log10": 0.3681216508668752,
+      "se_after_log10": 0.1226042487533848,
+      "se_drop_pct": 66.69463790986786
+    },
+    {
+      "arch_family": "ResNet",
+      "se_before_log10": 0.3592588432907407,
+      "se_after_log10": 0.11693990487576027,
+      "se_drop_pct": 67.44967951112528
+    },
+    {
+      "arch_family": "LSTM_Seq2Seq",
+      "se_before_log10": 0.33191169622342565,
+      "se_after_log10": 0.10716155682260212,
+      "se_drop_pct": 67.7138353236981
+    },
+    {
+      "arch_family": "Transformer",
+      "se_before_log10": 0.32774276844619155,
+      "se_after_log10": 0.08673809456217425,
+      "se_drop_pct": 73.53470376374915
+    },
+    {
+      "arch_family": "MoE_FineGrained",
+      "se_before_log10": 0.34566982836401006,
+      "se_after_log10": 0.10479237232377049,
+      "se_drop_pct": 69.6842582936055
+    },
+    {
+      "arch_family": "Mamba2_SSD",
+      "se_before_log10": 0.3369560239506956,
+      "se_after_log10": 0.09663577756222352,
+      "se_drop_pct": 71.32095267827485
+    },
+    {
+      "arch_family": "Titans_Hybrid",
+      "se_before_log10": 0.3377525129831267,
+      "se_after_log10": 0.09710577857348053,
+      "se_drop_pct": 71.24942825271245
+    }
+  ]
+}

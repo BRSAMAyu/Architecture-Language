@@ -1,0 +1,15 @@
+arxiv_id,published,title,status
+2612.41051,2026-12-24T14:27:31Z,Mamba-oil: A Compact State-Space Network with Physical Priors for Oil Spill Segmentation in SAR Imagery,index_only_sealed
+2612.41004,2026-12-24T13:54:13Z,Efficient Filtering and Selection of Text-to-Image Diffusion Outputs with Conformal Guarantees,index_only_sealed
+2612.40613,2026-12-24T08:54:29Z,Certifying Multiple Instance Learning under Sparse Attention Score Perturbations,index_only_sealed
+2612.40371,2026-12-24T05:45:26Z,Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks,index_only_sealed
+2612.39043,2026-12-23T13:00:14Z,SERESA: Selective Recurrence Restriction for State Space Duality Acceleration,index_only_sealed
+2612.38631,2026-12-23T09:01:33Z,ConvT3: Structured State Kernels for Convolutional State Space Models,index_only_sealed
+2612.38217,2026-12-23T03:03:53Z,Self-Sampling Guess-Verify-Refine: Fast and Exact Top-K Selection for Long-Context Sparse Attention across GPU Generations,index_only_sealed
+2612.37545,2026-12-22T17:32:39Z,Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training,index_only_sealed
+2612.37444,2026-12-22T16:42:59Z,GICE: Generalized Image Contrast Enhancement with Diffusion Priors,index_only_sealed
+2612.36664,2026-12-22T09:49:22Z,Masked Generative Pretraining Improves Cross-Dataset Transfer in Pixel-Space Diffusion,index_only_sealed
+2612.36394,2026-12-22T06:39:08Z,Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment,index_only_sealed
+2612.36086,2026-12-22T01:18:18Z,MicroAgent: Agentic Learning for Microstructure Quantification from Diffusion MRI,index_only_sealed
+2612.36051,2026-12-22T00:31:53Z,End-to-End Scaling Ladders via Item-Response Scaling Laws,index_only_sealed
+2612.35924,2026-12-21T22:04:14Z,Asterism: 3D Parallel Sparse Attention for Large-Scale Graph Transformers,index_only_sealed

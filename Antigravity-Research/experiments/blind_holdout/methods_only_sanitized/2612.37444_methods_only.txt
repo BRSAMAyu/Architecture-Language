@@ -1,0 +1,76 @@
+VISUAL COMPUTING LAB
+POLYU VCLAB • PREPRINT 2026
+GICE: Generalized Image Contrast Enhancement
+with Diffusion Priors
+Ruodai Cui1
+Shuaizheng Liu1,2
+Rongyuan Wu1,2
+Lei Zhang1,2†, Fellow, IEEE
+1 Department of Computing, The Hong Kong Polytechnic University
+2 OPPO Research Institute
+† Corresponding author: Lei Zhang (cslzhang@comp.polyu.edu.hk).
+{ruodai.cui, shuaizheng.liu, rong-yuan.wu}@connect.polyu.hk
+Code and Model
+Abstract. Real-world photographs often exhibit mixed contrast degradations induced by challenging
+illumination conditions (e.g., low light, backlighting, and over-exposure), together with local corruptions
+such as noise, blur, and compression artifacts, reducing visibility and obscuring fine image details. Most
+existing methods target a single enhancement setting, which, however, often leads to brittle behavior
+when multiple degradations coexist within an image. In this work, we present Generalized Image
+Contrast Enhancement (GICE), a unified framework that addresses diverse contrast degradations while
+recovering realistic structures and details. Specifically, we cast generalized contrast enhancement as a
+conditional image generation problem and introduce an exposure-aware decomposition module that
+separates the input into complementary exposure-variant and exposure-invariant components. The
+decomposition is learned through multi-exposure supervision and real-world degradation augmentation,
+enabling robust separation of information requiring contrast correction from structures and textures
+requiring preservation. We further develop a layer-adaptive conditioning mechanism that adjusts the
+contributions of the two components across diffusion layers, effectively balancing global contrast
+correction and local detail reconstruction. Finetuned on a pretrained SD-Turbo model, GICE performs
+efficient one-step refinement and employs trainable VAE skip modules to compensate for fine-detail
+loss during latent compression. Extensive experiments demonstrate that GICE generalizes well across
+diverse lighting conditions and consistently outperforms previous task-specific models. The code and
+model are available at https://github.com/PolyU-VCLab/GICE.
+KEYWORDS : Image contrast enhancement, low-light image enhancement, exposure correction, backlit image enhancement,
+exposure-aware decomposition.
+1 Introduction
+Modern digital imaging devices have achieved great progress in sensors and lenses [1]. However, real-world
+photographs still frequently suffer from challenging illumination conditions, such as low-light [2], backlit [3]
+and over-exposure [4], resulting in insufficient dynamic range and poor contrast. Existing contrast enhancement
+methods are often designed to address each individual task, such as low-light image enhancement (LLIE) [2, 5–9],
+backlit image enhancement (BIE) [3, 10, 11] and exposure correction (EC) [12–16], without considering that in
+practice an image can be degraded by multiple factors; for example, an image can have both low-light regions
+and over-exposure regions to be enhanced. In addition, low-contrast images can be corrupted by noise, blur, and
+JPEG compression simultaneously, making image contrast enhancement more challenging in practice.
+Fig. 1 presents an example scenario where the foreground is dark and affected by noise and JPEG
+compression, while the background remains bright. Existing methods fail to address these issues effectively.
+For instance, Reti-Diff [17] enhances visibility but amplifies structural artifacts, whereas other approaches
+achieve only limited improvement in visibility and details. In addition to the above-mentioned problem, existing
+Visual Computing Lab · The Hong Kong Polytechnic University
+1 / 28
+arXiv:2612.37444v1  [cs.CV]  22 Dec 2026
+Input
+Reti-Diff
+Ex-Slot
+RAVE
+UNICE
+Ours
+Figure 1. Challenges of image contrast enhancement in the real world. The example is from the backlit dataset [3], which
+does not have GT. The image contains both dark (in green box) and over-exposed regions (in red box). All methods are
+retrained on the same dataset and setting for fair comparison. We see that existing methods either amplify structural
+artifacts (Reti-Diff [17]) or achieve limited improvement in visibility and details (Ex-Slot [18], RAVE [19], UNICE [20]),
+while our GICE improves both dark and bright regions with higher structural fidelity and richer details.
+contrast enhancement methods [2, 3] are mostly trained on task-specific and small-scale data, hence having very
+limited generalization performance. For example, an LLIE model trained on the LSRW dataset [2] can perform
+poorly on other LLIE datasets (e.g., UHDLL [6]), not to mention on other tasks such as BIE and EC. One of the
+reasons for the lack of generality lies in the fact that building training pairs in real-world contrast enhancement
+tasks is very difficult and costly, making large-scale training data unavailable.
+In this work, we address the above issues by presenting a Generalized Image Contrast Enhancement
+model, namely GICE. Generalized enhancement requires balancing several potentially conflicting objectives.
+Enhancing under- and over-exposed regions involves different corrections, while improving contrast may
+amplify noise and suppressing noise may remove fine structures or introduce stair-step and blocking artifacts.
+Directly handling these objectives within a shared representation therefore makes it difficult to balance contrast
+correction, degradation removal, and structure preservation.
+Our key idea is to cast generalized contrast enhancement as a conditional image generation problem by
+leveraging a pre-trained diffusion model, more specifically Stable Diffusion (SD) [21]. Previous studies show
+that different layers and pathways of diffusion U-Nets encode complementary spatial, frequency, and semantic
+information [22–24]. However, this layer-wise property remains underexplored for contrast enhancement,
+where appearance correction and structure reconstruction require different in

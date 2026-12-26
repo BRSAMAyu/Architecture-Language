@@ -1,0 +1,117 @@
+Efficient Filtering and Selection of Text-to-Image Diffusion Outputs with
+Conformal Guarantees
+Yahav Cohen
+Bar-Ilan University, Israel
+coheny78@biu.ac.il
+Tom Tirer
+Bar-Ilan University, Israel
+tirer.tom@biu.ac.il
+Abstract
+Text-to-image (T2I) diffusion and flow models spend sub-
+stantial computation completing generations that may sub-
+sequently be rejected based on their quality. Early qual-
+ity prediction can reduce this waste, but prediction accu-
+racy alone provides no statistical guarantees on the quality
+of the retained outputs. In this paper, we propose an ap-
+proach for efficient filtering and seed selection with statis-
+tical guarantees. We learn to predict a final-image quality
+metric from an early estimate of the clean image, using a
+single predictor per generative model and evaluation metric
+that can be reused across different tasks and user-specified
+reliability levels. Specifically, we develop two complemen-
+tary calibration procedures: (i) a learn-then-test approach
+for filtering generations across prompts with “bad-among-
+kept” rate control, and (ii) a conformal risk control ap-
+proach for selecting seeds per prompt with guaranteed cov-
+erage of a top-scoring seed. We evaluate our approach on
+four different T2I models and three different quality met-
+rics. For filtering, our approach substantially reduces the
+time required to obtain a large set of top-quartile images
+compared to conventional post-generation evaluation. For
+seed selection, our simple metric-prediction approach out-
+performs dedicated early-selection methods, while confor-
+mal calibration additionally provides statistical guarantees.
+Our results demonstrate that early quality prediction com-
+bined with statistical calibration enables reliable, flexible,
+and computationally efficient T2I generation.
+1. Introduction
+In recent years, diffusion models [20, 36–39]—a term we
+use broadly to include related flow matching frameworks
+[1, 27, 28]—have established themselves as the dominant
+generative models for images, capturing a strong image
+prior that can also be leveraged for editing and restoration
+[6, 15, 16, 24, 29]. These models transform initial noise im-
+ages {xT } into realistic samples {x0} through iterative de-
+noising. Conditioning the models on text prompts, enables
+high-quality text-to-image (T2I) generation [8, 13, 30, 31,
+33–35].
+Generating several images for a given prompt is a simple
+way to improve the quality of the final result. Different ran-
+dom seeds yield different initial noise images that can lead
+to substantially different outputs, even when the prompt
+and generation settings are fixed.
+The common strategy
+is to complete the generation process for each seed, com-
+pute scores for the resulting images according to an evalua-
+tion metric, e.g., CLIPScore [19], ImageReward [43], and
+PickScore [25], and keep only the best one.
+The same
+inefficiency arises when generating images across differ-
+ent prompts and discarding those that fall below a quality
+threshold. In both settings, the system spends denoising
+steps on candidates it ultimately discards.
+Intermediate denoising states {xt} provide information
+about final image quality. Recent works [18, 22] use in-
+ternal denoiser activations or early cross-attention maps
+to predict final quality scores and heuristically prioritize
+promising seeds. However, these approaches rely on model-
+specific internal features and provide no statistical guar-
+antees on the reliability of their decisions. Even accurate
+quality prediction does not necessarily translate into reli-
+able decisions about which generations to continue or dis-
+card. When filtering across prompts, we want to limit the
+fraction of low-quality images among those we continue.
+When selecting within a prompt, we want to limit the prob-
+ability of discarding the seed that would have produced the
+highest-scoring image. These two risks are distinct and re-
+quire different forms of statistical control.
+In this paper, we decouple the quality prediction from
+these decisions. We propose a simple and general approach
+to early quality prediction, which does not require access
+to internal denoiser features. And importantly, we develop
+complementary calibration procedures that leverage these
+predictions for efficient image filtering and seed selection
+with finite-sample statistical guarantees on the correspond-
+ing risks using conformal inference and related techniques
+[2, 4, 5, 17, 41].
+1
+arXiv:2612.41004v1  [cs.CV]  24 Dec 2026
+Specifically, we leverage the fact that already at an early
+diffusion state, xt, an estimate of the final clean image
+ˆx0(xt) can be constructed using the model.
+For each
+generator configuration and quality metric, we train one
+lightweight metric predictor using the text-prompt, ˆx0(xt0)
+at early t0, and its metric score. We freeze the predictor
+and reuse it across tasks and reliability targets. This lets us
+change the decision rule or risk target through calibration
+without retraining the predictor.
+Given a user specified quality threshold (on the final
+output) for determining “good” and “bad” results, we use
+early estimated quality scores and a conformally calibrated
+threshold for deciding which generations to continue (keep)
+while ensuring statistical control.
+For filtering images
+across prompts, we propose a procedure, related to “learn-
+then-test” approach [5], for controlling the probability of
+“bad-among-kept” generations below a prescribed value.
+For seed selection within a prompt, we use conformal risk
+control [4] to calibrate a shortlist that retains at least one of
+the true top-K seeds with a prescribed marginal probability.
+We evaluate our approach on four text-to-image models
+(FLUX.1-dev, FLUX.1-schnell, SDXL Turbo, and SDXL
+Base) [7, 31] using three image-quality metrics: ImageRe-
+ward, PickScore, and CLIPScore [19, 25, 43]. Our predic-
+tor achieves the highest rank correlation with final qual-
+ity on every generator (e.g., 0.95 on FLUX.1-schnell ver-
+sus 0.63 for P

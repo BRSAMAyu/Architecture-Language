@@ -1,0 +1,17 @@
+kind,state,n,nbytes
+eval_metrics,packed,53423,6863545.0
+evaluator,packed,1,13.0
+event_parquet,packed,40063,171093516.0
+graph_primitives,packed,133,102705.0
+manifest,packed,1217,445520.0
+probe,packed,1582,1092620.0
+resume_bundle,local,38,320051653.0
+resume_bundle,missing,4,166004444.0
+resume_bundle,remote_hash_verified,919,18386022888.0
+sample_outputs,local,16342,12143572536.0
+sample_outputs,remote_hash_verified,36960,1272721365.0
+weights_bf16,local,273,118905123.0
+weights_bf16,remote_hash_verified,13174,36130310993.0
+weights_sklearn_pickle,local,4,1272361.0
+weights_sklearn_pickle,remote_hash_verified,252,369226785.0
+weights_sparse_ref,local,1,15.0

@@ -1,0 +1,793 @@
+                                         Rethinking LLM Advancement: Compute-Dependent and Independent Paths to
+                                                                       Progress
+                                                      Jack Sanderson1 , Teddy Foley* 1 , Spencer Guo* 1 , Anqi Qu* 1 , Henry Josephson* 1
+                                                                                   1
+                                                                                  Existential Risk Laboratory, University of Chicago
+                                                                          {jacksanderson, teddyfoley, scguo, anqiqu, henryj}@uchicago.edu
+
+
+
+                                                                    Abstract                                  measures—could meaningfully slow AI development. Con-
+
+
+
+
+arXiv:2505.04075v2 [cs.LG] 5 Jun 2025
+                                                                                                              versely, if algorithmic innovations can drive substantial
+                                          Regulatory efforts to govern large language model (LLM)
+                                          development have predominantly focused on restricting ac-
+                                                                                                              progress even in a compute-limited environment, such re-
+                                          cess to high-performance computational resources. This              strictions may be far less effective than anticipated.
+                                          study evaluates the efficacy of such measures by exam-                 AI regulation has largely focused on hardware con-
+                                          ining whether LLM capabilities can advance through al-              trols, particularly through export restrictions on cutting-edge
+                                          gorithmic innovation in compute-constrained environments.           chips (Fist and Grunewald 2023; Gupta, Walker, and Red-
+                                          We propose a novel framework distinguishing compute-                die 2024). Given that many recent LLM advancements have
+                                          dependent innovations—which yield disproportionate ben-             relied primarily on increasing scale through model size (pa-
+                                          efits at high compute—from compute-independent innova-              rameter count), dataset size, and (more recently) inference
+                                          tions, which improve efficiency across compute scales. The
+                                                                                                              time (Kaplan et al. 2020), these restrictions prompt two
+                                          impact is quantified using Compute-Equivalent Gain (CEG).
+                                          Experimental validation with nanoGPT models confirms that           fundamental questions. First, if computational power were
+                                          compute-independent advancements yield significant perfor-          frozen at current levels, could we still expect LLMs to con-
+                                          mance gains (e.g., with combined CEG up to 3.5×) across             tinue improving? This speaks to the potential for progress
+                                          the tested scales. In contrast, compute-dependent advance-          even in a world where access to greater compute is fully
+                                          ments were detrimental to performance at smaller experimen-         restricted. Second, how do algorithmic or architectural ad-
+                                          tal scales, but showed improved CEG (on par with the base-          vancements transfer between low compute and high com-
+                                          line) as model size increased, a trend consistent with their def-   pute? This question is more practical; rather than assuming
+                                          inition of yielding primary benefits at higher compute. Cru-        perfect enforcement, it considers whether export controls
+                                          cially, these findings indicate that restrictions on computa-       could successfully prevent certain innovations from being
+                                          tional hardware, while potentially slowing LLM progress, are
+                                                                                                              leveraged at scale.
+                                          insufficient to prevent all capability gains driven by algorith-
+                                          mic advancements. We argue that effective AI oversight must            Existing research (Sevilla et al. 2024, 2022; Ho et al.
+                                          therefore incorporate mechanisms for understanding, antici-         2024; Hernandez and Brown 2020; Erdil and Besiroglu
+                                          pating, and potentially guiding algorithmic research, moving        2023) has attempted to estimate the role of algorithmic
+                                          beyond a singular focus on hardware. The proposed frame-            progress through neural scaling laws. Performance (often
+                                          work also serves as an analytical tool for forecasting AI           measured by validation loss or perplexity) generally im-
+                                          progress.                                                           proves by investing greater computational resources (com-
+                                          Code —                                                              pute) in training, typically for the purpose of increasing both
+                                          https://github.com/jcksanderson/llm-algorithmic-progress/           the number of model parameters and the size of the training
+                                                                                                              dataset. However, past approaches suffer from two major
+                                                                                                              limitations: scaling laws do not directly measure the con-
+                                                                Introduction                                  tributions of specific algorithmic innovations, nor do they
+                                                                                                              account for possible differences in the efficiency of algorith-
+                                        The rapid advancement of large language models (LLMs)                 mic advancements at different compute scales.
+                                        has been driven by a few key factors, two of which are
+                                        increases in computational resources and algorithmic im-                 To address this, we introduce a new framework that
+                                        provements (Zhao et al. 2024; Ho et al. 2024; Sevilla et al.          distinguishes between “compute-dependent” and “compute-
+                                        2022; Lohn 2023). However, the relative interaction be-               independent” algorithmic advancements. Compute-
+                                        tween these two drivers remain an open question with sig-             dependent advancements’ benefits emerge primarily with
+                                        nificant implications for AI progress, regulation, and fore-          increases in compute, often becoming truly significant
+                                        casting. If new algorithmic advancements require commen-              only at scales well beyond those of their initial conception,
+                                        surate computational resources, then restricting access to            whereas compute-independent advancements enhance
+                                        advanced hardware—through export controls or regulatory               efficiency across all scales. To quantify the extent to
+                                                                                                              which algorithmic advancements depend on compute, we
+                                           * These authors contributed equally.                               estimate the compute-equivalent gain (CEG) (Davidson
+et al. 2023) for each algorithm studied. Through a case          compute-equivalent gain (CEG), which measures algorith-
+study approach, we identify and analyze major algorithmic        mic improvements in terms of equivalent computational ex-
+innovations from the past decade, classifying each as            penditure.
+compute-independent/dependent and estimating their CEG.            The structure of our methodology is as follows:
+We then validate our framework by performing training
+                                                                 1. We      first   formally     define     our    compute-
+experiments in two scales of nanoGPT, varying the use
+                                                                    independent/dependent framework and detail our
+of several chosen algorithms and directly estimating their
+                                                                    approach to calculating CEG.
+CEG.
+   Our findings suggest that while many of the most              2. We then apply this framework through case studies of
+salient innovations in language modeling—such as the trans-         impactful algorithmic advancements. This begins with an
+former architecture and mixture-of-experts models—have              in-depth analysis of a contemporary example, DeepSeek-
+been compute-dependent, a large portion of LLM gains can            V3, followed by an examination of other major historical
+be attributed to critical compute-independent advancements,         algorithms.
+such as rotary positional embeddings (RoPE), FlashAtten-         3. Finally, we describe the setup for new empirical exper-
+tion, and layer normalization. Importantly, the latter innova-      iments conducted using nanoGPT models at two dis-
+tions improve model efficiency even in extremely resource-          tinct scales. These experiments aim to directly measure
+constrained settings, suggesting that further discovery of          CEG for selected compute-independent and compute-
+compute-independent algorithms could yield AI progress              dependent algorithms, validating the predictions and util-
+even in a compute-limited environment under hardware con-           ity of our framework.
+trols. Our experimental results further confirm that compute-
+independent advancements provide measurable performance          Our Framework: Compute-Dependence and
+gains in small-scale LLMs, while the benefits of compute-        Compute-Equivalent Gain
+dependent advancements emerge as the compute scale in-           As previously discussed, increases in computational re-
+creases.                                                         sources and hardware capabilities along with algorithmic
+   By addressing these questions, this paper provides a          breakthroughs have enabled the massive increases in LLM
+clearer framework for policymakers, researchers, and indus-      capabilities. Prior to the introduction of GPUs in deep learn-
+try leaders to navigate the complex interplay between com-       ing in the early 2010s, compute levels used in AI increased
+putational resources and algorithmic innovation. Our analy-      more slowly than in the last decade or so (Sevilla et al.
+sis demonstrates the nuanced efficacy of hardware-centric        2022).
+AI governance: while such controls are unlikely to halt            To understand the interaction between advances in com-
+the progress propelled by compute-independent advance-           puting resources and algorithmic innovations, we introduce
+ments (which can thrive even in resource-constrained en-         our compute-dependent vs. compute-independent frame-
+vironments), they may substantially influence the trajectory     work, as well as our methodology for estimating CEG.
+of compute-dependent breakthroughs, which often represent
+the most significant leaps in capability. Ultimately, this pa-   Compute-Independent vs. Compute-Dependent Algo-
+per aims to equip stakeholders with a more precise under-        rithmic Advancements We classify an algorithmic ad-
+standing of these distinct modes of algorithmic progress,        vancement as compute-dependent or compute-independent
+thereby informing more robust and adaptable AI governance        by comparing the performance of the new algorithm (e.g.,
+strategies for the evolving technological landscape              training procedure or architectural innovation) to its prede-
+                                                                 cessor (i.e., status quo) algorithm at baseline and increased
+                      Methodology                                levels of compute. If an algorithm yields similar perfor-
+                                                                 mance gains over a previous algorithm at both levels of com-
+To systematically investigate the interplay between algorith-    pute, we interpret it as a compute-independent advance. Al-
+mic progress and computational resources (particularly in        ternatively, if an algorithm provides small benefits (or wors-
+the context of evaluating hardware controls), we employ a        ens performance) at baseline compute, but gives large ben-
+methodology centered on a novel analytical framework. Our        efits with increased compute, we classify it as a compute-
+approach is designed to disentangle gains from algorithmic       dependent advance.
+innovation from those attributable to sheer increases in com-       It is important to note two aspects of this dependency.
+pute, and to understand how the benefits of different types of   First, this classification refers to where the most substan-
+algorithmic advancements scale with computational capac-         tial benefits of an advancement are validated and fully re-
+ity.                                                             alized, not necessarily where the advancement is initially
+   The core of our methodology is the distinction between        conceived or discovered; indeed, compute-dependent inno-
+compute-independent advancements—which enhance effi-             vations may often be first identified during smaller-scale ex-
+ciency broadly across various computational scales—and           periments. Second, the emergence of these significant bene-
+compute-dependent advancements, whose most significant           fits in compute-dependent advancements is typically not tied
+benefits are typically validated or fully realized at larger     to a single, universal compute threshold, but rather can occur
+computational scales, even if their initial conceptualization    progressively across a spectrum as computational scale in-
+occurred with less compute. To quantify and compare these        creases. Thus, the distinction between ‘low’ and ‘high’ com-
+different innovations, we utilize and adapt the concept of       pute for observing these effects is often more of a continuum
+   Table 1: Schematic for understanding compute-independent (I) and compute-dependent (D) algorithmic advancements.
+
+                                         Status Quo Algorithm     New Algorithm (I)      New Algorithm (D)
+                 Baseline Compute                Slow                  Faster            Benefit Unrealized
+                Increased Compute                Slow                  Faster                Very Fast
+
+
+than a sharp dividing line Our framework can be summa-            completely halt the improvement of LLMs in areas export
+rized using the schema in Table 1. We additionally note that      controls affect.
+we have limited our scope to only algorithms that work dur-
+ing training time, rather than those that augment LLM capa-            Classifying Algorithmic Advancements
+bilities at inference time.
+                                                                  Compute-Dependent Algorithms
+Compute-Equivalent Gain The concept of compute-
+equivalent gain (CEG) was introduced by Davidson et al.           Transformer The single most influential algorithmic ad-
+(2023) as the measurement of how much additional train-           vancement in the last decade is undoubtedly the transformer
+ing compute would be needed to improve benchmark perfor-          architecture (Vaswani et al. 2017). In fact, some estimates
+mance by as much as the post-training enhancement. Con-           (Ho et al. 2024) have suggested that the transformer archi-
+cretely, we first estimate compute cost C (in terms of floating   tecture itself accounts for nearly 20% of language modeling
+point operations, FLOPs) as                                       improvements since 2015.
+                                                                     The primary mechanism in the transformer is a multi-head
+   C ∝ Active Parameters Per Step × Training Steps,        (1)    self-attention layer. Self-attention allows the transformer
+Given the compute cost of a baseline model (Cb ) and of a         model to draw global dependencies between input and out-
+equally performant but more efficient model (Ce ), we calcu-      put by tracking how each input token affects each of the oth-
+late the CEG as                                                   ers (or all previous tokens in causal self-attention) in a con-
+                                 Cb                               stant number of sequential operations. As a result, the time
+                        CEG =       .                     (2)
+                                 Ce                               and space complexity of self-attention scale as O(n2 ) where
+We note that our estimates using Equation 1 and Equation          n is the number of tokens. Reducing or circumventing this
+2 do not holistically determine CEG, as they are unable to        quadratic scaling has therefore been a major focal point of
+account for discrepancies in training data between models,        many other algorithms we analyze. Previous state-of-the-art
+and detailed training information for models is often not         models, such as recurrent neural networks, required O(n)
+made public. Despite this, the rough estimates given by these     sequential operations to process a length-n input, whereas
+equations fall in line with our experimental results and fit      the transformer architecture can process all tokens simulta-
+will within our framework.                                        neously, enabling greater throughput during training.
+                                                                     Therefore, the key benefit of the transformer is its inher-
+DeepSeek-V3: A First Case Study                                   ent parallelizability, stemming from self-attention’s ability
+As a preliminary case study, we look at DeepSeek-V3, a            to process all token relationships with a fixed number of se-
+model that notably required only 2.788 million H800 GPU           quential operations. This makes the transformer highly par-
+hours for its full training (DeepSeek-AI et al. 2024). In com-    allelizable, although with a rather larger amount of overhead
+parison, a similar state-of-the-art model, LLaMa 3.1-405B-        due to the multitude of self-attention layers in the model,
+Instruct, achieved comparable or worse performance with           each incurring the O(n2 ) complexity cost. This overhead
+30.84 million GPU hours (Schmid et al. 2025) on superior          is impractical at low levels of compute, explaining why
+H100 GPUs (AI 2024). DeepSeek-V3’s training time alone            previous research has found that other architectures, like
+suggests that if compute advances were to suddenly stop,          long-short term memory (LSTM), are more efficient than
+algorithmic improvements in model training could still in-        transformers at smaller scales (Droppo and Elibol 2021).
+crease capabilities. Perhaps more pertinently, DeepSeek-V3        Conversely, the transformer’s performance improves as the
+also demonstrates that export controls cannot completely          number of parameters and amount of data increases, as it
+prevent the targeted countries from developing their own          can more efficiently utilize available compute. These facts
+near-frontier AI models (Amodei 2025; Gupta, Walker, and          together show that the transformer is compute-dependent:
+Reddie 2024). Of course, some have cast doubt on whether          its advantages emerge in larger models trained with high
+DeepSeek’s training numbers are reliable. Ultimately, how-        enough compute.
+ever, even DeepSeek’s CEO stated that “Money has never               We estimate the CEG of the transformer directly from
+been the problem for us; bans on shipments of advanced            Vaswani et al. (2017), which showed that the transformer
+chips are the problem” (Schneider 2024). Either way, the al-      performed as well as or better than all other state-of-the-art
+gorithmic advancements used in DeepSeek-V3—including              models on English-to-French and English-to-German trans-
+multi-headed latent attention, mixture-of-experts architec-       lation tasks. The most performant English-to-French non-
+ture, and mixed-precision training (DeepSeek-AI et al. 2024;      transformer model required 7.7 × 1019 FLOPs to train, com-
+Dai et al. 2024; Wang et al. 2024)—no doubt contributed to        pared to the base transformer’s 3.3×1018 , indicating that the
+its superior performance. DeepSeek-V3’s performance sug-          transformer offers at least a 20× CEG. Further, the big trans-
+gests that even the most effective hardware controls cannot       former with 2.3×1019 FLOPs achieved similar performance
+to the ConvS2S Ensemble at 1.2 × 1021 FLOPs. This would            ter count, and thus potential capabilities, without a propor-
+put the transformer’s CEG upwards of 50×, which is not un-         tional surge in computational cost (FLOPs) per processed
+reasonable given previous findings about the transformer’s         token. This is achieved by employing a collection of spe-
+influence relative to other algorithmic improvements (Ho           cialized “expert” sub-networks, where a routing mechanism
+et al. 2024). Thus, we estimate the transformer’s CEG to be        dynamically activates only a small subset (often one or
+between 20 and 50×.                                                two) for each input token during a forward pass (Shazeer
+                                                                   et al. 2017; Fedus, Zoph, and Shazeer 2022; Dai et al.
+Sparse Attention As previously discussed, one of the               2024). While foundational ideas trace back earlier (Jacobs
+main drawbacks of the traditional self-attention mechanism         et al. 1991), MoE’s successful deployment in modern LLMs
+is its quadratic complexity with respect to sequence length        such as DeepSeek-V3 depended on algorithmic innovations
+caused by each token interacting with every other token.           (e.g., for load balancing, although their necessity is de-
+While this issue is not of major concern with shorter se-          bated (Wang et al. 2024; Dai et al. 2024)) and, crucially,
+quences, it becomes a very pertinent issue once processing         on techniques enabling efficient parallelization of numer-
+long sequences becomes the focus. To combat this problem,          ous experts across distributed hardware (Fedus, Zoph, and
+sparse attention (Child et al. 2019) was introduced to limit       Shazeer 2022; Lepikhin et al. 2020). Typically integrated
+the size of the attention window, thereby reducing the mech-       into Transformers by replacing feed-forward network layers,
+anism’s complexity.                                                MoE has demonstrated substantial performance advantages.
+   More specifically, whereas traditional (causal/masked)          For instance, Fedus, Zoph, and Shazeer (2022) showed that
+self-attention would ensure that all previous tokens attend to     a 7B parameter Switch Transformer, holding FLOPs per
+the current token, sparse attention selects only a subset of the   token constant, significantly outperformed a 200M param-
+previous tokens. Child
+                    √ et al. (2019) chooses this subset such       eter dense model. More recently, DeepSeekMoE’s 16B-
+that it scales with n, while still employing strategies (such      parameter model achieved performance comparable to the
+as multi-hop attention paths) to ensure information can prop-      dense LLaMA2 7B model while using only 40% of the com-
+agate across the full sequence.√  This gives sparse attention an   pute (Dai et al. 2024), underscoring MoE’s parameter effi-
+improved complexity of O(n n) over full self-attention’s           ciency through specialization.
+O(n2 ).
+                                                                      We classify MoE architectures as a compute-dependent
+   We classify sparse attention as compute-dependent by
+                                                                   advancement. This is primarily because its most significant
+considering where its most transformative benefits are re-
+                                                                   benefits and highest CEG are realized in very large-scale
+alized, particularly its ability to overcome dense attention’s
+                                                                   models (e.g., trained with over 1023 FLOPs), where the mas-
+O(n2 ) limitations for exceptionally long sequences. The op-
+                                                                   sively increased parameter count is effectively leveraged by
+timal application of sparsity involves a trade-off between
+                                                                   distributing and parallelizing experts across extensive hard-
+efficiency and information flow, as highlighted by Nawrot
+                                                                   ware. While MoE can also be implemented at smaller scales,
+et al. (2025), which found that for shorter sequences (∼ 32k
+                                                                   the overhead of routing, difficulty of effective expert spe-
+tokens), increasing attention density improves performance
+                                                                   cialization with less capacity, and engineering complexity
+more efficiently than increasing model size with sparser at-
+                                                                   for distributing experts may offer worse returns compared to
+tention. This suggests that the most aggressive sparse pat-
+                                                                   well-optimized dense models at smaller scales.
+terns, while essential for ultra-long sequences, impose con-
+                                                                      As previously discussed, DeepSeek-V3 exhibited an es-
+straints that are best managed when the demand for ex-
+                                                                   timated CEG of approximately 11× over LLaMa 3.1-405B
+treme context length is paramount. Such demanding scenar-
+                                                                   given their similar performance and difference in training
+ios typically require substantial compute for both processing
+                                                                   times (although there are a number of confounding factors
+and leveraging such vast input. Therefore, sparse attention’s
+                                                                   in this comparison, including GPU differences and other al-
+defining role in enabling ultra-long context capabilities at
+                                                                   gorithmic improvements) (DeepSeek-AI et al. 2024; Schmid
+higher levels of compute aligns it with compute-dependent
+                                                                   et al. 2025; AI 2024). As a more reliable estimate, a FLOP-
+advancements.
+                                                                   matched Switch Transformer also showed a ≈ 7× training
+   When trained on the EnWiki8 dataset, the sparse trans-
+                                                                   speedup (which we take as our CEG estimate) over a base
+former achieved 0.99 bits per byte, matching that of the
+                                                                   dense model (Fedus, Zoph, and Shazeer 2022). This strong
+state-of-the-art model trained with more than double the
+                                                                   performance at scale leads to MoE models being primar-
+number of parameters at half the time-per-iteration (i.e.,
+                                                                   ily deployed as alternatives to the largest dense transform-
+sparse model at 0.55 units vs. SOTA at 1.33 units) (Child
+                                                                   ers and suggest the compute-dependence of the algorithmic
+et al. 2019). This gives a CEG estimate of 2·1.330.55 ≈ 4.8×.      improvement.
+More recently, Yuan et al. (2025) introduced a natively-
+trainable sparse attention mechanism with a number of addi-           We note, however, that MoE architectures present a
+tional optimizations, which achieved a 9.0× speedup on the         unique challenge for our CEG framework (that also points
+forward pass and 6.0× speedup on the backward pass, for a          to their compute-dependence). While active FLOPs per to-
+CEG of ≈ 7× (floor of the geometric mean due to greater            ken are kept low, the total parameter count is vast. This ne-
+compute required for the backward pass). We thus estimate          cessitates significant memory, storage, and high-bandwidth
+sparse attention’s CEG as 4.8–7×.                                  communication infrastructure—hallmarks of high-compute
+                                                                   environments—to manage and efficiently operate these dis-
+Mixture of Experts The Mixture of Experts (MoE) archi-             tributed models. This reliance on substantial infrastructure
+tecture significantly increases a model’s effective parame-        for the full model, beyond just active FLOPs, reinforces their
+compute-dependent classification. It is important to note,        without regard to their order, a property known as permu-
+however, that MoE principles showed utility even in earlier,      tational equivariance. As a result, the algorithm does not
+smaller-scale models (Shazeer et al. 2017) before massive         “know” whether a token appears at the beginning or end
+transformer scaling, indicating the core algorithmic concept      of a sentence. However, since natural language is inherently
+offers benefits more broadly, even if its most transforma-        sequential, this issue is typically addressed using positional
+tive impact and current deployments are concentrated at the       embeddings, which encode information about a token’s lo-
+higher end of the compute spectrum.                               cation within a sequence.
+Multi-Query Attention To reduce memory usage in the                  In the original transformer architecture, positional embed-
+attention mechanism, multi-query attention (MQA) modifies         ding was implemented using periodic functions (sines and
+standard multi-head attention (where each head has its own        cosines) with geometrically spaced frequencies up to a fixed
+query, key, and value projections) by having all query pro-       maximum sequence length (Vaswani et al. 2017). While
+jections share the same key and value projections (Shazeer        simple and efficient, this approach has two major limitations
+2019). This reduces the KV cache size by a factor of the          that led to the development of rotary positional embedding
+number of attention heads while maintaining multiple query        (RoPE). First, absolute encoding represents a token’s posi-
+projections, resulting in comparable model quality to stan-       tion in isolation rather than encoding its relative distance to
+dard multi-head attention. For example, on the WMT14              other tokens, making it less effective for capturing relation-
+English-to-German translation task, MQA achieved a BLEU           ships in long sequences. Second, the use of a fixed maxi-
+score of 28.5, nearly matching the baseline score of 28.4,        mum sequence length imposes constraints on how much text
+with only a slight increase in perplexity (1.439 vs. 1.424)       the model can process effectively, leading to degradation in
+(Shazeer 2019).                                                   quality when modeling long-range dependencies.
+   Architecturally, MQA reduces the number of key and                To circumvent these issues, RoPE (Su et al. 2023) was
+value projection parameters compared to MHA, leading to           introduced as a way to model relative sequence positions
+a slight decrease in FLOPs per training step. However, the        using rotation matrices instead of traditional additive em-
+original work by Shazeer (2019) reported that overall train-      beddings. RoPE applies rotational transformations directly
+ing step-times for MQA and Multi-Head Attention (MHA)             to the query and key embedding vectors based on their ab-
+were comparable on the models tested (13.0 µs vs. 13.2 µs         solute positions within the sequence. Consequently, when
+per token). This suggests that MQA’s direct CEG is roughly        the attention between a rotated query (from position m) and
+neutral (i.e., ≈ 1.0) at the scale and context of its introduc-   a rotated key (from position n) is computed, the resulting
+tion.                                                             score inherently becomes a function of their relative position
+   The primary impact of MQA, however, lies in its substan-       (m − n) on top of their original content. The mathematical
+tial improvements to inference efficiency by dramatically         properties of these rotations allow the encoded inter-token
+reducing the size of the KV cache and associated memory           dependency to diminish naturally with increasing sequence
+bandwidth requirements. Shazeer (2019) demonstrated sig-          distance, aligning well with typical modeling objectives for
+nificant inference speedups, particularly for autoregressive      sequential data. Furthermore, RoPE adds negligible compu-
+decoding where decoder inference time was reduced from            tational overhead compared to absolute positional encoding
+46 µs to an impressive 3.8 µs per token (an approximate           schemes, as it primarily involves efficient element-wise op-
+12.1× speedup), with more modest gains for encoder tasks          erations and does not introduce new learnable parameters.
+(1.13×). This substantial inference efficiency becomes even
+more critical and its benefits more pronounced as models be-         RoPE presents a clear example of a compute-independent
+come larger and deployable contexts lengthen, making KV           algorithmic advance, as the improvements can be observed
+cache management a primary operational bottleneck. This           in all scales of transformer architectures. RoPE has been in-
+advantage has made MQA a crucial optimization in mod-             corporated in many language models after its original publi-
+ern LLMs including Falcon, PaLM, and StarCoder (Malar-            cation, and has been further extended to handle even longer
+tic et al. 2024; Chowdhery et al. 2022; Li et al. 2023),          sequence lengths (e.g. LongRoPE (Ding et al. 2024) and
+despite its initially slow adoption. Further, Shazeer (2019)      other positional embeddings such as AliBi (Press, Smith,
+found a increase in perplexity in MQA compared to stan-           and Lewis 2022)). RoPE is essentially a step improvement
+dard multi-head attention. Therefore, the trade-offs involved     in context length; it achieves the same performance for a
+in sharing K/V projections, while beneficial for inference        much larger number of tokens, provides a greater ability to
+at larger scales, may not be optimal for model quality at         summarize long texts.
+smaller scales where memory constraints are less pressing.           We estimate RoPE’s CEG directly from benchmarks in
+Thus, with MQA’s most significant advantage (inference ef-        the original paper. The RoFormer paper trained BERT
+ficiency) escalating in importance as model scale and com-        (110M base parameters (Devlin et al. 2019)) and RoFormer
+putational demands increase, we classify it as a compute-         (65M base parameters) over 100K training steps. Both
+dependent advancement.                                            models exhibited comparable performance on downstream
+                                                                  GLUE tasks. Consequently, we estimate the computational
+Compute-Independent Algorithms                                    cost for each model as CBERT = (110 · 106 ) · (1 · 105 ) =
+Rotary Positional Embeddings The self-attention mech-             1.1·1013 and CRoFormer = (65·106 )·(1·105 ) = 6.5·1012 .
+                                                                                                1.1·1013
+anism models interactions between tokens in a sequence            Thus, RoPE’s estimated CEG is 6.5·10 12 ≈ 1.7×.
+FlashAttention As previously discussed, the self-                 senting its substantial real-world efficiency.
+attention mechanism scales quadratically with the length
+of the sequence. Such quadratic scaling can easily become         Layer Normalization Prior to layer normalization (Ba,
+prohibitive when handling long sequences required for             Kiros, and Hinton 2016), batch normalization was the stan-
+complex language processing tasks. FlashAttention (Dao            dard for training neural networks. Batch normalization con-
+et al. 2022) is an algorithm aimed to improve the efficiency      sists of computing the mean and variance of each feature
+of the attention mechanism by taking advantage of the             within a mini-batch, then using these statistics to normal-
+physical memory layout on the GPUs used for training.             ize each input’s features. For natural-language processing
+In a modern GPU, the computing speeds are significantly           (NLP) applications, however, batch normalization can strug-
+faster than the speeds at which data is transferred, meaning      gle due to variable mini-batch sizes, meaning that the com-
+that only a fraction of time is actively spent doing the          puted statistics may be inaccurate estimators. Despite this
+attention calculation during a typical self-attention calcu-      drawback, batch normalization provides a significant reduc-
+lation (Jia et al. 2018). In FlashAttention, this difference      tion in the training time of neural networks that utilize the
+in speed can be leveraged to compute the attention matrix         technique.
+in chunks, rather than transferring it all at once to and            Layer normalization provides training speedups similar
+from the slow (but large) GPU memory. The result of these         to batch normalization in a more reliable manner for NLP
+hardware-aware optimizations is approximately a 2–4×              tasks. Rather than using the mean and variance of each mini-
+speedup compared to the default PyTorch implementation            batch to normalize, it uses the mean and variance of the fea-
+of attention and enables sequence lengths around 4 times          tures within a single input (Ba, Kiros, and Hinton 2016).
+longer than the original. Later iterations of FlashAttention      Layer normalization is therefore not prone to being influ-
+further develop hardware-based optimizations to increase          enced by the batch size. Additionally, layer normalization
+the speed and long-sequence capabilities (Dao 2023; Shah          empirically yields training speedups, especially when given
+et al. 2024). FlashAttention is now a primary algorithm           long sequences or small batch sizes.
+used in state-of-the-art language modeling due to its per-           Given that layer normalization demonstrated speedups on
+formance efficiency and their widespread use of attention         the much smaller neural networks used in 2016 and is still
+mechanisms.                                                       often used in models today (or is swapped out for sim-
+                                                                  ilar normalization techniques, such as RMSNorm (Zhang
+   FlashAttention shows time and memory improvements
+                                                                  and Sennrich 2019)), this algorithmic advancement falls into
+at all sequence lengths tested (see Fig. 3 in Dao (2023)).
+                                                                  the compute-independent category. This is further supported
+This is also generally true for later generations, suggest-
+                                                                  by layer normalization’s strong theoretical motivation (Ba,
+ing that the algorithmic innovation was largely compute-
+                                                                  Kiros, and Hinton 2016); no advances in compute were
+independent. In this specific case, it appears that algorithmic
+                                                                  needed to demonstrate the improvement this algorithm pro-
+optimization can significantly reduce compute requirements
+                                                                  vides.
+without sacrificing model accuracy or capabilities. It must be
+                                                                     We estimate the CEG offered by layer normalization di-
+noted, however, that FlashAttention takes special advantage
+                                                                  rectly from Ba, Kiros, and Hinton (2016), which demon-
+of the hardware layout found on modern GPUs (specifically
+                                                                  strated that an LSTM with layer normalization could con-
+the multiple levels of memory between the fast SRAM and
+                                                                  verge using approximately 60% of the training steps re-
+slow high bandwidth memory), making it highly dependent
+                                                                  quired by the base model without layer normalization. Thus,
+on hardware architecture and the ubiquity of GPUs for AI
+                                                                  layer normalization’s CEG is 1.0
+                                                                                                 0.6 ≈ 1.67×.
+training. Despite this hardware dependence, the widespread
+adoption and utility of FlashAttention across the spectrum        Results
+of model sizes commonly trained within this GPU ecosys-
+tem lead us to classify it as primarily compute-independent,      We summarize our findings in Table 2. Our findings in-
+as its core advantages are realized across a range of compute     dicate that numerous algorithmic advancements have pro-
+scales.                                                           vided non-trivial increases in CEG, implying that if compute
+   To estimate FlashAttention’s CEG, we note that FlashAt-        power were to be frozen tomorrow, LLM progress could
+tention primarily yields improvements through hardware-           still continue from pretraining algorithmic advancements
+aware optimizations that increase wall-clock speed, rather        alone. Therefore, these results highlight the potential limita-
+than reducing the number of active parameters or decreas-         tions of AI governance strategies focused solely on restrict-
+ing the number of training steps required for convergence.        ing compute access, as compute-independent advancements
+Therefore, under a strict application of our CEG definition,      could still provide meaningful improvements to compute-
+FlashAttention’s CEG would be 1×. However, its practi-            restricted models. We additionally observe that compute-
+cal impact on compute efficiency is substantial. The previ-       dependent advances tend to provide greater compute-
+ously mentioned 2–4× speedup in training wall-clock time          equivalent gain than compute-independent advances, sug-
+compared to standard PyTorch attention implementations re-        gesting that there is an interaction between compute in-
+flects a significant real-world compute saving. While this        creases and furthering algorithmic progress.
+speedup metric does not directly map to our CEG equation,
+it represents the crucial efficiency gain that drives FlashAt-                           Experiments
+tention’s widespread use. Therefore, while the formal CEG         To empirically verify our analysis, we conducted a series of
+is 1×, we report this 2–4× speedup as the key metric repre-       experiments using two scales of small models to measure the
+Table 2: Summary of estimated CEG for reviewed algorithmic advancements. “Speedup” indicates improved wall-clock per-
+formance from memory efficiency, not decreases in FLOPs.
+
+                        Advancement           CEG                       Compute Dependent/Independent
+                        Transformer           20–50×                    Dependent
+                        Sparse Attention      4.8–7×                    Dependent
+                        MoE                   7–11×                     Dependent
+                                              1×
+                        MQA                   1.13× encoder speedup     Dependent
+                                              12.1× decoder speedup
+                        RoPE                  1.7×                      Independent
+                                              1×
+                        FlashAttention                                  Independent
+                                              2–4× practical speedup
+                        LayerNorm             1.67×                     Independent
+
+
+effects of different algorithmic improvements across differ-           the algorithm reached Ltarget in fewer steps (i.e., with less
+ent compute scales. Due to monetary constraints, we were               compute) than the baseline, signifying improved efficiency.
+unable to run large-scale experiments, however, we found               Conversely, a CEG < 1.0 indicates the algorithm was less
+that even the smaller scale validated our framework.                   efficient in reaching Ltarget .
+   We trained a scaled-down version of OpenAI’s GPT-2                     If an algorithm did not reach Ltarget within its 50,000
+model (Radford et al. 2019) based on the PyTorch imple-                training steps (its final loss was worse than Ltarget ), its
+mentation nanoGPT (Andrej 2025). Due to limited com-                   primary CEG relative to Ltarget could not be meaning-
+puting resources, we trained our model on the OpenWeb-                 fully computed as above. In such cases, we report an aux-
+Text (Gao et al. 2020) dataset for a fixed number of iter-             iliary CEG. This auxiliary CEG is calculated by using the
+ations (50,000) rather than to convergence, which requires             algorithm’s own minimum achieved validation loss (Lalg ,
+                                                                                      ′
+approximately 600,000 iterations for the full-size nanoGPT             achieved at Salg   steps) as an alternative target. We then de-
+model. We implemented each algorithm using the native Py-              termine the steps the baseline model required to achieve this
+                                                                                         ′                                  S′
+Torch libraries (LayerNorm, FlashAttention) or as closely to           Lalg (denoted Sbase   ) and compute the CEG as Sbase   ′   . This
+                                                                                                                              alg
+the original report as possible otherwise (sparse attention,
+                                                                       auxiliary CEG provides a measure of relative efficiency even
+MQA, and RoPE). Given the architectural demands and our
+                                                                       when the primary performance target is not met by the algo-
+model scales, mixture-of-experts was not implemented and
+                                                                       rithm under test.
+is thus excluded from our direct experimental results.
+   We tested each algorithmic advancement on two scales:               Experimental Results
+a compact model (∼50M parameters) and a full model
+(∼110M parameters). These separate sizes allow us to ob-               Compute-Independent Algorithms Our experiments
+serve how CEG scales with increased computational bud-                 confirmed that algorithms classified as compute-
+get. For each experiment, an algorithmic advancement was               independent demonstrated improved training efficiency
+applied to a baseline model configuration, and its cross-              (CEG > 1.0) even in the compact model. For the compact
+entropy validation loss was measured after 50,000 train-               model, layer normalization and RoPE yielded CEG values
+ing iterations. Within each model size category (compact               greater than 1.0 (1.836× and 1.870×, respectively), indicat-
+or full), the underlying architectural parameters determining          ing a reduction in the FLOPs required to reach a given loss.
+FLOPs per iteration were kept consistent across all algorith-          These benefits were also observed in the full model (albeit
+mic variations. This ensured that each 50,000-iteration run            to a slightly lesser extent). FlashAttention demonstrated
+corresponded to a comparable computational budgets (total              a CEG of 1.063×, which falls in line with our previous
+FLOPs executed) for that specific model size, allowing for             estimated CEG of ≈ 1×. Notably, however, FlashAttention
+simple comparison of validation loss achieved for the same             did reduce training time in both models, again validating
+compute.                                                               our previous analysis. Namely, wall-clock training time was
+                                                                       reduced from 106 to 83 minutes for the compact model
+   To quantify performance differences, we estimated the
+                                                                       and from 484 to 320 minutes for the full model, giving
+Compute-Equivalent Gain (CEG). Our primary method de-
+                                                                       FlashAttention a speedup range of 1.27–1.51×.
+fines a target validation loss, Ltarget , as the loss achieved by
+the baseline model at its 50,000th iteration. Let Sbase rep-           Compute-Dependent Advancements The compute-
+resent these 50,000 steps (which are directly proportional to          dependent advancements we tested exhibited a distinct
+FLOPs, as FLOPs/step is constant for a given model size).              scaling pattern, aligning with our framework’s expectations.
+For any other algorithm under test, we identified the num-             In the compact model, these algorithms (MQA and sparse
+ber of steps, Salg , it required to first achieve a validation loss    attention) resulted in a CEG less than 1.0, with MQA
+less than or equal to Ltarget . The Primary CEG was then               exhibiting a CEG of 0.673× and sparse attention a CEG
+calculated as SSbase
+                  alg
+                       . Consequently, a CEG > 1.0 indicates           of 0.515×. Thus, at this scale they were detrimental to
+Figure 1: Training and validation loss curves during GPT training experiments across different algorithmic enhancements. The
+cross-entropy loss was reported every 500 iterations. FA: FlashAttention; LN: LayerNorm, SA: Sparse Attention.
+
+
+                                       SA               MQA               None                            FA
+                                       RoPE             LN                FA + RoPE + LN
+
+                                        Compact                                               Full
+                     6
+
+
+
+                     5
+
+              Loss
+                     4
+
+
+
+                     3
+                         0     10        20      30         40         0       10        20          30      40
+                                                           Iteration (thousands)
+
+                                                     Table 3: Experimental Results
+
+                                    Algorithm         Min. Val. Loss CEG         Min. Val. Loss CEG
+                                                         Compact Model                 Full Model
+                             Multi-Query Attention        3.846      0.673           3.535        0.931
+                               Sparse Attention           3.886      0.515           3.418        0.964
+                                    None                  3.799      1.000           3.542        1.000
+                                FlashAttention            3.794      1.063           3.532        1.000
+                                  LayerNorm               3.725      1.836           3.498        1.421
+                                    RoPE                  3.725      1.870           3.398        1.350
+                              LN + RoPE + FA              3.656      3.483           3.287        1.800
+
+
+training efficiency, requiring more FLOPs than the baseline           do exist, but the most impactful algorithmic advancements
+to achieve the same loss. However, when applied to the                tend to be compute-dependent (Table 2). Moreover, these
+full model, their CEG improved nearly to 1.0 (MQA CEG:                findings are generally confirmed by our empirical tests:
+0.931×, sparse attention CEG: 0.964×), meaning they                   the compute-dependent advances at best did nothing and
+performed comparably to the baseline, no longer degrading             at worse slightly degraded our small-scale model’s per-
+FLOP efficiency. This behavior—poor or neutral perfor-                formance, whereas the compute-independent advances im-
+mance at smaller scales improving towards neutrality or               proved performance at all scales (Table 3).
+potential benefit with increased compute—is characteristic
+of compute-dependent advancements as defined in our                      Our distinction between compute-dependent and
+framework.                                                            compute-independent algorithmic advancements offers
+   Specifically for multi-query attention, while we had previ-        a valuable lens through which to consider long-term AI
+ously discussed its inference-time benefits (primarily when           trajectories and potential shifts in research priorities. While
+decoding), our analysis of its training-time FLOP efficiency          historical progress in frontier models has heavily relied on
+still categorizes it as compute-dependent. Its scaling behav-         compute scaling (Sevilla and Roldán 2024; Sevilla et al.
+ior in our experiments (degrading FLOP efficiency at small            2022), understanding the nature of algorithmic innovation
+model sizes, becoming neutral at larger model sizes for train-        becomes even more critical if such scaling faces future
+ing) supports this classification, irrespective of its known ad-      limitations. Should data or hardware availability plateau,
+vantages in deployment.                                               future research in language modeling would likely intensify
+                                                                      its focus on compute-independent advances that drive
+                                                                      efficiency. This could include a greater emphasis on archi-
+                             Discussion                               tectural innovations or training methodologies that yield
+Our case-by-case analysis of selected algorithms demon-               better performance per FLOP. Simultaneously, there would
+strates that compute-independent algorithmic advancements             be increased value in discovering ways to make traditionally
+compute-dependent breakthroughs more algorithmically                 At the same time, however, because the biggest capa-
+efficient, lessening their reliance on increasing scale.          bility gains (for us, CEGs) appear to come from compute-
+   We further note that the exact cause for some algorithmic      dependent advancements, hardware controls are not entirely
+advancements being compute-dependent while others are             futile. By restricting the large-scale compute necessary to
+compute-independent is unclear, however there exist some          validate and refine the substantial CEG offered by these
+commonalities between the algorithms within each group.           compute-dependent breakthroughs, such controls will likely
+Among the compute-dependent advancements we analyzed,             serve to temper the pace of cutting-edge algorithmic devel-
+we observe that each advancement directly affects the at-         opment in affected areas.
+tention mechanism. For example, the transformer architec-            To the extent that algorithmic advancements that improve
+ture introduced the attention mechanism, and in MoE, the          the performance of small models also improve the perfor-
+attention mechanism is “split” across multiple experts. Con-      mance of larger models, we also expect research and devel-
+versely, compute-independent advances tend to operate in-         opment to be easier. If results from experiments on smaller
+dependently of the attention mechanism. (Even though its          models translate to larger models, it will take less compute,
+name suggests otherwise, FlashAttention changes how the           researcher hours, and time to iterate, and it will be easier to
+algorithm is implemented in the hardware and does not             run many experiments in parallel. If the bar for humans to
+change the mechanism itself.) Our findings therefore sug-         run experiments is lower, it would also lower the threshold
+gest that the attention mechanism is the primary compute          for effective automation of these experiments, and we thus
+consumer (which falls in line with its O(n2 ) scaling), and       expect automated search processes to be especially potent in
+that improvements to the mechanism consequently yield the         identifying these compute-independent advances.
+greatest compute-equivalent gains. This in turn suggests that        Though the lower experimental bar allows less-resourced
+improving the attention mechanism should be a focus of fur-       researchers to identify and verify the effectiveness of
+ther research. However, given our study’s narrow focus on         compute-independent advances (since their benefits are evi-
+language modeling, this hypothesis might simply be a spu-         dent at small scales), this also means that better-resourced
+rious correlation, influenced by selection bias and the fre-      researchers can search for a larger number of such vali-
+quent innovations in attention mechanisms characteristic of       dated advances through more extensive experimentation. In
+this field                                                        this way, organizations which already have large amounts
+   Finally, we note that our compute-dependent vs. compute-       of compute may counterintuitively be better positioned to
+independent framework can serve as a useful framework for         discover new compute-independent advances. They have the
+directing future AI research. If, before testing, researchers     resources to search more comprehensively across the range
+hypothesize than an algorithmic advancement is compute-           of possible compute-independent advances, and can likely
+independent, initial experiments could be run at smaller          automate their search more easily than competitors with less
+scales to confirm the advancement’s efficacy. On the other        computation power. Indeed, this approach sounds remark-
+hand, if the advancement is hypothesized to be compute-           ably similar to the one described by Google’s Chief Scien-
+dependent, researchers should recognize that its defining         tist Jeff Dean during his February 2025 appearance on the
+benefits might only become evident at larger scales. This         Dwarkesh Podcast:
+could guide their experimental trajectory, emphasizing the
+need for eventual larger-scale validation to test the advance-       I think one thing people should be aware of is that
+ment’s true impact, rather than prematurely dismissing it            the improvements from generation to generation of
+based on solely small-scale outcomes. We therefore hope              these models often are partially driven by hardware
+that going forward, this framework can be used to speed up           and larger scale, but equally and perhaps even more so
+the empirical validation step of the research process.               driven by major algorithmic improvements and major
+                                                                     changes in the model architecture, the training data
+Implications for Policymakers and Researchers                        mix, and so on, that really makes the model better per
+The existence of compute-independent advancements im-                FLOP that is applied to the model. . . . Then I think if
+plies that even at lower compute levels, models can be im-           we have automated exploration of ideas, we’ll be able
+proved through algorithmic innovation alone. Even if the to-         to vet a lot more ideas and bring them into the ac-
+tal available compute were to suddenly freeze, researchers           tual production training for next generations of these
+could still improve models via compute-independent ad-               models.
+vances. Therefore, hardware controls, while clearly impact-          That’s going to be really helpful because that’s sort
+ful, are no silver bullet. Even if the strictest controls were       of what we’re currently doing with a lot of brilliant
+enacted and enforced, this would not suffice to stifle lan-          machine learning researchers: looking at lots of ideas,
+guage modeling progress (Gupta, Walker, and Reddie 2024).            winnowing ones that seem to work well at small scale,
+The emergence of powerful models like DeepSeek-V3, de-               seeing if they work well at medium scale, bring-
+veloped under certain hardware constraints, highlights that          ing them into larger scale experiments, and then set-
+significant algorithmic advancements can still enable near-          tling on adding a whole bunch of new and interest-
+frontier capabilities, challenging the notion that hardware          ing things to the final model recipe. If we can do
+access alone dictates the pace of progress at the cutting edge.      that 100 times faster through those machine learn-
+(We reiterate here the DeepSeek’s CEO’s comments on the              ing researchers just gently steering a more automated
+availability of compute.)                                            search process, rather than hand-babysitting lots of
+   experiments themselves, that’s going to be really, re-          and MQA, often with modifications like RMSNorm or Lon-
+   ally good. (Patel 2025)                                         gRoPE) (Zhao et al. 2024). Consequently, our estimates may
+                                                                   underestimate the true impact of algorithmic progress.
+   Another key consequence of our findings for policymak-             To address this study’s limitations, future research should
+ers who are interested in the most-capable models is that it       aim to more comprehensively assess algorithmic progress.
+will be more difficult to define the frontier with pre-training    Key directions may include developing methods to quan-
+compute alone. Record-breaking quantities of pre-training          tify the impact of data improvements (especially model-
+compute remain sufficient for frontier capabilities, but are       generated data) in conjunction with algorithmic changes;
+less necessary. In addition to model distillation (not dis-        integrating the effects of inference-time optimizations and
+cussed here) which let smaller models achieve performance          reinforcement learning techniques into analyses; and more
+comparable to larger models by training on their outputs,          holistically evaluating algorithmic contributions by study-
+algorithmic improvements could allow models to increase            ing their synergies. Furthermore, investigation into how al-
+performance without crossing compute thresholds that trig-         gorithmic advancements affect model distillation and con-
+ger governance requirements.                                       tinued expansion of the analytical framework to incorporate
+   Addressing this gap presents a profound challenge for           new categories will be crucial to more accurately map the
+which current governance tools appear inadequate. Attempt-         trajectory of LLM advancements.
+ing to monitor or shape algorithmic research is one option,
+however this is not currently widespread practice, largely
+due to significant political and practical challenges (includ-
+                                                                                          Conclusion
+ing concerns about innovation and oversight capacity). Eval-       In this paper, we introduced a novel framework for classify-
+uations may be feasible for particular narrow capabilities         ing algorithmic advancements as either compute-dependent
+(Karnofsky 2024), but the application of politically-accepted      or compute-independent, providing a clearer understanding
+regulatory tripwires based on assessments of general capa-         of how LLM capabilities can progress even under hard-
+bilities is not yet established and faces substantial hurdles in   ware constraints. Our empirical validation confirmed that
+terms of measurement and consensus.                                compute-independent innovations like Layer Normaliza-
+                                                                   tion, RoPE, and FlashAttention yield meaningful perfor-
+Limitations and Future Directions                                  mance gains (up to 3.5× compute-equivalent gain) even
+                                                                   in resource-constrained settings. On the other hand, the
+There are several limitations to our analysis. First, we do not    most impactful advancements remain compute-dependent
+account for the role of data improvements LLM advance-             and often attention-focused, suggesting that export controls
+ments, which may be particularly relevant for models trained       may slow, but cannot fully prevent, AI progress. Our in-
+on other LLM outputs. This contrasts with prior work, such         vestigation focused on algorithmic improvements to pre-
+as Epoch AI’s dataset-equivalent gain estimates (Ho et al.         training, and future work should address advancements
+2024). Additionally, we do not consider inference-time im-         in other places, for example, by estimating the compute-
+provements or reinforcement learning techniques, such as           equivalent gain from chain-of-thought prompting. Such es-
+chain-of-thought prompting (Wei et al. 2023), reinforce-           timates might give us a more holistic view of the role non-
+ment learning from human feedback (Ouyang et al. 2022),            architectural factors play in the increasing performance of
+or DeepSeek’s group-relative policy optimization methods           frontier models.
+(DeepSeek-AI et al. 2025), which may further impact LLM
+capabilities.                                                                        Acknowledgments
+   Furthermore, our own empirical investigations faced spe-
+cific constraints. Due to limited computational resources, ex-     We wish to acknowledge the support of the University of
+periments were conducted on models of a relatively modest          Chicago’s Existential Risk Laboratory.
+scale (i.e., 50M to 110M parameters), which is substantially
+smaller than current frontier models. For the same reason,                                References
+these experimental models were not always trained to full          AI, M. 2024. Introducing Llama 3.1: Our Most Capable
+convergence. These factors could influence the precise CEG         Models to Date. https://ai.meta.com/blog/meta-llama-3-1/.
+values reported and the observed performance characteris-          Amodei, D. 2025. On DeepSeek and Export Controls. Ac-
+tics of some algorithms, particularly for compute-dependent        cessed: March 13, 2025.
+advances whose benefits often become more pronounced at            Andrej. 2025. karpathy/nanoGPT.
+larger scales or with more extensive training.
+   Another key limitation is our assumption that algorithmic       Ba, J. L.; Kiros, J. R.; and Hinton, G. E. 2016. Layer Nor-
+advancements act independently, when in reality, they often        malization. arXiv:1607.06450.
+are applied together. Our experiment did not test every pos-       Child, R.; Gray, S.; Radford, A.; and Sutskever, I. 2019.
+sible algorithmic combination, though the superior perfor-         Generating Long Sequences with Sparse Transformers.
+mance of LayerNorm + RoPE + FlashAttention suggests the            arXiv:1904.10509.
+existence of cooperative effects between algorithms. Simi-         Chowdhery, A.; Narang, S.; Devlin, J.; Bosma, M.; Mishra,
+larly, our estimates rely on evaluating algorithms in isola-       G.; Roberts, A.; Barham, P.; Chung, H. W.; Sutton,
+tion from state-of-the-art models, whereas modern models           C.; Gehrmann, S.; Schuh, P.; Shi, K.; Tsvyashchenko,
+integrate multiple advancements (e.g., LayerNorm, RoPE,            S.; Maynez, J.; Rao, A.; Barnes, P.; Tay, Y.; Shazeer,
+N.; Prabhakaran, V.; Reif, E.; Du, N.; Hutchinson, B.;                Reasoning Capability in LLMs via Reinforcement Learning.
+Pope, R.; Bradbury, J.; Austin, J.; Isard, M.; Gur-Ari, G.;           arXiv:2501.12948.
+Yin, P.; Duke, T.; Levskaya, A.; Ghemawat, S.; Dev, S.;               DeepSeek-AI; Liu, A.; Feng, B.; Xue, B.; Wang, B.; Wu,
+Michalewski, H.; Garcia, X.; Misra, V.; Robinson, K.; Fe-             B.; Lu, C.; Zhao, C.; Deng, C.; Zhang, C.; Ruan, C.; Dai,
+dus, L.; Zhou, D.; Ippolito, D.; Luan, D.; Lim, H.; Zoph, B.;         D.; Guo, D.; Yang, D.; Chen, D.; Ji, D.; Li, E.; Lin, F.; Dai,
+Spiridonov, A.; Sepassi, R.; Dohan, D.; Agrawal, S.; Omer-            F.; Luo, F.; Hao, G.; Chen, G.; Li, G.; Zhang, H.; Bao, H.;
+nick, M.; Dai, A. M.; Pillai, T. S.; Pellat, M.; Lewkowycz,           Xu, H.; Wang, H.; Zhang, H.; Ding, H.; Xin, H.; Gao, H.;
+A.; Moreira, E.; Child, R.; Polozov, O.; Lee, K.; Zhou, Z.;           Li, H.; Qu, H.; Cai, J. L.; Liang, J.; Guo, J.; Ni, J.; Li, J.;
+Wang, X.; Saeta, B.; Diaz, M.; Firat, O.; Catasta, M.; Wei,           Wang, J.; Chen, J.; Chen, J.; Yuan, J.; Qiu, J.; Li, J.; Song,
+J.; Meier-Hellstern, K.; Eck, D.; Dean, J.; Petrov, S.; and           J.; Dong, K.; Hu, K.; Gao, K.; Guan, K.; Huang, K.; Yu, K.;
+Fiedel, N. 2022. PaLM: Scaling Language Modeling with                 Wang, L.; Zhang, L.; Xu, L.; Xia, L.; Zhao, L.; Wang, L.;
+Pathways. arXiv:2204.02311.                                           Zhang, L.; Li, M.; Wang, M.; Zhang, M.; Zhang, M.; Tang,
+Dai, D.; Deng, C.; Zhao, C.; Xu, R. X.; Gao, H.; Chen, D.;            M.; Li, M.; Tian, N.; Huang, P.; Wang, P.; Zhang, P.; Wang,
+Li, J.; Zeng, W.; Yu, X.; Wu, Y.; Xie, Z.; Li, Y. K.; Huang, P.;      Q.; Zhu, Q.; Chen, Q.; Du, Q.; Chen, R. J.; Jin, R. L.; Ge, R.;
+Luo, F.; Ruan, C.; Sui, Z.; and Liang, W. 2024. DeepSeek-             Zhang, R.; Pan, R.; Wang, R.; Xu, R.; Zhang, R.; Chen, R.;
+MoE: Towards Ultimate Expert Specialization in Mixture-               Li, S. S.; Lu, S.; Zhou, S.; Chen, S.; Wu, S.; Ye, S.; Ye, S.;
+of-Experts Language Models. arXiv:2401.06066.                         Ma, S.; Wang, S.; Zhou, S.; Yu, S.; Zhou, S.; Pan, S.; Wang,
+                                                                      T.; Yun, T.; Pei, T.; Sun, T.; Xiao, W. L.; Zeng, W.; Zhao, W.;
+Dao, T. 2023. FlashAttention-2: Faster Attention with Better          An, W.; Liu, W.; Liang, W.; Gao, W.; Yu, W.; Zhang, W.; Li,
+Parallelism and Work Partitioning. arXiv:2307.08691.                  X. Q.; Jin, X.; Wang, X.; Bi, X.; Liu, X.; Wang, X.; Shen,
+Dao, T.; Fu, D. Y.; Ermon, S.; Rudra, A.; and Ré, C. 2022.           X.; Chen, X.; Zhang, X.; Chen, X.; Nie, X.; Sun, X.; Wang,
+FlashAttention: Fast and Memory-Efficient Exact Attention             X.; Cheng, X.; Liu, X.; Xie, X.; Liu, X.; Yu, X.; Song, X.;
+with IO-Awareness. arXiv:2205.14135.                                  Shan, X.; Zhou, X.; Yang, X.; Li, X.; Su, X.; Lin, X.; Li,
+                                                                      Y. K.; Wang, Y. Q.; Wei, Y. X.; Zhu, Y. X.; Zhang, Y.; Xu,
+Davidson, T.; Denain, J.-S.; Villalobos, P.; and Bas, G. 2023.        Y.; Xu, Y.; Huang, Y.; Li, Y.; Zhao, Y.; Sun, Y.; Li, Y.; Wang,
+AI Capabilities Can Be Significantly Improved without Ex-             Y.; Yu, Y.; Zheng, Y.; Zhang, Y.; Shi, Y.; Xiong, Y.; He, Y.;
+pensive Retraining. arXiv:2312.07413.                                 Tang, Y.; Piao, Y.; Wang, Y.; Tan, Y.; Ma, Y.; Liu, Y.; Guo,
+DeepSeek-AI; Guo, D.; Yang, D.; Zhang, H.; Song, J.;                  Y.; Wu, Y.; Ou, Y.; Zhu, Y.; Wang, Y.; Gong, Y.; Zou, Y.; He,
+Zhang, R.; Xu, R.; Zhu, Q.; Ma, S.; Wang, P.; Bi, X.; Zhang,          Y.; Zha, Y.; Xiong, Y.; Ma, Y.; Yan, Y.; Luo, Y.; You, Y.; Liu,
+X.; Yu, X.; Wu, Y.; Wu, Z. F.; Gou, Z.; Shao, Z.; Li, Z.; Gao,        Y.; Zhou, Y.; Wu, Z. F.; Ren, Z. Z.; Ren, Z.; Sha, Z.; Fu, Z.;
+Z.; Liu, A.; Xue, B.; Wang, B.; Wu, B.; Feng, B.; Lu, C.;             Xu, Z.; Huang, Z.; Zhang, Z.; Xie, Z.; Zhang, Z.; Hao, Z.;
+Zhao, C.; Deng, C.; Zhang, C.; Ruan, C.; Dai, D.; Chen, D.;           Gou, Z.; Ma, Z.; Yan, Z.; Shao, Z.; Xu, Z.; Wu, Z.; Zhang,
+Ji, D.; Li, E.; Lin, F.; Dai, F.; Luo, F.; Hao, G.; Chen, G.; Li,     Z.; Li, Z.; Gu, Z.; Zhu, Z.; Liu, Z.; Li, Z.; Xie, Z.; Song, Z.;
+G.; Zhang, H.; Bao, H.; Xu, H.; Wang, H.; Ding, H.; Xin,              Gao, Z.; and Pan, Z. 2024. DeepSeek-V3 Technical Report.
+H.; Gao, H.; Qu, H.; Li, H.; Guo, J.; Li, J.; Wang, J.; Chen,         arXiv:2412.19437.
+J.; Yuan, J.; Qiu, J.; Li, J.; Cai, J. L.; Ni, J.; Liang, J.; Chen,   Devlin, J.; Chang, M.-W.; Lee, K.; and Toutanova, K. 2019.
+J.; Dong, K.; Hu, K.; Gao, K.; Guan, K.; Huang, K.; Yu, K.;           BERT: Pre-training of Deep Bidirectional Transformers for
+Wang, L.; Zhang, L.; Zhao, L.; Wang, L.; Zhang, L.; Xu,               Language Understanding. arXiv:1810.04805.
+L.; Xia, L.; Zhang, M.; Zhang, M.; Tang, M.; Li, M.; Wang,            Ding, Y.; Zhang, L. L.; Zhang, C.; Xu, Y.; Shang, N.;
+M.; Li, M.; Tian, N.; Huang, P.; Zhang, P.; Wang, Q.; Chen,           Xu, J.; Yang, F.; and Yang, M. 2024. LongRoPE: Ex-
+Q.; Du, Q.; Ge, R.; Zhang, R.; Pan, R.; Wang, R.; Chen,               tending LLM Context Window Beyond 2 Million Tokens.
+R. J.; Jin, R. L.; Chen, R.; Lu, S.; Zhou, S.; Chen, S.; Ye,          arXiv:2402.13753.
+S.; Wang, S.; Yu, S.; Zhou, S.; Pan, S.; Li, S. S.; Zhou, S.;         Droppo, J.; and Elibol, O. 2021. Scaling Laws for Acoustic
+Wu, S.; Ye, S.; Yun, T.; Pei, T.; Sun, T.; Wang, T.; Zeng, W.;        Models. arXiv:2106.09488.
+Zhao, W.; Liu, W.; Liang, W.; Gao, W.; Yu, W.; Zhang, W.;
+                                                                      Erdil, E.; and Besiroglu, T. 2023. Algorithmic progress in
+Xiao, W. L.; An, W.; Liu, X.; Wang, X.; Chen, X.; Nie, X.;
+                                                                      computer vision. arXiv:2212.05153.
+Cheng, X.; Liu, X.; Xie, X.; Liu, X.; Yang, X.; Li, X.; Su,
+X.; Lin, X.; Li, X. Q.; Jin, X.; Shen, X.; Chen, X.; Sun, X.;         Fedus, W.; Zoph, B.; and Shazeer, N. 2022. Switch Trans-
+Wang, X.; Song, X.; Zhou, X.; Wang, X.; Shan, X.; Li, Y. K.;          formers: Scaling to Trillion Parameter Models with Simple
+Wang, Y. Q.; Wei, Y. X.; Zhang, Y.; Xu, Y.; Li, Y.; Zhao, Y.;         and Efficient Sparsity. arXiv:2101.03961.
+Sun, Y.; Wang, Y.; Yu, Y.; Zhang, Y.; Shi, Y.; Xiong, Y.; He,         Fist, T.; and Grunewald, E. 2023. Preventing AI Chip Smug-
+Y.; Piao, Y.; Wang, Y.; Tan, Y.; Ma, Y.; Liu, Y.; Guo, Y.; Ou,        gling to China: A Working Paper. Working paper, Center for
+Y.; Wang, Y.; Gong, Y.; Zou, Y.; He, Y.; Xiong, Y.; Luo, Y.;          a New American Security. Center for a New American Se-
+You, Y.; Liu, Y.; Zhou, Y.; Zhu, Y. X.; Xu, Y.; Huang, Y.;            curity Technology and National Security Program.
+Li, Y.; Zheng, Y.; Zhu, Y.; Ma, Y.; Tang, Y.; Zha, Y.; Yan,           Gao, L.; Biderman, S.; Black, S.; Golding, L.; Hoppe, T.;
+Y.; Ren, Z. Z.; Ren, Z.; Sha, Z.; Fu, Z.; Xu, Z.; Xie, Z.;            Foster, C.; Phang, J.; He, H.; Thite, A.; Nabeshima, N.;
+Zhang, Z.; Hao, Z.; Ma, Z.; Yan, Z.; Wu, Z.; Gu, Z.; Zhu, Z.;         Presser, S.; and Leahy, C. 2020. The Pile: An 800GB Dataset
+Liu, Z.; Li, Z.; Xie, Z.; Song, Z.; Pan, Z.; Huang, Z.; Xu, Z.;       of Diverse Text for Language Modeling. arXiv preprint
+Zhang, Z.; and Zhang, Z. 2025. DeepSeek-R1: Incentivizing             arXiv:2101.00027.
+Gupta, R.; Walker, L.; and Reddie, A. W. 2024. Whack-            Lowe, R. 2022. Training language models to follow instruc-
+a-Chip: The Futility of Hardware-Centric Export Controls.        tions with human feedback. In Proceedings of the 36th Inter-
+arXiv:2411.14425.                                                national Conference on Neural Information Processing Sys-
+Hernandez, D.; and Brown, T. 2020. Measuring the Algo-           tems, NIPS ’22, 27730–27744. Red Hook, NY, USA: Curran
+rithmic Efficiency of Neural Networks.                           Associates Inc. ISBN 978-1-7138-7108-8.
+Ho, A.; Besiroglu, T.; Erdil, E.; Owen, D.; Rahman, R.; Guo,     Patel, D. 2025. Jeff Dean & Noam Shazeer – 25 years at
+Z. C.; Atkinson, D.; Thompson, N.; and Sevilla, J. 2024. Al-     Google: from PageRank to AGI. Podcast. Two of Gemini’s
+gorithmic Progress in Language Models. arXiv:2403.05812.         co-leads on Google’s path to AGI.
+                                                                 Press, O.; Smith, N. A.; and Lewis, M. 2022. Train Short,
+Jacobs, R. A.; Jordan, M. I.; Nowlan, S. J.; and Hinton, G. E.
+                                                                 Test Long: Attention with Linear Biases Enables Input
+1991. Adaptive Mixtures of Local Experts. Neural Compu-
+                                                                 Length Extrapolation. arXiv:2108.12409.
+tation, 3(1): 79–87.
+                                                                 Radford, A.; Wu, J.; Child, R.; Luan, D.; Amodei, D.; and
+Jia, Z.; Maggioni, M.; Staiger, B.; and Scarpazza, D. P. 2018.   Sutskever, I. 2019. Language Models are Unsupervised
+Dissecting the NVIDIA Volta GPU Architecture via Mi-             Multitask Learners. OpenAI Blog.
+crobenchmarking. arXiv:1804.06826.
+                                                                 Schmid, P.; Sanseviero, O.; Bartolome, A.; von Werra, L.;
+Kaplan, J.; McCandlish, S.; Henighan, T.; Brown, T. B.;          Vila, D.; Srivastav, V.; Sun, M.; and Cuenca, P. 2025. Llama
+Chess, B.; Child, R.; Gray, S.; Radford, A.; Wu, J.; and         3.1 - 405B, 70B & 8B with Multilinguality and Long Con-
+Amodei, D. 2020. Scaling Laws for Neural Language Mod-           text. https://huggingface.co/blog/llama31.
+els. arXiv:2001.08361.                                           Schneider, J. 2024. Deepseek: The Quiet Giant Leading
+Karnofsky, H. 2024. A Sketch of Potential Tripwire Capa-         China’s AI Race. https://www.chinatalk.media/p/deepseek-
+bilities for AI. Carnegie California.                            ceo-interview-with-chinas.
+Lepikhin, D.; Lee, H.; Xu, Y.; Chen, D.; Firat, O.; Huang, Y.;   Sevilla, J.; Besiroglu, T.; Cottier, B.; You, J.; Roldán, E.;
+Krikun, M.; Shazeer, N.; and Chen, Z. 2020. GShard: Scal-        Villalobos, P.; and Erdil, E. 2024. Can AI Scaling Continue
+ing Giant Models with Conditional Computation and Auto-          Through 2030? Accessed: 2025-02-14.
+matic Sharding. arXiv:2006.16668.                                Sevilla, J.; Heim, L.; Ho, A.; Besiroglu, T.; Hobbhahn, M.;
+Li, R.; Allal, L. B.; Zi, Y.; Muennighoff, N.; Kocetkov, D.;     and Villalobos, P. 2022. Compute Trends Across Three Eras
+Mou, C.; Marone, M.; Akiki, C.; Li, J.; Chim, J.; Liu, Q.;       of Machine Learning. In 2022 International Joint Confer-
+Zheltonozhskii, E.; Zhuo, T. Y.; Wang, T.; Dehaene, O.;          ence on Neural Networks (IJCNN), 1–8.
+Davaadorj, M.; Lamy-Poirier, J.; Monteiro, J.; Shliazhko,        Sevilla, J.; and Roldán, E. 2024. Training Compute of Fron-
+O.; Gontier, N.; Meade, N.; Zebaze, A.; Yee, M.-H.; Umap-        tier AI Models Grows by 4-5x per Year. Accessed: 2025-03-
+athi, L. K.; Zhu, J.; Lipkin, B.; Oblokulov, M.; Wang, Z.;       03.
+Murthy, R.; Stillerman, J.; Patel, S. S.; Abulkhanov, D.;        Shah, J.; Bikshandi, G.; Zhang, Y.; Thakkar, V.; Ra-
+Zocca, M.; Dey, M.; Zhang, Z.; Fahmy, N.; Bhattacharyya,         mani, P.; and Dao, T. 2024. FlashAttention-3: Fast and
+U.; Yu, W.; Singh, S.; Luccioni, S.; Villegas, P.; Kunakov,      Accurate Attention with Asynchrony and Low-precision.
+M.; Zhdanov, F.; Romero, M.; Lee, T.; Timor, N.; Ding, J.;       arXiv:2407.08608.
+Schlesinger, C.; Schoelkopf, H.; Ebert, J.; Dao, T.; Mishra,     Shazeer, N. 2019. Fast Transformer Decoding: One Write-
+M.; Gu, A.; Robinson, J.; Anderson, C. J.; Dolan-Gavitt, B.;     Head Is All You Need. arXiv:1911.02150.
+Contractor, D.; Reddy, S.; Fried, D.; Bahdanau, D.; Jernite,
+                                                                 Shazeer, N.; Mirhoseini, A.; Maziarz, K.; Davis, A.; Le, Q.;
+Y.; Ferrandis, C. M.; Hughes, S.; Wolf, T.; Guha, A.; von
+                                                                 Hinton, G.; and Dean, J. 2017. Outrageously Large Neural
+Werra, L.; and de Vries, H. 2023. StarCoder: May the Source
+                                                                 Networks: The Sparsely-Gated Mixture-of-Experts Layer.
+Be with You! arXiv:2305.06161.
+                                                                 arXiv:1701.06538.
+Lohn, A. 2023. Scaling AI: Cost and Performance of AI at         Su, J.; Lu, Y.; Pan, S.; Murtadha, A.; Wen, B.; and Liu, Y.
+the Leading Edge. Technical report, Center for Security and      2023. RoFormer: Enhanced Transformer with Rotary Posi-
+Emerging Technology.                                             tion Embedding. arXiv:2104.09864.
+Malartic, Q.; Chowdhury, N. R.; Cojocaru, R.; Farooq, M.;        Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones,
+Campesan, G.; Djilali, Y. A. D.; Narayan, S.; Singh, A.; Ve-     L.; Gomez, A. N.; Kaiser, Ł.; and Polosukhin, I. 2017. At-
+likanov, M.; Boussaha, B. E. A.; Al-Yafeai, M.; Alobeidli,       tention Is All You Need. In Guyon, I.; Luxburg, U. V.; Ben-
+H.; Qadi, L. A.; Seddik, M. E. A.; Fedyanin, K.; Alami,          gio, S.; Wallach, H.; Fergus, R.; Vishwanathan, S.; and Gar-
+R.; and Hacid, H. 2024. Falcon2-11B Technical Report.            nett, R., eds., Advances in Neural Information Processing
+arXiv:2407.14885.                                                Systems, volume 30. Curran Associates, Inc.
+Nawrot, P.; Li, R.; Huang, R.; Ruder, S.; Marchisio, K.; and     Wang, L.; Gao, H.; Zhao, C.; Sun, X.; and Dai, D. 2024.
+Ponti, E. M. 2025. The Sparse Frontier: Sparse Attention         Auxiliary-Loss-Free Load Balancing Strategy for Mixture-
+Trade-offs in Transformer LLMs. arXiv:2504.17768.                of-Experts. arXiv:2408.15664.
+Ouyang, L.; Wu, J.; Jiang, X.; Almeida, D.; Wainwright,          Wei, J.; Wang, X.; Schuurmans, D.; Bosma, M.; Ichter, B.;
+C. L.; Mishkin, P.; Zhang, C.; Agarwal, S.; Slama, K.; Ray,      Xia, F.; Chi, E.; Le, Q.; and Zhou, D. 2023. Chain-of-
+A.; Schulman, J.; Hilton, J.; Kelton, F.; Miller, L.; Simens,    Thought Prompting Elicits Reasoning in Large Language
+M.; Askell, A.; Welinder, P.; Christiano, P.; Leike, J.; and     Models. arXiv:2201.11903.
+Yuan, J.; Gao, H.; Dai, D.; Luo, J.; Zhao, L.; Zhang, Z.;
+Xie, Z.; Wei, Y. X.; Wang, L.; Xiao, Z.; Wang, Y.; Ruan,
+C.; Zhang, M.; Liang, W.; and Zeng, W. 2025. Native Sparse
+Attention: Hardware-Aligned and Natively Trainable Sparse
+Attention. arXiv:2502.11089.
+Zhang, B.; and Sennrich, R. 2019. Root Mean Square Layer
+Normalization. arXiv:1910.07467.
+Zhao, W. X.; Zhou, K.; Li, J.; Tang, T.; Wang, X.; Hou, Y.;
+Min, Y.; Zhang, B.; Zhang, J.; Dong, Z.; Du, Y.; Yang, C.;
+Chen, Y.; Chen, Z.; Jiang, J.; Ren, R.; Li, Y.; Tang, X.; Liu,
+Z.; Liu, P.; Nie, J.-Y.; and Wen, J.-R. 2024. A Survey of
+Large Language Models. arXiv:2303.18223.
+

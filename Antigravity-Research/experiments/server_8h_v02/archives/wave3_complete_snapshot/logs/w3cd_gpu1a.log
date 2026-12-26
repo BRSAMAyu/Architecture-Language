@@ -1,0 +1,8 @@
+[w3cd_gpu1a] Started on device=cuda:0 (kind=gpu), protocol=wave3_v02, weights_cadence=sparse, total_queue=157, allowed_phases=['W3C', 'W3D'], min_free_gb=8.0, deadline=4.2h
+[w3cd_gpu1a] DONE W3C-W512-11-1709-lr3em3-chinch steps=20692 stop=cap_f F=2000034969798656 wall=1124.3s (tr=1086.85 ev=26.11 io=3.46)
+[w3cd_gpu1a] DONE W3D-W2048-11-1709-lr1em3 steps=4139 stop=cap_f F=400064988401152 wall=554.0s (tr=504.99 ev=42.43 io=0.66)
+[w3cd_gpu1a] LOW DISK GUARD triggered (7.95 GB free < 8.00 GB) — exiting cleanly.
+[w3cd_gpu1a] Started on device=cuda:0 (kind=gpu), protocol=wave3_v02, weights_cadence=sparse, total_queue=157, allowed_phases=['W3D'], min_free_gb=8.0, deadline=2.0h
+[w3cd_gpu1a] DONE W3D-W2048-14-1709-lr1em3 steps=7186 stop=cap_f F=400029834086400 wall=136.1s (tr=118.55 ev=10.16 io=0.64)
+[w3cd_gpu1a] DONE W3D-W2048-27-2713-lr3em3 steps=4834 stop=cap_f F=400005506961664 wall=4867.8s (tr=4693.04 ev=161.35 io=1.19)
+[w3cd_gpu1a] Queue exhausted — exiting cleanly.

@@ -1,0 +1,49 @@
+{
+  "seq_moe_v2_diagnostics": {
+    "n_rows": 155,
+    "n_papers": 5,
+    "r_delta_kappa_vs_ln_rel_err": -0.6543280147110624,
+    "r_delta_sparsity_vs_ln_rel_err": -0.22604086748069843,
+    "r_delta_gamma_mem_vs_ln_rel_err": -0.5688390507487209
+  },
+  "cycle1_vs_cycle2_comparison": {
+    "Unified_LOMO_raw_v01_vs_Anchored_LOMO_v1": {
+      "v01_mdape_pct": 99.52,
+      "v1_mdape_pct": 26.500691465553373
+    },
+    "Unified_LOFO_raw_v01_vs_Anchored_LOFO_v1": {
+      "v01_mdape_pct": 40.68,
+      "v1_mdape_pct": 22.191526245560404
+    },
+    "Unified_LOPO_raw_v01_vs_Anchored_LOPO_v1": {
+      "v01_mdape_pct": 72.11,
+      "v1_mdape_pct": 24.730123439477623
+    },
+    "NB201_LODO_raw_v01_vs_EBW_Anchored_v1": {
+      "v01_mdape_pct": 57.68,
+      "v1_mdape_pct": 9.397220150104841
+    },
+    "LCDB_LODO_raw_v01_vs_Anchored_v1": {
+      "v01_mdape_pct": 42.47,
+      "v1_mdape_pct": 21.631772217276417
+    },
+    "SeqMoE_v2_LOPO_5Term_mdape_pct": 4.247573265647601,
+    "SeqMoE_v2_LOFO_5Term_mdape_pct": 3.135635888530333
+  },
+  "global_5term_params": {
+    "ebw_params": [
+      0.0,
+      -0.365101882160906,
+      0.08501287798835269,
+      4.468018396108231
+    ],
+    "weights": {
+      "d_ln_EBW": 0.18232461346574366,
+      "d_kappa_adapt": -0.11343998800646697,
+      "d_ln_gamma_mem": -0.008676333013408413,
+      "d_log10_sparsity": -0.1609905277693212,
+      "d_log10_compute": -0.12270979637980577,
+      "d_inductive_align": 0.12650565184209864
+    }
+  }
+}

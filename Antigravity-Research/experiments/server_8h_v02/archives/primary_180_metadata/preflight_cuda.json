@@ -1,0 +1,442 @@
+{
+  "torch_version": "2.8.0+cu128",
+  "cuda_available": true,
+  "mps_available": false,
+  "digits_audit": {
+    "optdigits": {
+      "path": "/root/autodl-tmp/ice-research/run_live/data/optdigits.npz",
+      "sha256": "4bda60fc04f1b1d884fe77fe4939f12e39879b4bccbcf60acdb83a7f437ea6f3",
+      "shapes": {
+        "arr_0": [
+          3072,
+          8,
+          8
+        ],
+        "arr_1": [
+          3072
+        ],
+        "arr_2": [
+          512,
+          8,
+          8
+        ],
+        "arr_3": [
+          512
+        ],
+        "arr_4": [
+          1536,
+          8,
+          8
+        ],
+        "arr_5": [
+          1536
+        ]
+      }
+    },
+    "pendigits": {
+      "path": "/root/autodl-tmp/ice-research/run_live/data/pendigits.npz",
+      "sha256": "309315941fc4043978f2b33531ac8ecc88f642bce5c06de32b0abae40c9dc255",
+      "shapes": {
+        "arr_0": [
+          3072,
+          8,
+          2
+        ],
+        "arr_1": [
+          3072
+        ],
+        "arr_2": [
+          512,
+          8,
+          2
+        ],
+        "arr_3": [
+          512
+        ],
+        "arr_4": [
+          1536,
+          8,
+          2
+        ],
+        "arr_5": [
+          1536
+        ]
+      }
+    }
+  },
+  "disk_free_gb": 48.78,
+  "flop_reconciliation": [
+    {
+      "task": "O",
+      "model_id": 5,
+      "model": "Softmax",
+      "scale": "base",
+      "params_total": 650,
+      "params_active": 650,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.001
+    },
+    {
+      "task": "O",
+      "model_id": 6,
+      "model": "MLP",
+      "scale": "base",
+      "params_total": 26122,
+      "params_active": 26122,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.05
+    },
+    {
+      "task": "O",
+      "model_id": 7,
+      "model": "Plain20",
+      "scale": "base",
+      "params_total": 67906,
+      "params_active": 67906,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.13
+    },
+    {
+      "task": "O",
+      "model_id": 8,
+      "model": "ResNet20",
+      "scale": "base",
+      "params_total": 67906,
+      "params_active": 67906,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.13
+    },
+    {
+      "task": "O",
+      "model_id": 9,
+      "model": "ViT-small",
+      "scale": "base",
+      "params_total": 101578,
+      "params_active": 101578,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.194
+    },
+    {
+      "task": "O",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "base",
+      "params_total": 67914,
+      "params_active": 67914,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.13
+    },
+    {
+      "task": "O",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "base",
+      "params_total": 101322,
+      "params_active": 101322,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.193
+    },
+    {
+      "task": "V",
+      "model_id": 6,
+      "model": "MLP",
+      "scale": "base",
+      "params_total": 1841162,
+      "params_active": 1841162,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 3.512
+    },
+    {
+      "task": "V",
+      "model_id": 7,
+      "model": "Plain20",
+      "scale": "base",
+      "params_total": 269722,
+      "params_active": 269722,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.514
+    },
+    {
+      "task": "V",
+      "model_id": 8,
+      "model": "ResNet20",
+      "scale": "base",
+      "params_total": 269722,
+      "params_active": 269722,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.514
+    },
+    {
+      "task": "V",
+      "model_id": 9,
+      "model": "ViT-small",
+      "scale": "base",
+      "params_total": 1800394,
+      "params_active": 1800394,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 3.434
+    },
+    {
+      "task": "V",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "base",
+      "params_total": 604618,
+      "params_active": 604618,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 1.153
+    },
+    {
+      "task": "V",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "base",
+      "params_total": 1800394,
+      "params_active": 1800394,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 3.434
+    },
+    {
+      "task": "W128",
+      "model_id": 10,
+      "model": "Elman-RNN",
+      "scale": "base",
+      "params_total": 329600,
+      "params_active": 329600,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.629
+    },
+    {
+      "task": "W128",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "base",
+      "params_total": 1020800,
+      "params_active": 1020800,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 1.947
+    },
+    {
+      "task": "W128",
+      "model_id": 12,
+      "model": "GRU",
+      "scale": "base",
+      "params_total": 790400,
+      "params_active": 790400,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 1.508
+    },
+    {
+      "task": "W128",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "base",
+      "params_total": 1900096,
+      "params_active": 1900096,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 3.624
+    },
+    {
+      "task": "W128",
+      "model_id": 14,
+      "model": "TCN",
+      "scale": "base",
+      "params_total": 619264,
+      "params_active": 619264,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 1.181
+    },
+    {
+      "task": "W128",
+      "model_id": 15,
+      "model": "Transformer-1H",
+      "scale": "base",
+      "params_total": 1900096,
+      "params_active": 1900096,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 3.624
+    },
+    {
+      "task": "W128",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "base",
+      "params_total": 1633600,
+      "params_active": 1633600,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 3.116
+    },
+    {
+      "task": "W128",
+      "model_id": 17,
+      "model": "MoE-2of8",
+      "scale": "base",
+      "params_total": 3679936,
+      "params_active": 1903552,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 7.019
+    },
+    {
+      "task": "W128",
+      "model_id": 18,
+      "model": "Tied-Transformer",
+      "scale": "base",
+      "params_total": 567808,
+      "params_active": 567808,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 1.083
+    },
+    {
+      "task": "W128",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "scale": "base",
+      "params_total": 696672,
+      "params_active": 696672,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 1.329
+    },
+    {
+      "task": "W128",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "base",
+      "params_total": 1718656,
+      "params_active": 1718656,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 3.278
+    },
+    {
+      "task": "W128",
+      "model_id": 41,
+      "model": "AttnRes-TF",
+      "scale": "base",
+      "params_total": 1900864,
+      "params_active": 1900864,
+      "rel_err_pct": 0.2668,
+      "passed": true,
+      "bf16_ckpt_mb": 3.626
+    },
+    {
+      "task": "W_Med",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "med",
+      "params_total": 11032192,
+      "params_active": 11032192,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 21.042
+    },
+    {
+      "task": "W_Med",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "med",
+      "params_total": 9372544,
+      "params_active": 9372544,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 17.877
+    },
+    {
+      "task": "W_Med",
+      "model_id": 17,
+      "model": "MoE-2of8",
+      "scale": "med",
+      "params_total": 21680128,
+      "params_active": 11042560,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 41.352
+    },
+    {
+      "task": "W_Med",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "med",
+      "params_total": 10056832,
+      "params_active": 10056832,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 19.182
+    },
+    {
+      "task": "S_mem",
+      "model_id": 14,
+      "model": "TCN",
+      "scale": "base",
+      "params_total": 62928,
+      "params_active": 62928,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.12
+    },
+    {
+      "task": "S_mem",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "base",
+      "params_total": 96144,
+      "params_active": 96144,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.183
+    },
+    {
+      "task": "S_mem",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "scale": "base",
+      "params_total": 38304,
+      "params_active": 38304,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.073
+    },
+    {
+      "task": "S_mem",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "base",
+      "params_total": 111888,
+      "params_active": 111888,
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "bf16_ckpt_mb": 0.213
+    }
+  ],
+  "storage_projection_gb": {
+    "bf16_delivery_snapshots_gb": 22.76,
+    "fp32_resume_init_final_gb": 8.18,
+    "zstd_parquet_logs_probes_gb": 0.93,
+    "subtotal_gb": 31.87,
+    "total_with_25pct_headroom_gb": 39.84,
+    "note": "Exact param-weighted projection over 176 primary GPU runs (BF16 delivery + threshold-band 1.02x + init/final FP32 resume + zstd Parquet segments)"
+  },
+  "all_flop_gates_passed": true
+}

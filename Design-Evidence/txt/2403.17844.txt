@@ -1,0 +1,2088 @@
+                                                   Mechanistic Design and Scaling of Hybrid Architectures
+                                                              Michael Poli∗,1,7 , Armin W Thomas∗,2,7 , Eric Nguyen∗,2 ,
+                                                   Pragaash Ponnusamy1 , Björn Deiseroth3 , Kristian Kersting3 , Taiji Suzuki4 ,
+                                                Brian Hie2,5 , Stefano Ermon2,6 , Christopher Ré2 , Ce Zhang1 , Stefano Massaroli4,7
+                                                   1
+                                                       Together AI, 2 Stanford University, 3 Hessian AI, 4 RIKEN, 5 Arc Institute, 6 CZ Biohub, 7 Liquid AI
+
+
+
+                                                                                                Abstract
+                                                    The development of deep learning architectures is a resource-demanding process, due to a vast de-
+                                                sign space, long prototyping times, and high compute costs associated with at-scale model training and
+
+
+
+
+arXiv:2403.17844v2 [cs.LG] 19 Aug 2024
+                                                evaluation. We set out to simplify this process by grounding it in an end-to-end mechanistic archi-
+                                                tecture design (MAD) pipeline, encompassing small-scale capability unit tests predictive of scaling laws.
+                                                Through a suite of synthetic token manipulation tasks such as compression and recall, designed to probe
+                                                capabilities, we identify and test new hybrid architectures constructed from a variety of computational
+                                                primitives. We experimentally validate the resulting architectures via an extensive compute-optimal
+                                                and a new state-optimal scaling law analysis, training over 500 language models between 70M to 7B
+                                                parameters. Surprisingly, we find MAD synthetics to correlate with compute-optimal perplexity, enabling
+                                                accurate evaluation of new architectures via isolated proxy tasks. The new architectures found via
+                                                MAD, based on simple ideas such as hybridization and sparsity, outperform state-of-the-art Transformer,
+                                                convolutional, and recurrent architectures (Transformer++, Hyena, Mamba) in scaling, both at compute-
+                                                optimal budgets and in overtrained regimes. Overall, these results provide evidence that performance
+                                                on curated synthetic tasks can be predictive of scaling laws, and that an optimal architecture should
+                                                leverage specialized layers via a hybrid topology.
+
+
+                                         1      Introduction
+                                         Alongside data quality, the effectiveness of large-scale training is determined by the quality of a model
+                                         architecture [1, 2], which is defined by the set and arrangement of the computational primitives used to
+                                         form layers and functional blocks, as well as their parametrization.
+                                             Due to the combinatorial explosion of possible architecture designs and a lack of reliable prototyping
+                                         pipelines – despite progress on automated neural architecture search methods [3] – architectural improve-
+                                         ments are obtained through an opaque development process guided by heuristics and individual experience,
+                                         rather than systematic procedures. Further adding to this issue are the large costs and long iteration times
+                                         associated with training and testing new architectures, underscoring the need for principled and nimble
+                                         design pipelines.
+                                             In spite of the wealth of possible architecture designs, the majority of models rely on variations of the same
+                                         uniform Transformer recipe, based on a regular interleaving of memory-based mixers (self-attention layers)
+                                         with memoryless mixers (shallow FFNs) [4, 5]. This particular combination of computational primitives –
+                                         originating from the first Transformer design [6] – is known to improve quality, with empirical arguments
+                                         supporting the notion that these primitives specialize in different sequence modeling sub-tasks e.g., in-
+                                         context versus factual recall [7]. Beyond the Transformer architecture are a class of emerging computational
+                                         primitives inspired by signal processing, based on gated convolutions and recurrences [8, 9, 10, 11, 12,
+                                         13], promising improved quality, cheaper scaling to long sequence length, and efficient inference. These
+                                         new primitives expand the architecture design space, offering new opportunities to extend capabilities and
+                                         specializations of models.
+                                             In this work, we set out to explore key questions arising from these observations:
+                                             1. Can the architecture design process be streamlined through a set of simple pretext token manipulation
+                                                tasks, providing quick and cheap performance estimates predictive of scaling laws?
+                                             2. Is it possible to bring together the “best of all worlds” by arranging different computational primitives
+                                                into hybrid architecures, leveraging their respective specialized capabilities?
+                                              In an attempt to provide answers to these questions, we make the following core contributions:
+                                             ∗ Equal contribution.
+
+
+
+
+                                                                                                       1
+                                                                                                                            1.0
+
+
+
+
+                                                                                                   MAD performance (Acc.)
+                                                                                                                                                                                                                                                        Recall
+                                                                                                                            0.8
+                                                                                                                                                                                                                                                        Selective Copy
+                                                                                                                            0.6                                                                                                                         Memorization
+                                                                                                                            0.4                                                                                                                         Compression
+                                                                                                                                                                                                                                                        Filtering
+                                                                                                                            0.2
+                                                                                                                                                                                                                                                        Fuzzy Recall
+                                                                                                                            0.0
+
+                                                                                                                                                     MH Hyena +
+
+
+                                                                                                                                                                  Transformer++
+                                                                                                                                   Hyena +
+                                                                                                                                             Mamba                                Striped Mamba +   Striped Hyena +   Striped Hyena +    SH Experts +
+                                                                                                                                   SwiGLU
+                                                                                                                                                      SwiGLU
+                                                                                                                                                                                                                                        MoE
+                                                                                                                                                                                       SwiGLU           SwiGLU              MoE
+
+
+                                                 Iterate on architecture         Filter with MAD scores
+
+
+
+                        10.0
+                                               MH Hyena + SwiGLU
+                                               Transformer++                                                                                                                                                   Transformer++
+                                               Striped Mamba + SwiGLU                                                                                                                                          StripedMamba
+
+
+
+
+     PPL Optimal Size
+                                               Striped Hyena + SwiGLU                                    1
+                                                                                                  10
+
+
+                                                                                   Optimal Size
+                         9.5                   Striped Hyena + MoE                                                                                                                                             MH Hyena
+                                               Striped Hyena Experts + MoE                                                                                                                                     StripedHyena
+                                                                                                                                                                                                               + MoE
+                                                                                                                                                                                                               ++ Seq. Experts
+                         9.0
+
+
+                         8.5
+                                                                                   PPL
+
+
+                          0.73   0.74  0.75    0.76    0.77         0.78
+                                                                                                                                  1019                               1020                                                               1021
+                                     MAD Performance (Acc.)
+                                                                                                                                                                     FLOPS
+
+
+Figure 1.1: Mechanistic architecture design (MAD) is a framework to enable fast iterative improvement of
+architectures, including emerging approaches based on recurrences and convolutions. [A]: Design architec-
+tures via selection of computational primitives and topology. [B]: MAD involves an evaluation of architecture
+designs at small scale on a set of token manipulation synthetic tasks, curated to unit test a variety of
+model capabilities. The experimental setup promotes direct comparison via normalization of total state
+dimension for recurrent models. [C]: Validate scaling laws of top-performing models on MAD synthetics in
+compute-optimal and overtrained regimes. Results in B used to reduce the number of candidate architec-
+tures. [D]: Verify alignment of scaling properties and (MAD) results for each architecture e.g., correlation
+of compute-optimal scaling perplexity and aggregate (MAD) score (in the figure, compute-optimal perplexity
+at 2e19 FLOP budget is shown). If the scores between target quantity and (MAD) synthetics are correlated,
+iterate on a single target architecture.
+Mechanistic architecture design We introduce a methodology for the fast prototyping and testing
+of new architectures, mechanistic architecture design (MAD). MAD is a collection of synthetic tasks – such
+as recall, memorization, and compression – curated to serve as isolated unit tests for key capabilities of
+an architecture, requiring only minutes of training time. In particular, MAD tasks are inspired by progress
+on understanding the inner workings of Transformers and other sequence models via in-context learning,
+recall, and other sequence manipulation tasks [14, 15, 16, 17, 18]. We apply MAD to test architectures built
+with representative computational primitives such as gated convolutions [10], gated input-varying linear
+recurrences [12, 13], and other operators e.g., mixture of experts (MoEs) [19], as well as novel ones. With
+MAD, we are able to filter for promising architecture candidates (Fig, 1.1, [A,B]). By identifying which
+individual tasks computational primitives excel at, we find and validate several ways to improve designs,
+such as striping i.e., sequentially interleaving blocks composed of different computational primitives with a
+specified interconnection topology, resulting in hybrid architectures [20, 15, 21].
+
+Scaling laws of emerging architectures To investigate the link between MAD synthetics and real-world
+scaling, we execute the largest scaling law analysis on emerging architectures to date, training
+over 500 language models between 70 million and 7 billion parameters with different architectures. Our
+protocol builds and expands on compute-optimal scaling laws for LSTMs and Transformers [1, 22, 2]. Our
+findings show that hybrid architectures improve on all scaling measures, resulting in lower pretraining losses
+at different floating point operation (FLOP) compute-budgets at the compute-optimal frontier1 . We also
+verify new architectures to be more robust to large pretraining runs outside the efficient frontier e.g., smaller
+models trained for significantly more tokens, which make up a majority of training settings in practice due
+to inference cost considerations [23].
+
+
+
+   1 Found via the optimal allocation of compute to tokens and model size.
+
+
+
+
+                                                                             2
+Hybridization insights at scale Building on our scaling law analysis, we investigate hybridization
+schedules and model topology. Our findings uncover optimal hybridization ratios for attention [6], Hyena [10],
+and Mamba [12] mixtures, as well as the respective placement of these layers in an architecture.
+
+State-optimal scaling laws The size of the state – the analog of kv-caches in standard Transformers [24] –
+of emerging convolutional and recurrent primitives [10, 12] plays a central role in MAD and our scaling analysis,
+as it determines inference efficiency, memory cost, and provably has a direct effect on recall capabilities [17].
+We introduce a state-optimal scaling analysis, with the objective of estimating how perplexity scales with
+the state dimension of different model architectures. We find hybrid architectures to balance the trade-off
+between compute requirements, state dimension, and perplexity.
+
+New state-of-the-art architectures Leveraging MAD and new computational primitives, derived from
+the insights developed in this work, we design new state-of-the-art hybrid architectures, outperforming
+the best Transformer, convolutional, and recurrent baselines (Transformer++ [4], Hyena, Mamba) with a
+reduction of up to 20% in perplexity for the same compute budget.
+
+Correlation between synthetics and scaling performance Finally, we provide the first evidence
+that a curated selection of MAD synthetic tasks can be used to reliably predict scaling law performance,
+paving the way to faster, automated architecture design. In particular, MAD accuracy is rank-correlated with
+compute-optimal perplexity at scale (Fig. 1.1, [D]), with particularly strong correlation for models in the
+same architecture class (Fig 5.1).
+
+
+2     Background: Architecture Design
+Architecture design refers to the selection and optimization of (a) computational primitives and their com-
+position into layers and blocks, and (b) topology i.e., the interconnection and placement of individual blocks
+in an architecture.
+    In the following, we define the bounds of the architecture design search space explored in this work. In
+particular, we provide details on the emerging class of implicit subquadratic models, since their properties
+drive the design of the synthetic task and evaluation pipeline in MAD, and motivate the introduction of a
+state-optimal scaling law analysis.
+
+2.1    Computational primitives
+Architectures are compositions of linear and nonlinear functions with learnable parameters. Common choices
+for the former are parametric dense or structured layers L : RT → RT , y = L(u). As an example,
+                                                       T
+                                                       X
+                             dense              yt =           Wtt′ ut′ ,    W ∈ RT ×T
+                                                       t′ =1
+                                                       t
+                                                       X
+                             (causal) conv.     yt =           Wt−t′ ut′ ,    W ∈ RT .
+                                                       t′ =1
+
+It is often useful to differentiate between explicitly and implicitly parametrized layers, depending on whether
+the entries Wtt′ are the learnable parameters of the layer or are themself parametric functions of positional
+encodings or of the input, i.e. (t, t′ , u) 7→ Wtt′ (u) [10]. Implicit parametrizations disentangle the number
+of model parameters and dimensionality T of the inputs. Further, they can be leveraged to create complex
+dependencies on the inputs in the entries of W(u) such as in self-attention, Wtt′ (u) = σ(⟨Qut , Kut′ ⟩). This
+ensures the layer can be applied to inputs with large T without a prohibitive parameter and memory cost.
+We often refer to the implicit parametrization for an implicit layer as its featurization path.
+
+On nonlinearities in architecture design Linear primitives are typically interconnected via nonlinear-
+ities and residuals. Common nonlinearities are applied elementwise or to some specific dimension (e.g., the
+softmax used in attention). [25, 6]. Another commonly employed nonlinearity is gating, resulting in a poly-
+nomial function of the input. While other lines of work investigate choice and placement of nonlinearities in
+a layer to optimize quality, efficiency, or to minimize the emergence of activation outliers [26], these quality
+
+
+
+
+                                                          3
+improvements are smaller compared to other layer and topology changes2 and are thus outside the scope of
+this work.
+
+Implicit primitives Implicitly parametrized computational primitives are the backbone of most model
+architectures of practical interest. An important class of implicit layers can be described starting from
+so-called linear attention [8, 27, 28]3 , in its simplest (single-channel, unnormalized4 ) form
+                                           recurrence     xt+1 = xt + kt (u)vt (u)
+                                                                                                                            (2.1)
+                                           readout            yt = qt (u)xt
+where q, k, v : RT → RT are the featurization path of the layer. Linear attention is a linear recurrent neural
+network (RNN) or state-space model (SSM) with constant identity state-to-state dynamics, and implicitly-
+parametrized input-to-state and state-to-output mappings. Linear P     attention can be evaluated in parallel
+                                                                         t
+during training or inference prefilling using its parallel form yt = qt t′ =1 kt′ vt′ , without materializing the
+state x. Notably, the class of subquadratic implicit models [10, 12, 13] emerges as generalizations of (2.1)
+with a few key differences.
+
+2.2     State, cache, and memory
+In autoregressive tasks, such as text generation, recurrent models enable lower latency and constant memory
+generation, since the fixed state xt replaces the cache required in other generic nonlinear blocks such as
+attention e.g., the kv-cache. Indeed, kv-caches can be seen as a state of dynamic size, by reformulating
+attention as a recurrence with state size T , see [24]. For this reason, we use fixed states and dynamic states
+to refer to states and kv-caches in hybrid architectures.
+
+Nonparametric state expansion tricks The size of the state and its utilization play a central role
+in the taxonomy, analysis, and design of efficient architectures. State size, as well as the parametrization
+of a block, determine memorization and recall capabilities of a layer, as well as inference efficiency. For
+this reason, different approaches have been developed to expand the state dimension without prohibitive
+parameter cost. The main ones are the outer-product head trick :
+
+                                     xt+1 = xt + (kt ⊗ IM )vt ,          kt , vt , qt ∈ RM
+                                                                                             2
+                                        yt = (IM ⊗ qt )xt ,                    x t ∈ RM .
+    Note that we have used a vectorized notation instead of the commonly employed matrix notation for
+models using the state expansion trick. This configuration linearly increases the state size from a head
+dimension M to a total of M 2 , and is employed in most linear attention variants [8], Hyena and RWKV
+variants [24, 9] as well as GLA [13].
+    The second method to expand the total number of states per layer is achieved via the multi single-input
+single-output (mSISO) layer configuration, which is equivalent to applying multiple independent recurrences
+with M states in parallel.
+    Given the importance of the total state dimension in determining the capacity of a layer, we find model
+comparisons in an iso-state setting – normalizing for the total number of states regardless of the specifics
+of the layer – to be required to ensure architecture improvements measured on smaller scale synthetic tasks
+can transfer to pretraining results at scale.
+
+Manipulating the state Beyond state expansion techniques, efficient layers can be taxonomized based
+on their parametrization of state-to-state dynamics and their implicit parameters. For example, an input-
+varying layer introduces additional featurization path to extend input-variance to state-to-state transitions
+e.g., xt+1 = gt (u)xt + kt (u)vt (u). We choose three state-of-the-art approaches spanning different possible
+combinations:
+                               Hyena [10] weakly input-varying5 mSISO
+                  Multi-Head Hyena [24] weakly input-varying          mSISO with heads
+              Gated Linear Attention [13]          input-varying                 heads
+                                  Mamba [12]       input-varying                 mSISO and weight sharing6
+   2 Many tweaks to activation choice, placement and presence of biases are carried out to improve numerical stability and
+
+reduce the presence of large outliers in activations, rather than improve scaling performance.
+   3 We use t for consistency, although in practice these layers can be applied to both "sequence" dimension, as well as "width"
+
+dimension.
+   4 For simplicity we detail unnormalized layers, as normalization simply redefines the operator as the ratio of two recurrences.
+
+
+
+
+                                                                4
+    The layers also vary slightly in their featurization paths e.g., GLA uses a low-rank elementwise implicit
+state-to-state transition, whereas Mamba uses a different low-rank parametrization and weight-tying.
+
+2.3     Topology
+Beyond the specifics of the layer itself, designing architectures involves arranging these computational prim-
+itives into blocks, interconnected with a particular topology, for example, sequential, parallel, or hybrid (as
+illustrated in Fig. 1.1). In this work, we explore sequential striped topologies i.e., where different computa-
+tional primitives are applied sequentially, as well as sparse parallel topologies i.e., mixture of experts.
+
+
+3       Mechanistic Architecture Design
+In the ideal case, we would have access to an oracle capable of quantifying how changes in model design
+at the microscopic level – choice of computational primitives, parametrization, topology – propagate to the
+macroscopic scale i.e., scaling laws. Indeed, a key challenge in architecture design is predicting whether new
+designs will match or improve quality of existing baselines at scale.
+    Our working hypothesis is that the performance of an architecture primarily stems from its efficiency in
+performing an array of smaller token manipulation tasks well. We show that by probing the performance
+of architectures in each of these individual tasks at a small scale, one can recover relative model rankings
+matching those obtained via scaling laws analysis in quantities of interest such as compute-optimal perplexity.
+    We call this process of capability identification and evaluation, with the goal of architecture prototyping,
+mechanistic architecture design (in short "MAD"). Beyond approximating scaling performance, MAD provides
+a means to probe the compositionality of model skills.
+
+3.1     Synthetic tasks to probe model skills
+MAD utilizes synthetic tasks to probe model skills and inform model design, building on recent works [15,
+10, 17] considering only a single or subset of these tasks. We provide a schematic for each task, with x
+representing the input, y the target sequence, and prompt the evaluation sequence.
+
+3.1.1    In-context recall
+To answer a prompt well, language models must be able
+to understand and learn from new information presented                   x
+in the prompt (so-called in-context learning [29]).                      y
+    A wealth of empirical work has demonstrated that the              prompt
+associative recall task, as studied in [15, 10], is well-suited
+to test a specific subset of in-context learning ability: di-
+                                                                Figure 3.1: Schematic of in-context recall. White
+rect lookup, requiring little to no processing of token em-
+                                                                tokens are masked; y represents target sequences
+beddings to be solved 7 . Here, we are using a multi-query
+                                                                during training. At test time, the model is eval-
+variant of this task, as proposed by [17]: Given an in-
+                                                                uated on recall of all key-value pairs that were
+put sequence of key-value pairs, models are tasked with
+                                                                already presented in the sequence.
+retrieving all values from the input sequence associated
+with keys that were already shown in the input sequence. Note that while the mapping from keys to values
+is consistent within an input sequence, it is randomly shuffled between sequences.
+    To solve this task, a model thereby does not need to learn any information external to the prompt it is
+provided with at test time.
+
+
+
+
+    6 Only the input-to-state and output-to-state maps are input-varying.
+    6 Input-to-state and state-to-output maps are shared across channels.
+   7 Solutions to in-context recall for some architectures can be expressed precisely and even hardcoded in an architecture
+
+without training [24, 17]. Thus, in-context recall tasks also represents a useful, albeit limited, test case to guide theoretical
+analysis.
+
+
+                                                               5
+3.1.2   Fuzzy in-context recall
+In language, semantic units are often spread out over mul-
+tiple adjacent tokens (e.g., "blue sky" vs "gray sky"). To          x
+test how capable a model is of semantically grouping to-            y
+gether adjacent tokens, we utilize a variant of in-context       prompt
+recall, in which keys and values are composed of a vari-
+able number of adjacent tokens.
+                                                           Figure 3.2: Fuzzy in-context recall. Boxes indi-
+    For each sequence, variable length keys and values are
+                                                           cate adjacent tokens that form a key/value.
+randomly drawn from the vocabulary and then assigned
+into pairs. Since the structure of key/value lengths in a
+sequence, as well as the mapping from keys to values, change between sequences, fuzzy recall can be regarded
+as a more challenging variant of in-context recall.
+
+3.1.3   Noisy in-context recall
+To answer a prompt well, language models must be able
+to ignore irrelevant information of the input.                      x
+    We test this ability with another modification to stan-          y
+dard in-context recall. Here, irrelevant information, rep-       prompt
+resented by noise tokens from a special subset of the vo-
+                                                            Figure 3.3: Schematic of noisy in-context recall.
+cabulary, is added in an arbitrary and variable pattern in
+between the key-value pairs. Since the noise tokens are sampled from a fixed dictionary, this task requires
+the model to implement a specific type of memory, in addition to the recall circuits required for in-context
+recall. In particular, the model needs to remember which tokens belong to the set of noise tokens, as these
+do not carry relevant information for the task.
+
+
+3.1.4   Selective Copying
+In addition to ignoring irrelevant information of an input,
+language models must be able to selectively remember                x
+relevant information of an input.                                   y
+    In the selective copying task, models are tasked with
+                                                                 prompt
+copying tokens from one position of an input sequence to
+a later position of the sequence, while ignoring irrelevant
+noise tokens that are inserted into the sequence. Tokens Figure 3.4: Schematic of the selective copy task.
+are always copied in their order of occurrence. Models Grayed-out tokens are noise.
+thereby need to not just remember the tokens that are to
+be copied but also their specific order of occurrence in the sequence. The copy positions are gleaned from
+the structure of each sample, while the contents change between samples and must be inferred in-context.
+
+3.1.5   Compression
+Recent findings in the mechanistic interpretability litera-
+ture [30] indicate that language models are often required            x
+to perform "token concatenation", where early sequence-               y
+mixing layers (e.g., attention) assemble information that          prompt
+is spread across multiple tokens in an input onto another
+token so that the assembled information can then be Figure 3.5: Schematic of the compression task. A
+decoded well by subsequent channel-mixing layers (e.g., sequence is encoded into a single token, and then
+MLPs).                                                      decoded to reconstruct the original sequence.
+    To test this capability we use a compression task, in
+which models are tasked with compressing a random se-
+quence of input tokens into a single aggregation token, in a way that enables reconstruction via an MLP. In
+other words, the compression task tests the ability of a model to compress token embeddings into a single
+one with the least amount of information loss.
+
+
+
+
+                                                     6
+  3.1.6   Memorization
+  In addition to manipulating and retrieving information              x
+  from an input sequence, language modeling requires the              y
+  memorization of factual knowledge.                              prompt
+     To test this skill, we utilize a memorization task, in
+  which models are tasked with learning a fixed key-value
+  mapping (resembling facts in language) from the training Figure 3.6: Schematic of the memorization task.
+  data. Unlike recall, the mapping requires no in-context The model is tasked with learning a fixed map
+  computation as the ground-truth mapping is constant between tokens (i.e., a set of “facts”).
+  across samples.
+
+  3.2     MAD Protocol
+  MAD follows a two-step procedure, starting from the design of a new candidate architecture, followed by its
+  systematic evaluation according to the following key principles:
+ i. Each MAD score is obtained by averaging architecture performances across a range of task difficulty levels.
+    To manipulate difficulty, we independently vary a set of relevant experimental variables: length of the
+    input sequence, size of the vocabulary, and size of the training set. Some tasks have additional variables
+    such as the ratio of noise tokens in the noisy recall and selective copying tasks (Appendix B.1 and B.5).
+
+ii. Fixed-state architectures are normalized to an iso-state and iso-parameter setting, including models fea-
+    turing sparsely activated layers such as mixtures of experts (MoEs) [19]. Here, we normalize all fixed-state
+    architectures to a common total state dimension of 4096 to control for any differences in model performance
+    driven primarily by mismatch in model state dimension (Appendix B.3).
+
+iii. To ensure that model performance estimates are not dependent on a specific training setting, we sweep
+     each architecture in each task setting over a grid of learning rate and weight decay values. We only include
+     the best runs in our final analysis (Appendix B.4).
+iv. Model performances are always evaluated in an independent evaluation dataset, specific to each task
+    setting.
+
+     An implementation of the MAD tasks are available at https:/github.com/athms/mad-lab.
+
+  3.3     Candidate architecture designs
+  We apply MAD to a set of small two-blocks architectures built from a collection of common primitives such
+  as attention, SwiGLU [31], and variants of efficient implicit recurrent and convolutional layers described in
+  Sec. 2.2. We build different types of architectures with these primitives: sequential, striped, and sparse
+  parallel (mixtures).
+      In total, we evaluate 21 distinct architectures, including combinations of the primitives described in Sec.
+  2. Additional architecture details are provided in (Appendix B).
+
+  Mixture of Sequence Experts We further introduce to our MAD analysis a layer inspired by sparsely
+  gated channel mixers, the Hyena experts layer. In a Hyena experts layer with E experts and K active
+  experts, a router selects from a set of smaller Hyena mixers, using a router G(u) : u 7→ s from input
+  sequence u ∈ RT ×D to scores s ∈ RT ×K , defined as
+
+                            st = softmax(topK (ut Wg )),       Wg ∈ RD×E ,       t = 1, . . . , L
+
+  resulting in
+                                                           k
+                                                           X
+                                     HyenaExperts(u)t =            stk′ Hyena(u)tk′ .
+                                                           k′ =1
+
+  An advantage of the Hyena experts layer is that only a subset of the total state dimension is used to
+  compose the output at each time step. We note that sparsely gated recurrences have also been explored for
+  recurrences in [32], and that other similar schemes for sparse gating at the state level are also possible using
+  input-varying recurrent primitives.
+
+
+
+
+                                                           7
+              1.0
+   Mean
+                     Not Striped                                       Striped
+              0.5
+ Eval. Acc.
+              0.0
+
+    Per Task     1            Context Recall                                      Fuzzy Recall                            Noisy Recall                                      Selective Copy                                                                 Compress                                                        Memorize
+
+    Eval. Acc.
+                 0
+
+
+
+
+                                                                                                                                                                                                                                                                                                                             Striped Hyena Experts + MoE
+                                                                                                                                                       MH Hyena + MoE
+
+                                                                                                                                                                        Striped Mamba + SwiGLU                         Striped Hyena + SwiGLU
+                                                                                                                                                                                                                                                Striped MH Hyena + SwiGLU
+                                                                                                                                                                                                                                                                            Striped Hyena + MoE
+                                                                                                                                                                                                                                                                                                  Striped MH Hyena + MoE
+                                                      Hyena + SwiGLU
+                                                                        Hyena + MoE
+
+                                                                                                                                                                                                 Striped Mamba + MoE
+                     MH GLA + SwiGLU
+                                       MH GLA + MoE
+                                                                                              MH Hyena + SwiGLU
+                                                                                      Mamba
+
+                                                                                                                  MH Attn. + MoE
+                                                                                                                                   MH Attn. + SwiGLU
+
+
+
+
+Figure 3.7: MAD analysis: An extensive evaluation of a suite of model architectures, built from common
+sequence- and channel-mixing layer types, across six synthetic tasks, each designed to probe a specific skill
+relevant for sequence modeling at scale.
+
+
+3.4           Results
+We test a suite of architectures in the MAD protocol. In addition to ranking overall model performances
+across the synthetic tasks (Fig. 3.7), we take a high-level view on general patterns in model performances
+related to their design, including the presence of specific computational primitives in an architecture and the
+architecture’s topology. We indicate a model’s performance by its accuracy in correctly predicting tokens in
+the synthetic tasks. Note that model performances in MAD can likewise be measured through their evaluation
+loss (see Appendix B.1). Both performance metrics yield similar model rankings.
+
+Hybridization to combine specialized layers Inspecting the performance on individual tasks via a
+stratified analysis (Appendix B.5) reveals specialization of architectures built with a single type of primitive,
+such as Mamba excelling at compression and Hyena at fuzzy recall.
+    Finding 1: Striped architectures outperform all non-striped architectures on composite metrics, with
+    an average gain in accuracy of 8.1% across the MAD synthetic tasks (Fig. 3.7).
+    We further find MAD performance to increases with models’ total fixed state dimension, underscoring
+the importance of normalizing state dimensions when comparing model capabilities, further motivating a
+state-optimal scaling law analysis (Fig. 4.3).
+
+Head expansion trick It is beneficial to arrange the fixed state dimension into larger heads with fewer
+states instead of smaller heads with additional states (in the limit case, in a mSISO configuration).
+    Finding 2: Architectures that expand their total state dimension through heads (see Sec. 2.2)
+    outperform architectures without heads, with an average gain of 2.3% in accuracy across the MAD
+    synthetic tasks (Fig. 3.7).
+    We note that the head expansion trick also linearly increases the computation in the layer, and for this
+reason it introduces a trade-off between compute-optimality and state-optimality.
+    In Sec. 4, we will explore the trade-offs of this state configuration by comparing compute-optimal and
+state-optimal scaling of models with and without heads.
+
+Sparse layers We find sparsely gated layers to outperform dense layers in MAD synthetics, in line with the
+literature on mixture of experts and their benefits.
+    Finding 3: MAD performance improves with the addition of sparsely activated mixture of expert
+    channel-mixing layers, when compared to architectures using SwiGLU channel mixers, with an average
+    gain in accuracy of 1.7% across tasks (Fig. 3.7).
+
+
+
+                                                                                                                                            8
+    In our later analyses, we will connect the performance of architectures on MAD to their performance at
+scale on The Pile [33] (Fig. 5.1). Additional MAD analysis results are provided in Appendix B.5.
+
+
+4                     Scaling Analysis
+We seek to verify the connection between mechanistic design tasks and performance at scale. For this reason,
+we execute an extensive scaling law analysis on language pretraining, expanding on the framework of [1, 2].
+We train more than 500 models of different architectures on The Pile [33].
+    Let Mw,ξ be a model with parameters w and architecture ξ. Denote with N = |w| the number of
+parameters, with D the total number of training tokens, and the training cost (in floating point operations,
+FLOPS) with cξ (N, D). Let Aξ (C) be the set of tuples (N, D) such that the training cost is exactly C,
+Aξ (C) := {(N, D) | cξ (N, D) = C}. Given a tuple (N, D) ∈ Aξ (C) one can evaluate Lξ (N, D), the loss
+achievable for that combination of parameters/tokens. A point (C, ℓ(C)) in the locus of the compute-optimal
+frontier in the loss-compute plane is defined as
+
+                                                         (C, ℓ(C)) : ℓ(C) =                           min       Lξ (N, D)
+                                                                                       (N,D)∈Aξ (C)
+
+    with ℓ(C) indicating the best loss achievable by training Mθ,ξ at compute budget C, optimizing the
+allocation of compute to model size N and training tokens D, for architecture ξ. Relatedly, one may seek
+the functional form of the compute-optimal frontier in the parameter-compute or token-compute planes,
+composed of tuples (C, N ∗ ) and (C, D∗ ), where D∗ , N ∗ represent the optimal i.e., achieving lowest loss,
+allocation subject to the (N ∗ , D∗ ) ∈ Aξ (C) constraint.
+    A primary objective of scaling law analyses is to determine such optimal allocation of the computational
+budget. To estimate efficient frontiers, we use an IsoFLOP approach, which explores different allocation
+ratios of model parameters and number of tokens at each compute budget. The loss optimum is then
+estimated via a quadratic fit (see Fig 4.2 as an example).
+
+4.1                       Compute-optimal frontier for new architectures
+Our first set of findings is related to the efficient frontier of the baseline Transformer++ [4] in relation to
+other architectures. [2] finds that when ξ is a standard Transformer architecture (combining attention and
+MLP), the optimal ratios between the number or model parameters, training tokens, and compute budget,
+are explained by a linear relationship in log-log space, i.e., log N ∗ ∝ a log C and log D∗ ∝ b log C.
+                   Finding 5: Let aH , aT , bH , bT be the parameter size and data allocation coefficients for striped and
+                   Transformer models, respectively. We estimate aT > aH and bT < bH (Fig. 4.1).
+   Optimal allocation of tokens and parameters is relatively stable under striping, with marginal differences.
+One notable difference is that optimal compute allocation in emerging efficient architectures is skewed
+towards additional data i.e., training smaller models for longer.
+
+
+                      Transformer++                    Hyena          Multi-Head Hyena                                       Striped Hyena        Striped Mamba
+                                                                                                                                                                           FLOPS:
+                    15                         20                                                                       10                                                   4e18
+                                                                      15                                                                                                     8e18
+                                                                                                                                                 10                          2e19
+      PPL                                                                                                                                                                    4e19
+                                                                                                                                                                             8e19
+                    10                                                                                                   8                                                   optima
+                                                                      10
+                                               10                                                                                                 9
+                          10 8 10 9                 10 8 10 9                 10 8 10 9                                          10 8 10 9            10 8 10 9
+                          Model Size                Model Size                Model Size                                         Model Size           Model Size
+                   10 9
+
+
+
+                                                                               Opt. Num. Tokens
+                                                                                                  2 × 10 10
+
+
+ Opt. Model Size
+                                                                                                              Transformer++
+                                                                                                              Hyena
+                                                                                                              Multi-Head Hyena
+                                                                                                      10 10   Striped Hyena
+                                                                                                              Striped Mamba
+                                                                                                  6 × 10 9
+                   10 8
+                                                                                                  4 × 10 9
+                                       10 19                          10 20                                                      10 19                             10 20
+                                               FLOPS                                                                                     FLOPS
+Figure 4.1: Compute optimal scaling. [Top:] For each architecture, we train models of different sizes for a
+constant number of FLOPs (so-called IsoFLOP groups). For each of these IsoFLOP groups, we determine
+an optimum model size based on a polynomial fit to the observed training perplexities. [Bottom:] Using
+these estimates, we predict optimal model sizes and number of training tokens for each architecture.
+
+
+                                                                                       9
+Beyond the efficient frontier Next, we look at optimality gaps when training outside the efficient
+frontier. By optimality gap, we refer to the increase in loss by training outside the compute-optimal frontier
+i.e., L(C(Ñ, D̃, ξ)) where Ñ = N ∗ + δN ∗ and the number of tokens D̃ is adjusted to preserve the total
+compute cost.
+   Finding 6: The off compute-optimal perplexity gap is proportional to the hybridization ratio
+   (Fig.4.2), for all IsoFLOP groups.
+    Intuitively, models with "flatter" IsoFLOP perplexity curves are preferred for overtraining smaller mod-
+els, a setting particularly common in practice, as it results in smaller models with faster inference. Inter-
+estingly, the suboptimality gap in hybrids is smaller than Transformers, meaning they are better suited to
+training outside the optimal frontier.
+
+Striping schedule and topology We study compute-optimal ratio and allocation of attention operators
+in striped architectures, as well as their overall topology (Fig. D.1).
+
+   Finding 7: The compute-optimal hybridization ratio for striped models is 25% across all IsoFLOP
+   groups8 (Fig.4.2 and Table D.1).
+
+
+
+       20
+             50% Attention         20
+                                         25% Attention             20
+                                                                            8.3% Attention                       Optimal Striping
+                                                                               FLOPS:                      15
+                                                                              4e18     4e19
+       15                          15                              15         8e18     8e19
+
+                                                                                                Best PPL
+                                                                              2e19     optima
+ PPL
+       10                          10                              10                                      10
+
+        5    10 8        10 9       5       10 8       10 9         510 8              10 9                     100      50 25 8 0
+                 Model Size                 Model Size                        Model Size                          % Attention Stripes
+
+Figure 4.2: Optimal striping ratio. We find that StripedHyena architectures outperform non-striped Hyena
+(0% Attention) and Transformer++ (100% Attention) architectures across all evaluated FLOPS groups. In
+particular, we find a ratio of 25% to be optimal.
+
+
+Batch sizes and hyperparameters Batch size and learning rate are two high-impact hyperparameters
+for scaling laws, as they visibly shift the compute-efficient frontier. We find that scaling the batch size
+with FLOP budgets, thus keeping it fixed within each IsoFLOP group, to be a simple and robust approach.
+Fig. C.1 provides an example of potential issues arising from incorrect batch scaling. These results are in
+line with recent findings [34].
+
+4.2         State-optimal scaling
+Beyond driving MAD synthetics performance, the total state size in a model is also an important factor in
+determining inference latency and memory cost. We explore state-optimal scaling, aiming to provide a
+coarse estimate of state utilization by measuring scaling in perplexity over state dimension (Fig. 4.3, right).
+   Finding 8: There exists a relation of the type P ∗ ∝ M c between compute-optimal perplexity P ∗
+   and total state size M , with c ≈ −0.28 in our scaling experimental setup, consistent across all model
+   architectures. The model class determines the offset of the state-optimal curve.
+    Concretely, state-optimal scaling indicates that one may reach any target perplexity (up to saturation
+of compute-optimal scaling laws i.e., approaching entropy of text) with fixed-state architectures, by paying
+a FLOP cost multiplier that depends on the model class – training longer to maximize state utilization.
+Input-varying recurrences, multihead and striped hybrid architectures achieve a favourable trade-off between
+metrics, with comparable or improved compute-optimal perplexity to Transformers++ and a reduced total
+state dimension.
+
+4.3         Compute-optimal scaling at byte resolution
+
+   8 Accounting for state-optimality shifts the optimal ratio to 10%.
+
+
+
+
+                                                              10
+Figure 4.3: Compute-optimal and state-optimal scaling on The Pile. We report total state dimension, fixed
+(recurrences) and dynamic (attention). All models are trained at sequence length 8k. We identify distinct
+regions in the state-optimal frontier, indicating that one may pay an additional FLOP cost to obtain the
+same perplexity with a state of smaller dimension, by using other classes of architectures.
+
+
+Scaling laws analysis primarily focus on sub-word level tokenization.
+With a new range of architectural options, we also explore compute-
+optimal scaling of a subset of architectures (Transformer++, Mamba,
+Hyena and StripedHyena) at byte resolution. We scale the models
+across FLOP budgets from 8e18 to 8e19 with model sizes from 6M
+to 1B parameters. The compute-optimal frontier is obtained using
+a similar protocol as outlined in Sec. C, with additional details and
+results shown in Sec. D.2.
+    We find attention-based models to yield significantly higher per-
+plexity at all IsoFLOP groups, with alternative architectures outper-
+forming Transformer++, including non-striped variants (Figure 4.4).
+These results show that model ranking varies significantly across Figure 4.4: Compute-optimal scaling
+domains and tokenization strategies.                                  at byte resolution.
+
+5    Connecting MAD to scaling metrics
+The goal of MAD is to provide a framework that can accelerate the architecture design process by using small
+synthetic tasks, which can be evaluated quickly and with little compute, to estimate whether improvements
+to an existing architecture, or a new candidate architecture, will perform well at scale. To gauge this
+hypothesis, we study the correlation between MAD scores and scaling properties of interest.
+
+Correlation to compute-optimal perplexity We start with a case study using the Hyena [10] archi-
+tecture. MAD has indicated that the performance of Hyena can be cumulatively improved by i) adding heads
+to the Hyena sequence mixer, ii) interleaving Hyena and attention layers, iii) using a sparse MoE channel
+mixer instead of SwiGLU, and iv) integrating a sparse routing mechanism into the Hyena sequence mixer
+(Fig. 3.7). Using the results of our scaling analysis (Sec. 4), we can investigate the correlation between the
+MAD scores of these architectures, as indicated by their average accuracy across the synthetic tasks, and their
+compute-optimal performance on The Pile (Fig. 5.1 left). We also consider perplexity on MAD tasks as an
+additional metric (Appendix B.5).
+    Finding 9: Aggregate MAD scores are linearly correlated with compute-optimal perplexity at scale
+    for all compute budgets (Fig. 5.1 left, Appendix B.8).
+   This result suggests that smaller, shallower models unit tested on MAD synthetics can be used to predict
+compute-optimal scaling, as well as to iterate on improvements to a base architecture. To better understand
+the contribution of each MAD task to the predictive power of the scores, we also report correlation for single-
+
+
+                                                      11
+                                                                                     Context Recall               Fuzzy Recall         Noisy Recall
+
+                                                                   PPL | Opt. Size
+             12
+
+             11
+
+
+ PPL | Opt. Size
+             10                                                                      0.8        0.9   1.0   0.0     0.1   0.2    0.3   0.8    0.9     1.0
+                   9                                                          Selective Copying                   Compression          Memorization
+
+                                                                   PPL | Opt. Size
+                   8    Hyena + SwiGLU
+                        MH Hyena + SwiGLU
+                        Striped Hyena + SwiGLU
+                   7    Striped Hyena + MoE
+                        Striped Hyena Experts + MoE
+                       0.65        0.70        0.75         0.80         0.90            0.95     1.00      0.4           0.5            0.89         0.90
+                        Mean Eval. Acc. on MAD Synthetics                              Eval. Acc.                  Eval. Acc.            Eval. Acc.
+
+Figure 5.1: Improved performance on MAD synthetics correlates with better compute-optimal perplexity on
+The Pile. We highlight progressively improved versions of Hyena that were designed with the MAD pipeline,
+which translated to improved perplexity on the Pile (shown for 2e19 FLOPs; see Appendix B.8 for an
+analysis across IsoFLOP groups).
+
+task performances and compute-optimal perplexity at scale (Fig. 5.1 right). We note that there is very little
+variation in the architectures’ performances on the memorization task, which could explain why we did not
+find an association between their performances on this task and their performances at scale.
+    Next, we replicate this analysis for the Mamba architecture [12], comparing the base architecture to
+a striped hybrid variant (Appendix B.9). Again, improved performances on MAD correlate with improved
+compute-optimal perplexity on The Pile, underlining the generalizability of MAD. Correlation across different
+architecture classes, although present (see Fig. 1.1), is subject to more noise. Improvements to the pipeline
+and selection of evaluation settings MAD may be required to minimize the impact of spurious hyperparameters.
+
+Extensions and limitations The MAD evaluation framework relies on extrapolating performance from
+smaller (e.g., 2-block) models to deeper models trained at scale. As such, the framework has not yet been
+applied to sophisticated topologies requiring small-scale testing with a larger number of blocks e.g., hybrid
+models with more than two sequence mixer primitives, or alternative interconnection topologies that span
+multiple layers.
+   In principle, MAD can be used to design architectures to optimize other quantities of interest, beyond
+perplexity or downstream benchmarks e.g., throughput. In this work, we focus on investigating correlation
+with compute-optimal scaling metrics, and leave other analyses to future work.
+
+
+6                  Conclusion
+This work explores architecture optimization, from synthetic tasks designed to probe specific model capabil-
+ities to scaling laws. We introduce mechanistic architecture design (MAD), a methodology for fast prototyping
+and verification of new deep learning architectures based on key token manipulation tasks such as recall
+and compression. With MAD, we identify hybridization and new configurations to improve compute-optimal
+scaling of new architectures. We carry out an extensive scaling law analysis of new architectures, training
+over 500 models between parameter sizes of 70M to 7B, verifying the improvements found via MAD, and
+derive a collection of novel insights on the optimal scaling of new architectures. We introduce state-optimal
+scaling as a measure of efficiency for blocks with a fixed-size state, with implications for inference memory
+and latency. Finally, we show how MAD results are correlated with perplexity in a compute-optimal regime,
+paving the way for faster and cheaper architecture prototyping. Overall, this work provides evidence of
+correlation between scaling and a selection of synthetic token manipulation tasks, as well as of the existence
+of a variety of hybrid architectures improving over Transformers at scale and on individual tasks.
+
+
+7                  Ethical Impact
+This paper introduces mechanistic architecture design (MAD), a methodology for improving the scaling per-
+formance of deep learning models, and presents several improved architectures. As a consequence of this
+line of work, we expect training and inference of large models to become more efficient, less expensive, and
+thus more readily available. Societal consequences related to the existence of large foundation models based
+on Transformers also apply when discussing new improved architectures.
+
+
+                                                                                           12
+8      Acknowledgments
+We are grateful to the Hessian.AISC Service Center, funded by the Federal Ministry of Education and
+Research (BMBF), for the collaboration and joint use of their supercomputer forty-two.
+
+
+References
+ [1]   Jared Kaplan et al. “Scaling laws for neural language models”. In: arXiv preprint arXiv:2001.08361
+       (2020) (cit. on pp. 1, 2, 9, 16).
+ [2]   Jordan Hoffmann et al. “Training compute-optimal large language models”. In: arXiv preprint arXiv:2203.15556
+       (2022) (cit. on pp. 1, 2, 9, 16).
+ [3]   Colin White et al. “Neural architecture search: Insights from 1000 papers”. In: arXiv preprint arXiv:2301.08727
+       (2023) (cit. on pp. 1, 16).
+ [4]   Hugo Touvron et al. “Llama 2: Open foundation and fine-tuned chat models”. In: arXiv preprint
+       arXiv:2307.09288 (2023) (cit. on pp. 1, 3, 9).
+ [5]   Albert Q Jiang et al. “Mistral 7B”. In: arXiv preprint arXiv:2310.06825 (2023) (cit. on p. 1).
+ [6]   Ashish Vaswani et al. “Attention is all you need”. In: Advances in neural information processing systems
+       30 (2017) (cit. on pp. 1, 3, 19).
+ [7]   Mor Geva et al. “Dissecting recall of factual associations in auto-regressive language models”. In: arXiv
+       preprint arXiv:2304.14767 (2023) (cit. on p. 1).
+ [8]   Angelos Katharopoulos et al. “Transformers are rnns: Fast autoregressive transformers with linear
+       attention”. In: International conference on machine learning. PMLR. 2020, pp. 5156–5165 (cit. on
+       pp. 1, 4).
+ [9]   Bo Peng et al. “RWKV: Reinventing RNNs for the Transformer Era”. In: arXiv preprint arXiv:2305.13048
+       (2023) (cit. on pp. 1, 4).
+[10]   Michael Poli et al. “Hyena hierarchy: Towards larger convolutional language models”. In: arXiv preprint
+       arXiv:2302.10866 (2023) (cit. on pp. 1–5, 11, 16, 19, 29).
+[11]   Eric Nguyen et al. “Hyenadna: Long-range genomic sequence modeling at single nucleotide resolution”.
+       In: arXiv preprint arXiv:2306.15794 (2023) (cit. on p. 1).
+[12]   Albert Gu and Tri Dao. “Mamba: Linear-time sequence modeling with selective state spaces”. In: arXiv
+       preprint arXiv:2312.00752 (2023) (cit. on pp. 1–4, 12, 16, 19, 29, 30).
+[13]   Songlin Yang et al. “Gated Linear Attention Transformers with Hardware-Efficient Training”. In: arXiv
+       preprint arXiv:2312.06635 (2023) (cit. on pp. 1, 2, 4, 19).
+[14]   Catherine Olsson et al. “In-context learning and induction heads”. In: arXiv preprint arXiv:2209.11895
+       (2022) (cit. on pp. 2, 16).
+[15]   Daniel Y Fu et al. “Hungry hungry hippos: Towards language modeling with state space models”. In:
+       arXiv preprint arXiv:2212.14052 (2022) (cit. on pp. 2, 5, 16).
+[16]   Satwik Bhattamishra et al. “Understanding in-context learning in transformers and llms by learning
+       to learn discrete functions”. In: arXiv preprint arXiv:2310.03016 (2023) (cit. on pp. 2, 16).
+[17]   Simran Arora et al. “Zoology: Measuring and Improving Recall in Efficient Language Models”. In:
+       arXiv preprint arXiv:2312.04927 (2023) (cit. on pp. 2, 3, 5, 16).
+[18]   Ekin Akyürek et al. “In-Context Language Learning: Architectures and Algorithms”. In: arXiv preprint
+       arXiv:2401.12973 (2024) (cit. on pp. 2, 16).
+[19]   Noam Shazeer et al. “Outrageously large neural networks: The sparsely-gated mixture-of-experts layer”.
+       In: arXiv preprint arXiv:1701.06538 (2017) (cit. on pp. 2, 7).
+[20]   Xuezhe Ma et al. “Mega: moving average equipped gated attention”. In: arXiv preprint arXiv:2209.10655
+       (2022) (cit. on p. 2).
+[21]   Mahan Fathi et al. “Block-State Transformer”. In: arXiv preprint arXiv:2306.09539 (2023) (cit. on
+       p. 2).
+[22]   Aleksandar Stanić et al. “The Languini Kitchen: Enabling Language Modelling Research at Different
+       Scales of Compute”. In: arXiv preprint arXiv:2309.11197 (2023) (cit. on p. 2).
+
+
+
+                                                       13
+[23]   Nikhil Sardana and Jonathan Frankle. “Beyond Chinchilla-Optimal: Accounting for Inference in Lan-
+       guage Model Scaling Laws”. In: arXiv preprint arXiv:2401.00448 (2023) (cit. on pp. 2, 28).
+[24]   Stefano Massaroli et al. “Laughing Hyena Distillery: Extracting Compact Recurrences From Convolu-
+       tions”. In: arXiv preprint arXiv:2310.18780 (2023) (cit. on pp. 3–5, 19, 29).
+[25]   Zhouhan Lin et al. “A structured self-attentive sentence embedding”. In: arXiv preprint arXiv:1703.03130
+       (2017) (cit. on p. 3).
+[26]   David R So et al. “Primer: Searching for efficient transformers for language modeling”. In: arXiv
+       preprint arXiv:2109.08668 (2021) (cit. on p. 3).
+[27]   Imanol Schlag, Kazuki Irie, and Jürgen Schmidhuber. “Linear transformers are secretly fast weight
+       programmers”. In: International Conference on Machine Learning. PMLR. 2021, pp. 9355–9366 (cit.
+       on p. 4).
+[28]   Weizhe Hua et al. “Transformer quality in linear time”. In: International Conference on Machine
+       Learning. PMLR. 2022, pp. 9099–9117 (cit. on p. 4).
+[29]   Nelson Elhage et al. “A mathematical framework for transformer circuits”. In: Transformer Circuits
+       Thread 1 (2021) (cit. on p. 5).
+[30]   Neel Nanda et al. “Fact Finding: Attempting to Reverse-Engineer Factual Recall on the Neuron Level”.
+       In: Alignment Forum (2023) (cit. on p. 6).
+[31]   Noam Shazeer. “Glu variants improve transformer”. In: arXiv preprint arXiv:2002.05202 (2020) (cit.
+       on pp. 7, 19).
+[32]   Liliang Ren et al. “Sparse modular activation for efficient sequence modeling”. In: Advances in Neural
+       Information Processing Systems 36 (2024) (cit. on p. 7).
+[33]   Leo Gao et al. “The pile: An 800gb dataset of diverse text for language modeling”. In: arXiv preprint
+       arXiv:2101.00027 (2020) (cit. on p. 9).
+[34]   Xiao Bi et al. “DeepSeek LLM: Scaling Open-Source Language Models with Longtermism”. In: arXiv
+       preprint arXiv:2401.02954 (2024) (cit. on p. 10).
+[35]   Gail Weiss, Yoav Goldberg, and Eran Yahav. “On the practical computatifonal power of finite precision
+       RNNs for language recognition”. In: arXiv preprint arXiv:1805.04908 (2018) (cit. on p. 16).
+[36]   John Hewitt et al. “RNNs can generate bounded hierarchical languages with optimal memory”. In:
+       arXiv preprint arXiv:2010.07515 (2020) (cit. on p. 16).
+[37]   Emilien Dupont, Arnaud Doucet, and Yee Whye Teh. “Augmented neural odes”. In: Advances in neural
+       information processing systems 32 (2019) (cit. on p. 16).
+[38]   Stefano Massaroli et al. “Dissecting neural odes”. In: Advances in Neural Information Processing Sys-
+       tems 33 (2020), pp. 3952–3963 (cit. on p. 16).
+[39]   Albert Gu, Karan Goel, and Christopher Ré. “Efficiently modeling long sequences with structured
+       state spaces”. In: arXiv preprint arXiv:2111.00396 (2021) (cit. on p. 16).
+[40]   Michael Zhang et al. “Effectively modeling time series with simple discrete state spaces”. In: arXiv
+       preprint arXiv:2303.09489 (2023) (cit. on p. 16).
+[41]   Dmitry Lepikhin et al. “Gshard: Scaling giant models with conditional computation and automatic
+       sharding”. In: arXiv preprint arXiv:2006.16668 (2020) (cit. on p. 19).
+[42]   Biao Zhang and Rico Sennrich. “Root mean square layer normalization”. In: Advances in Neural
+       Information Processing Systems 32 (2019) (cit. on p. 28).
+[43]   Jianlin Su et al. “Roformer: Enhanced transformer with rotary position embedding”. In: Neurocom-
+       puting 568 (2024), p. 127063 (cit. on p. 29).
+
+
+
+
+                                                      14
+  Mechanistic Design and Scaling of Hybrid
+               Architectures
+             Supplementary Material
+
+Contents
+1 Introduction                                                                                                    1
+
+2 Background: Architecture Design                                                                                  3
+  2.1 Computational primitives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         3
+  2.2 State, cache, and memory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         4
+  2.3 Topology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       5
+
+3 Mechanistic Architecture Design                                                                                 5
+  3.1 Synthetic tasks to probe model skills . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       5
+      3.1.1 In-context recall . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       5
+      3.1.2 Fuzzy in-context recall . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       6
+      3.1.3 Noisy in-context recall . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       6
+      3.1.4 Selective Copying . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       6
+      3.1.5 Compression . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         6
+      3.1.6 Memorization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        7
+  3.2 MAD Protocol . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      7
+  3.3 Candidate architecture designs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        7
+  3.4 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   8
+
+4 Scaling Analysis                                                                                             9
+  4.1 Compute-optimal frontier for new architectures . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+  4.2 State-optimal scaling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+  4.3 Compute-optimal scaling at byte resolution . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5 Connecting MAD to scaling metrics                                                                               11
+
+6 Conclusion                                                                                                      12
+
+7 Ethical Impact                                                                                                  12
+
+8 Acknowledgments                                                                                                 13
+
+A Additional Related Work                                                                                         16
+
+B Mechanistic Architecture Design                                                                                 17
+  B.1 Tasks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     17
+      B.1.1 In-Context Recall . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       17
+      B.1.2 Fuzzy In-Context Recall . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         17
+      B.1.3 Noisy In-Context Recall . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         17
+      B.1.4 Selective Copying . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       17
+      B.1.5 Compression . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         18
+      B.1.6 Memorization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        18
+  B.2 Manipulating Task Difficulty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        18
+  B.3 Architectures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     19
+      B.3.1 Channel-mixing Layers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         19
+      B.3.2 Sequence-mixing Layers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          19
+  B.4 Training . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    19
+
+
+                                                        15
+    B.5 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+        B.5.1 Task Performances . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+        B.5.2 Performance on Individual Tasks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+C Scaling Laws                                                                                                   28
+  C.1 Training Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   28
+  C.2 Model architectures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      28
+  C.3 Model sizes and training hyperparameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         29
+  C.4 FLOP calculation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     29
+       C.4.1 Transformer++ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       29
+       C.4.2 Hyena . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     30
+       C.4.3 Multi-Head Hyena . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        30
+       C.4.4 StripedHyena . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      31
+       C.4.5 Mamba . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       31
+       C.4.6 StripedMamba . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        31
+       C.4.7 StripedHyena-MoE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        32
+       C.4.8 StripedHyena Experts + MoE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            32
+
+D Extended Scaling Results                                                                                    33
+  D.1 Optimal hybridization topologies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+  D.2 Byte-level scaling laws . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+
+
+A      Additional Related Work
+Synthetics for analysis and design The MAD framework builds on work on synthetic tasks for mecha-
+nistic interpretability of RNNs and Transformers, including associative recall, reasoning tasks, compression.
+[14] and a number of follow up in mechanistic interpretability use an induction task to probe into the in-
+ternals of Transformer model. There is a large body of work [35, 36] studying the expressivity of recurrent
+models, either theoretically or empirically, using formal languages and other token manipulation tasks.
+    Smaller scale synthetics have been used during the iterative design procedure of new layers and primitives,
+particularly in the context of emerging deep signal processing architecture. [37, 38, 39, 15, 40, 10, 17].
+Notably, [15] uses associative recall to identify a key capability gap in previous gated state-space models,
+and proposes a modification to the layer. [10] extend associative recall procedure to longer sequences,
+introducing new synthetic tasks such as counting. However, the pretraining results only involve smaller
+models, and are not obtained via compute-optimal scaling.
+    There exists a long line of work on neural architecture search methods (see [3] for a review). MAD provides
+a different approach based on synthetic tasks. MAD metrics are in principle compatible with various search
+methods.
+
+Synthetics for evaluation Synthetics have also been leveraged to evaluate models and model classes
+[17, 16, 18]. [10] shows correlation between synthetics and pretraining results on The Pile. [17] maps
+associative recall accuracy gaps to a perplexity gap between pretrained models. A variety of other analyses on
+synthetics for emerging architectures finds certain classes of efficient architectures to be on par or outperform
+Transformers on most tasks, with gaps on tasks involving heavy recall or copying of tokens. With MAD, we
+aim to leverage tasks as unit tests with a quantitative connection to scaling properties, instead of using
+smaller-scale experiments to only build intuition on potential model differences.
+
+Scaling laws We extend the compute-optimal scaling law analysis protocol of [1, 2] performed on Trans-
+formers to deep signal processing architectures, including hybrids and sparsely gated architectures. We
+base the scaling analysis in this work on the compute-optimal protocol, in order to evaluate relative perfor-
+mance and to identify optimal hybridization ratios. Moreover, we consider extensions such as state-optimal
+scaling and performance in overtrained regimes (outside the compute-optimal frontier), both of which have
+implications for efficient inference.
+    Other work on evaluation of new architectures experiments in parameter-matched and data-matched
+regimes, which can result in a mismatch with scaling results due to different FLOP costs per iteration.
+Other notable examples of compute-matched evaluations for new models are provided in [10, 12]. Pre-
+vious evaluations are not carried out at compute-optimal model sizes which can vary significantly across
+architectures see e.g., Figures 4.1 and D.3a).
+
+
+
+                                                        16
+B       Mechanistic Architecture Design
+B.1     Tasks
+B.1.1    In-Context Recall
+The in-context recall task is comprised of sequences of key-value pairs (with separate vocabularies for keys
+and values). Models are tasked with predicting all values for those keys that were already presented in the
+sequence:
+                                    input example: a b d e f g | a b f g
+
+    In this example, keys are drawn from the vocabulary {a, d, f} and values from the {b, e, g} vocabulary.
+Importantly, the mapping from keys to values is randomly shuffled between sequences. Models are tasked
+with autoregressively predicting all underlined value in this example.
+    In the baseline setting of this task, we use a vocabulary of 16 tokens and 12, 800 training sequences with
+a length of 128 tokens. The vocabulary is equally divided into keys and values.
+
+B.1.2    Fuzzy In-Context Recall
+The fuzzy in-context recall tasks adapts the in-context recall task by representing keys and values by a
+variable number of adjacent tokens:
+                      input example: (a d) (b) (d a f) (e g) | (d a f) (e g)
+
+    In this example, keys are drawn from the vocabulary {a, d, f} and values are drawn from the vocabulary
+{b, e, g}. We use brackets for illustrative purposes to indicate adjacent tokens that together represent a
+key or value but they are not part of the actual input to the model. In sequential order, the presented
+keys are ’a d’ and ’d a f’, with associated values ’b’ and ’e g’. For each sequence, keys and values are
+randomly drawn form the key and value dictionaries, with randomly drawn lengths (ranging from 1 to 3
+tokens in our analyses). We always evaluate with keys of length 3 (the longest length used in our analyses),
+to disambiguate whenever a key token appears in two keys of different values. We pad sequences with a
+separate pad token if necessary to ensure that all sequences of a dataset are of the exact same length. As for
+the in-context recall task, models are tasked with autoregressively predicting all underlined values in this
+example.
+    In the baseline setting of this task, we use a vocabulary of 16 tokens and 12, 800 training sequences with
+a length of 128 tokens. The vocabulary is equally divided into key and value tokens.
+
+B.1.3    Noisy In-Context Recall
+The noisy in-context recall task represents another variation of in-context recall, in which noise tokens, from
+a separate vocabulary, are randomly inserted into the input sequences:
+                               input example: a b h d e f g | i a b f g
+
+   In this example, keys and values are respectively drawn from the vocabularies {a, d, f} and {b, e, g}, while
+noise is drawn form the vocabulary {h, i}. As for in-context recall, models are tasked with autoregressively
+predicting the underlined values in this example.
+   In the baseline setting of this task, we use a vocabulary of 16 tokens, which are equally divided into keys
+and values, 12, 800 training sequences with a length of 128 tokens, and a share of 20% noise tokens in the
+input from a separate noise vocabulary of size 16.
+
+B.1.4    Selective Copying
+The selective copying task comprises sequences of randomly sampled tokens, with randomly inserted "blank"
+and "insert" tokens:
+            input example: a c [b] t [b] [i] [i] [b] [i] | a c [b] t [b] a c [b] t
+    In this example, tokens are drawn from the vocabulary {a,c,t}, while [b] and [i] indicate the blank and
+insert token. Given this example, the task of the model is to copy all non-special tokens to the positions of
+the insert tokens, in the order they were presented in the sequence. The purpose of the randomly inserted
+blank tokens is to force models to learn to selectively memorize or ignore information from the input.
+
+
+
+                                                      17
+   In the baseline setting of this task, models are tasked with copying 16 randomly drawn tokens from a
+vocabulary of 16 tokens, and are provided with 12, 800 training sequences with a length of 256 tokens.
+
+B.1.5    Compression
+The compression task consists of random token sequences, each ending with a dedicated "compression
+token":
+                         input example: a e c b h g i [c] | [c] + [pos0 ] -> a
+    In this example, tokens are randomly drawn from the vocabulary {a, b, c, e, g, h, i}, while [c] indicates the
+compression token. Given this input, models are tasked with compressing all relevant sequence information
+into the compression token [c], such that a subsequent two-layer MLP can fully recover each token of the
+input sequence, given the model’s output for the compression token. To indicate the position i that is to
+be recovered from the input, we add a non-learnable sin-cos position embedding (indicated by [posi ]) to the
+models output for the compression token before feeding it to the MLP decoder.
+    In the baseline setting of this task, we use a vocabulary of 16 tokens and 12, 800 training sequences with
+a length of 32 tokens.
+
+B.1.6    Memorization
+The memorization task uses a fixed key-value dictionary, representing the facts to be learned:
+                               key-value dictionary example: {a:b, c:d, e:f}
+    Input sequences comprise key-value pairs that are randomly sampled form this dictionary. Importantly,
+all values are masked out form the input sequences with a dedicated "insert token":
+                      input example: a [i] c [i] e [i] a [i] | a b c d e f a b
+   In this example, the values that are to be inserted at the positions of the insert tokens are: ’b’, ’d’, ’f’,
+and ’b’. Models are then tasked with correctly inserting the masked-out values at the positions of the insert
+tokens. As the values are never part of the input sequences, models need to learn the mapping from keys to
+values over the course of their training.
+   In the baseline setting of this task, we use a vocabulary of 256 tokens, equally divided into keys and
+values, and 256 training sequences with a length of 32 tokens (such that each fact is on average presented
+32 times in the training data).
+
+B.2     Manipulating Task Difficulty
+For each MAD task, we evaluate model performances across several levels of difficulty. We manipulate task
+difficulty by i) increasing the length of the input sequences, ii) reducing the training dataset size, and iii)
+increasing the vocabulary size. In addition, we increase the share of noise in the inputs for the noisy in-
+context recall task as well as the number of tokens that are to be copied in the selective copying task.
+Importantly, we only change one task variable at a time, while keeping all others at their baseline level.
+    For all variants of in-context recall, we evaluate input sequence lengths of 128, 256, 512, and 1024 tokens,
+training dataset sizes with 12, 800, 6, 400, 3, 200, 1, 600 and 800 samples, and vocabulary sizes, which are
+equally divided into keys and values, of 16, 32, 64, and 128 tokens.
+    For noisy in-context recall, we additionally evaluate shares of 20%, 40%, 60%, and 80% noise tokens in
+the inputs.
+    For the selective copying task, we evaluate sequence lengths of 256, 512, and 1024 tokens, training dataset
+sizes with 12, 800, 6, 400, 3, 200, 1, 600 and 800 samples, vocabulary sizes of 16, 32, 64, and 128 tokens, and
+16, 32, 64, and 96 tokens of a the input that are to be copied.
+    For the compression task, we evaluate input sequence lengths of 32, 64, 128 and 256 tokens, vocabulary
+sizes of 16, 32, 64, and 128 tokens, and training dataset sizes of 12, 800, 6, 400, 3, 200, 1, 600 and 800 samples.
+    For the memorization task, we evaluate vocabulary sizes of 256, 512, 1, 024, 2, 048, 4, 096, and 8, 192
+tokens, while keeping the training dataset fixed at 256 samples with an input length of 32 (thereby effectively
+varying the rate at which each fact appears in the training data, with average rates of 32, 16, 8, 4, 2, and
+1).
+
+
+
+
+                                                        18
+B.3     Architectures
+We build architectures from a set of common channel- and sequence-mixing layer primitives. Each archi-
+tecture is composed of 2 blocks with a total of 4 layers. In general, blocks combine a sequence mixing layer
+with a subsequent channel mixing layer, with the exception of Mamba layers, which combine sequence and
+channel mixing into a single layer [12]. All layers are set to a width of 128 for our main analysis (if not
+stated otherwise), with all other architecture settings given below.
+    Common architecture primitives are composed of two identical blocks combining each sequence-mixing
+layer with each of the two channel-mixing layers. Striped hybrid architectures combine each unique block
+of the common architecture primitives with a second block composed of multi-headed attention and one of
+the two channel mixers.
+
+B.3.1   Channel-mixing Layers
+   • SwiGLU MLP [31]: inner width: 512
+   • Mixture of Experts MLP [41]: number of experts: 8, expert width: 16, number of active experts:
+     2
+
+B.3.2   Sequence-mixing Layers
+We normalize the (fixed) state dimension of all sequence mixers, before running the MAD pipeline. Whenever
+possible, we prioritize keeping the shape of the layer fixed, over the state dimension (e.g., reducing state
+dimension before expansion factors, or reducting state dimension before number of heads).
+
+   • Hyena [10]: filter order: 2, short filter order: 3, filter featurization is implemented following [24].
+   • Mamba [12]: state dimension: 4, convolution dimension: 4, width expansion: 2, no bias for linear
+     and convolution layers.
+
+   • Multi-head Gated Linear Attention [13]: number of heads: 8, head dimension: 16
+   • Multi-Head Attention [6]: number of heads: 16, head dimension: 8, no bias for linear layers
+   • Multi-Head Hyena [24]: number of heads: 16, state dimension of heads: 2, filter order: 2, short
+     filter order: 3.
+
+   • Hyena Experts: number of experts: 8, expert width: 16, number of active experts: 2. All other
+     parameters are shared with standard Hyena.
+
+   At these settings, all evaluated architectures that do not include attention layers are normalized to a
+total state dimension of 4, 096.
+
+B.4     Training
+For each MAD task, we train models according to the setting described in Table B.1, using a standard cross-
+entropy loss objective. Note that we sweep all evaluated architectures over a 3 × 2 grid of learning rate and
+weight decay values (see Table B.1) and only include the best runs in our final analysis (as determined by
+their evaluation accuracy).
+
+B.5     Results
+B.5.1   Task Performances
+
+
+
+
+                                                      19
+                                                                                                                                             Memoriz-     Compres-      Selective     Noisy       Fuzzy       In-context    Grand
+                                                                                                                                               ation        sion         Copy        Recall       Recall        Recall       Mean
+                                                                                                                                             Eval. Acc.   Eval. Acc.   Eval. Acc.   Eval. Acc.   Eval. Acc.   Eval. Acc.   Eval. Acc.
+                                                                                                                                         0.0    0.5   0.0           0.0          0.0          0.0          0.0          0.0
+                                                                                                                                                      1.0     0.5   1.0    0.5   1.0    0.5   1.0    0.5   1.0    0.5   1.0    0.5   1.0
+                                                                                                                        MH GLA + SwiGLU
+                                                                                                                            MH GLA + MoE
+                                                                                                                            Hyena + SwiGLU
+                                                                                                                               Hyena + MoE
+                                                                                                                                     Mamba
+                                                                                                                       MH Hyena + SwiGLU                                                                                                                             Optimizer
+                                                                                                                            MH Attn. + MoE
+                                                                                                                                                                                                                                                                     Optimizer momentum
+                                                                                                                        MH Attn. + SwiGLU
+                                                                                                                                                                                                                                           Base learning rate
+
+                                                                                                                           MH Hyena + MoE                                                                                                                            Dropout
+                                                                                                                  Striped Mamba + SwiGLU
+                                                                                                                      Striped Mamba + MoE                                                                                                                            Batch size
+                                                                                                                   Striped Hyena + SwiGLU                                                                                                  Weight decay
+                                                                                                                                                                                                                                                                     Training epochs
+                                                                                                              Striped MH Hyena + SwiGLU
+                                                                                                                       Striped Hyena + MoE                                                                                                                           Learning rate schedule
+                                                                                                                  Striped MH Hyena + MoE
+                                                                                                              Striped Hyena Experts + MoE                                                                                                                            Number of layers
+20
+     Figure B.1: Architecture performances within and across the MAD synthetic tasks, when using evaluation
+
+
+
+
+                                                                                                                                                                                                                                                                     Number of evaluation samples
+                                                                                                                                             Eval. Loss   Eval. Loss   Eval. Loss   Eval. Loss   Eval. Loss   Eval. Loss   Eval. Loss
+                                                                                                                                         0       2        0   2        0   2        0   2        0   2        0   2        0   2
+                                                                                                                        MH GLA + SwiGLU                                                                                                                                   AdamW
+                                                                                                                            Hyena + SwiGLU                                                                                                                           β1 , β2 = 0.9, 0.98
+                                                                                                                                                                                                                                                                            None
+                                                                                                                                                                                                                                                                                                    Table B.1: MAD training setting.
+
+
+                                                                                                                            MH GLA + MoE
+                                                                                                                                                                                                                                           [0.0001, 0.0005, 0.001]
+                                                                                                                                                                                                                                                                             128
+                                                                                                                               Hyena + MoE                                                                                                                                   200
+                                                                                                                                     Mamba                                                                                                                            cosine decay
+                                                                                                                                                                                                                                                                              4
+                                                                                                                       MH Hyena + SwiGLU                                                                                                                                    1,280
+                                                                                                                            MH Attn. + MoE
+                                                                                                                                                                                                                                                  [0.0, 0.1]
+
+                                                                                                                           MH Hyena + MoE
+                                                                                                                  Striped Mamba + SwiGLU
+                                                                                                                      Striped Mamba + MoE
+                                                                                                                   Striped Hyena + SwiGLU
+                                                                                                                        MH Attn. + SwiGLU
+                                                                                                                       Striped Hyena + MoE
+                                                                                                              Striped MH Hyena + SwiGLU
+                                                                                                              Striped Hyena Experts + MoE
+                                                                                                                  Striped MH Hyena + MoE
+     accuracy as a performance metric (left) or evaluation loss (right).
+B.5.2   Performance on Individual Tasks
+
+              H-Sg        1.0
+              H-Sg        0.5
+            Eval. Acc.    0.0
+              Mb-Mb       1.0
+              Mb-Mb       0.5
+             Eval. Acc.   0.0
+             mH-Sg        1.0
+             mH-Sg        0.5
+            Eval. Acc.    0.0
+             mAlg-Sg      1.0
+             mAlg-Sg      0.5
+            Eval. Acc.    0.0
+             mA-Sg        1.0
+             mA-Sg        0.5
+            Eval. Acc.    0.0
+              H-MoE       1.0
+              H-MoE       0.5
+             Eval. Acc.   0.0
+             mH-MoE       1.0
+             mH-MoE       0.5
+             Eval. Acc.   0.0
+            mAlg-MoE      1.0
+            mAlg-MoE      0.5
+            Eval. Acc.    0.0
+             mA-MoE       1.0
+             mA-MoE       0.5
+             Eval. Acc.   0.0
+              H-Sg        1.0
+             mA-Sg        0.5
+            Eval. Acc.    0.0
+             Mb-Mb        1.0
+             mA-Sg        0.5
+            Eval. Acc.    0.0
+             mH-Sg        1.0
+             mA-Sg        0.5
+            Eval. Acc.    0.0
+              H-MoE       1.0
+             mA-MoE       0.5
+             Eval. Acc.   0.0
+              Mb-Mb       1.0
+             mA-MoE       0.5
+             Eval. Acc.   0.0
+             mH-MoE       1.0
+             mA-MoE       0.5
+             Eval. Acc.   0.0
+              He-MoE      1.0
+             mA-MoE       0.5
+             Eval. Acc.   0.0 16 32    64          128   128 256    512       1024 800 3200 6400              12800
+                                      Vocab size                    Seq len              Num train examples
+
+Figure B.2: In-context recall task model performances. H: Hyena, Mb: Mamba, Alg: Gated Lin. Atten-
+tion, A: Attention, He: Hyena Experts, Sg: SwiGLU, MoE: Mixture of Experts MLP, m{H,A,Alg}: multi-
+headed model variants.
+
+
+
+
+                                                                   21
+              H-Sg       1.0
+              H-Sg       0.5
+            Eval. Acc.   0.0
+             Mb-Mb       1.0
+             Mb-Mb       0.5
+            Eval. Acc.   0.0
+             mH-Sg       1.0
+             mH-Sg       0.5
+            Eval. Acc.   0.0
+             mAlg-Sg     1.0
+             mAlg-Sg     0.5
+            Eval. Acc.   0.0
+             mA-Sg       1.0
+             mA-Sg       0.5
+            Eval. Acc.   0.0
+             H-MoE       1.0
+             H-MoE       0.5
+            Eval. Acc.   0.0
+            mH-MoE       1.0
+            mH-MoE       0.5
+            Eval. Acc.   0.0
+            mAlg-MoE     1.0
+            mAlg-MoE     0.5
+            Eval. Acc.   0.0
+            mA-MoE       1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0
+              H-Sg       1.0
+             mA-Sg       0.5
+            Eval. Acc.   0.0
+             Mb-Mb       1.0
+             mA-Sg       0.5
+            Eval. Acc.   0.0
+             mH-Sg       1.0
+             mA-Sg       0.5
+            Eval. Acc.   0.0
+             H-MoE       1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0
+             Mb-Mb       1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0
+            mH-MoE       1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0
+             He-MoE      1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0 16 32    64          128   128 256    512       1024 800 3200 6400              12800
+                                     Vocab size                    Seq len              Num train examples
+
+Figure B.3: Fuzzy in-context recall task model performances. H: Hyena, Mb: Mamba, Alg: Gated Lin.
+Attention, A: Attention, He: Hyena Experts, Sg: SwiGLU, MoE: Mixture of Experts MLP, m{H,A,Alg}:
+multi-headed model variants.
+
+
+
+
+                                                                  22
+   H-Sg       1.0
+   H-Sg       0.5
+ Eval. Acc.   0.0
+  Mb-Mb       1.0
+  Mb-Mb       0.5
+ Eval. Acc.   0.0
+  mH-Sg       1.0
+  mH-Sg       0.5
+ Eval. Acc.   0.0
+  mAlg-Sg     1.0
+  mAlg-Sg     0.5
+ Eval. Acc.   0.0
+  mA-Sg       1.0
+  mA-Sg       0.5
+ Eval. Acc.   0.0
+  H-MoE       1.0
+  H-MoE       0.5
+ Eval. Acc.   0.0
+ mH-MoE       1.0
+ mH-MoE       0.5
+ Eval. Acc.   0.0
+ mAlg-MoE     1.0
+ mAlg-MoE     0.5
+ Eval. Acc.   0.0
+ mA-MoE       1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0
+   H-Sg       1.0
+  mA-Sg       0.5
+ Eval. Acc.   0.0
+  Mb-Mb       1.0
+  mA-Sg       0.5
+ Eval. Acc.   0.0
+  mH-Sg       1.0
+  mA-Sg       0.5
+ Eval. Acc.   0.0
+  H-MoE       1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0
+  Mb-Mb       1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0
+ mH-MoE       1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0
+  He-MoE      1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0 16 32    64          128   128 256   512        1024   800 3200 6400              12800 0.2   0.4        0.6   0.8
+                          Vocab size                   Seq len                 Num train examples                 Frac noise
+
+
+Figure B.4: Noisy in-context recall task model performances. H: Hyena, Mb: Mamba, Alg: Gated Lin.
+Attention, A: Attention, He: Hyena Experts, Sg: SwiGLU, MoE: Mixture of Experts MLP, m{H,A,Alg}:
+multi-headed model variants.
+
+
+
+
+                                                                 23
+   H-Sg       1.0
+   H-Sg       0.5
+ Eval. Acc.   0.0
+  Mb-Mb       1.0
+  Mb-Mb       0.5
+ Eval. Acc.   0.0
+  mH-Sg       1.0
+  mH-Sg       0.5
+ Eval. Acc.   0.0
+  mAlg-Sg     1.0
+  mAlg-Sg     0.5
+ Eval. Acc.   0.0
+  mA-Sg       1.0
+  mA-Sg       0.5
+ Eval. Acc.   0.0
+  H-MoE       1.0
+  H-MoE       0.5
+ Eval. Acc.   0.0
+ mH-MoE       1.0
+ mH-MoE       0.5
+ Eval. Acc.   0.0
+ mAlg-MoE     1.0
+ mAlg-MoE     0.5
+ Eval. Acc.   0.0
+ mA-MoE       1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0
+   H-Sg       1.0
+  mA-Sg       0.5
+ Eval. Acc.   0.0
+  Mb-Mb       1.0
+  mA-Sg       0.5
+ Eval. Acc.   0.0
+  mH-Sg       1.0
+  mA-Sg       0.5
+ Eval. Acc.   0.0
+  H-MoE       1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0
+  Mb-Mb       1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0
+ mH-MoE       1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0
+  He-MoE      1.0
+ mA-MoE       0.5
+ Eval. Acc.   0.0 16 32    64          128   256   512              1024   800 3200 6400              12800   16   32         64         96
+                          Vocab size                     Seq len                 Num train examples                 Num tokens to copy
+
+
+Figure B.5: Selective Copying model performances. H: Hyena, Mb: Mamba, Alg: Gated Lin. Attention,
+A: Attention, He: Hyena Experts, Sg: SwiGLU, MoE: Mixture of Experts MLP, m{H,A,Alg}: multi-headed
+model variants.
+
+
+
+
+                                                                   24
+              H-Sg       1.0
+              H-Sg       0.5
+            Eval. Acc.   0.0
+             Mb-Mb       1.0
+             Mb-Mb       0.5
+            Eval. Acc.   0.0
+             mH-Sg       1.0
+             mH-Sg       0.5
+            Eval. Acc.   0.0
+             mAlg-Sg     1.0
+             mAlg-Sg     0.5
+            Eval. Acc.   0.0
+             mA-Sg       1.0
+             mA-Sg       0.5
+            Eval. Acc.   0.0
+             H-MoE       1.0
+             H-MoE       0.5
+            Eval. Acc.   0.0
+            mH-MoE       1.0
+            mH-MoE       0.5
+            Eval. Acc.   0.0
+            mAlg-MoE     1.0
+            mAlg-MoE     0.5
+            Eval. Acc.   0.0
+            mA-MoE       1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0
+              H-Sg       1.0
+             mA-Sg       0.5
+            Eval. Acc.   0.0
+             Mb-Mb       1.0
+             mA-Sg       0.5
+            Eval. Acc.   0.0
+             mH-Sg       1.0
+             mA-Sg       0.5
+            Eval. Acc.   0.0
+             H-MoE       1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0
+             Mb-Mb       1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0
+            mH-MoE       1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0
+             He-MoE      1.0
+            mA-MoE       0.5
+            Eval. Acc.   0.0 16 32    64          128   32 64    128       256 800 3200 6400              12800
+                                     Vocab size                  Seq len             Num train examples
+
+Figure B.6: Compression model performances. H: Hyena, Mb: Mamba, Alg: Gated Lin. Attention, A:
+Attention, He: Hyena Experts, Sg: SwiGLU, MoE: Mixture of Experts MLP, m{H,A,Alg}: multi-headed
+model variants.
+
+
+
+
+                                                                25
+                                     H-Sg       1.0
+                                     H-Sg       0.5
+                                   Eval. Acc.   0.0
+                                    Mb-Mb       1.0
+                                    Mb-Mb       0.5
+                                   Eval. Acc.   0.0
+                                    mH-Sg       1.0
+                                    mH-Sg       0.5
+                                   Eval. Acc.   0.0
+                                    mAlg-Sg     1.0
+                                    mAlg-Sg     0.5
+                                   Eval. Acc.   0.0
+                                    mA-Sg       1.0
+                                    mA-Sg       0.5
+                                   Eval. Acc.   0.0
+                                    H-MoE       1.0
+                                    H-MoE       0.5
+                                   Eval. Acc.   0.0
+                                   mH-MoE       1.0
+                                   mH-MoE       0.5
+                                   Eval. Acc.   0.0
+                                   mAlg-MoE     1.0
+                                   mAlg-MoE     0.5
+                                   Eval. Acc.   0.0
+                                   mA-MoE       1.0
+                                   mA-MoE       0.5
+                                   Eval. Acc.   0.0
+                                     H-Sg       1.0
+                                    mA-Sg       0.5
+                                   Eval. Acc.   0.0
+                                    Mb-Mb       1.0
+                                    mA-Sg       0.5
+                                   Eval. Acc.   0.0
+                                    mH-Sg       1.0
+                                    mA-Sg       0.5
+                                   Eval. Acc.   0.0
+                                    H-MoE       1.0
+                                   mA-MoE       0.5
+                                   Eval. Acc.   0.0
+                                    Mb-Mb       1.0
+                                   mA-MoE       0.5
+                                   Eval. Acc.   0.0
+                                   mH-MoE       1.0
+                                   mA-MoE       0.5
+                                   Eval. Acc.   0.0
+                                    He-MoE      1.0
+                                   mA-MoE       0.5
+                                   Eval. Acc.   0.0 256 2048 4096       8192
+                                                           Vocab size
+
+Figure B.7: Memorization model performances. H: Hyena, Mb: Mamba, Alg: Gated Lin. Attention, A:
+Attention, He: Hyena Experts, Sg: SwiGLU, MoE: Mixture of Experts MLP, m{H,A,Alg}: multi-headed
+model variants.
+
+
+                                                        26
+                                                                                              Context Recall                    Fuzzy Recall                  Noisy Recall
+
+                                                                           PPL | Opt. Size
+                                          8e+18
+             13                           2e+19
+                                          4e+19
+                                          8e+19
+             12                           Hyena + SwiGLU
+                                          MH Hyena + SwiGLU
+
+ PPL | Opt. Size
+                                          Striped Hyena + SwiGLU
+             11                           Striped Hyena + MoE                                 0.8        0.9      1.0     0.0     0.1   0.2      0.3          0.8     0.9    1.0
+                                          Striped Hyena Experts + MoE
+             10                                                                       Selective Copying                         Compression                   Memorization
+
+                                                                           PPL | Opt. Size
+                   9
+                   8
+                   7
+                              0.65        0.70        0.75          0.80         0.90             0.95     1.00           0.4            0.5                    0.89         0.90
+                               Mean Eval. Acc. on MAD Synthetics                                Eval. Acc.                        Eval. Acc.                    Eval. Acc.
+
+Figure B.8: Improved performance on MAD synthetics correlates with better compute-optimal perplexity on
+The Pile across IsoFLOP groups. We highlight progressively improved versions of Hyena that were designed
+with the MAD pipeline.
+
+
+
+
+                                                                                              Context Recall                    Fuzzy Recall                  Noisy Recall
+
+                                                                            PPL | Opt. Size
+                                                8e+18
+             10.5                               2e+19
+                                                Mamba
+                                                Striped Mamba + SwiGLU
+
+
+ PPL | Opt. Size
+             10.0
+                                                                                   0.90                0.95        1.00          0.08    0.10          0.90         0.95     1.00
+                   9.5                                                                       Selective Copying                  Compression               Memorization
+
+                   9.0                                                      PPL | Opt. Size
+
+
+                       0.69     0.70 0.71 0.72 0.73 0.74 0.75                                       0.90 0.95                    0.5275 0.5280         0.890 0.892 0.894
+                                 Mean Eval. Acc. on MAD Synthetics                                   Eval. Acc.                    Eval. Acc.                Eval. Acc.
+
+Figure B.9: Replication of Fig. B.8 for the Mamba and Striped Mamba architectures and IsoFLOP groups
+8e18 and 2e19.
+
+
+
+
+                                                                                                    27
+                                                        Transformer++
+                                         30     fixed batch size
+                                 PPL     20
+                                                scaled batch size
+                                (2e19)
+                                         10
+
+                                  PPL     9
+                                 (8e19)
+                                          8
+                                                    10 8                   10 9
+                                                              Model Size
+Figure C.1: Increasing batch size with compute FLOPS can shift the compute-efficient frontier. When
+increasing batch size after 109 parameters (red), the IsoFLOP curve underestimates the performance of
+larger models, when compared to a fixed batch size (blue), shifting the optimum estimation towards smaller
+models.
+
+C     Scaling Laws
+We design our model topologies starting from previous compute-optimal scaling results for Transformers
+[23], and selecting the number of layers (depth) and width to cover a range of parameters from 8e6 to 7e9
+parameters (see Table C.2). The depth and width are generally fixed across models, which result in minor
+parameter count differences (except for the mixture of experts models where a distinction between total and
+active parameters must be made, see Tables C.4 and C.3). To compare how each model scales, we control
+for several compute budgets (IsoFLOP groups): 4e18, 8e18, 2e19, 4e19, 8e19, 2e20, 5e20, 2e21. We linearly
+interpolate learning rates from common settings at 150e6, 350e6, 1.3e9, 3e9 and 7e9 model sizes, obtaining
+a linearly inverse relationship with model size. Batch size is scaled (increased) in discrete steps, with larger
+training FLOPs using larger batch sizes.
+    For state-optimal scaling results, we obtain the optimal model size from the compute-optimal frontier,
+then compute the dynamic and fixed state dimensions of the closest model size available in the set of results.
+
+C.1     Training Details
+We control for key hyperparameters across all models, including batch size (Table C.1), learning rate (Table
+C.2) and scheduler. Most models were trained on a single node. For larger IsoFLOP groups, we trained in
+a multinode distributed training with tensor parallelism. We used a cosine decay learning rate scheduler,
+with warm up using 1% the number of training steps, and the minimum decay to reach 10% of the max
+learning rate.
+
+Table C.1: Batch sizes by IsoFLOP group. For very small models (<54M) parameters, batch size 262k is
+used.
+
+                                              IsoFLOP           Batch Size
+                                              4.0E+18             524k
+                                              8.0E+18             524k
+                                              2.0E+19             524k
+                                              4.0E+19             524k
+                                              8.0E+19             524k
+                                              2.0E+20              1M
+                                              5.0E+20              1M
+                                              2.0E+21              2M
+
+
+
+C.2     Model architectures
+We describe shared architecture details first, followed by model specific designs below. All models use a
+modern SwiGLU unit as the channel mixer, except for Mamba and StripedMamba (which merges the GLU
+block with the sequence mixer layer, resulting in twice the number of sequence mixers). We use RMSNorm
+[42] for normalization. All models tie the embedding layers. All sparsely activated layers use learned argmax
+routing.
+
+
+                                                               28
+Transformer++ Transformer++ is state-of-the-art Transformer model, with rotary positional embeddings
+[43], SwiGLU and RMSNorm.
+
+Hyena We use the original architecture [10] with some improvements. The channel mixer is replaced with
+SwiGLU, we use RMSNorm, set weight decay to 0 to all Hyena layer parameters.
+
+Multi-Head Hyena We use a Hyena layer with heads as described by [24]. We sweep across different
+head dimensions at the IsoFLOP group 2e19 to find an optimal head dimension (8), and use the same
+number for all other experiments.
+
+StripedHyena We use 3 striping schedule ratios: 1A:1H, 1A:3H, 1A:11H, where A=Attention and H=Hyena
+along model depth. In instances where the number of layers is not a multiple of the schedule, the ratio is
+repeated until the target depth is reached.
+
+Mamba Mamba doubles the number of sequence mixers, replacing the dedicated channel mixer, and uses a
+custom input-varying recurrence. Hyperparameters (state dimension 16, expansion factor 2, conv projection
+length 4 and width of implicit network are sourced from the original implementation [12])
+
+StripedMamba Similar to StripedHyena, we use the 3 striping ratio schedules to interleave attention at
+specified intervals along model depth.
+
+StripedHyena-MoE The StripedHyena-MoE replaces SwiGLU with a total of 8 experts and 2 active
+experts. We keep the same depth and model width in the mixer layer as baseline models, and adjust the
+MoE widths to match active parameters.
+
+StripedHyena Experts-MoE This model introduces expert in the Hyena sequence mixer at the output
+level, as described in the main text. We use a StripedHyena with striping ratio 1:11, and the following
+expert counts: total experts = 8, active experts = 2, total mixer experts = 8, active mixer experts = 2.
+
+C.3     Model sizes and training hyperparameters
+We show common model settings across all architectures by size in Table C.2. We use Adam optimizer betas
+[0.9, 0.95], weight decay 0.1, and no dropout. All models are trained in mixed precision: bfloat16 with full
+precision for Hyena and Mamba convolution and recurrences.
+
+C.4     FLOP calculation
+We provide FLOP calculators for each model architecture explored in this study. Notation is provided in
+C.5.
+
+C.4.1   Transformer++
+   • Embedding layers: 4LDV
+   • MHA
+
+        – projections: 6LD2
+        – attention: 4L2 D + 2HL2
+        – out layer: 2LD2
+   • GLU
+
+        – 6LDDglu
+
+
+
+
+                                                    29
+Table C.2: Common settings across all architectures. For Mamba, we use the layer structure of Mb-Mb
+following [12]. Actual parameter counts vary slightly for each architecture..
+
+
+   Params (M)          d_model         ffw_size        kv_size       n_heads         n_layers         learning rate
+         8                128             336             64            2               4                9.77E-04
+        22                320             848            64             5                5               9.57E-04
+        38                448            1200             64            7               7                9.36E-04
+        54                512            1360             64            8               9                9.15E-04
+        70                576            1536             64            8               10               8.95E-04
+       102               640             1712             64           10               14               8.56E-04
+       118               704             1872             64           11               14               8.37E-04
+       134               768             2048             64           12               14               8.18E-04
+       150               768             2048             64           12               16               8.00E-04
+       163               768             2048             64           12               17               7.75E-04
+       175               768             2048             64           12               19               7.50E-04
+       196               832             2224             64           13               19               7.25E-04
+       217               832             2224             64           13               21               7.00E-04
+       251               896             2384             64           14               21               6.75E-04
+       278               896             2384             64           14               24               6.50E-04
+       306               960             2560             64           15               24               6.25E-04
+       350               1024            2736             64           16               24               6.00E-04
+       440               1152            3072             64           18               24               5.66E-04
+       536               1280            3408             64           20               24               5.33E-04
+       641               1408            3760            128           11               24               5.00E-04
+       756               1536            4096            128           12               24               4.75E-04
+       881               1664            4432            128           13               24               4.55E-04
+      1010               1792            4784            128           14               24               4.33E-04
+      1160               1920            5120            128           15               24               4.15E-04
+      1200               1920            5120            128           15               25               4.11E-04
+      1300               2048            5456            128           16               24               4.00E-04
+      1600               2176            5808            128           17               26               3.84E-04
+      1900               2304            6144            128           18               28               3.67E-04
+      2250               2432            6480            128           19               30               3.47E-04
+      2400               2560            6832            128           20               29               3.39E-04
+      2640               2560            6832            128           20               32               3.25E-04
+      3100               2688            7168            128           21               34               3.00E-04
+      4200               3072            8192            128           24               36               2.72E-04
+      5200               3328            8880            128           26               38               2.46E-04
+      7000               3712            9904            128           29               41               2.00E-04
+
+
+C.4.2   Hyena
+GLU and embedding calculation is the same as Transformer++.
+
+   • Sequence Mixer
+        – projections: 6LD2
+        – convs on projections: 18LD
+        – featurization: Shyena LD9
+        – convolution and gates: 10L log2 (L)D + 4LD
+        – out layer: 2LD2
+
+C.4.3   Multi-Head Hyena
+   • Sequence Mixer
+        – projections: 6LD2
+  9 Other filter parametrizations e.g., canonical via rational functions, scale with the order O(S
+                                                                                                  hyena DL log2 (L)).
+
+
+
+                                                              30
+Table C.3: MoE model sizes for StripedHyena. All MoE models use 8 total experts and 2 active experts.
+Other model settings for corresponding active parameter counts follow Table C.2, including d_model,
+n_heads, n_layers, ffw_size, kv_size, and learning rate.
+
+
+                            Total Params (M)            Active Params          MoE Width
+                                   194                        102                1728
+                                   228                        118                1856
+                                   270                        134                2048
+                                   303                        150                2048
+                                   319                        163                2048
+                                   352                        175                2048
+                                   404                        196                2176
+                                   452                        217                2240
+                                   512                        251                2368
+                                   580                        278                2368
+                                   667                        306                2560
+                                   761                        350                2752
+                                   950                        440                2752
+                                  1160                        536                3392
+                                  1390                        641                3712
+                                  1660                        756                4096
+                                  1940                        881                4416
+                                  2230                       1010                4736
+                                  2550                       1160                5056
+                                  2910                       1300                5440
+
+
+         – convs on projections: 18LD
+         – featurization: Shyena LH
+         – convolution and gates: 10L log2 (L)D2 /H + 4LD2 /H
+         – out layer: 2LD2
+
+C.4.4    StripedHyena
+FLOPS of StripedHyena are determined by summing the FLOPS of Hyena-GLU and MHA-GLU, with the
+mixing ratios specified by the particular instance of the model.
+
+C.4.5    Mamba
+   • Sequence Mixer
+         – projections: 4LD2 E
+         – short conv: 6LDE
+         – featurization: 2LDE(Ddt + 2Smamba ) + 2LDEDdt
+         – associative scan: 2LDESmamba 10
+         – out layer: 2LD2 E
+   • No separate GLU block (2x the sequence mixers).
+
+C.4.6    StripedMamba
+FLOPS of StripedMamba are determined by summing the FLOPS of Mamba-Mamba and MHA-GLU, with
+the mixing ratios specified by the particular instance of the model.
+
+
+
+
+   10 Estimate assumes "most efficient" scan algorithm in terms of FLOPS (but not latency). In practice, the constant may be
+
+larger.
+
+
+                                                            31
+Table C.4: StripedHyena Expert model sizes, which all use 8 total experts and 2 active experts for both
+sequence mixing and GLU experts. Other model settings for corresponding active parameter counts follow
+Table C.2, including d_model, n_heads, n_layers, ffw_size, kv_size, and learning rate.
+
+
+ Total Params (M)        Active Params       Expert Width      Expert Total Width         MoE Width
+        241                    101                 80                  640                  2368
+        290                    119                 88                  704                  2624
+        337                    137                 96                  768                  2816
+        386                    153                 96                  768                  2880
+        408                    160                 96                  768                  2880
+        452                    174                 96                  768                  2880
+        520                    199                104                  832                  3072
+        570                    215                104                  832                  3072
+        661                    248                112                  896                  3328
+        749                    277                112                  896                  3328
+        860                    315                120                  960                  3584
+        965                    352                128                 1024                  3776
+       1220                    441                144                 1152                  4288
+       1500                    535                160                 1280                  4736
+       1810                    641                176                 1408                  5216
+       2140                    757                192                 1536                  5696
+       2510                    882                208                 1664                  6176
+       2880                   1010                224                 1792                  6592
+       3320                   1160                240                 1920                  7104
+       3790                   1310                256                 2048                  7616
+
+
+C.4.7   StripedHyena-MoE
+   • Sequence mixer
+        – Same as StripedHyena
+   • SwiGLU MoE (replaces MLP block)
+        – router: LDAmoe
+        – up projections 4DDmoe Amoe
+        – down projection (sparse) 2DDmoe Gmoe
+
+C.4.8   StripedHyena Experts + MoE
+Model has experts in both sequence mixers (Hyena) and GLU layers. In attention layers, Transformer++
+sequence mixer (MHA) FLOPS are used. The idea of Hyena experts is to select via a router (softmax -
+argmax selection) Gmoh smaller Hyena experts, and run computation only on those dimensions. Equivalently,
+this can be seen as adaptively choosing a subset of states, using the input sequence.
+
+   • Hyena experts
+        – router: LDAmoh
+        – projections: 6LD2
+        – convs on projections: 18LD
+        – featurization: Shyena LDmoh Gmoh
+        – convolution and gates: 10L log2 (L)Dmoh Gmoh + 4LDmoh Gmoh
+        – out layer: 2LDmoh D
+
+
+
+
+                                                   32
+                                Table C.5: Notation for FLOP calculation.
+
+
+                         Notation                    Description
+                            C               Model FLOP cost per token
+                            N                     Number of layers
+                            L                     Sequence length
+                            D                        Model width
+                            V                      Vocabulary size
+                            H                     Number of heads
+                          Dglu          Width of GLU (reverse bottleneck)
+                          Dmoe                 Width of MoE expert
+                           Ddt       Width of bottleneck in Mamba featurization
+                          Dmoh                 Width of Hyena expert
+                          Dglu          Width of GLU (reverse bottleneck)
+                          Amoe                Number of MoE experts
+                          Amoh               Number of Hyena experts
+                          Gmoe             Number of active MoE experts
+                          Gmoh            Number of active Hyena experts
+                          Shyena                      filter order
+                          Smamba                   state dimension
+                            E               projection expansion factor
+
+
+D     Extended Scaling Results
+D.1    Optimal hybridization topologies
+We observe the topology of hybrid architectures to have significant effect on their downstream performance.
+In MAD tests, interleaving schedules for StripedHyena, with gated convolution followed by attention, out-
+perform schedules attention followed by gated convolution.
+    Table D.1 provides ablations on the perplexity at larger scales. A variety of topologies achieve best
+perplexity, including chunked interleaving (6H:6A) and an encoder-decoder topology (6H:12A:6H), where
+Hyena layers surround a block of attention layers.
+    For all other experiments in the paper, including scaling laws, we adopt a simple 1H:1A topology for
+simplicity, as that is already seen to outperform other architectures in compute-optimal and state-optimal
+scaling.
+
+Table D.1: Topology ablation for StripedHyena (750M at 2e19 FLOPS on The Pile). H and A indicate Hyena
+and MHA layers, respectively.
+
+
+                                    Topology             Perplexity
+                                    (1H:1A) ×12             9.52
+                                    (2H:2A) ×6              9.32
+                                    (3H:3A) ×4              9.33
+                                    (4H:4A) ×3              9.37
+                                    (6H:6A) ×2              9.28
+                                    12H:12A                 9.41
+                                    (2H:4A:4H:2A) ×2        9.25
+                                    (H:5A:5H:A) ×2          9.31
+                                    4H:10A:8H:2A            9.33
+                                    4H:12A:8H               9.31
+                                    6H:12A:6H               9.30
+                                    8H:12A:4A               9.35
+
+
+
+
+                                                    33
+D.2                                 Byte-level scaling laws
+We report additional results for scaling laws on DNA sequences. We trained all models on 8k sequence length,
+using model hyperparameters detailed in C.2. The model rankings are different from subword tokenized
+language data. We also compare architecture performance outside the compute-optimal frontier, namely
+with allocations of the computational budget are suboptimal but common in practice, such as overtraining
+smaller models D.2.
+
+
+                  3.8                             Transformer++                                  3.8                     Mamba                                 3.8                     Hyena                                       3.8                StripedHyena
+                  3.6                                                                            3.6                                                           3.6                                                                 3.6
+PPL               3.4                                                                            3.4                                                           3.4                                                                 3.4
+                  3.2                                                                            3.2                                                           3.2                                                                 3.2
+                                                   107          108            109                             107          108                109                       107                         108       109                                   107 108 109
+                                                           Model Size                                                    Model Size                                        Model Size                                                                   Model Size
+Figure D.1: Pretraining compute-optimal scaling on DNA sequences, with byte-level tokenization (nucleotide
+resolution).
+
+
+                                                                                                             Scaling Rates for Compute-Suboptimal Model Sizes
+            5.0
+                                                  Offset: 5%                               5.0
+                                                                                                    Offset: 8%                           5.0
+                                                                                                                                                      Offset: 11%                        5.0
+                                                                                                                                                                                                              Offset: 14%                            5.0
+                                                                                                                                                                                                                                                           Offset: 17%
+                                                             Transformer++
+                                                             Mamba
+            4.5                                              Hyena                         4.5                                           4.5                                             4.5                                                         4.5
+                                                             StripedHyena
+
+
+Eval. PPL                                                                      Eval. PPL                                     Eval. PPL                                     Eval. PPL                                                     Eval. PPL
+            4.0                                                                            4.0                                           4.0                                             4.0                                                         4.0
+
+            3.5                                                                            3.5                                           3.5                                             3.5                                                         3.5
+
+            3.0                                  4 10 19       10 20                       3.0     4 10 19       10 20                   3.0         4 10 19     10 20                   3.0                 4 10 19       10 20                     3.0   4 10 19  10 20
+                                                     FLOPS                                             FLOPS                                             FLOPS                                                   FLOPS                                        FLOPS
+
+
+
+Figure D.2: Scaling off the compute-optimal frontier on DNA data. We verify the perplexity scaling at
+model sizes with a percentage offset from the optimal model size at each FLOP budget. In particular, we
+train a % offset smaller model, for longer. Transformers do not scale well to the overtraining regime.
+
+
+
+                                                 10 9                                                                                                                                                              Transformer++
+                                                                 Transformer++                                                                                                                       10 11         Mamba
+                                                                 Mamba
+
+
+
+
+                    Compute-optimal model size                                                                                                                             Compute-optimal #tokens
+                                                                 Hyena                                                                                                                                             Hyena
+                                                                 StripedHyena                                                                                                                                      StripedHyena
+
+
+
+                                                 10 8
+
+
+
+
+                                                 10 7                                                                                                                                                10 10
+                                                                       10 19                                   10 20                                                                                                   10 19                               10 20
+                                                                                           FLOPS                                                                                                                                   FLOPS
+
+                                     (a) Optimal model size vs FLOPS.                                                                                                     (b) Optimal number of tokens vs FLOPS.
+
+                           Figure D.3: Comparison of optimal model size and number of tokens for each FLOP budget.
+
+
+
+
+                                                                                                                                                       34
+

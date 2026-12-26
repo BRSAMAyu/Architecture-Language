@@ -1,0 +1,81 @@
+Mamba-oil: A Compact State-Space Network with
+Physical Priors for Oil Spill Segmentation in SAR Imagery
+Artem Vrenev*
+Artem Malyshko
+Anton Kanev
+Department of Information Processing and Control Systems
+Bauman Moscow State Technical University, Moscow 105005, Russia
+vrenevav@student.bmstu.ru
+malyyshkoav@student.bmstu.ru
+aikanev@bmstu.ru
+*Corresponding author
+Abstract
+Oil spill detection in synthetic aperture radar (SAR) imagery is hindered by a long-tailed class
+distribution and the systematic confusion of oil slicks with look-alike phenomena. Convolutional
+networks have limited receptive fields, whereas transformer- and state-space model (SSM)-based
+methods gain global context at the cost of large parameter budgets. We propose Mamba-oil, a
+hybrid network that augments a compact visual state-space (VSS) encoder with three priors: a
+local-variance input channel, a Haar low-frequency bottleneck branch, and prototype-based attention
+for the oil class. An asymmetric ConvSSM decoder with boundary-aware fusion and attention-gated
+skip connections restores spatial detail. The network is trained from scratch with a phase-scheduled
+composite loss designed to improve intersection over union (IoU). On the five-class Oil Spill
+Detection (M4D) benchmark, Mamba-oil achieves a mean intersection over union (mIoU) of 0.7251
+percentage points, respectively, with 2.5 times fewer parameters (43.3 M vs. 110 M). Ablation
+studies quantify the contribution of each component. On the binary Deep-SAR Oil Spill (SOS)
+benchmark, it is the best of the methods compared under a common protocol on Sentinel-1 and
+ranks third on PALSAR. Explicit physical priors thus offer an efficient alternative to scaling model
+capacity.
+1
+Introduction
+Oil spills remain one of the most damaging forms of anthropogenic impact on marine ecosystems.
+Natural seepage alone releases approximately 600,000 tonnes of crude oil per year (National Research
+Council, 2003) and accounts for about 47% of the oil entering the marine environment (Kvenvolden
+and Cooper, 2003), while acute spills from ships continue to occur despite a more than 90% decrease in
+the frequency of large tanker spills since the 1970s (ITOPF Limited, 2025). Many of these events occur
+far from coastal infrastructure, where ground-based observation is impossible; operational monitoring
+therefore relies primarily on satellite synthetic aperture radar (SAR), in particular on Sentinel-1.
+The physical basis of SAR oil spill detection is the damping of capillary–gravity waves by the oil
+film, which reduces backscatter and produces dark spots in the image. However, similar dark signatures
+are produced by low-wind areas, biogenic slicks, and the shadows of large objects. These look-alikes
+are the main source of false alarms, and separating them from oil requires both local radiometric cues
+and wider spatial context.
+Detection methods have evolved from classical statistical and rule-based approaches (Solberg et al.,
+1999; Brekke and Solberg, 2005) to deep convolutional neural networks (CNNs) (Krestenitis et al.,
+2019a; Chen et al., 2018b; Ronneberger et al., 2015; Zhu et al., 2022) and, more recently, to state-space
+models (SSMs) (Liu et al., 2024; Chen et al., 2025; Li et al., 2025). Two problems nevertheless remain
+open. First, oil and look-alikes are still poorly separated: on the M4D benchmark, the intersection over
+union (IoU) for look-alikes in most published methods does not exceed approximately 0.56. Second,
+accuracy gains within the SSM family have been achieved by increasing model capacity; for example,
+OSDMamba (Chen et al., 2025) uses approximately 110 × 106 parameters, which hinders deployment
+in operational monitoring pipelines.
+1
+arXiv:2612.41051v1  [cs.CV]  24 Dec 2026
+To address these problems, we propose Mamba-oil, a compact hybrid network for five-class semantic
+segmentation of SAR images that relies on explicit physical priors rather than on increased capacity.
+The main contributions of this work are as follows:
+• We design a hybrid architecture that combines a four-stage visual state-space (VSS) encoder with
+alternating omni- and zigzag-scanning, gated pre-scan re-injection (GPR) and an adaptive strip
+self-attention module (ASSAM) at the deepest stage, and an asymmetric ConvSSM decoder with
+a boundary-aware fusion block. The model contains 43.3 × 106 parameters and is trained from
+scratch.
+• We introduce three complementary priors that target the oil/look-alike ambiguity: a parameter-free
+local-variance input channel, a Haar low-frequency branch injected into the bottleneck, and
+prototype-based attention for the oil class. Together, they account for less than 1.4% of the model
+parameters.
+• We formulate a phase-scheduled, IoU-oriented loss that combines a frequency-ratio cross-entropy,
+multiclass Jaccard loss with logit-variation injection, and oil-specific Lovász-hinge, asymmetric
+Tversky, and multi-scale auxiliary terms.
+• We show that Mamba-oil achieves the highest mean IoU (mIoU, 0.7251) on M4D among the
+compared fully automatic methods with 2.5 times fewer parameters than OSDMamba, quantify
+the contribution of each component through ablation studies, and validate the model on the binary
+SOS benchmark.
+1.1
+The Task of Oil Spill Segmentation in SAR Images
+The task is formulated as pixel-wise classification: each pixel of an image X ∈R𝐶×𝐻×𝑊is assigned
+a class from the set Y = {sea, oil, look-alike, ship, land}. Here 𝐶is the number of channels, and
+𝐻and 𝑊are the image height and width. The Oil Spill Detection dataset, hereafter referred to as
+M4D (Krestenitis et al., 2019a,b), is used as the reference benchmark. It consists of Sentinel-1 GRD-IW
+C-band images acquired in single-polarisation VV mode.
+The class distribution in M4D is strongly long-tailed: sea accounts for approximately 86% of
+all pixels, land for 9.8%, oil for approximately 2.5%, look-alikes for 1.4%, and ships for less than
+0.1% (Krestenitis et al., 2019a). Under such imbalance, a model trained with sta

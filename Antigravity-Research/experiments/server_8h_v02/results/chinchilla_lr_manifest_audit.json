@@ -1,0 +1,1042 @@
+{
+  "primary_wmed_count": 12,
+  "w3c_count": 20,
+  "w4b_count": 27,
+  "total_records": 59,
+  "unique_5tuple_count": 55,
+  "all_overlaps": [
+    {
+      "kept_job": "B3-W_Med-13-1709-lr7em4",
+      "kept_dir": "run_live",
+      "dup_job": "W4B-W512-med-13-1709-lr0p0007-chinch",
+      "dup_dir": "run_wave4",
+      "key": [
+        13,
+        "med",
+        1709,
+        0.0007,
+        2000000000000000
+      ]
+    },
+    {
+      "kept_job": "B3-W_Med-13-2713-lr7em4",
+      "kept_dir": "run_live",
+      "dup_job": "W4B-W512-med-13-2713-lr0p0007-chinch",
+      "dup_dir": "run_wave4",
+      "key": [
+        13,
+        "med",
+        2713,
+        0.0007,
+        2000000000000000
+      ]
+    },
+    {
+      "kept_job": "W3C-W512-med-45-1709-lr2em3-chinch",
+      "kept_dir": "run_wave3",
+      "dup_job": "W4B-W_Med-med-45-1709-lr0p0015",
+      "dup_dir": "run_wave4",
+      "key": [
+        45,
+        "med",
+        1709,
+        0.0015,
+        2000000000000000
+      ]
+    },
+    {
+      "kept_job": "B3-W_Med-13-3911-lr7em4",
+      "kept_dir": "run_live",
+      "dup_job": "W4B-W512-med-13-3911-lr0p0007-chinch",
+      "dup_dir": "run_wave4",
+      "key": [
+        13,
+        "med",
+        3911,
+        0.0007,
+        2000000000000000
+      ]
+    }
+  ],
+  "overlaps_with_primary_wmed": [
+    {
+      "kept_job": "B3-W_Med-13-1709-lr7em4",
+      "kept_dir": "run_live",
+      "dup_job": "W4B-W512-med-13-1709-lr0p0007-chinch",
+      "dup_dir": "run_wave4",
+      "key": [
+        13,
+        "med",
+        1709,
+        0.0007,
+        2000000000000000
+      ]
+    },
+    {
+      "kept_job": "B3-W_Med-13-2713-lr7em4",
+      "kept_dir": "run_live",
+      "dup_job": "W4B-W512-med-13-2713-lr0p0007-chinch",
+      "dup_dir": "run_wave4",
+      "key": [
+        13,
+        "med",
+        2713,
+        0.0007,
+        2000000000000000
+      ]
+    },
+    {
+      "kept_job": "B3-W_Med-13-3911-lr7em4",
+      "kept_dir": "run_live",
+      "dup_job": "W4B-W512-med-13-3911-lr0p0007-chinch",
+      "dup_dir": "run_wave4",
+      "key": [
+        13,
+        "med",
+        3911,
+        0.0007,
+        2000000000000000
+      ]
+    }
+  ],
+  "w512_med_lrs_by_model": {
+    "16_Mamba-2": {
+      "run_wave3": [
+        {
+          "job": "W3C-W512-med-16-1709-lr2em3-chinch",
+          "seed": 1709,
+          "lr_exact": 0.0015
+        }
+      ],
+      "run_wave4": [
+        {
+          "job": "W4B-W512-med-16-2713-lr0p0015-chinch",
+          "seed": 2713,
+          "lr_exact": 0.0015
+        },
+        {
+          "job": "W4B-W512-med-16-3911-lr0p0015-chinch",
+          "seed": 3911,
+          "lr_exact": 0.0015
+        }
+      ]
+    },
+    "45_Modern-TF": {
+      "run_wave3": [
+        {
+          "job": "W3C-W512-med-45-1709-lr2em3-chinch",
+          "seed": 1709,
+          "lr_exact": 0.0015
+        }
+      ],
+      "run_wave4": [
+        {
+          "job": "W4B-W512-med-45-2713-lr0p0015-chinch",
+          "seed": 2713,
+          "lr_exact": 0.0015
+        },
+        {
+          "job": "W4B-W512-med-45-3911-lr0p0015-chinch",
+          "seed": 3911,
+          "lr_exact": 0.0015
+        }
+      ]
+    },
+    "11_LSTM": {
+      "run_wave3": [
+        {
+          "job": "W3C-W512-med-11-1709-lr2em3-chinch",
+          "seed": 1709,
+          "lr_exact": 0.0015
+        }
+      ],
+      "run_wave4": [
+        {
+          "job": "W4B-W512-med-11-2713-lr0p0015-chinch",
+          "seed": 2713,
+          "lr_exact": 0.0015
+        },
+        {
+          "job": "W4B-W512-med-11-3911-lr0p0015-chinch",
+          "seed": 3911,
+          "lr_exact": 0.0015
+        }
+      ]
+    },
+    "13_Transformer-4H": {
+      "run_wave3": [
+        {
+          "job": "W3C-W512-med-13-1709-lr2em3-chinch",
+          "seed": 1709,
+          "lr_exact": 0.0015
+        }
+      ],
+      "run_wave4": [
+        {
+          "job": "W4B-W512-med-13-1709-lr0p0007-chinch",
+          "seed": 1709,
+          "lr_exact": 0.0007
+        },
+        {
+          "job": "W4B-W512-med-13-2713-lr0p0007-chinch",
+          "seed": 2713,
+          "lr_exact": 0.0007
+        },
+        {
+          "job": "W4B-W512-med-13-3911-lr0p0007-chinch",
+          "seed": 3911,
+          "lr_exact": 0.0007
+        }
+      ]
+    },
+    "29_SSM-Attention": {
+      "run_wave3": [
+        {
+          "job": "W3C-W512-med-29-1709-lr2em3-chinch",
+          "seed": 1709,
+          "lr_exact": 0.0015
+        }
+      ],
+      "run_wave4": [
+        {
+          "job": "W4B-W512-med-29-3911-lr0p0015-chinch",
+          "seed": 3911,
+          "lr_exact": 0.0015
+        },
+        {
+          "job": "W4B-W512-med-29-2713-lr0p0015-chinch",
+          "seed": 2713,
+          "lr_exact": 0.0015
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-16-2713-lr7em4",
+      "run_id": "4099b08cb694b1137007dad989507685c462b237f7d7e0175c45a5a2a65e71fd",
+      "task": "W_Med",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "med",
+      "seed": 2713,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-17-2713-lr7em4",
+      "run_id": "a7be530b62eacea5a75a9aafca469bd490b49cc6dd5f081b31cb87860e0e9d2c",
+      "task": "W_Med",
+      "model_id": 17,
+      "model": "MoE-2of8",
+      "scale": "med",
+      "seed": 2713,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-13-3911-lr7em4",
+      "run_id": "dfc55ce6544723c5a4a15df8bf25eea7e3f85e02700bebff14a439d3a33e43b4",
+      "task": "W_Med",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "med",
+      "seed": 3911,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-17-1709-lr7em4",
+      "run_id": "91f48f5bd23b97f56ed74f5af1db39b231778f8faff48264b1ce8536d9b76f99",
+      "task": "W_Med",
+      "model_id": 17,
+      "model": "MoE-2of8",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-29-2713-lr7em4",
+      "run_id": "7dd6d5af6cd4d50a353bdb8db18a24bf95dd921b5e6ece514cbc11722e34bb75",
+      "task": "W_Med",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "med",
+      "seed": 2713,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-16-1709-lr7em4",
+      "run_id": "9a57d13b4c2f3cbb1764bd8f7a7cb3a139403578ef2204276dd929c74f81f09b",
+      "task": "W_Med",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-17-3911-lr7em4",
+      "run_id": "0fc15cfd29000c14a6ff8234605e62ca9da5da3bac47242cf6cf00c638f4ae50",
+      "task": "W_Med",
+      "model_id": 17,
+      "model": "MoE-2of8",
+      "scale": "med",
+      "seed": 3911,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-13-1709-lr7em4",
+      "run_id": "0d2ee47be66dd7c532bd2138155ec1303e693dd39aff09e64e058ebcc828f296",
+      "task": "W_Med",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-13-2713-lr7em4",
+      "run_id": "770705f6c685e123cae4c5bb35b02110c1437ab1fee7bcb3775b5c34e7ea7f36",
+      "task": "W_Med",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "med",
+      "seed": 2713,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-16-3911-lr7em4",
+      "run_id": "1f9ca47ccf468858ebb1882e06c8d5f61fb15bc3c9264ce925b7b62b7a6f14f8",
+      "task": "W_Med",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "med",
+      "seed": 3911,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-29-1709-lr7em4",
+      "run_id": "3c321d098f0bba29c19ab3f74fe416afb71c120c1996cba1518695bcaa2bb99b",
+      "task": "W_Med",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_live",
+      "protocol": "server_8h_v02",
+      "job": "B3-W_Med-29-3911-lr7em4",
+      "run_id": "6543374aab53bf69fa862a9f7af547ab5e76ff3c547cae663b58a8b50ccec9ec",
+      "task": "W_Med",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "med",
+      "seed": 3911,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 33554432
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-13-1709-lr3em3-chinch",
+      "run_id": "54ad7d06e6a62fda5efc76d40ec9e5f8cf6e79cd7e2ae8f7e0b45769aa3f51d6",
+      "task": "W512",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "base",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-45-1709-lr3em3-chinch",
+      "run_id": "0cf61adbf06762e2534593f336148d37f89ec52984c30b4608292681798066e0",
+      "task": "W512",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "base",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-large-45-1709-lr7em4-chinch",
+      "run_id": "be4b1b7eb476f8799de721aa18925b2532d11eb2fde2b62754ce76b6f9871d15",
+      "task": "W512",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "large",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-med-16-1709-lr2em3-chinch",
+      "run_id": "74c57dfbac5fa97c0dd9549c470a1f1902582b3faf7110167bf03452b45862e9",
+      "task": "W512",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-med-45-1709-lr2em3-chinch",
+      "run_id": "c06cf44fb5cb9a4581e6cef7620b03da61295e8e418fe0131b0fb25f2698a330",
+      "task": "W512",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-tiny-16-1709-lr3em3-chinch",
+      "run_id": "9a7e45ebf21630e169468433ab23a111993fbcff4afbbebd2a15a9b04c0cb4f3",
+      "task": "W512",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "tiny",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 400000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-16-1709-lr3em3-chinch",
+      "run_id": "9ebedbd83b7dd7be453ec8aa3bfd4a6d737a3023973a4c5bba30789a4e1eeb9f",
+      "task": "W512",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "base",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-large-13-1709-lr7em4-chinch",
+      "run_id": "53ab61b975bd1ebfc735425431a10d355ab1bf2a901d8c3f6aff0a0a6be90424",
+      "task": "W512",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "large",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-large-16-1709-lr7em4-chinch",
+      "run_id": "1796d0db377c82b90c4b001301c5f6f2c99661b8a3e695ae095d28ecb56a541f",
+      "task": "W512",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "large",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-med-11-1709-lr2em3-chinch",
+      "run_id": "92768d79a7bbf47b760c7976cce93e4a474b56eb443e1ed54cded3b43102717d",
+      "task": "W512",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-tiny-13-1709-lr3em3-chinch",
+      "run_id": "8909239d9563eb10448fb09cad2fd910069f882f3d90f7ff4bb9dedc0062a6bd",
+      "task": "W512",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "tiny",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 400000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-tiny-29-1709-lr3em3-chinch",
+      "run_id": "d4b71a0ae284b3bf036ed35433988f1b2c7c7938d98f8d51012a9ae7d93369c9",
+      "task": "W512",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "tiny",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 400000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-11-1709-lr3em3-chinch",
+      "run_id": "1fd334b6459af55764d6e6fadfaf8daa623832d621da329764336db4aee3fee2",
+      "task": "W512",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "base",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-29-1709-lr3em3-chinch",
+      "run_id": "c4bdc3124ff71db7bbc9159206a36f0f1f21c400edf5d6b0f5c05e4a97fbd5b8",
+      "task": "W512",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "base",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-large-11-1709-lr7em4-chinch",
+      "run_id": "58f4a45e7297614e2cd25838ecdcc03f5fad08c0d5f908e9c825fa57c25dad6e",
+      "task": "W512",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "large",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-large-29-1709-lr7em4-chinch",
+      "run_id": "2142ae0273721e1d30bb3e86e1f17ab0d28c315fe5794c2b83c94b1a331ec9b9",
+      "task": "W512",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "large",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-med-13-1709-lr2em3-chinch",
+      "run_id": "dcfe56c84e862eac1a937530453abf17725d49e963b596360c136d5485976f14",
+      "task": "W512",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-med-29-1709-lr2em3-chinch",
+      "run_id": "286112dedda74de47582cc879e47c65fa72bf50e7ca3a3c5443c03ff119084e3",
+      "task": "W512",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-tiny-11-1709-lr3em3-chinch",
+      "run_id": "e88a74c2f335c36c79dd59f389e6f3a9dab8b31039e2e7d06abcf8934900f664",
+      "task": "W512",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "tiny",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 400000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave3",
+      "protocol": "wave3_v02",
+      "job": "W3C-W512-tiny-45-1709-lr3em3-chinch",
+      "run_id": "a490f2dd835fd27a25476205b72f8ce150a0b64ddcd4b64e2999a0e9d6782bed",
+      "task": "W512",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "tiny",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 400000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-13-3911-lr0p003-chinch",
+      "run_id": "207f3e3760defaff5eaf24511611f77c61a03ea04072d7300e7475190b64e742",
+      "task": "W512",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "base",
+      "seed": 3911,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-16-3911-lr0p003-chinch",
+      "run_id": "2b4aa463b316d1049240ca8c33a9733c73191e2a9f7d8811dd5b19df245844b9",
+      "task": "W512",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "base",
+      "seed": 3911,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-29-2713-lr0p003-chinch",
+      "run_id": "19a3b333dc93539487f5833b92bf07fd48a5094a62a9eb819c66a95d850401c5",
+      "task": "W512",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "base",
+      "seed": 2713,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-45-2713-lr0p003-chinch",
+      "run_id": "5fe9657806390a16f426dff75d2f99619fe64e2d1550cb8a693d2f2c8d4819fe",
+      "task": "W512",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "base",
+      "seed": 2713,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-13-1709-lr0p0007-chinch",
+      "run_id": "3fd766ad083611e52f0750955193ac8e8ff7ea5f7e6d9f4a9a0d7e96a96be55c",
+      "task": "W512",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-16-2713-lr0p0015-chinch",
+      "run_id": "d157d679b76951468d58838e09b911d6174682cad3df35117d3789d491241022",
+      "task": "W512",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "med",
+      "seed": 2713,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-45-2713-lr0p0015-chinch",
+      "run_id": "253e2939838d869a83cf17f559c4cb2a8c79e5586821b67f7dde1f34fe087ecb",
+      "task": "W512",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "med",
+      "seed": 2713,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W_Med-med-46-1709-lr0p0015",
+      "run_id": "a45b8534d696432f76dfe86a774bc6083d4d9d96b415d2385a38df20f9750ed2",
+      "task": "W_Med",
+      "model_id": 46,
+      "model": "Modern-MoE",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-13-2713-lr0p003-chinch",
+      "run_id": "ca0120d70dd7d8c98faaa6c14f62f25ca5327a8fbb4ae37db4bf006b94c2b808",
+      "task": "W512",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "base",
+      "seed": 2713,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-16-2713-lr0p003-chinch",
+      "run_id": "cb4a63d769aac90faf3a370415d947d67da15f8318824dd826b967b60944d4de",
+      "task": "W512",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "base",
+      "seed": 2713,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-29-3911-lr0p003-chinch",
+      "run_id": "0e6adb65ec38ce245ed84a38b166fe391ea7024eb35711b684e82a6ac0fed9a0",
+      "task": "W512",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "base",
+      "seed": 3911,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-45-3911-lr0p003-chinch",
+      "run_id": "4b8fcfb1b911e05c5fbee7edc24ec0a0ff7d13b63f129f54f19adea099596878",
+      "task": "W512",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "base",
+      "seed": 3911,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-13-2713-lr0p0007-chinch",
+      "run_id": "1a3f22fe20e6160c9e72d6f32ef9090f9e0e23eb29147fd80a1bcd17cf269343",
+      "task": "W512",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "med",
+      "seed": 2713,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-16-3911-lr0p0015-chinch",
+      "run_id": "d192b27565867b4dd0306e67a7caa115796acb0723e79705e8a10ff3694ef9ec",
+      "task": "W512",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "med",
+      "seed": 3911,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W_Med-med-45-1709-lr0p0015",
+      "run_id": "5312d1331a884721060440afeb4f32944b50207818d2c13bc65f8f6124226c96",
+      "task": "W_Med",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W_Med-med-46-1709-lr0p003",
+      "run_id": "02a395f6709ca0e038bdba90086c6a923110144cbe59553592660457a06f7383",
+      "task": "W_Med",
+      "model_id": 46,
+      "model": "Modern-MoE",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-11-3911-lr0p003-chinch",
+      "run_id": "7be06d70bdb369eb8f2bf6be9767aaedc5a5f413fbb9caab5659c8b9f5e9c854",
+      "task": "W512",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "base",
+      "seed": 3911,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-11-2713-lr0p0015-chinch",
+      "run_id": "af35684c89a321cb4c8db3a42c59d914d673ad5f0cc2a4f805f1f2b94ee25a29",
+      "task": "W512",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "med",
+      "seed": 2713,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-13-3911-lr0p0007-chinch",
+      "run_id": "37a6589087e6855cb9ee3957c6a8f6485edb0e41ea7a1c2d6e6bb4ef4e4fda39",
+      "task": "W512",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "scale": "med",
+      "seed": 3911,
+      "lr_exact": 0.0007,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-29-3911-lr0p0015-chinch",
+      "run_id": "ab0733c3ef5d31bb036c1d88dafa56764699c92277a801655b47ad8a3cd43206",
+      "task": "W512",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "med",
+      "seed": 3911,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W_Med-med-45-1709-lr0p0003",
+      "run_id": "4381a04edf32c23c744cd6d22f0cf188e9065da7769234582bbe100e37796e45",
+      "task": "W_Med",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W_Med-med-46-1709-lr0p0003",
+      "run_id": "e33b657a6b924787efaaf753ba9ada3fe7a472c06de51236d0e4847eaf1f1c42",
+      "task": "W_Med",
+      "model_id": 46,
+      "model": "Modern-MoE",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.0003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-11-2713-lr0p003-chinch",
+      "run_id": "281bcf8131eab545b27e4f6eef77633a80d6c354f3bf369c5e182ec487a73aa0",
+      "task": "W512",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "base",
+      "seed": 2713,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-11-3911-lr0p0015-chinch",
+      "run_id": "e520d1ece508c4bc2a3ab403957a26e33908f5e7109c08ea4b71235eaa617cb8",
+      "task": "W512",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "med",
+      "seed": 3911,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-29-2713-lr0p0015-chinch",
+      "run_id": "6de6364e4973316e9f66cf4c300d81eb37aa6e35fb558b73148310972ac8143a",
+      "task": "W512",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "med",
+      "seed": 2713,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W512-med-45-3911-lr0p0015-chinch",
+      "run_id": "c097dc0c0eeed98a3c4ad3d6d4781079d0e42e4b98c4c3fa4f91c3a03fefc9a4",
+      "task": "W512",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "med",
+      "seed": 3911,
+      "lr_exact": 0.0015,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    },
+    {
+      "dir": "run_wave4",
+      "protocol": "wave4_v02",
+      "job": "W4B-W_Med-med-45-1709-lr0p003",
+      "run_id": "310bcea5eeadb6e321f1ee8d5da75b5993e390ebc7d22ddfd3e9b74773aacf3e",
+      "task": "W_Med",
+      "model_id": 45,
+      "model": "Modern-TF",
+      "scale": "med",
+      "seed": 1709,
+      "lr_exact": 0.003,
+      "cap_f": 2000000000000000,
+      "exposure_cap": 536870912
+    }
+  ]
+}

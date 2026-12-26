@@ -1,0 +1,394 @@
+{
+  "n_combos": 43,
+  "all_passed": true,
+  "max_rel_err_pct": 0.2064,
+  "results": [
+    {
+      "task": "O",
+      "model_id": 5,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2560,
+      "ana": 2560
+    },
+    {
+      "task": "O",
+      "model_id": 6,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 103424,
+      "ana": 103424
+    },
+    {
+      "task": "O",
+      "model_id": 7,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2526464,
+      "ana": 2526464
+    },
+    {
+      "task": "O",
+      "model_id": 8,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2526464,
+      "ana": 2526464
+    },
+    {
+      "task": "O",
+      "model_id": 9,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 6572544,
+      "ana": 6572544
+    },
+    {
+      "task": "O",
+      "model_id": 10,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 543232,
+      "ana": 543232
+    },
+    {
+      "task": "O",
+      "model_id": 11,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2116096,
+      "ana": 2116096
+    },
+    {
+      "task": "O",
+      "model_id": 12,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 1591808,
+      "ana": 1591808
+    },
+    {
+      "task": "O",
+      "model_id": 13,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 3230208,
+      "ana": 3230208
+    },
+    {
+      "task": "V",
+      "model_id": 6,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 7360512,
+      "ana": 7360512
+    },
+    {
+      "task": "V",
+      "model_id": 7,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 162204160,
+      "ana": 162204160
+    },
+    {
+      "task": "V",
+      "model_id": 8,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 162204160,
+      "ana": 162204160
+    },
+    {
+      "task": "V",
+      "model_id": 9,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 480517632,
+      "ana": 480517632
+    },
+    {
+      "task": "V",
+      "model_id": 11,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 153361920,
+      "ana": 153361920
+    },
+    {
+      "task": "V",
+      "model_id": 13,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 480517632,
+      "ana": 480517632
+    },
+    {
+      "task": "W512",
+      "model_id": 10,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 603979776,
+      "ana": 603979776
+    },
+    {
+      "task": "W512",
+      "model_id": 11,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2013265920,
+      "ana": 2013265920
+    },
+    {
+      "task": "W512",
+      "model_id": 12,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 1543503872,
+      "ana": 1543503872
+    },
+    {
+      "task": "W512",
+      "model_id": 13,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 5335154688,
+      "ana": 5335154688
+    },
+    {
+      "task": "W512",
+      "model_id": 14,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 1157627904,
+      "ana": 1157627904
+    },
+    {
+      "task": "W512",
+      "model_id": 15,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 5335154688,
+      "ana": 5335154688
+    },
+    {
+      "task": "W512",
+      "model_id": 16,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 4911603712,
+      "ana": 4911603712
+    },
+    {
+      "task": "W512",
+      "model_id": 17,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 5341446144,
+      "ana": 5341446144
+    },
+    {
+      "task": "W512",
+      "model_id": 18,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 5335154688,
+      "ana": 5335154688
+    },
+    {
+      "task": "W512",
+      "model_id": 27,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 1723072512,
+      "ana": 1723072512
+    },
+    {
+      "task": "W512",
+      "model_id": 29,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 5017491456,
+      "ana": 5017491456
+    },
+    {
+      "task": "W512",
+      "model_id": 41,
+      "scale": "base",
+      "rel_err_pct": 0.2064,
+      "passed": true,
+      "disp": 5346164736,
+      "ana": 5335154688
+    },
+    {
+      "task": "W_Med",
+      "model_id": 13,
+      "scale": "med",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2818572288,
+      "ana": 2818572288
+    },
+    {
+      "task": "W_Med",
+      "model_id": 16,
+      "scale": "med",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2449170432,
+      "ana": 2449170432
+    },
+    {
+      "task": "W_Med",
+      "model_id": 17,
+      "scale": "med",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2820931584,
+      "ana": 2820931584
+    },
+    {
+      "task": "W_Med",
+      "model_id": 29,
+      "scale": "med",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2572304384,
+      "ana": 2572304384
+    },
+    {
+      "task": "S_loc",
+      "model_id": 5,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 512,
+      "ana": 512
+    },
+    {
+      "task": "S_loc",
+      "model_id": 6,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 99328,
+      "ana": 99328
+    },
+    {
+      "task": "S_loc",
+      "model_id": 8,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2525440,
+      "ana": 2525440
+    },
+    {
+      "task": "S_loc",
+      "model_id": 13,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 3228160,
+      "ana": 3228160
+    },
+    {
+      "task": "S_het",
+      "model_id": 6,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 99328,
+      "ana": 99328
+    },
+    {
+      "task": "S_het",
+      "model_id": 8,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 2525440,
+      "ana": 2525440
+    },
+    {
+      "task": "S_het",
+      "model_id": 13,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 3228160,
+      "ana": 3228160
+    },
+    {
+      "task": "S_mem",
+      "model_id": 11,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 33558528,
+      "ana": 33558528
+    },
+    {
+      "task": "S_mem",
+      "model_id": 13,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 67112960,
+      "ana": 67112960
+    },
+    {
+      "task": "S_mem",
+      "model_id": 14,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 29364224,
+      "ana": 29364224
+    },
+    {
+      "task": "S_mem",
+      "model_id": 16,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 65552384,
+      "ana": 65552384
+    },
+    {
+      "task": "S_mem",
+      "model_id": 27,
+      "scale": "base",
+      "rel_err_pct": 0.0,
+      "passed": true,
+      "disp": 27758592,
+      "ana": 27758592
+    }
+  ]
+}

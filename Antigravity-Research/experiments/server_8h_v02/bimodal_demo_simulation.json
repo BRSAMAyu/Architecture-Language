@@ -1,0 +1,65 @@
+{
+  "minutes_budget": 450.0,
+  "margin": 1.25,
+  "micro_concurrency": 4,
+  "scheduled_total": 335,
+  "skipped_total": 0,
+  "primary_scheduled": 180,
+  "primary_total": 180,
+  "gpu0_end_min": 355.78,
+  "gpu1_end_min": 355.98,
+  "by_phase": {
+    "A1": {
+      "scheduled": 19,
+      "total": 19
+    },
+    "A0_LR": {
+      "scheduled": 20,
+      "total": 20
+    },
+    "A2": {
+      "scheduled": 38,
+      "total": 38
+    },
+    "A3": {
+      "scheduled": 46,
+      "total": 46
+    },
+    "B1": {
+      "scheduled": 24,
+      "total": 24
+    },
+    "B2": {
+      "scheduled": 21,
+      "total": 21
+    },
+    "B3": {
+      "scheduled": 12,
+      "total": 12
+    },
+    "C1": {
+      "scheduled": 21,
+      "total": 21
+    },
+    "C2": {
+      "scheduled": 12,
+      "total": 12
+    },
+    "C3": {
+      "scheduled": 6,
+      "total": 6
+    },
+    "C4": {
+      "scheduled": 88,
+      "total": 88
+    },
+    "C5": {
+      "scheduled": 12,
+      "total": 12
+    },
+    "C7": {
+      "scheduled": 16,
+      "total": 16
+    }
+  }
+}

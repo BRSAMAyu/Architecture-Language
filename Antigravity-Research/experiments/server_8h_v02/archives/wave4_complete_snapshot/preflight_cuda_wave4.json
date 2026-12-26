@@ -1,0 +1,115 @@
+{
+  "all_passed_2pct": true,
+  "all_bf16_ok": true,
+  "all_vram_ok": true,
+  "results": [
+    {
+      "task": "S_mem_k1",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "base",
+      "params_total": 70800,
+      "rel_err_pct": 0.0,
+      "passed_2pct": true,
+      "bf16_ok": true,
+      "peak_vram_gb": 0.058,
+      "vram_under_18gb": true
+    },
+    {
+      "task": "S_mem_k2",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "base",
+      "params_total": 96144,
+      "rel_err_pct": 0.0,
+      "passed_2pct": true,
+      "bf16_ok": true,
+      "peak_vram_gb": 0.108,
+      "vram_under_18gb": true
+    },
+    {
+      "task": "S_mem_k4",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "scale": "base",
+      "params_total": 38304,
+      "rel_err_pct": 0.0,
+      "passed_2pct": true,
+      "bf16_ok": true,
+      "peak_vram_gb": 0.14,
+      "vram_under_18gb": true
+    },
+    {
+      "task": "S_mem_k8",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "scale": "base",
+      "params_total": 108112,
+      "rel_err_pct": 0.0,
+      "passed_2pct": true,
+      "bf16_ok": true,
+      "peak_vram_gb": 0.087,
+      "vram_under_18gb": true
+    },
+    {
+      "task": "S_mem_k8",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "scale": "base",
+      "params_total": 62160,
+      "rel_err_pct": 0.0,
+      "passed_2pct": true,
+      "bf16_ok": true,
+      "peak_vram_gb": 0.051,
+      "vram_under_18gb": true
+    },
+    {
+      "task": "S_mem_v2",
+      "model_id": 11,
+      "model": "LSTM",
+      "scale": "wide_mem",
+      "params_total": 605584,
+      "rel_err_pct": 0.0,
+      "passed_2pct": true,
+      "bf16_ok": true,
+      "peak_vram_gb": 0.169,
+      "vram_under_18gb": true
+    },
+    {
+      "task": "S_mem_v2",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "scale": "wide_mem",
+      "params_total": 853648,
+      "rel_err_pct": 0.0,
+      "passed_2pct": true,
+      "bf16_ok": true,
+      "peak_vram_gb": 0.224,
+      "vram_under_18gb": true
+    },
+    {
+      "task": "S_mem_v2",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "scale": "wide_mem",
+      "params_total": 311456,
+      "rel_err_pct": 0.0,
+      "passed_2pct": true,
+      "bf16_ok": true,
+      "peak_vram_gb": 0.306,
+      "vram_under_18gb": true
+    },
+    {
+      "task": "S_mem_v2",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "scale": "wide_mem",
+      "params_total": 878224,
+      "rel_err_pct": 0.0,
+      "passed_2pct": true,
+      "bf16_ok": true,
+      "peak_vram_gb": 0.225,
+      "vram_under_18gb": true
+    }
+  ]
+}

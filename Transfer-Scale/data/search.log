@@ -1,0 +1,2542 @@
+[dblp] Error on query 'machine learning algorithmic efficiency': Expecting value: line 1 column 1 (char 0)
+[dblp] Error on query 'scaling laws compute optimal architectures': Expecting value: line 1 column 1 (char 0)
+[dblp] Error on query 'benchmark learning curves': Expecting value: line 1 column 1 (char 0)
+[open_alex] Error on query 'machine learning algorithmic efficiency': 400 Client Error: Bad Request for url: https://api.openalex.org/works?search.semantic=machine+learning+algorithmic+efficiency&filter=publication_year%3A1950-2026&sort=relevance_score%3Adesc&page=1&per-page=80
+[open_alex] Error on query 'scaling laws compute optimal architectures': 400 Client Error: Bad Request for url: https://api.openalex.org/works?search.semantic=scaling+laws+compute+optimal+architectures&filter=publication_year%3A1950-2026&sort=relevance_score%3Adesc&page=1&per-page=80
+[open_alex] HTTP 429; retrying in 300s (attempt 2/4)
+[open_alex] Error on query 'benchmark learning curves': HTTPSConnectionPool(host='api.openalex.org', port=443): Max retries exceeded with url: /works?search.semantic=benchmark+learning+curves&filter=publication_year%3A1950-2026&sort=relevance_score%3Adesc&page=1&per-page=80 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+[openreview] Error on query 'machine learning algorithmic efficiency': openreview not installed. pip install openreview-py
+[openreview] Error on query 'scaling laws compute optimal architectures': openreview not installed. pip install openreview-py
+[openreview] Error on query 'benchmark learning curves': openreview not installed. pip install openreview-py
+[semantic_scholar] HTTP 429; retrying in 3s (attempt 2/4)
+[semantic_scholar] HTTP 429; retrying in 6s (attempt 3/4)
+[semantic_scholar] HTTP 429; retrying in 12s (attempt 4/4)
+[semantic_scholar] Error on query 'machine learning algorithmic efficiency': 429 Client Error:  for url: https://api.semanticscholar.org/graph/v1/paper/search?query=machine+learning+algorithmic+efficiency&offset=0&limit=80&fields=title%2Cauthors%2Cyear%2Cabstract%2CcitationCount%2Curl%2Cvenue%2CpublicationDate%2CexternalIds&year=1950-2026
+[semantic_scholar] HTTP 429; retrying in 3s (attempt 2/4)
+[semantic_scholar] HTTP 429; retrying in 6s (attempt 3/4)
+[semantic_scholar] HTTP 429; retrying in 12s (attempt 4/4)
+[semantic_scholar] Error on query 'scaling laws compute optimal architectures': 429 Client Error:  for url: https://api.semanticscholar.org/graph/v1/paper/search?query=scaling+laws+compute+optimal+architectures&offset=0&limit=80&fields=title%2Cauthors%2Cyear%2Cabstract%2CcitationCount%2Curl%2Cvenue%2CpublicationDate%2CexternalIds&year=1950-2026
+[semantic_scholar] HTTP 429; retrying in 3s (attempt 2/4)
+[semantic_scholar] HTTP 429; retrying in 6s (attempt 3/4)
+[semantic_scholar] HTTP 429; retrying in 12s (attempt 4/4)
+[semantic_scholar] Error on query 'benchmark learning curves': 429 Client Error:  for url: https://api.semanticscholar.org/graph/v1/paper/search?query=benchmark+learning+curves&offset=0&limit=80&fields=title%2Cauthors%2Cyear%2Cabstract%2CcitationCount%2Curl%2Cvenue%2CpublicationDate%2CexternalIds&year=1950-2026
+
+per-source hits: arxiv=240, dblp=0, open_alex=0, openreview=0, semantic_scholar=0, crossref=240
+unique papers: 419 (61 cross-source duplicate records merged)
+============================================================
+  [1] (score 7) Scaling Laws for Task-Optimized Models of the Primate Visual Ventral Stream
+      Authors: Abdulkadir Gokce, Martin Schrimpf
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2411.05712
+      URL: http://arxiv.org/abs/2411.05712v3
+
+  [2] (score 7) Scaling Laws of Machine Learning for Optimal Power Flow
+      Authors: Xinyi Liu, Xuan He, Yize Chen
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv,crossref  doi:10.1109/pesgm58988.2026.11693637 arXiv:2601.02706
+      URL: http://arxiv.org/abs/2601.02706v1
+
+  [3] (score 7) Scaling Laws Across Model Architectures: A Comparative Analysis of Dense and MoE Models in Large Language Models
+      Authors: Siqi Wang, Zhengyu Chen, Bei Li...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2410.05661
+      URL: http://arxiv.org/abs/2410.05661v1
+
+  [4] (score 6) Scaling Down the Scaling Laws: Parameter Efficiency and Compute-Optimal Training in Resource-Constrained Large Language Models
+      Authors: Joe Dwyer
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2610.06387
+      URL: http://arxiv.org/abs/2610.06387v3
+
+  [5] (score 6) Predictable Scaling Laws of Optimal Hyperparameters for LLM Continued Pre-training
+      Authors: Yongwei Zhou, Juncheng Diao, Junlin Shang...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2606.05610
+      URL: http://arxiv.org/abs/2606.05610v1
+
+  [6] (score 6) UniMixer: A Unified Architecture for Scaling Laws in Recommendation Systems
+      Authors: Mingming Ha, Guanchen Wang, Linxun Chen...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2604.00590
+      URL: http://arxiv.org/abs/2604.00590v2
+
+  [7] (score 6) Mechanistic Design and Scaling of Hybrid Architectures
+      Authors: Michael Poli, Armin W Thomas, Eric Nguyen...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2403.17844
+      URL: http://arxiv.org/abs/2403.17844v2
+
+  [8] (score 6) Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning
+      Authors: Andy Zeyi Liu, Haoran Sun, Yagiz Devre...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2612.06223
+      URL: http://arxiv.org/abs/2612.06223v2
+
+  [9] (score 6) Thermodynamic Theory of Token Compute Allocation -&amp;nbsp;Optimal Inference-Time Compute Distribution via Statistical Mechanics, with Empirical Validation
+      Authors: Antonio Lopez Hernandez
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.6372339
+      URL: https://doi.org/10.2139/ssrn.6372339
+
+  [10] (score 5) Resolving Discrepancies in Compute-Optimal Scaling of Language Models
+      Authors: Tomer Porian, Mitchell Wortsman, Jenia Jitsev...
+      Year: 2024  Citations: 4  Venue: arXiv
+      Sources: arxiv,crossref  doi:10.52202/079017-3189 arXiv:2406.19146
+      URL: http://arxiv.org/abs/2406.19146v4
+
+  [11] (score 5) 4+3 Phases of Compute-Optimal Neural Scaling Laws
+      Authors: Elliot Paquette, Courtney Paquette, Lechao Xiao...
+      Year: 2024  Citations: 2  Venue: arXiv
+      Sources: arxiv,crossref  doi:10.52202/079017-0526 arXiv:2405.15074
+      URL: http://arxiv.org/abs/2405.15074v3
+
+  [12] (score 5) MerLin: A Discovery Engine for Photonic and Hybrid Quantum Machine Learning
+      Authors: Cassandre Notton, Benjamin Stott, Philippe Schoeb...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2602.11092
+      URL: http://arxiv.org/abs/2602.11092v2
+
+  [13] (score 5) Fourier Learning Machines: Nonharmonic Fourier-Based Neural Networks for Scientific Machine Learning
+      Authors: Mominul Rubel, Adam Meyers, Gabriel Nicolosi
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2509.08759
+      URL: http://arxiv.org/abs/2509.08759v3
+
+  [14] (score 5) Neural Scaling Laws Rooted in the Data Distribution
+      Authors: Ari Brill
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2412.07942
+      URL: http://arxiv.org/abs/2412.07942v1
+
+  [15] (score 5) Scaling Law with Learning Rate Annealing
+      Authors: Howe Tissue, Venus Wang, Lu Wang
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2408.11029
+      URL: http://arxiv.org/abs/2408.11029v2
+
+  [16] (score 5) Holistic Scaling Laws for Optimal Mixture-of-Experts Architecture Optimization
+      Authors: Weilin Wan, Jingtao Han, Debing Zhang...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2603.21862
+      URL: http://arxiv.org/abs/2603.21862v2
+
+  [17] (score 5) On the Recall Scaling Laws in Mamba: A Theoretical and Mechanistic Study via Hashing
+      Authors: Yuval Koren, Assaf Ben-Kish, Raja Giryes...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2609.07681
+      URL: http://arxiv.org/abs/2609.07681v2
+
+  [18] (score 5) Inference Scaling Laws: An Empirical Analysis of Compute-Optimal Inference for Problem-Solving with Language Models
+      Authors: Yangzhen Wu, Zhiqing Sun, Shanda Li...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2408.00724
+      URL: http://arxiv.org/abs/2408.00724v3
+
+  [19] (score 5) Navigating Scaling Laws: Compute Optimality in Adaptive Model Training
+      Authors: Sotiris Anagnostidis, Gregor Bachmann, Imanol Schlag...
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2311.03233
+      URL: http://arxiv.org/abs/2311.03233v3
+
+  [20] (score 5) Modernizing Amdahl's Law: How AI Scaling Laws Shape Computer Architecture
+      Authors: Chien-Ping Lu
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2603.20654
+      URL: http://arxiv.org/abs/2603.20654v4
+
+  [21] (score 5) Scaling Laws Meet Model Architecture: Toward Inference-Efficient LLMs
+      Authors: Song Bian, Tao Yu, Shivaram Venkataraman...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2510.18245
+      URL: http://arxiv.org/abs/2510.18245v3
+
+  [22] (score 5) Lights, Camera, Carbon: Architectural Scaling Laws for Video Generation Energy Consumption
+      Authors: Nidhal Jegham, Boris Gamazaychikov, Sasha Luccioni
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2607.04553
+      URL: http://arxiv.org/abs/2607.04553v1
+
+  [23] (score 5) How Model Growth, Recursion, and Boundary Operators Influence Scaling Exponents
+      Authors: Zixi Chen, Akshay Vegesna, Samip Dahal...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2609.19107
+      URL: http://arxiv.org/abs/2609.19107v2
+
+  [24] (score 5) Predictable Scale: Part I, Step Law -- Optimal Hyperparameter Scaling Law in Large Language Model Pretraining
+      Authors: Houyi Li, Wenzhen Zheng, Qiufeng Wang...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2503.04715
+      URL: http://arxiv.org/abs/2503.04715v7
+
+  [25] (score 5) Towards joint scaling laws with optimal batch size schedules
+      Authors: Jiaxiang Li, Zhiqi Bu, Shiyun Xu
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2607.27731
+      URL: http://arxiv.org/abs/2607.27731v1
+
+  [26] (score 5) Learning curves in natural and artificial systems
+      Authors: Dmitry A. Novikov
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2611.05224
+      URL: http://arxiv.org/abs/2611.05224v1
+
+  [27] (score 5) Compute Without Concrete: A Critical Assessment of Alternative Pathways to Artificial Intelligence Infrastructure Scaling
+      Authors: Venkata Pagadala
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7201180
+      URL: https://doi.org/10.2139/ssrn.7201180
+
+  [28] (score 5) Counterpoise-Corrected Ab Initio Potential Energy Curves and Analytic Pair Potentials for Ag, Au, and Ni Interacting with He and Ar: A CCSD(T) Benchmark with Machine-Learning Comparison
+      Authors: Mohsen Doust Mohammadi
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.26434/chemrxiv.15008051/v1
+      URL: https://doi.org/10.26434/chemrxiv.15008051/v1
+
+  [29] (score 4) Getting ViT in Shape: Scaling Laws for Compute-Optimal Model Design
+      Authors: Ibrahim Alabdulmohsin, Xiaohua Zhai, Alexander Kolesnikov...
+      Year: 2023  Citations: 14  Venue: arXiv
+      Sources: arxiv,crossref  doi:10.52202/075280-0722 arXiv:2305.13035
+      URL: http://arxiv.org/abs/2305.13035v5
+
+  [30] (score 4) Machine Learning Methods in Algorithmic Trading Strategy Optimization – Design and Time Efficiency
+      Authors: Przemysław Ryś, Robert Ślepaczuk
+      Year: 2019  Citations: 7  Venue: Central European Economic Journal
+      Sources: crossref  doi:10.1515/ceej-2018-0021
+      URL: https://doi.org/10.1515/ceej-2018-0021
+
+  [31] (score 4) Comparing Algorithmic Trading Strategies by Analogies to Machine Learning
+      Authors: Xiang Zhang, Eugene Pinsky
+      Year: 2026  Citations: 5  Venue: Algorithmic Finance
+      Sources: crossref  doi:10.1177/21576203251360571
+      URL: https://doi.org/10.1177/21576203251360571
+
+  [32] (score 4) Scaling laws and representation learning in simple hierarchical languages: Transformers versus convolutional architectures
+      Authors: Francesco Cagnetta, Alessandro Favero, Antonio Sclocchi...
+      Year: 2025  Citations: 4  Venue: Physical Review E
+      Sources: crossref  doi:10.1103/qtd6-nl8p
+      URL: https://doi.org/10.1103/qtd6-nl8p
+
+  [33] (score 4) Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations
+      Authors: Alexander Hägele, Elie Bakouch, Atli Kosson...
+      Year: 2024  Citations: 3  Venue: Advances in Neural Information Processing Systems 37
+      Sources: crossref  doi:10.52202/079017-2427
+      URL: https://doi.org/10.52202/079017-2427
+
+  [34] (score 4) Multi-Agent Reasoning Improves Compute Efficiency: Pareto-Optimal Test-Time Scaling
+      Authors: Florian Valentin Wunderlich, Lars Benedikt Kaesberg, Jan Philip Wahle...
+      Year: 2026  Citations: 3  Venue: Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 4: Student Research Workshop)
+      Sources: crossref  doi:10.18653/v1/2026.acl-srw.1
+      URL: https://doi.org/10.18653/v1/2026.acl-srw.1
+
+  [35] (score 4) Application of algorithmic models of machine learning to the freight transportation process
+      Authors: , Viktoriia Kotenko
+      Year: 2022  Citations: 2  Venue: Transport technologies
+      Sources: crossref  doi:10.23939/tt2022.02.010
+      URL: https://doi.org/10.23939/tt2022.02.010
+
+  [36] (score 4) A Leakage-aware Comparative Benchmark of Machine Learning, Deep Learning, and Transformer Models for Reliable Leukemia Detection
+      Authors: Nisreen Albzour
+      Year: None  Citations: 1  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7268640
+      URL: https://doi.org/10.2139/ssrn.7268640
+
+  [37] (score 4) Sample Size Estimation for Machine Learning via Monte Carlo Simulation: Learning Curves and Power Laws
+      Authors: Jose Ventura-Leon
+      Year: None  Citations: 1  Venue: 
+      Sources: crossref  doi:10.31234/osf.io/6xrtu_v1
+      URL: https://doi.org/10.31234/osf.io/6xrtu_v1
+
+  [38] (score 4) On-Device Machine Learning: An Algorithms and Learning Theory Perspective
+      Authors: Sauptik Dhar, Junyao Guo, Jiayi Liu...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1911.00623
+      URL: http://arxiv.org/abs/1911.00623v2
+
+  [39] (score 4) Learning Representations from Dendrograms
+      Authors: Morteza Haghir Chehreghani, Mostafa Haghir Chehreghani
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-020-05895-3 arXiv:1812.09225
+      URL: http://arxiv.org/abs/1812.09225v4
+
+  [40] (score 4) Law and Adversarial Machine Learning
+      Authors: Ram Shankar Siva Kumar, David R. O'Brien, Kendra Albert...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1810.10731
+      URL: http://arxiv.org/abs/1810.10731v3
+
+  [41] (score 4) The No Free Lunch Theorem, Kolmogorov Complexity, and the Role of Inductive Biases in Machine Learning
+      Authors: Micah Goldblum, Marc Finzi, Keefer Rowan...
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2304.05366
+      URL: http://arxiv.org/abs/2304.05366v3
+
+  [42] (score 4) ReSet: Learning Recurrent Dynamic Routing in ResNet-like Neural Networks
+      Authors: Iurii Kemaev, Daniil Polykovskiy, Dmitry Vetrov
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1811.04380
+      URL: http://arxiv.org/abs/1811.04380v1
+
+  [43] (score 4) Same Architecture, Different Capacity: Optimizer-Induced Spectral Scaling Laws
+      Authors: Nandan Kumar Jha, Brandon Reagen
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2605.21803
+      URL: http://arxiv.org/abs/2605.21803v1
+
+  [44] (score 4) Scaling Laws for Downstream Task Performance of Large Language Models
+      Authors: Berivan Isik, Natalia Ponomareva, Hussein Hazimeh...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2402.04177
+      URL: http://arxiv.org/abs/2402.04177v3
+
+  [45] (score 4) Scaling Law Analysis in Federated Learning: How to Select the Optimal Model Size?
+      Authors: Xuanyu Chen, Nan Yang, Shuai Wang...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2511.12188
+      URL: http://arxiv.org/abs/2511.12188v1
+
+  [46] (score 4) Scaling Laws of Machine Learning Conference Peer Review
+      Authors: Rylan Schaeffer
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2612.39915
+      URL: http://arxiv.org/abs/2612.39915v1
+
+  [47] (score 4) Efficiently Estimating Optimal Hyperparameter Scaling Laws through Power-Law Entropy Search
+      Authors: Zhiliang Chen, Sebastian Ament, David Eriksson...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2609.01431
+      URL: http://arxiv.org/abs/2609.01431v3
+
+  [48] (score 4) Hyperparameter Transfer Enables Consistent Gains of Matrix-Preconditioned Optimizers Across Scales
+      Authors: Shikai Qiu, Zixi Chen, Hoang Phan...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2512.05620
+      URL: http://arxiv.org/abs/2512.05620v2
+
+  [49] (score 4) Data Scaling Laws in NMT: The Effect of Noise and Architecture
+      Authors: Yamini Bansal, Behrooz Ghorbani, Ankush Garg...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2202.01994
+      URL: http://arxiv.org/abs/2202.01994v1
+
+  [50] (score 4) Universal Scaling Laws of Absorbing Phase Transitions in Artificial Deep Neural Networks
+      Authors: Keiichi Tamai, Tsuyoshi Okubo, Truong Vinh Truong Duy...
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1103/jp61-6sp2 arXiv:2307.02284
+      URL: http://arxiv.org/abs/2307.02284v3
+
+  [51] (score 4) A Single--Index Theory of Optimal Branching: Murray Laws, Gilbert Networks, and Young--Herring Junctions
+      Authors: Justin Bennett
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2511.19915
+      URL: http://arxiv.org/abs/2511.19915v1
+
+  [52] (score 4) Universal scaling law
+      Authors: Zhiqi Bu, Junlin Han, Zeyuan Allen-Zhu...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2611.35517
+      URL: http://arxiv.org/abs/2611.35517v2
+
+  [53] (score 4) Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws
+      Authors: Nikhil Sardana, Jacob Portes, Sasha Doubov...
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2401.00448
+      URL: http://arxiv.org/abs/2401.00448v3
+
+  [54] (score 4) Rewriting Scaling Laws for Synthetic Data with Compute and Data Constraints
+      Authors: Nicholas Roberts, Ahmed Ahmed, Suhas Kotha...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2610.31867
+      URL: http://arxiv.org/abs/2610.31867v1
+
+  [55] (score 4) Compute-Optimal Network Design for Echocardiography Myocardial Segmentation and Perfusion Quantification using Neural Scaling Laws
+      Authors: Clara Rodrigo González, Matthieu Toulemonde, Lasha Gvinianidze...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2606.06725
+      URL: http://arxiv.org/abs/2606.06725v1
+
+  [56] (score 4) Lie symmetries, closed-form solutions, and conservation laws of a constitutive equation modeling stress in elastic materials
+      Authors: Rehana Naz, Willy Hereman
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2409.15593
+      URL: http://arxiv.org/abs/2409.15593v3
+
+  [57] (score 4) Scaling Laws and Representation Learning in Simple Hierarchical Languages: Transformers vs. Convolutional Architectures
+      Authors: Francesco Cagnetta, Alessandro Favero, Antonio Sclocchi...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2505.07070
+      URL: http://arxiv.org/abs/2505.07070v1
+
+  [58] (score 4) Optimal scaling laws in learning hierarchical multi-index models
+      Authors: Leonardo Defilippis, Florent Krzakala, Bruno Loureiro...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2602.05846
+      URL: http://arxiv.org/abs/2602.05846v2
+
+  [59] (score 4) Scaling Laws are Redundancy Laws
+      Authors: Yuda Bi, Vince D Calhoun
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2509.20721
+      URL: http://arxiv.org/abs/2509.20721v2
+
+  [60] (score 4) Optimal Goal-Reaching Reinforcement Learning via Quasimetric Learning
+      Authors: Tongzhou Wang, Antonio Torralba, Phillip Isola...
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2304.01203
+      URL: http://arxiv.org/abs/2304.01203v7
+
+  [61] (score 4) Short-Run Price Efficiency and Discovery of Algorithmic Traders: A Machine Learning Approach
+      Authors: Edward Curran, Jack Hunt, Vito Mollica
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.4389167
+      URL: https://doi.org/10.2139/ssrn.4389167
+
+  [62] (score 4) Algorithmic Monitoring: Measuring Market Stress with Machine Learning
+      Authors: Marc Schmitt
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.6182138
+      URL: https://doi.org/10.2139/ssrn.6182138
+
+  [63] (score 4) Algorithmic Identification of Relevant Investors Using Machine Learning
+      Authors: , Anna Mastykina
+      Year: 2025  Citations: 0  Venue: The American Journal of Management and Economics Innovations
+      Sources: crossref  doi:10.37547/tajmei/volume07issue08-05
+      URL: https://doi.org/10.37547/tajmei/volume07issue08-05
+
+  [64] (score 4) Scaling Laws for Compute Optimal Biosignal Transformers
+      Authors: Thomas Fortin, Bryan Tripp
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.5009295
+      URL: https://doi.org/10.2139/ssrn.5009295
+
+  [65] (score 4) Compute, Complexity, and the Scaling Laws of Return Predictability
+      Authors: Allan Timmermann, Luka Vulicevic
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.6105327
+      URL: https://doi.org/10.2139/ssrn.6105327
+
+  [66] (score 4) Beyond Scaling Laws: Towards Scientific Reasoning-Driven LLM Architectures
+      Authors: Feng Chen
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.20944/preprints202504.2088.v1
+      URL: https://doi.org/10.20944/preprints202504.2088.v1
+
+  [67] (score 4) Data Quality- and Domain Mix-Aware Scaling Laws with Compute- Constrained Resource Allocation for Efficient LLM Training
+      Authors: Min Wang, Yujie Zhang, Jiajun Xu...
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.21203/rs.3.rs-11608613/v1
+      URL: https://doi.org/10.21203/rs.3.rs-11608613/v1
+
+  [68] (score 4) Scaling Laws for Optimal Turbulent Flow in Tree-Like Networks with Smooth and Rough Tubes and Power-Law Fluids
+      Authors: Ashish Garg, Himanshu Mishra, Jayati Sarkar...
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.26434/chemrxiv-2024-2zt43
+      URL: https://doi.org/10.26434/chemrxiv-2024-2zt43
+
+  [69] (score 4) Use of Artificial Intelligence-Machine Learning to Improve Team Efficiency in the Arthroplasty Operating Room: A Benchmark-Based Model
+      Authors: 
+      Year: 2022  Citations: 0  Venue: OrthoMedia
+      Sources: crossref  doi:10.1302/3114-220777
+      URL: https://doi.org/10.1302/3114-220777
+
+  [70] (score 4) An Explainable Hybrid Intrusion Detection Using Machine Learning and Deep Learning: A Benchmark Study on KDDCup-99
+      Authors: Md. Saiful Islam
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7727401
+      URL: https://doi.org/10.2139/ssrn.7727401
+
+  [71] (score 4) How Robust Are Machine-Learning Biomarkers of Depression? A
+Leakage-Controlled Benchmark
+      Authors: Arhama Faridi
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.21203/rs.3.rs-11163748/v1
+      URL: https://doi.org/10.21203/rs.3.rs-11163748/v1
+
+  [72] (score 3) A Network Information Theory for Wireless Communication: Scaling Laws and Optimal Operation
+      Authors: L.-L. Xie, P.R. Kumar
+      Year: 2004  Citations: 494  Venue: IEEE Transactions on Information Theory
+      Sources: crossref  doi:10.1109/tit.2004.826631
+      URL: https://doi.org/10.1109/tit.2004.826631
+
+  [73] (score 3) Scaling laws for precision in quantum interferometry and the bifurcation landscape of the optimal state
+      Authors: Sergey Knysh, Vadim N. Smelyanskiy, Gabriel A. Durkin
+      Year: 2011  Citations: 162  Venue: Physical Review A
+      Sources: crossref  doi:10.1103/physreva.83.021804
+      URL: https://doi.org/10.1103/physreva.83.021804
+
+  [74] (score 3) Learning Curves in Machine Learning
+      Authors: Claudia Perlich
+      Year: 2011  Citations: 46  Venue: Encyclopedia of Machine Learning
+      Sources: crossref  doi:10.1007/978-0-387-30164-8_452
+      URL: https://doi.org/10.1007/978-0-387-30164-8_452
+
+  [75] (score 3) Error Scaling Laws for Linear Optimal Estimation From Relative Measurements
+      Authors: Prabir Barooah, JoÃo P. Hespanha
+      Year: 2009  Citations: 37  Venue: IEEE Transactions on Information Theory
+      Sources: crossref  doi:10.1109/tit.2009.2032805
+      URL: https://doi.org/10.1109/tit.2009.2032805
+
+  [76] (score 3) Algorithmic Aspects of Machine Learning
+      Authors: Ankur Moitra
+      Year: 2018  Citations: 36  Venue: 
+      Sources: crossref  doi:10.1017/9781316882177
+      URL: https://doi.org/10.1017/9781316882177
+
+  [77] (score 3) Simple scaling laws control the genetic architectures of human complex traits
+      Authors: Yuval B. Simons, Hakhamanesh Mostafavi, Courtney J. Smith...
+      Year: None  Citations: 32  Venue: 
+      Sources: crossref  doi:10.1101/2022.10.04.509926
+      URL: https://doi.org/10.1101/2022.10.04.509926
+
+  [78] (score 3) Scaling Laws vs Model Architectures: How does Inductive Bias Influence Scaling?
+      Authors: Yi Tay, Mostafa Dehghani, Samira Abnar...
+      Year: 2023  Citations: 26  Venue: Findings of the Association for Computational Linguistics: EMNLP 2023
+      Sources: crossref  doi:10.18653/v1/2023.findings-emnlp.825
+      URL: https://doi.org/10.18653/v1/2023.findings-emnlp.825
+
+  [79] (score 3) Scaling Laws for Data Filtering—Data Curation Cannot be Compute Agnostic
+      Authors: Sachin Goyal, Pratyush Maini, Zachary C. Lipton...
+      Year: 2024  Citations: 24  Venue: 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+      Sources: crossref  doi:10.1109/cvpr52733.2024.02142
+      URL: https://doi.org/10.1109/cvpr52733.2024.02142
+
+  [80] (score 3) Scaling Laws for Optimal Power-Law Fluid Flow within Converging-Diverging Dendritic Networks of Tubes and Rectangular Channels
+      Authors: Ashish Garg
+      Year: 2024  Citations: 23  Venue: Physics of Fluids
+      Sources: crossref  doi:10.26434/chemrxiv-2024-m3g5r
+      URL: https://doi.org/10.26434/chemrxiv-2024-m3g5r
+
+  [81] (score 3) Scaling Laws of Optimal Training Lengths for TDD Massive MIMO Systems
+      Authors: Taehyoung Kim, Kyungsik Min, Minchae Jung...
+      Year: 2018  Citations: 15  Venue: IEEE Transactions on Vehicular Technology
+      Sources: crossref  doi:10.1109/tvt.2018.2827935
+      URL: https://doi.org/10.1109/tvt.2018.2827935
+
+  [82] (score 3) Scaling Datacenter Accelerators with Compute-Reuse Architectures
+      Authors: Adi Fuchs, David Wentzlaff
+      Year: 2018  Citations: 13  Venue: 2018 ACM/IEEE 45th Annual International Symposium on Computer Architecture (ISCA)
+      Sources: crossref  doi:10.1109/isca.2018.00038
+      URL: https://doi.org/10.1109/isca.2018.00038
+
+  [83] (score 3) Scaling Laws for Optimal Herschel–Bulkley Yield Stress Fluid Flow in Self-Similar Tree-like Branching Networks
+      Authors: Ashish Garg
+      Year: 2025  Citations: 13  Venue: Physica Scripta
+      Sources: crossref  doi:10.26434/chemrxiv-2024-f0hg7
+      URL: https://doi.org/10.26434/chemrxiv-2024-f0hg7
+
+  [84] (score 3) Concurrent Learning Curves of 3-Dimensional and Robotic-Assisted Laparoscopic Radical Hysterectomy for Early-Stage Cervical Cancer Using 2-Dimensional Laparoscopic Radical Hysterectomy as a Benchmark: A Single Surgeon’s Experience
+      Authors: Ding Ding, Hongyuan Jiang, Jichan Nie...
+      Year: 2019  Citations: 10  Venue: Medical Science Monitor
+      Sources: crossref  doi:10.12659/msm.914952
+      URL: https://doi.org/10.12659/msm.914952
+
+  [85] (score 3) Constructing Learning Curves to Benchmark Operative Performance of General Surgery Residents Against a National Cohort of Peers
+      Authors: Joseph D. Nicolas, Reiping Huang, Ezra N. Teitelbaum...
+      Year: 2020  Citations: 8  Venue: Journal of Surgical Education
+      Sources: crossref  doi:10.1016/j.jsurg.2020.10.001
+      URL: https://doi.org/10.1016/j.jsurg.2020.10.001
+
+  [86] (score 3) Towards Thinking-Optimal Scaling of Test-Time Compute for LLM Reasoning
+      Authors: Wenkai Yang, Shuming Ma, Yankai Lin...
+      Year: 2025  Citations: 5  Venue: Advances in Neural Information Processing Systems 38
+      Sources: crossref  doi:10.52202/085713-1452
+      URL: https://doi.org/10.52202/085713-1452
+
+  [87] (score 3) Uncertainty Quantification in Machine Learning for Polymer Properties: A Benchmark Study
+      Authors: Hao Tang, Tianle Yue, Ying Li
+      Year: None  Citations: 4  Venue: 
+      Sources: crossref  doi:10.26434/chemrxiv-2024-7lggj-v2
+      URL: https://doi.org/10.26434/chemrxiv-2024-7lggj-v2
+
+  [88] (score 3) Machine Learning – Algorithmic Trading Strategies for Superior Growth, Outperformance and Competitive Advantage
+      Authors: Nicholas Burgess
+      Year: 2022  Citations: 3  Venue: International Journal of Artificial Intelligence and Machine Learning
+      Sources: crossref  doi:10.51483/ijaiml.2.1.2022.38-60
+      URL: https://doi.org/10.51483/ijaiml.2.1.2022.38-60
+
+  [89] (score 3) mlbench: Machine Learning Benchmark Problems
+      Authors: Friedrich Leisch, Evgenia Dimitriadou
+      Year: 1999  Citations: 3  Venue: CRAN: Contributed Packages
+      Sources: crossref  doi:10.32614/cran.package.mlbench
+      URL: https://doi.org/10.32614/cran.package.mlbench
+
+  [90] (score 3) Scaling Test-Time Compute can Outperform Larger Architectures in Computer Vision
+      Authors: Erfan Darzi, Dylan Nguyen, George Cheng
+      Year: 2025  Citations: 2  Venue: 2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+      Sources: crossref  doi:10.1109/cvprw67362.2025.00320
+      URL: https://doi.org/10.1109/cvprw67362.2025.00320
+
+  [91] (score 3) Provable Scaling Laws for the Test-Time Compute of Large Language Models
+      Authors: Yanxi Chen, Xuchen Pan, Yaliang Li...
+      Year: 2025  Citations: 2  Venue: Advances in Neural Information Processing Systems 38
+      Sources: crossref  doi:10.52202/085713-5570
+      URL: https://doi.org/10.52202/085713-5570
+
+  [92] (score 3) Optimal Flow and Scaling Laws for Power-Law Fluids in Elliptical Cross-Section Self-Similar Tree-Like Networks
+      Authors: Ashish Garg, Himanshu Mishra, Sudip K. Pattanayek
+      Year: None  Citations: 2  Venue: 
+      Sources: crossref  doi:10.26434/chemrxiv-2024-lc1sz-v2
+      URL: https://doi.org/10.26434/chemrxiv-2024-lc1sz-v2
+
+  [93] (score 3) Optimal flow and scaling laws for power-law fluids in elliptical cross-sectional self-similar tree-like networks
+      Authors: Ashish Garg, Himanshu Mishra, Sudip K. Pattanayek
+      Year: 2025  Citations: 2  Venue: Journal of Applied Physics
+      Sources: crossref  doi:10.1063/5.0271676
+      URL: https://doi.org/10.1063/5.0271676
+
+  [94] (score 3) CurveML: a benchmark for evaluating and training learning-based methods of classification, recognition, and fitting of plane curves
+      Authors: Andrea Raffo, Andrea Ranieri, Chiara Romanengo...
+      Year: 2024  Citations: 2  Venue: The Visual Computer
+      Sources: crossref  doi:10.1007/s00371-024-03292-8
+      URL: https://doi.org/10.1007/s00371-024-03292-8
+
+  [95] (score 3) Scaling Laws in Linear Regression: Compute, Parameters, and Data
+      Authors: Licong Lin, Jingfeng Wu, Sham Kakade...
+      Year: 2024  Citations: 1  Venue: Advances in Neural Information Processing Systems 37
+      Sources: crossref  doi:10.52202/079017-1937
+      URL: https://doi.org/10.52202/079017-1937
+
+  [96] (score 3) Compute Optimal Scaling of Skills: Knowledge vs Reasoning
+      Authors: Nicholas Roberts, Niladri S. Chatterji, Sharan Narang...
+      Year: 2025  Citations: 1  Venue: Findings of the Association for Computational Linguistics: ACL 2025
+      Sources: crossref  doi:10.18653/v1/2025.findings-acl.688
+      URL: https://doi.org/10.18653/v1/2025.findings-acl.688
+
+  [97] (score 3) Compute-Optimal Scaling for Value-Based Deep RL
+      Authors: Preston Fu, Oleh Rybkin, Zhiyuan (Paul) Zhou...
+      Year: 2025  Citations: 1  Venue: Advances in Neural Information Processing Systems 38
+      Sources: crossref  doi:10.52202/085713-5358
+      URL: https://doi.org/10.52202/085713-5358
+
+  [98] (score 3) Sensitivity and Scaling Laws of Unamplified Coherent Architectures for Intra-Data Center Links Beyond 100 Gb/s
+      Authors: Giuseppe Rizzelli, Roberto Gaudino
+      Year: 2019  Citations: 1  Venue: 2019 21st International Conference on Transparent Optical Networks (ICTON)
+      Sources: crossref  doi:10.1109/icton.2019.8840533
+      URL: https://doi.org/10.1109/icton.2019.8840533
+
+  [99] (score 3) AgentTTS: Large Language Model Agent for Test-time Compute-optimal Scaling Strategy in Complex Tasks
+      Authors: Fali Wang, Hui Liu, Zhenwei Dai...
+      Year: 2025  Citations: 1  Venue: Advances in Neural Information Processing Systems 38
+      Sources: crossref  doi:10.52202/085713-3288
+      URL: https://doi.org/10.52202/085713-3288
+
+  [100] (score 3) A Simple Climatology Benchmark Outperforms Machine-Learning Lightning Parameterizations
+      Authors: Andreas Krause, Anja Rammig
+      Year: None  Citations: 1  Venue: 
+      Sources: crossref  doi:10.22541/essoar.15010630/v1
+      URL: https://doi.org/10.22541/essoar.15010630/v1
+
+  [101] (score 3) A Benchmark Study of Machine Learning Models for Online Fake News Detection
+      Authors: Junaed Younus Khan, Md. Tawkat Islam Khondaker, Sadia Afroz...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1016/j.mlwa.2021.100032 arXiv:1905.04749
+      URL: http://arxiv.org/abs/1905.04749v2
+
+  [102] (score 3) ALERT-Transformer: Bridging Asynchronous and Synchronous Machine Learning for Real-Time Event-based Spatio-Temporal Data
+      Authors: Carmen Martin-Turrero, Maxence Bouvier, Manuel Breitenstein...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2402.01393
+      URL: http://arxiv.org/abs/2402.01393v3
+
+  [103] (score 3) InfoGram and Admissible Machine Learning
+      Authors: Subhadeep Mukhopadhyay
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2108.07380
+      URL: http://arxiv.org/abs/2108.07380v2
+
+  [104] (score 3) Unsupervised Representation Learning with Minimax Distance Measures
+      Authors: Morteza Haghir Chehreghani
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-020-05886-4 arXiv:1904.13223
+      URL: http://arxiv.org/abs/1904.13223v3
+
+  [105] (score 3) An Inertial Newton Algorithm for Deep Learning
+      Authors: Camille Castera, Jérôme Bolte, Cédric Févotte...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1905.12278
+      URL: http://arxiv.org/abs/1905.12278v6
+
+  [106] (score 3) Beyond Volume: The Impact of Complex Healthcare Data on the Machine Learning Pipeline
+      Authors: Keith Feldman, Louis Faust, Xian Wu...
+      Year: 2017  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/978-3-319-69775-8_9 arXiv:1706.01513
+      URL: http://arxiv.org/abs/1706.01513v2
+
+  [107] (score 3) On Hyperparameter Optimization of Machine Learning Algorithms: Theory and Practice
+      Authors: Li Yang, Abdallah Shami
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1016/j.neucom.2020.07.061 arXiv:2007.15745
+      URL: http://arxiv.org/abs/2007.15745v3
+
+  [108] (score 3) Automatic Machine Learning by Pipeline Synthesis using Model-Based Reinforcement Learning and a Grammar
+      Authors: Iddo Drori, Yamuna Krishnamurthy, Raoni Lourenco...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1905.10345
+      URL: http://arxiv.org/abs/1905.10345v1
+
+  [109] (score 3) Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead
+      Authors: Cynthia Rudin
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1811.10154
+      URL: http://arxiv.org/abs/1811.10154v3
+
+  [110] (score 3) RESIST: Resilient Decentralized Learning Using Consensus Gradient Descent
+      Authors: Cheng Fang, Rishabh Dixit, Waheed U. Bajwa...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2502.07977
+      URL: http://arxiv.org/abs/2502.07977v3
+
+  [111] (score 3) SmartChoices: Hybridizing Programming and Machine Learning
+      Authors: Victor Carbune, Thierry Coppey, Alexander Daryin...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1810.00619
+      URL: http://arxiv.org/abs/1810.00619v3
+
+  [112] (score 3) Isoelastic Agents and Wealth Updates in Machine Learning Markets
+      Authors: Amos Storkey, Jono Millin, Krzysztof Geras
+      Year: 2012  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1206.6443
+      URL: http://arxiv.org/abs/1206.6443v2
+
+  [113] (score 3) Towards CRISP-ML(Q): A Machine Learning Process Model with Quality Assurance Methodology
+      Authors: Stefan Studer, Thanh Binh Bui, Christian Drescher...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2003.05155
+      URL: http://arxiv.org/abs/2003.05155v2
+
+  [114] (score 3) Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+      Authors: Haoyu Yang, Wen Chen, Piyush Pathak...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1912.05796
+      URL: http://arxiv.org/abs/1912.05796v1
+
+  [115] (score 3) An Aggregate and Iterative Disaggregate Algorithm with Proven Optimality in Machine Learning
+      Authors: Young Woong Park, Diego Klabjan
+      Year: 2016  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-016-5562-z arXiv:1607.01400
+      URL: http://arxiv.org/abs/1607.01400v1
+
+  [116] (score 3) On Breast Cancer Detection: An Application of Machine Learning Algorithms on the Wisconsin Diagnostic Dataset
+      Authors: Abien Fred Agarap
+      Year: 2017  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1145/3184066.3184080 arXiv:1711.07831
+      URL: http://arxiv.org/abs/1711.07831v4
+
+  [117] (score 3) A Tutorial on Meta-Reinforcement Learning
+      Authors: Jacob Beck, Risto Vuorio, Evan Zheran Liu...
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1561/2200000080 arXiv:2301.08028
+      URL: http://arxiv.org/abs/2301.08028v4
+
+  [118] (score 3) DriveML: An R Package for Driverless Machine Learning
+      Authors: Sayan Putatunda, Dayananda Ubrangala, Kiran Rama...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2005.00478
+      URL: http://arxiv.org/abs/2005.00478v3
+
+  [119] (score 3) Efficient Representations for High-Cardinality Categorical Variables in Machine Learning
+      Authors: Zixuan Liang
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2501.05646
+      URL: http://arxiv.org/abs/2501.05646v1
+
+  [120] (score 3) Learning Flat Latent Manifolds with VAEs
+      Authors: Nutan Chen, Alexej Klushyn, Francesco Ferroni...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2002.04881
+      URL: http://arxiv.org/abs/2002.04881v3
+
+  [121] (score 3) One Explanation Does Not Fit All: The Promise of Interactive Explanations for Machine Learning Transparency
+      Authors: Kacper Sokol, Peter Flach
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s13218-020-00637-y arXiv:2001.09734
+      URL: http://arxiv.org/abs/2001.09734v1
+
+  [122] (score 3) Kernel Normalized Convolutional Networks for Privacy-Preserving Machine Learning
+      Authors: Reza Nasirigerdeh, Javad Torkzadehmahani, Daniel Rueckert...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2210.00053
+      URL: http://arxiv.org/abs/2210.00053v2
+
+  [123] (score 3) Coresets for Data-efficient Training of Machine Learning Models
+      Authors: Baharan Mirzasoleiman, Jeff Bilmes, Jure Leskovec
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1906.01827
+      URL: http://arxiv.org/abs/1906.01827v3
+
+  [124] (score 3) Machine Learning on Electronic Health Records: Models and Features Usages to predict Medication Non-Adherence
+      Authors: Thomas Janssoone, Clémence Bic, Dorra Kanoun...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1811.12234
+      URL: http://arxiv.org/abs/1811.12234v1
+
+  [125] (score 3) Graph topology inference benchmarks for machine learning
+      Authors: Carlos Lassance, Vincent Gripon, Gonzalo Mateos
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2007.08216
+      URL: http://arxiv.org/abs/2007.08216v1
+
+  [126] (score 3) The Role of Learning Algorithms in Collective Action
+      Authors: Omri Ben-Dov, Jake Fawkes, Samira Samadi...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2405.06582
+      URL: http://arxiv.org/abs/2405.06582v3
+
+  [127] (score 3) Automated Machine Learning for Unsupervised Tabular Tasks
+      Authors: Prabhant Singh, Pieter Gijsbers, Elif Ceren Gok Yildirim...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2510.07569
+      URL: http://arxiv.org/abs/2510.07569v2
+
+  [128] (score 3) Scaling Laws for Upcycling Mixture-of-Experts Language Models
+      Authors: Seng Pei Liew, Takuya Kato, Sho Takase
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2502.03009
+      URL: http://arxiv.org/abs/2502.03009v2
+
+  [129] (score 3) BenDi: An Energy-Efficient Quasi-Stochastic Systolic Architecture for Edge Bioelectronics
+      Authors: Bochen Ye, Yihan Pan, Shady Agwa...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1109/ASAP71856.2026.00033 arXiv:2606.12235
+      URL: http://arxiv.org/abs/2606.12235v1
+
+  [130] (score 3) Scaling and Balancing for High-Performance Computation of Optimal Controls
+      Authors: I. M. Ross, Q. Gong, M. Karpenko...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.2514/1.G003382 arXiv:1810.11073
+      URL: http://arxiv.org/abs/1810.11073v1
+
+  [131] (score 3) Towards Robust Scaling Laws for Optimizers
+      Authors: Alexandra Volkova, Mher Safaryan, Christoph H. Lampert...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2602.07712
+      URL: http://arxiv.org/abs/2602.07712v2
+
+  [132] (score 3) The energy scaling behavior of a class of incompatible two-well problems
+      Authors: Noah Piemontese-Fischer
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2512.12014
+      URL: http://arxiv.org/abs/2512.12014v1
+
+  [133] (score 3) Coupled Scaling: A Representational Accessibility Framework for Neural Scaling Laws
+      Authors: Jie Wang
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2609.03533
+      URL: http://arxiv.org/abs/2609.03533v2
+
+  [134] (score 3) Scaling Laws for Optimal Data Mixtures
+      Authors: Mustafa Shukor, Louis Bethune, Dan Busbridge...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv,crossref  doi:10.52202/085713-4314 arXiv:2507.09404
+      URL: http://arxiv.org/abs/2507.09404v2
+
+  [135] (score 3) LLM Architecture, Scaling Laws, and Economics: A Quick Summary
+      Authors: William H. Press
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2511.11572
+      URL: http://arxiv.org/abs/2511.11572v1
+
+  [136] (score 3) PANDA: A Decentralized Architecture with Flexible Orchestration for Scalable, Fault-Tolerant Multi-Agent Systems
+      Authors: Matthew D. Laws, Cristina Nita-Rotaru
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2609.38482
+      URL: http://arxiv.org/abs/2609.38482v1
+
+  [137] (score 3) Kunlun: Establishing Scaling Laws for Massive-Scale Recommendation Systems through Unified Architecture Design
+      Authors: Bojian Hou, Xiaolong Liu, Xiaoyi Liu...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2602.10016
+      URL: http://arxiv.org/abs/2602.10016v3
+
+  [138] (score 3) Learning to Rank Learning Curves
+      Authors: Martin Wistuba, Tejaswini Pedapati
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2006.03361
+      URL: http://arxiv.org/abs/2006.03361v1
+
+  [139] (score 3) ImDrug: A Benchmark for Deep Imbalanced Learning in AI-aided Drug Discovery
+      Authors: Lanqing Li, Liang Zeng, Ziqi Gao...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2209.07921
+      URL: http://arxiv.org/abs/2209.07921v2
+
+  [140] (score 3) A Framework and Benchmark for Deep Batch Active Learning for Regression
+      Authors: David Holzmüller, Viktor Zaverkin, Johannes Kästner...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2203.09410
+      URL: http://arxiv.org/abs/2203.09410v4
+
+  [141] (score 3) BenLOC: A Benchmark for Learning to Configure MIP Optimizers
+      Authors: Hongpei Li, Ziyan He, Yufei Wang...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2506.02752
+      URL: http://arxiv.org/abs/2506.02752v1
+
+  [142] (score 3) RNA Secondary Structure Prediction By Learning Unrolled Algorithms
+      Authors: Xinshi Chen, Yu Li, Ramzan Umarov...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2002.05810
+      URL: http://arxiv.org/abs/2002.05810v1
+
+  [143] (score 3) Tree Edit Distance Learning via Adaptive Symbol Embeddings
+      Authors: Benjamin Paaßen, Claudio Gallicchio, Alessio Micheli...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1806.05009
+      URL: http://arxiv.org/abs/1806.05009v3
+
+  [144] (score 3) USB: A Unified Semi-supervised Learning Benchmark for Classification
+      Authors: Yidong Wang, Hao Chen, Yue Fan...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2208.07204
+      URL: http://arxiv.org/abs/2208.07204v2
+
+  [145] (score 3) MLPerf Tiny Benchmark
+      Authors: Colby Banbury, Vijay Janapa Reddi, Peter Torelli...
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2106.07597
+      URL: http://arxiv.org/abs/2106.07597v4
+
+  [146] (score 3) Multitask learning and benchmarking with clinical time series data
+      Authors: Hrayr Harutyunyan, Hrant Khachatrian, David C. Kale...
+      Year: 2017  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1038/s41597-019-0103-9 arXiv:1703.07771
+      URL: http://arxiv.org/abs/1703.07771v3
+
+  [147] (score 3) Towards Comparable Active Learning
+      Authors: Thorben Werner, Johannes Burchert, Lars Schmidt-Thieme
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2311.18356
+      URL: http://arxiv.org/abs/2311.18356v2
+
+  [148] (score 3) Angular Regularization for Positive-Unlabeled Learning on the Hypersphere
+      Authors: Vasileios Sevetlidis, George Pavlidis, Antonios Gasteratos
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2512.06785
+      URL: http://arxiv.org/abs/2512.06785v1
+
+  [149] (score 3) Evolutionary Reinforcement Learning for Sample-Efficient Multiagent Coordination
+      Authors: Shauharda Khadka, Somdeb Majumdar, Santiago Miret...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1906.07315
+      URL: http://arxiv.org/abs/1906.07315v3
+
+  [150] (score 3) Benchmarking Bayesian Deep Learning on Diabetic Retinopathy Detection Tasks
+      Authors: Neil Band, Tim G. J. Rudner, Qixuan Feng...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2211.12717
+      URL: http://arxiv.org/abs/2211.12717v1
+
+  [151] (score 3) Interpretable Self-Supervised Learning via Representer Landmarks and Nyström Approximation
+      Authors: Maedeh Zarvandi, Michael Timothy, Theresa Wasserer...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2509.24467
+      URL: http://arxiv.org/abs/2509.24467v5
+
+  [152] (score 3) Coprocessor Actor Critic: A Model-Based Reinforcement Learning Approach For Adaptive Brain Stimulation
+      Authors: Michelle Pan, Mariah Schrum, Vivek Myers...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2406.06714
+      URL: http://arxiv.org/abs/2406.06714v2
+
+  [153] (score 3) Assisted Learning for Organizations with Limited Imbalanced Data
+      Authors: Cheng Chen, Jiaying Zhou, Jie Ding...
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2109.09307
+      URL: http://arxiv.org/abs/2109.09307v4
+
+  [154] (score 3) Algorithmic Fairness in Machine Learning
+      Authors: 
+      Year: 2023  Citations: 0  Venue: Radiology: Artificial Intelligence
+      Sources: crossref  doi:10.1148/ryai.09292023.podcast
+      URL: https://doi.org/10.1148/ryai.09292023.podcast
+
+  [155] (score 3) Algorithmic Foundations of Machine and Deep Learning
+      Authors: Vinod Kumar Khanna
+      Year: 2026  Citations: 0  Venue: Introduction to Machine Learning Algorithms
+      Sources: crossref  doi:10.1201/9781003423089-2
+      URL: https://doi.org/10.1201/9781003423089-2
+
+  [156] (score 3) Machine Learning and Algorithmic Trading: In Fixed Income Markets
+      Authors: Ajitabh Kishore
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.2305886
+      URL: https://doi.org/10.2139/ssrn.2305886
+
+  [157] (score 3) The Application of Machine Learning to Algorithmic Trading in Financial Markets
+      Authors: Kehan Feng
+      Year: 2024  Citations: 0  Venue: Proceedings of the 1st International Conference on E-commerce and Artificial Intelligence
+      Sources: crossref  doi:10.5220/0013264200004568
+      URL: https://doi.org/10.5220/0013264200004568
+
+  [158] (score 3) A Hybrid Semantic Understanding and Machine Learning Based Algorithmic Framework for Chinese Text Sentiment Classification
+      Authors: 
+      Year: 2022  Citations: 0  Venue: Machine Learning Theory and Practice
+      Sources: crossref  doi:10.38007/ml.2022.030304
+      URL: https://doi.org/10.38007/ml.2022.030304
+
+  [159] (score 3) On Microsoft academic, predatory journals, algorithmic fairness and Machine learning learning resources
+      Authors: Chee Hsien Tay
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.59350/j3sfz-shm87
+      URL: https://doi.org/10.59350/j3sfz-shm87
+
+  [160] (score 3) Rethinking Optimal Verification Granularity for Compute-Efficient Test-Time Scaling
+      Authors: Hao Chen, Guanxi Lu, Yasuyuki Okoshi...
+      Year: 2025  Citations: 0  Venue: Advances in Neural Information Processing Systems 38
+      Sources: crossref  doi:10.52202/085713-2964
+      URL: https://doi.org/10.52202/085713-2964
+
+  [161] (score 3) Non-Deterministic Passive and Active Design Scaling Laws of Trussed Architectures
+      Authors: Eric Pollard
+      Year: 2009  Citations: 0  Venue: 50th AIAA/ASME/ASCE/AHS/ASC Structures, Structural Dynamics, and Materials Conference
+      Sources: crossref  doi:10.2514/6.2009-2171
+      URL: https://doi.org/10.2514/6.2009-2171
+
+  [162] (score 3) Energy Scaling Laws for Diffusion Models: Quantifying Compute in Image Generation
+      Authors: Aniketh Iyengar, Jiaqi Han, Boris Ruf...
+      Year: 2026  Citations: 0  Venue: Proceedings of the 2026 ACM Conference on Fairness, Accountability, and Transparency
+      Sources: crossref  doi:10.1145/3805689.3812229
+      URL: https://doi.org/10.1145/3805689.3812229
+
+  [163] (score 3) What Counts as Compute? An Empirical Analysis of Accounting Conventions in Compute-Optimal Transformer Training
+      Authors: Alexander Memming
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.21203/rs.3.rs-10486884/v1
+      URL: https://doi.org/10.21203/rs.3.rs-10486884/v1
+
+  [164] (score 3) From Compute Scaling to Decision Optimization: Neuromorphic Architectures for Sustainable AI Infrastructure
+      Authors: Steven D. Harbour, Kevin D. Johnson, Gnana Silaparasetti...
+      Year: 2026  Citations: 0  Venue: NAECON 2026 - IEEE National Aerospace and Electronics Conference
+      Sources: crossref  doi:10.1109/naecon70028.2026.11674860
+      URL: https://doi.org/10.1109/naecon70028.2026.11674860
+
+  [165] (score 3) The Structural Path to AGI Why Compute Scaling Cannot Produce Intelligence
+      Authors: Wangius Wangius
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.6286199
+      URL: https://doi.org/10.2139/ssrn.6286199
+
+  [166] (score 3) Test-Time Scaling Makes Overtraining Compute-Optimal
+      Authors: Nicholas Roberts, Sungjun Cho, Zhiqi Gao...
+      Year: 2026  Citations: 0  Venue: Third Annual Conference on Language Modeling (COLM 2026)
+      Sources: crossref  doi:10.52202/087202-0533
+      URL: https://doi.org/10.52202/087202-0533
+
+  [167] (score 3) Scaling Laws of Deep-Learning Neural Networks: Expressive Power
+      Authors: Cheng Wang, Yuhang Lin
+      Year: 2026  Citations: 0  Venue: Scaling Laws of Network Value
+      Sources: crossref  doi:10.1007/978-981-95-8110-8_5
+      URL: https://doi.org/10.1007/978-981-95-8110-8_5
+
+  [168] (score 3) Scaling Laws of Deep Learning Neural Networks: Information Loss
+      Authors: Cheng Wang, Yuhang Lin
+      Year: 2026  Citations: 0  Venue: Scaling Laws of Network Value
+      Sources: crossref  doi:10.1007/978-981-95-8110-8_6
+      URL: https://doi.org/10.1007/978-981-95-8110-8_6
+
+  [169] (score 3) Scaling Laws of Deep-Learning Neural Networks: Taxonomy and Survey
+      Authors: Cheng Wang, Yuhang Lin
+      Year: 2026  Citations: 0  Venue: Scaling Laws of Network Value
+      Sources: crossref  doi:10.1007/978-981-95-8110-8_4
+      URL: https://doi.org/10.1007/978-981-95-8110-8_4
+
+  [170] (score 3) An Empirical Study of Compute-Efficient Token–Parameter Scaling in Small Language Models (1M–20M)
+      Authors: Balaji
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.21203/rs.3.rs-8948933/v1
+      URL: https://doi.org/10.21203/rs.3.rs-8948933/v1
+
+  [171] (score 3) Wake transitions and scaling laws of a streamwise-rotating angular particle in an inertial flow
+      Authors: Guodong Gai, Olivier Simonin, Anthony Wachs
+      Year: 2026  Citations: 0  Venue: Journal of Fluid Mechanics
+      Sources: crossref  doi:10.1017/jfm.2026.12195
+      URL: https://doi.org/10.1017/jfm.2026.12195
+
+  [172] (score 3) From Benchmark Preparation to Learning Readiness: An Evidence-Driven Framework for Machine Learning
+      Authors: Marwan Alshar&apos;e
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7442697
+      URL: https://doi.org/10.2139/ssrn.7442697
+
+  [173] (score 3) Hybrid Deep Learning for Fail Slow Disk Detection in the FSA Benchmark
+      Authors: Joshua Ludolf
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.31224/6177
+      URL: https://doi.org/10.31224/6177
+
+  [174] (score 3) Trade-Off Analysis of Classical Machine Learning and Deep Learning Models for Robust Brain Tumor Detection: Benchmark Study (Preprint)
+      Authors: Yuting Tian
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2196/preprints.76344
+      URL: https://doi.org/10.2196/preprints.76344
+
+  [175] (score 3) MolData, A Molecular Benchmark for Disease and Target Based Machine Learning
+      Authors: Arash Keshavarzi Arshadi
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.21203/rs.3.rs-968557/v1
+      URL: https://doi.org/10.21203/rs.3.rs-968557/v1
+
+  [176] (score 3) Learning Curves Prediction for a Transformers-Based Model
+      Authors: Francisco Cruz, Mauro Castelli
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.4305463
+      URL: https://doi.org/10.2139/ssrn.4305463
+
+  [177] (score 3) Season-specific national peak load forecasting: A large-scale benchmark of econometric, machine learning, and deep learning forecasting models
+      Authors: Juyong Lee, Youngsang Cho
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.6815738
+      URL: https://doi.org/10.2139/ssrn.6815738
+
+  [178] (score 3) Does Machine Learning Beat the Actuarial GLM? An Honest Benchmark on French Motor Insurance
+      Authors: Vivek Mitra
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7745820
+      URL: https://doi.org/10.2139/ssrn.7745820
+
+  [179] (score 3) Detection of Celestial Anomalies Based on Light Curves and Machine Learning
+      Authors: DING YIMING
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.22541/au.175043915.51010744/v1
+      URL: https://doi.org/10.22541/au.175043915.51010744/v1
+
+  [180] (score 3) Quantifying Validation-Induced Optimism in Machine Learning for Food Spectroscopy: An Empirical Multi-Dataset Benchmark
+      Authors: Ketney Otto
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.26434/chemrxiv.15009168/v1
+      URL: https://doi.org/10.26434/chemrxiv.15009168/v1
+
+  [181] (score 3) Multi-Agent Reinforcement Learning for Stochastic OSAT Dispatching: A Matched Architecture Benchmark
+      Authors: Ngoc Huy Mai
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.21203/rs.3.rs-10934846/v1
+      URL: https://doi.org/10.21203/rs.3.rs-10934846/v1
+
+  [182] (score 2) Machine Learning
+      Authors: Stephen Marsland
+      Year: 2014  Citations: 358  Venue: Algorithmic Intelligence
+      Sources: crossref  doi:10.1201/b17476
+      URL: https://doi.org/10.1201/b17476
+
+  [183] (score 2) Learning Curves
+      Authors: 
+      Year: 2016  Citations: 55  Venue: Industrial Innovation Learning Curves
+      Sources: crossref  doi:10.1201/b10957
+      URL: https://doi.org/10.1201/b10957
+
+  [184] (score 2) Benchmark ab initio potential curves for the light diatomic hydrides. Unusually large nonadiabatic effects in BeH and BH
+      Authors: Jan M.L Martin
+      Year: 1998  Citations: 30  Venue: Chemical Physics Letters
+      Sources: crossref  doi:10.1016/s0009-2614(97)01400-0
+      URL: https://doi.org/10.1016/s0009-2614(97)01400-0
+
+  [185] (score 2) A four‐level learning organisation benchmark implementation model
+      Authors: Bryan T. Phillips
+      Year: 2003  Citations: 24  Venue: The Learning Organization
+      Sources: crossref  doi:10.1108/09696470910462102
+      URL: https://doi.org/10.1108/09696470910462102
+
+  [186] (score 2) Machine Learning Techniques
+      Authors: Robert L. Kissell
+      Year: 2021  Citations: 15  Venue: Algorithmic Trading Methods
+      Sources: crossref  doi:10.1016/b978-0-12-815630-8.00009-0
+      URL: https://doi.org/10.1016/b978-0-12-815630-8.00009-0
+
+  [187] (score 2) Quantifying shape of lactation curves, and benchmark curves for common dairy breeds and parities
+      Authors: J. L. Ehrlich
+      Year: 2010  Citations: 12  Venue: The Bovine Practitioner
+      Sources: crossref  doi:10.21423/bovine-vol45no1p88-95
+      URL: https://doi.org/10.21423/bovine-vol45no1p88-95
+
+  [188] (score 2) Organizational Learning Curves: An Overview
+      Authors: Linda Argote
+      Year: 2013  Citations: 12  Venue: Organizational Learning
+      Sources: crossref  doi:10.1007/978-1-4614-5251-5_1
+      URL: https://doi.org/10.1007/978-1-4614-5251-5_1
+
+  [189] (score 2) Verbal Learning in Boys With P-Type Dyslexia, L-Type Dyslexia, and Boys Without Learning Disabilities: Differences in Learning Curves and in Serial Position Curves
+      Authors: Jan W. van Strien
+      Year: 1999  Citations: 10  Venue: Child Neuropsychology
+      Sources: crossref  doi:10.1076/chin.5.3.145.7336
+      URL: https://doi.org/10.1076/chin.5.3.145.7336
+
+  [190] (score 2) Investigation of learning and experience curves
+      Authors: F. Krawiec, J. Thornton, M. Edesess
+      Year: 1980  Citations: 7  Venue: 
+      Sources: crossref  doi:10.2172/5361852
+      URL: https://doi.org/10.2172/5361852
+
+  [191] (score 2) Scaling Laws for Sea Ice Fracture
+      Authors: Zdeněk P. Bažant
+      Year: 2001  Citations: 4  Venue: Solid Mechanics and Its Applications IUTAM Symposium on Scaling Laws in Ice Mechanics and Ice Dynamics
+      Sources: crossref  doi:10.1007/978-94-015-9735-7_17
+      URL: https://doi.org/10.1007/978-94-015-9735-7_17
+
+  [192] (score 2) Libor Benchmark Reform: An Overview of Libor Changes and Its Impact on Yield Curves, Pricing and Risk
+      Authors: Nicholas Burgess
+      Year: None  Citations: 2  Venue: SSRN Electronic Journal
+      Sources: crossref  doi:10.2139/ssrn.3479833
+      URL: https://doi.org/10.2139/ssrn.3479833
+
+  [193] (score 2) Introduction to Half-Life Theory of Learning Curves
+      Authors: Adedeji Badiru
+      Year: 2011  Citations: 2  Venue: Industrial Innovation Learning Curves
+      Sources: crossref  doi:10.1201/b10957-10
+      URL: https://doi.org/10.1201/b10957-10
+
+  [194] (score 2) Learning Curves for CAD Competence Building of Novice Trainees
+      Authors: Ramsey Hamade
+      Year: 2011  Citations: 2  Venue: Industrial Innovation Learning Curves
+      Sources: crossref  doi:10.1201/b10957-25
+      URL: https://doi.org/10.1201/b10957-25
+
+  [195] (score 2) Learning Curves in Project Management
+      Authors: Margaret Plaza, Daphne Truong, Roger Chow
+      Year: 2011  Citations: 2  Venue: Industrial Innovation Learning Curves
+      Sources: crossref  doi:10.1201/b10957-23
+      URL: https://doi.org/10.1201/b10957-23
+
+  [196] (score 2) Developments in Interpreting Learning Curves and Applications to Energy Technology Policy
+      Authors: Bob van der Zwaan, Clas-Otto Wene
+      Year: 2011  Citations: 2  Venue: Industrial Innovation Learning Curves
+      Sources: crossref  doi:10.1201/b10957-26
+      URL: https://doi.org/10.1201/b10957-26
+
+  [197] (score 2) Compute Models and System Architectures
+      Authors: André DeHon
+      Year: 2008  Citations: 1  Venue: Reconfigurable Computing
+      Sources: crossref  doi:10.1016/b978-012370522-8.50010-8
+      URL: https://doi.org/10.1016/b978-012370522-8.50010-8
+
+  [198] (score 2) Scaling Laws
+      Authors: 
+      Year: 2011  Citations: 1  Venue: Structural Impact
+      Sources: crossref  doi:10.1017/cbo9780511820625.013
+      URL: https://doi.org/10.1017/cbo9780511820625.013
+
+  [199] (score 2) Universal Scaling Laws of Hydraulic Fracturing
+      Authors: Bohua Sun
+      Year: None  Citations: 1  Venue: 
+      Sources: crossref  doi:10.20944/preprints202006.0138.v1
+      URL: https://doi.org/10.20944/preprints202006.0138.v1
+
+  [200] (score 2) CMOS 2.0: The Next Compute Scaling Paradigm
+      Authors: Julien Ryckaert
+      Year: 2025  Citations: 1  Venue: 2025 22nd International Workshop on Junction Technology (IWJT)
+      Sources: crossref  doi:10.23919/iwjt66253.2025.11072881
+      URL: https://doi.org/10.23919/iwjt66253.2025.11072881
+
+  [201] (score 2) Learning, Unlearning and Re-learning Curves
+      Authors: Alan R. Jones
+      Year: 2018  Citations: 1  Venue: 
+      Sources: crossref  doi:10.4324/9781315160092
+      URL: https://doi.org/10.4324/9781315160092
+
+  [202] (score 2) When Task-Specific Learning Outperforms Transfer Learning: A Benchmark of Gene and Expression Encoding Strategies
+      Authors: Igor Sadalski
+      Year: None  Citations: 1  Venue: 
+      Sources: crossref  doi:10.64898/2025.12.05.690830
+      URL: https://doi.org/10.64898/2025.12.05.690830
+
+  [203] (score 2) SafeCityLearn: A Benchmark for Safety-Constrained Reinforcement Learning in Distributed Energy Systems
+      Authors: Amal Nammouchi, Andreas Kassler, Arunselvan Ramaswamy...
+      Year: 2026  Citations: 1  Venue: Proceedings of the 18th International Conference on Agents and Artificial Intelligence
+      Sources: crossref  doi:10.5220/0014463300004052
+      URL: https://doi.org/10.5220/0014463300004052
+
+  [204] (score 2) LEARNING CURVES: INSIGHTS AND CONFLICTS TOWARDS MORE EFFECTIVE LEARNING
+      Authors: Ronald Aylward
+      Year: 2018  Citations: 1  Venue: ICERI Proceedings ICERI2018 Proceedings
+      Sources: crossref  doi:10.21125/iceri.2018.1423
+      URL: https://doi.org/10.21125/iceri.2018.1423
+
+  [205] (score 2) Changing Data Sources in the Age of Machine Learning for Official Statistics
+      Authors: Cedric De Boom, Michael Reusens
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2306.04338
+      URL: http://arxiv.org/abs/2306.04338v1
+
+  [206] (score 2) DOME: Recommendations for supervised machine learning validation in biology
+      Authors: Ian Walsh, Dmytro Fishman, Dario Garcia-Gasulla...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2006.16189
+      URL: http://arxiv.org/abs/2006.16189v4
+
+  [207] (score 2) MEMe: An Accurate Maximum Entropy Method for Efficient Approximations in Large-Scale Machine Learning
+      Authors: Diego Granziol, Binxin Ru, Stefan Zohren...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.3390/e21060551 arXiv:1906.01101
+      URL: http://arxiv.org/abs/1906.01101v1
+
+  [208] (score 2) Physics-Inspired Interpretability Of Machine Learning Models
+      Authors: Maximilian P Niroomand, David J Wales
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2304.02381
+      URL: http://arxiv.org/abs/2304.02381v2
+
+  [209] (score 2) Privacy-preserving machine learning for healthcare: open challenges and future perspectives
+      Authors: Alejandro Guerra-Manzanares, L. Julian Lechuga Lopez, Michail Maniatakos...
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/978-3-031-39539-0_3 arXiv:2303.15563
+      URL: http://arxiv.org/abs/2303.15563v1
+
+  [210] (score 2) Generalizing Machine Learning Evaluation through the Integration of Shannon Entropy and Rough Set Theory
+      Authors: Olga Cherednichenko, Dmytro Chernyshov, Dmytro Sytnikov...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2404.12511
+      URL: http://arxiv.org/abs/2404.12511v1
+
+  [211] (score 2) AutoML-Zero: Evolving Machine Learning Algorithms From Scratch
+      Authors: Esteban Real, Chen Liang, David R. So...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2003.03384
+      URL: http://arxiv.org/abs/2003.03384v2
+
+  [212] (score 2) Public Policymaking for International Agricultural Trade using Association Rules and Ensemble Machine Learning
+      Authors: Feras A. Batarseh, Munisamy Gopinath, Anderson Monken...
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1016/j.mlwa.2021.100046 arXiv:2111.07508
+      URL: http://arxiv.org/abs/2111.07508v1
+
+  [213] (score 2) ML-Schema: Exposing the Semantics of Machine Learning with Schemas and Ontologies
+      Authors: Gustavo Correa Publio, Diego Esteves, Agnieszka Ławrynowicz...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1807.05351
+      URL: http://arxiv.org/abs/1807.05351v1
+
+  [214] (score 2) Reproducibility in Machine Learning for Health
+      Authors: Matthew B. A. McDermott, Shirly Wang, Nikki Marinsek...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1907.01463
+      URL: http://arxiv.org/abs/1907.01463v1
+
+  [215] (score 2) Relevance As a Metric for Evaluating Machine Learning Algorithms
+      Authors: Aravind Kota Gopalakrishna, Tanir Ozcelebi, Antonio Liotta...
+      Year: 2013  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/978-3-642-39712-7_15 arXiv:1303.7093
+      URL: http://arxiv.org/abs/1303.7093v3
+
+  [216] (score 2) Explanatory machine learning for sequential human teaching
+      Authors: Lun Ai, Johannes Langer, Stephen H. Muggleton...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-023-06351-8 arXiv:2205.10250
+      URL: http://arxiv.org/abs/2205.10250v2
+
+  [217] (score 2) Cyclic Boosting -- an explainable supervised machine learning algorithm
+      Authors: Felix Wick, Ulrich Kerzel, Michael Feindt
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1109/ICMLA.2019.00067 arXiv:2002.03425
+      URL: http://arxiv.org/abs/2002.03425v3
+
+  [218] (score 2) A Framework for Implementing Machine Learning on Omics Data
+      Authors: Geoffroy Dubourg-Felonneau, Timothy Cannings, Fergal Cotter...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1811.10455
+      URL: http://arxiv.org/abs/1811.10455v1
+
+  [219] (score 2) Teaching Uncertainty Quantification in Machine Learning through Use Cases
+      Authors: Matias Valdenegro-Toro
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2108.08712
+      URL: http://arxiv.org/abs/2108.08712v1
+
+  [220] (score 2) Multimodal Machine Learning for Automated ICD Coding
+      Authors: Keyang Xu, Mike Lam, Jingzhi Pang...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1810.13348
+      URL: http://arxiv.org/abs/1810.13348v4
+
+  [221] (score 2) The Scientific Method in the Science of Machine Learning
+      Authors: Jessica Zosa Forde, Michela Paganini
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1904.10922
+      URL: http://arxiv.org/abs/1904.10922v1
+
+  [222] (score 2) Machine Learning for Health (ML4H) Workshop at NeurIPS 2018
+      Authors: Natalia Antropova, Andrew L. Beam, Brett K. Beaulieu-Jones...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1811.07216
+      URL: http://arxiv.org/abs/1811.07216v2
+
+  [223] (score 2) Bayesian Differential Privacy for Machine Learning
+      Authors: Aleksei Triastcyn, Boi Faltings
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1901.09697
+      URL: http://arxiv.org/abs/1901.09697v5
+
+  [224] (score 2) Towards Quantification of Bias in Machine Learning for Healthcare: A Case Study of Renal Failure Prediction
+      Authors: Josie Williams, Narges Razavian
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1911.07679
+      URL: http://arxiv.org/abs/1911.07679v1
+
+  [225] (score 2) TapNet: Neural Network Augmented with Task-Adaptive Projection for Few-Shot Learning
+      Authors: Sung Whan Yoon, Jun Seo, Jaekyun Moon
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1905.06549
+      URL: http://arxiv.org/abs/1905.06549v2
+
+  [226] (score 2) Machine Learning in Python: Main developments and technology trends in data science, machine learning, and artificial intelligence
+      Authors: Sebastian Raschka, Joshua Patterson, Corey Nolet
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2002.04803
+      URL: http://arxiv.org/abs/2002.04803v2
+
+  [227] (score 2) Evaluating Machine Learning Models for Supernova Gravitational Wave Signal Classification
+      Authors: Y. Sultan Abylkairov, Matthew C. Edwards, Daniil Orel...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1088/2632-2153/ada33a arXiv:2409.14508
+      URL: http://arxiv.org/abs/2409.14508v2
+
+  [228] (score 2) A Machine Learning Approach for Recruitment Prediction in Clinical Trial Design
+      Authors: Jingshu Liu, Patricia J Allen, Luke Benz...
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2111.07407
+      URL: http://arxiv.org/abs/2111.07407v1
+
+  [229] (score 2) Asymptotics of Network Embeddings Learned via Subsampling
+      Authors: Andrew Davison, Morgane Austern
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2107.02363
+      URL: http://arxiv.org/abs/2107.02363v4
+
+  [230] (score 2) Federated Learning with Superquantile Aggregation for Heterogeneous Data
+      Authors: Krishna Pillutla, Yassine Laguel, Jérôme Malick...
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-023-06332-x arXiv:2112.09429
+      URL: http://arxiv.org/abs/2112.09429v2
+
+  [231] (score 2) Transfer Learning with Pre-trained Conditional Generative Models
+      Authors: Shin'ya Yamaguchi, Sekitoshi Kanai, Atsutoshi Kumagai...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-025-06748-7 arXiv:2204.12833
+      URL: http://arxiv.org/abs/2204.12833v3
+
+  [232] (score 2) Unfairness towards subjective opinions in Machine Learning
+      Authors: Agathe Balayn, Alessandro Bozzon, Zoltan Szlavik
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1911.02455
+      URL: http://arxiv.org/abs/1911.02455v1
+
+  [233] (score 2) Migration through Machine Learning Lens -- Predicting Sexual and Reproductive Health Vulnerability of Young Migrants
+      Authors: Amber Nigam, Pragati Jaiswal, Uma Girkar...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1910.02390
+      URL: http://arxiv.org/abs/1910.02390v4
+
+  [234] (score 2) U-Fair: Uncertainty-based Multimodal Multitask Learning for Fairer Depression Detection
+      Authors: Jiaee Cheong, Aditya Bangar, Sinan Kalkan...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2501.09687
+      URL: http://arxiv.org/abs/2501.09687v1
+
+  [235] (score 2) Model-Agnostic Interpretability of Machine Learning
+      Authors: Marco Tulio Ribeiro, Sameer Singh, Carlos Guestrin
+      Year: 2016  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1606.05386
+      URL: http://arxiv.org/abs/1606.05386v1
+
+  [236] (score 2) ChainerRL: A Deep Reinforcement Learning Library
+      Authors: Yasuhiro Fujita, Prabhat Nagarajan, Toshiki Kataoka...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1912.03905
+      URL: http://arxiv.org/abs/1912.03905v2
+
+  [237] (score 2) Is machine learning good or bad for the natural sciences?
+      Authors: David W. Hogg, Soledad Villar
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2405.18095
+      URL: http://arxiv.org/abs/2405.18095v2
+
+  [238] (score 2) Stochastic Trust Region Inexact Newton Method for Large-scale Machine Learning
+      Authors: Vinod Kumar Chauhan, Anuj Sharma, Kalpana Dahiya
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s13042-019-01055-9 arXiv:1812.10426
+      URL: http://arxiv.org/abs/1812.10426v3
+
+  [239] (score 2) Lale: Consistent Automated Machine Learning
+      Authors: Guillaume Baudart, Martin Hirzel, Kiran Kate...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2007.01977
+      URL: http://arxiv.org/abs/2007.01977v1
+
+  [240] (score 2) Why Interpretability in Machine Learning? An Answer Using Distributed Detection and Data Fusion Theory
+      Authors: Kush R. Varshney, Prashant Khanduri, Pranay Sharma...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1806.09710
+      URL: http://arxiv.org/abs/1806.09710v1
+
+  [241] (score 2) Proceedings of the 29th International Conference on Machine Learning (ICML-12)
+      Authors: John Langford, Joelle Pineau
+      Year: 2012  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1207.4676
+      URL: http://arxiv.org/abs/1207.4676v2
+
+  [242] (score 2) Ovarian Cancer Prediction from Ovarian Cysts Based on TVUS Using Machine Learning Algorithms
+      Authors: Laboni Akter, Nasrin Akhter
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2108.13387
+      URL: http://arxiv.org/abs/2108.13387v1
+
+  [243] (score 2) Universal scaling laws for correlated decay of many-body quantum systems
+      Authors: Wai-Keong Mok, Avishi Poddar, Eric Sierra...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1038/s41567-026-03448-4 arXiv:2406.00722
+      URL: http://arxiv.org/abs/2406.00722v3
+
+  [244] (score 2) Conservation laws of scaling-invariant field equations
+      Authors: Stephen C. Anco
+      Year: 2003  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1088/0305-4470/36/32/305 arXiv:math-ph/0303066
+      URL: http://arxiv.org/abs/math-ph/0303066v3
+
+  [245] (score 2) Massive MIMO with Non-Ideal Arbitrary Arrays: Hardware Scaling Laws and Circuit-Aware Design
+      Authors: Emil Björnson, Michail Matthaiou, Mérouane Debbah
+      Year: 2014  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1109/TWC.2015.2420095 arXiv:1409.0875
+      URL: http://arxiv.org/abs/1409.0875v3
+
+  [246] (score 2) Spatial interactions in urban scaling laws
+      Authors: Eduardo G. Altmann
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1371/journal.pone.0243390 arXiv:2006.14140
+      URL: http://arxiv.org/abs/2006.14140v1
+
+  [247] (score 2) Scaling laws in the functional content of genomes: Fundamental constants of evolution?
+      Authors: Erik van Nimwegen
+      Year: 2004  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:q-bio/0405022
+      URL: http://arxiv.org/abs/q-bio/0405022v1
+
+  [248] (score 2) Scaling laws in the spatial structure of urban road networks
+      Authors: Stefan Lämmer, Björn Gehlsen, Dirk Helbing
+      Year: 2006  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1016/j.physa.2006.01.051 arXiv:physics/0603257
+      URL: http://arxiv.org/abs/physics/0603257v1
+
+  [249] (score 2) Scaling Law of Neural Koopman Operators
+      Authors: Abulikemu Abuduweili, Yuyang Pang, Feihan Li...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2602.19943
+      URL: http://arxiv.org/abs/2602.19943v2
+
+  [250] (score 2) Towards Embodiment Scaling Laws in Robot Locomotion
+      Authors: Bo Ai, Liu Dai, Nico Bohlinger...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2505.05753
+      URL: http://arxiv.org/abs/2505.05753v2
+
+  [251] (score 2) The corrector in stochastic homogenization: optimal rates, stochastic integrability, and fluctuations
+      Authors: Antoine Gloria, Felix Otto
+      Year: 2015  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1510.08290
+      URL: http://arxiv.org/abs/1510.08290v3
+
+  [252] (score 2) Universal scattering laws for quiescent bouncing cosmology
+      Authors: Bruno Le Floch, Philippe G. LeFloch, Gabriele Veneziano
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1103/PhysRevD.103.083531 arXiv:2006.08620
+      URL: http://arxiv.org/abs/2006.08620v3
+
+  [253] (score 2) Soft GPGPUs for Embedded FPGAs: An Architectural Evaluation
+      Authors: Kevin Andryc, Tedy Thomas, Russell Tessier
+      Year: 2016  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1606.06454
+      URL: http://arxiv.org/abs/1606.06454v1
+
+  [254] (score 2) Sleep-time Compute: Beyond Inference Scaling at Test-time
+      Authors: Kevin Lin, Charlie Snell, Yu Wang...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2504.13171
+      URL: http://arxiv.org/abs/2504.13171v1
+
+  [255] (score 2) Distributive laws between the Three Graces
+      Authors: Murray Bremner, Martin Markl
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1809.08191
+      URL: http://arxiv.org/abs/1809.08191v2
+
+  [256] (score 2) Scaling Law for Quantization-Aware Training
+      Authors: Mengzhao Chen, Chaoyi Zhang, Jing Liu...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2505.14302
+      URL: http://arxiv.org/abs/2505.14302v1
+
+  [257] (score 2) Observation of Mammalian Similarity Through Allometric Scaling Laws
+      Authors: Valery B. Kokshenev
+      Year: 2002  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1016/S0378-4371(02)01923-4 arXiv:physics/0209031
+      URL: http://arxiv.org/abs/physics/0209031v2
+
+  [258] (score 2) Driven criticality links universal computation and optimal representations
+      Authors: Adrián Roig, Miguel A. Muñoz, Guillermo B. Morales
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2607.21232
+      URL: http://arxiv.org/abs/2607.21232v2
+
+  [259] (score 2) On the Optimizer Dependence of Neural Scaling Laws
+      Authors: Vansh Ramani, Shourya Vir Jain
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2605.29387
+      URL: http://arxiv.org/abs/2605.29387v1
+
+  [260] (score 2) Saturating Scaling Laws for Equational Discovery: A Phenomenology of Growth Dynamics in Three Toy Substrates with Two Real-World Replications
+      Authors: Fabio Rovai
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2605.23983
+      URL: http://arxiv.org/abs/2605.23983v1
+
+  [261] (score 2) The Argument against Quantum Computers, the Quantum Laws of Nature, and Google's Supremacy Claims
+      Authors: Gil Kalai
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2008.05188
+      URL: http://arxiv.org/abs/2008.05188v2
+
+  [262] (score 2) Monotonicity Analysis over Chains and Curves
+      Authors: Dan Kucerovsky, Daniel Lemire
+      Year: 2007  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:math/0701481
+      URL: http://arxiv.org/abs/math/0701481v2
+
+  [263] (score 2) URLB: Unsupervised Reinforcement Learning Benchmark
+      Authors: Michael Laskin, Denis Yarats, Hao Liu...
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2110.15191
+      URL: http://arxiv.org/abs/2110.15191v1
+
+  [264] (score 2) PDNS-Net: A Large Heterogeneous Graph Benchmark Dataset of Network Resolutions for Graph Learning
+      Authors: Udesh Kumarasinghe, Fatih Deniz, Mohamed Nabeel
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2203.07969
+      URL: http://arxiv.org/abs/2203.07969v1
+
+  [265] (score 2) Meta-Learning Probabilistic Inference For Prediction
+      Authors: Jonathan Gordon, John Bronskill, Matthias Bauer...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1805.09921
+      URL: http://arxiv.org/abs/1805.09921v4
+
+  [266] (score 2) SenseFi: A Library and Benchmark on Deep-Learning-Empowered WiFi Human Sensing
+      Authors: Jianfei Yang, Xinyan Chen, Dazhuo Wang...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2207.07859
+      URL: http://arxiv.org/abs/2207.07859v3
+
+  [267] (score 2) Energy-Based Models for Continual Learning
+      Authors: Shuang Li, Yilun Du, Gido M. van de Ven...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2011.12216
+      URL: http://arxiv.org/abs/2011.12216v3
+
+  [268] (score 2) Return Augmented Decision Transformer for Off-Dynamics Reinforcement Learning
+      Authors: Ruhan Wang, Yu Yang, Zhishuai Liu...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2410.23450
+      URL: http://arxiv.org/abs/2410.23450v2
+
+  [269] (score 2) The Modern Mathematics of Deep Learning
+      Authors: Julius Berner, Philipp Grohs, Gitta Kutyniok...
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1017/9781009025096.002 arXiv:2105.04026
+      URL: http://arxiv.org/abs/2105.04026v2
+
+  [270] (score 2) Learning to Predict Gradients for Semi-Supervised Continual Learning
+      Authors: Yan Luo, Yongkang Wong, Mohan Kankanhalli...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2201.09196
+      URL: http://arxiv.org/abs/2201.09196v2
+
+  [271] (score 2) Benchmarking Quantum Reinforcement Learning
+      Authors: Nico Meyer, Christian Ufrecht, George Yammine...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2501.15893
+      URL: http://arxiv.org/abs/2501.15893v2
+
+  [272] (score 2) BackdoorBench: A Comprehensive Benchmark and Analysis of Backdoor Learning
+      Authors: Baoyuan Wu, Hongrui Chen, Mingda Zhang...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2407.19845
+      URL: http://arxiv.org/abs/2407.19845v1
+
+  [273] (score 2) d3rlpy: An Offline Deep Reinforcement Learning Library
+      Authors: Takuma Seno, Michita Imai
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2111.03788
+      URL: http://arxiv.org/abs/2111.03788v2
+
+  [274] (score 2) Learning and Improving Backgammon Strategy
+      Authors: Gregory R. Galperin
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2504.02221
+      URL: http://arxiv.org/abs/2504.02221v1
+
+  [275] (score 2) TUDataset: A collection of benchmark datasets for learning with graphs
+      Authors: Christopher Morris, Nils M. Kriege, Franka Bause...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2007.08663
+      URL: http://arxiv.org/abs/2007.08663v1
+
+  [276] (score 2) Exploration Conscious Reinforcement Learning Revisited
+      Authors: Lior Shani, Yonathan Efroni, Shie Mannor
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1812.05551
+      URL: http://arxiv.org/abs/1812.05551v3
+
+  [277] (score 2) Benchmarking Reinforcement Learning Algorithms on Real-World Robots
+      Authors: A. Rupam Mahmood, Dmytro Korenkevych, Gautham Vasan...
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1809.07731
+      URL: http://arxiv.org/abs/1809.07731v1
+
+  [278] (score 2) Score-based Causal Representation Learning: Linear and General Transformations
+      Authors: Burak Varıcı, Emre Acartürk, Karthikeyan Shanmugam...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2402.00849
+      URL: http://arxiv.org/abs/2402.00849v5
+
+  [279] (score 2) Learning Constrained Dynamics with Gauss Principle adhering Gaussian Processes
+      Authors: A. Rene Geist, Sebastian Trimpe
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2004.11238
+      URL: http://arxiv.org/abs/2004.11238v1
+
+  [280] (score 2) Evaluating the Evaluators: Are Current Few-Shot Learning Benchmarks Fit for Purpose?
+      Authors: Luísa Shimabucoro, Timothy Hospedales, Henry Gouk
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2307.02732
+      URL: http://arxiv.org/abs/2307.02732v1
+
+  [281] (score 2) Bosch Deep Learning Hardware Benchmark
+      Authors: Armin Runge, Thomas Wenzel, Dimitrios Bariamis...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2008.10293
+      URL: http://arxiv.org/abs/2008.10293v1
+
+  [282] (score 2) Chapter 1: The Basics of Machine Learning
+      Authors: 
+      Year: 2024  Citations: 0  Venue: Algorithmic Mathematics in Machine Learning
+      Sources: crossref  doi:10.1137/1.9781611977882.ch1
+      URL: https://doi.org/10.1137/1.9781611977882.ch1
+
+  [283] (score 2) AI/Machine Learning for Finance
+      Authors: Jason Guevara, Ričards Bulavs, Oskars Linares
+      Year: 2026  Citations: 0  Venue: Algorithmic Trading via AI/Machine Learning with R
+      Sources: crossref  doi:10.1201/9781003750451-5
+      URL: https://doi.org/10.1201/9781003750451-5
+
+  [284] (score 2) Key AI/Machine Learning R Packages
+      Authors: Jason Guevara, Ričards Bulavs, Oskars Linares
+      Year: 2026  Citations: 0  Venue: Algorithmic Trading via AI/Machine Learning with R
+      Sources: crossref  doi:10.1201/9781003750451-1
+      URL: https://doi.org/10.1201/9781003750451-1
+
+  [285] (score 2) Machine Learning with Julia
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications
+      Sources: crossref  doi:10.1007/978-981-96-9689-5
+      URL: https://doi.org/10.1007/978-981-96-9689-5
+
+  [286] (score 2) Machine Learning Ecologies And Self-Organization
+      Authors: Craig Carson
+      Year: 2010  Citations: 0  Venue: Learning Under Algorithmic Conditions
+      Sources: crossref  doi:10.5749/9781452975603-011
+      URL: https://doi.org/10.5749/9781452975603-011
+
+  [287] (score 2) Machine Learning And Its Operational Diagrams
+      Authors: Goda Klumbytė
+      Year: 2010  Citations: 0  Venue: Learning Under Algorithmic Conditions
+      Sources: crossref  doi:10.5749/9781452975603-027
+      URL: https://doi.org/10.5749/9781452975603-027
+
+  [288] (score 2) Programme thesis: Scaling Compute
+      Authors: Suraj Bramhavar
+      Year: 2024  Citations: 0  Venue: 
+      Sources: crossref  doi:10.67475/scav2x-r8th
+      URL: https://doi.org/10.67475/scav2x-r8th
+
+  [289] (score 2) Scaling laws and fractals
+      Authors: 
+      Year: 2003  Citations: 0  Venue: Scaling
+      Sources: crossref  doi:10.1017/cbo9780511814921.010
+      URL: https://doi.org/10.1017/cbo9780511814921.010
+
+  [290] (score 2) Scaling Laws in Complex Systems Dynamics
+      Authors: Denise PUMAIN
+      Year: 2026  Citations: 0  Venue: Scaling Laws and Urban Systems
+      Sources: crossref  doi:10.1002/9781394441594.ch1
+      URL: https://doi.org/10.1002/9781394441594.ch1
+
+  [291] (score 2) Epistemological and Critical Examination of Urban Scaling Laws
+      Authors: Cécile TANNIER, Denise PUMAIN
+      Year: 2026  Citations: 0  Venue: Scaling Laws and Urban Systems
+      Sources: crossref  doi:10.1002/9781394441594.ch2
+      URL: https://doi.org/10.1002/9781394441594.ch2
+
+  [292] (score 2) Scaling Laws of Self-organized Communication Networks: Throughput Capacity
+      Authors: Cheng Wang, Yuhang Lin
+      Year: 2026  Citations: 0  Venue: Scaling Laws of Network Value
+      Sources: crossref  doi:10.1007/978-981-95-8110-8_2
+      URL: https://doi.org/10.1007/978-981-95-8110-8_2
+
+  [293] (score 2) Scaling Laws of Self-organized Communication Networks: Transport Complexity
+      Authors: Cheng Wang, Yuhang Lin
+      Year: 2026  Citations: 0  Venue: Scaling Laws of Network Value
+      Sources: crossref  doi:10.1007/978-981-95-8110-8_3
+      URL: https://doi.org/10.1007/978-981-95-8110-8_3
+
+  [294] (score 2) Scaling laws for elastoplastic fracture
+      Authors: A. G. Atkins
+      Year: 1999  Citations: 0  Venue: Fracture Scaling
+      Sources: crossref  doi:10.1007/978-94-011-4659-3_4
+      URL: https://doi.org/10.1007/978-94-011-4659-3_4
+
+  [295] (score 2) Intra‐Urban Radial Scaling Laws
+      Authors: Justin DELLOYE, Estelle MENNICKEN, Paul KILGARRIFF...
+      Year: 2026  Citations: 0  Venue: Scaling Laws and Urban Systems
+      Sources: crossref  doi:10.1002/9781394441594.ch8
+      URL: https://doi.org/10.1002/9781394441594.ch8
+
+  [296] (score 2) Scaling Laws and Integration Dynamics in Cities of the European Union
+      Authors: Olivier FINANCE, Denise PUMAIN
+      Year: 2026  Citations: 0  Venue: Scaling Laws and Urban Systems
+      Sources: crossref  doi:10.1002/9781394441594.ch6
+      URL: https://doi.org/10.1002/9781394441594.ch6
+
+  [297] (score 2) Urban Functions and Scaling Laws
+      Authors: Céline VACCHIANI‐MARCUZZO, Fabien PAULUS
+      Year: 2026  Citations: 0  Venue: Scaling Laws and Urban Systems
+      Sources: crossref  doi:10.1002/9781394441594.ch5
+      URL: https://doi.org/10.1002/9781394441594.ch5
+
+  [298] (score 2) Moore on Chip Scaling: Scaling Compute to Satiate AI's Appetite Will Take Extreme Measures
+      Authors: Harry Goldstein
+      Year: 2024  Citations: 0  Venue: IEEE Spectrum
+      Sources: crossref  doi:10.1109/mspec.2024.10589680
+      URL: https://doi.org/10.1109/mspec.2024.10589680
+
+  [299] (score 2) Conclusion: What Role will Scaling Laws Play in the Future of Cities?
+      Authors: Céline VACCHIANI‐MARCUZZO, Denise PUMAIN
+      Year: 2026  Citations: 0  Venue: Scaling Laws and Urban Systems
+      Sources: crossref  doi:10.1002/9781394441594.oth
+      URL: https://doi.org/10.1002/9781394441594.oth
+
+  [300] (score 2) The Integration of Cities with Globalization, From 2010 to 2022, Through the Lens of Scaling Laws
+      Authors: Céline ROZENBLAT
+      Year: 2026  Citations: 0  Venue: Scaling Laws and Urban Systems
+      Sources: crossref  doi:10.1002/9781394441594.ch7
+      URL: https://doi.org/10.1002/9781394441594.ch7
+
+  [301] (score 2) Selective Scaling-Out of Oscillating Feedback Micromixer: Characteristics and Scaling Laws
+      Authors: Wensheng Wang, Mingxin Li, Cong Xu
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.4409244
+      URL: https://doi.org/10.2139/ssrn.4409244
+
+  [302] (score 2) Universal Scaling Laws of Origami Paper Springs
+      Authors: Bohua Sun
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.20944/preprints201909.0299.v1
+      URL: https://doi.org/10.20944/preprints201909.0299.v1
+
+  [303] (score 2) Scaling laws for turbulent wall-bounded shear flows at very large Reynolds numbers
+      Authors: 
+      Year: 2003  Citations: 0  Venue: Scaling
+      Sources: crossref  doi:10.1017/cbo9780511814921.011
+      URL: https://doi.org/10.1017/cbo9780511814921.011
+
+  [304] (score 2) Fractal Seismic Scaling Laws of the Golden Function
+      Authors: Stergios Pellis
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.22541/au.175519285.54433088/v1
+      URL: https://doi.org/10.22541/au.175519285.54433088/v1
+
+  [305] (score 2) Scaling laws and self-similar solutions that cannot be obtained by dimensional analysis
+      Authors: 
+      Year: 2003  Citations: 0  Venue: Scaling
+      Sources: crossref  doi:10.1017/cbo9780511814921.006
+      URL: https://doi.org/10.1017/cbo9780511814921.006
+
+  [306] (score 2) Hyperspherical Semantic Trajectory Analysis: Mapping Technological Diffusion across Academic Preprints, Patent Signals, and Compute Scaling
+      Authors: Muhammad Sukri Bin Ramli
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7546578
+      URL: https://doi.org/10.2139/ssrn.7546578
+
+  [307] (score 2) Time-based Learning Curves
+      Authors: Alan R. Jones
+      Year: 2018  Citations: 0  Venue: Learning, Unlearning and Re-learning Curves
+      Sources: crossref  doi:10.4324/9781315160092-7
+      URL: https://doi.org/10.4324/9781315160092-7
+
+  [308] (score 2) Quantity-based Learning Curves
+      Authors: Alan R. Jones
+      Year: 2018  Citations: 0  Venue: Learning, Unlearning and Re-learning Curves
+      Sources: crossref  doi:10.4324/9781315160092-2
+      URL: https://doi.org/10.4324/9781315160092-2
+
+  [309] (score 2) Industrial Work Measurement and Improvement through Multivariate Learning Curves
+      Authors: Adedeji Badiru
+      Year: 2011  Citations: 0  Venue: Industrial Innovation Learning Curves
+      Sources: crossref  doi:10.1201/b10957-21
+      URL: https://doi.org/10.1201/b10957-21
+
+  [310] (score 2) *Fyp!, Learning Curves by Rachel Lacey (PDF)
+      Authors: Agresiv Contol
+      Year: 2026  Citations: 0  Venue: 
+      Sources: crossref  doi:10.55277/researchhub.n5j5c4i0.1
+      URL: https://doi.org/10.55277/researchhub.n5j5c4i0.1
+
+  [311] (score 2) Learning Curves, 4.5 by Rachel Lacey (PDF)
+      Authors: loon sosoto
+      Year: 2026  Citations: 0  Venue: 
+      Sources: crossref  doi:10.55277/researchhub.snf24kgu.1
+      URL: https://doi.org/10.55277/researchhub.snf24kgu.1
+
+  [312] (score 2) PHASES OF LEARNING AND LEARNING CURVES
+      Authors: 
+      Year: 2006  Citations: 0  Venue: Acquiring Skill in Sport: An Introduction
+      Sources: crossref  doi:10.4324/9780203004821-14
+      URL: https://doi.org/10.4324/9780203004821-14
+
+  [313] (score 2) Influence of Breaks in Learning on Forgetting Curves
+      Authors: Sverker Sikström, Mohamad Jaber, W Neumann
+      Year: 2011  Citations: 0  Venue: Industrial Innovation Learning Curves
+      Sources: crossref  doi:10.1201/b10957-11
+      URL: https://doi.org/10.1201/b10957-11
+
+  [314] (score 2) Learning from Learning Curves
+      Authors: Rahul Malik
+      Year: 2018  Citations: 0  Venue: Joule
+      Sources: crossref  doi:10.1016/j.joule.2018.09.006
+      URL: https://doi.org/10.1016/j.joule.2018.09.006
+
+  [315] (score 2) Mapping the Learning Curves of Deep Learning Networks
+      Authors: Yanru Jiang, Rick Dale
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.1101/2024.07.01.601491
+      URL: https://doi.org/10.1101/2024.07.01.601491
+
+  [316] (score 2) Learning reaction yields across laboratories without sharing data: a benchmark of federated learning with secure aggregation and differential privacy
+      Authors: Mushtaq Ali
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.26434/chemrxiv.15012579/v1
+      URL: https://doi.org/10.26434/chemrxiv.15012579/v1
+
+  [317] (score 2) Learning Curves and the Mathematics of Learning Curves (The Wright, the Crawford, and the Mcdonnell)
+      Authors: Andrew Anzanos
+      Year: 1978  Citations: 0  Venue: Journal of Cost Estimating
+      Sources: crossref  doi:10.1080/21649405.1978.10462428
+      URL: https://doi.org/10.1080/21649405.1978.10462428
+
+  [318] (score 2) Benchmark full configuration interaction calculations of symmetric dissociation curves of ammonia and methane molecules
+      Authors: A. L. Wulfov
+      Year: 1997  Citations: 0  Venue: Journal of Structural Chemistry
+      Sources: crossref  doi:10.1007/bf02763820
+      URL: https://doi.org/10.1007/bf02763820
+
+  [319] (score 2) Learning to Manipulate a Financial Benchmark
+      Authors: Megan Shearer, Gabriel V. Rauterberg, Michael P. Wellman
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.4219227
+      URL: https://doi.org/10.2139/ssrn.4219227
+
+  [320] (score 2) Covariate-menu overfitting in policy learning: evidence from a published heterogeneity benchmark
+      Authors: Kyoung Hoon Lee
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7438702
+      URL: https://doi.org/10.2139/ssrn.7438702
+
+  [321] (score 2) Fitting Learning Curves with Orthogonal Polynomials
+      Authors: Mark A. Sabol
+      Year: 1986  Citations: 0  Venue: 
+      Sources: crossref  doi:10.21236/ada181148
+      URL: https://doi.org/10.21236/ada181148
+
+  [322] (score 2) Learning Curves: Production Breaks/Lost Learning
+      Authors: 
+      Year: 2015  Citations: 0  Venue: Cost Estimation
+      Sources: crossref  doi:10.1002/9781118802342.ch12
+      URL: https://doi.org/10.1002/9781118802342.ch12
+
+  [323] (score 2) A novel dataset and deep learning object detection benchmark for grapevine pest surveillance
+      Authors: 
+      Year: 2024  Citations: 0  Venue: Open GPB 2024
+      Sources: crossref  doi:10.58233/1mcoer58
+      URL: https://doi.org/10.58233/1mcoer58
+
+  [324] (score 2) From learning curves to competency curves in colorectal endoscopic submucosal dissection
+      Authors: Dong Hoon Baek
+      Year: 2026  Citations: 0  Venue: Clinical Endoscopy
+      Sources: crossref  doi:10.5946/ce.2026.338
+      URL: https://doi.org/10.5946/ce.2026.338
+
+  [325] (score 2) Competitive-Cost Analysis: Learning and Experience Curves
+      Authors: Timothy M. Laseter, Greg Schwartz
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.3942719
+      URL: https://doi.org/10.2139/ssrn.3942719
+
+  [326] (score 1) Support Vector Machines
+      Authors: 
+      Year: 2011  Citations: 2  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-9
+      URL: https://doi.org/10.1201/9781420067194-9
+
+  [327] (score 1) Unsupervised Learning
+      Authors: 
+      Year: 2011  Citations: 1  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-13
+      URL: https://doi.org/10.1201/9781420067194-13
+
+  [328] (score 1) Algorithmic Fairness
+      Authors: Florian Pfisterer
+      Year: 2023  Citations: 1  Venue: Applied Machine Learning Using mlr3 in R
+      Sources: crossref  doi:10.1201/9781003402848-14
+      URL: https://doi.org/10.1201/9781003402848-14
+
+  [329] (score 1) Alpha MAML: Adaptive Model-Agnostic Meta-Learning
+      Authors: Harkirat Singh Behl, Atılım Güneş Baydin, Philip H. S. Torr
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1905.07435
+      URL: http://arxiv.org/abs/1905.07435v1
+
+  [330] (score 1) On the Generalization Ability of Online Learning Algorithms for Pairwise Loss Functions
+      Authors: Purushottam Kar, Bharath K Sriperumbudur, Prateek Jain...
+      Year: 2013  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1305.2505
+      URL: http://arxiv.org/abs/1305.2505v1
+
+  [331] (score 1) Learning Generative Models across Incomparable Spaces
+      Authors: Charlotte Bunne, David Alvarez-Melis, Andreas Krause...
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1905.05461
+      URL: http://arxiv.org/abs/1905.05461v2
+
+  [332] (score 1) Operator-valued Kernels for Learning from Functional Response Data
+      Authors: Hachem Kadri, Emmanuel Duflos, Philippe Preux...
+      Year: 2015  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1510.08231
+      URL: http://arxiv.org/abs/1510.08231v3
+
+  [333] (score 1) A scaling law chaotic system
+      Authors: Xiao-Jun Yang
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1142/S0218348X22500578 arXiv:2111.09816
+      URL: http://arxiv.org/abs/2111.09816v1
+
+  [334] (score 1) The scaling-law flows: An attempt at scaling-law vector calculus
+      Authors: Xiao-Jun Yang
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2010.13897
+      URL: http://arxiv.org/abs/2010.13897v1
+
+  [335] (score 1) Yaglom's law and conserved quantity dissipation in turbulence
+      Authors: Yanqing Wang, Wei Wei, Yulin Ye
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2301.10917
+      URL: http://arxiv.org/abs/2301.10917v2
+
+  [336] (score 1) A Modeling Approach based on UML/MARTE for GPU Architecture
+      Authors: Antonio Wendell De Oliveira Rodrigues, Frédéric Guyomarc'H, Jean-Luc Dekeyser
+      Year: 2011  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1105.4424
+      URL: http://arxiv.org/abs/1105.4424v1
+
+  [337] (score 1) Streaming Computations with Region-Based State on SIMD Architectures
+      Authors: Stephen Timcheck, Jeremy Buhler
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2006.07478
+      URL: http://arxiv.org/abs/2006.07478v1
+
+  [338] (score 1) LaBraM at Scale: Scaling Data and Models for EEG Pretraining
+      Authors: Jun-Yu Pan, Ruicheng Yin, Bao-Liang Lu...
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2611.03165
+      URL: http://arxiv.org/abs/2611.03165v2
+
+  [339] (score 1) A T-depth two Toffoli gate for 2D square lattice architectures
+      Authors: Alexandru Paler, Evan E. Dobbs, Joseph S. Friedman
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1145/3611315.3633270 arXiv:2311.12510
+      URL: http://arxiv.org/abs/2311.12510v1
+
+  [340] (score 1) A Holistic Approach for Modeling and Synthesis of Image Processing Applications for Heterogeneous Computing Architectures
+      Authors: Christian Hartmann, Anna Yupatova, Marc Reichenbach...
+      Year: 2015  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1502.07453
+      URL: http://arxiv.org/abs/1502.07453v1
+
+  [341] (score 1) Volume Laws for Boxed Plane Partitions and Area Laws for Ferrers Diagrams
+      Authors: Uwe Schwerdtfeger
+      Year: 2008  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:0804.4431
+      URL: http://arxiv.org/abs/0804.4431v2
+
+  [342] (score 1) On the Similarities of Embeddings in Contrastive Learning
+      Authors: Chungpa Lee, Sehee Lim, Kibok Lee...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2506.09781
+      URL: http://arxiv.org/abs/2506.09781v2
+
+  [343] (score 1) A compactification of the moduli space of multiple-spin curves
+      Authors: Emre Can Sertöz
+      Year: 2017  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10711-023-00814-x arXiv:1701.02303
+      URL: http://arxiv.org/abs/1701.02303v3
+
+  [344] (score 1) Feed-Forward Neural Networks Need Inductive Bias to Learn Equality Relations
+      Authors: Tillman Weyde, Radha Manisha Kopparti
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1812.01662
+      URL: http://arxiv.org/abs/1812.01662v1
+
+  [345] (score 1) Temporal Supervised Contrastive Learning for Modeling Patient Risk Progression
+      Authors: Shahriar Noroozizadeh, Jeremy C. Weiss, George H. Chen
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2312.05933
+      URL: http://arxiv.org/abs/2312.05933v1
+
+  [346] (score 1) Regression Networks for Meta-Learning Few-Shot Classification
+      Authors: Arnout Devos, Matthias Grossglauser
+      Year: 2019  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1905.13613
+      URL: http://arxiv.org/abs/1905.13613v2
+
+  [347] (score 1) Student-Teacher Curriculum Learning via Reinforcement Learning: Predicting Hospital Inpatient Admission Location
+      Authors: Rasheed el-Bouri, David Eyre, Peter Watkinson...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2007.01135
+      URL: http://arxiv.org/abs/2007.01135v1
+
+  [348] (score 1) Open-Ended Learning Leads to Generally Capable Agents
+      Authors: Open Ended Learning Team, Adam Stooke, Anuj Mahajan...
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2107.12808
+      URL: http://arxiv.org/abs/2107.12808v2
+
+  [349] (score 1) Dissimilarity-based Ensembles for Multiple Instance Learning
+      Authors: Veronika Cheplygina, David M. J. Tax, Marco Loog
+      Year: 2014  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1109/TNNLS.2015.2424254 arXiv:1402.1349
+      URL: http://arxiv.org/abs/1402.1349v1
+
+  [350] (score 1) Gaming and Cooperation in Federated Learning: What Can Happen and How to Monitor It
+      Authors: Dongseok Kim, Hyoungsun Choi, Mohamed Jismy Aashik Rasool...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2509.02391
+      URL: http://arxiv.org/abs/2509.02391v3
+
+  [351] (score 1) Differentiated Aggregation to Improve Generalization in Federated Learning
+      Authors: Peyman Gholami, Hulya Seferoglu
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2404.11754
+      URL: http://arxiv.org/abs/2404.11754v4
+
+  [352] (score 1) Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+      Authors: Marek Herde, Denis Huseljic, Bernhard Sick
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2304.02539
+      URL: http://arxiv.org/abs/2304.02539v2
+
+  [353] (score 1) Spectral learning of Bernoulli linear dynamical systems models
+      Authors: Iris R. Stone, Yotam Sagiv, Il Memming Park...
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2303.02060
+      URL: http://arxiv.org/abs/2303.02060v2
+
+  [354] (score 1) Learning Time-Series Representations by Hierarchical Uniformity-Tolerance Latent Balancing
+      Authors: Amin Jalali, Milad Soltany, Michael Greenspan...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2510.01658
+      URL: http://arxiv.org/abs/2510.01658v1
+
+  [355] (score 1) Uncertain Bayesian Networks: Learning from Incomplete Data
+      Authors: Conrad D. Hougen, Lance M. Kaplan, Federico Cerutti...
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1109/MLSP52302.2021.9596205 arXiv:2208.04221
+      URL: http://arxiv.org/abs/2208.04221v1
+
+  [356] (score 1) Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+      Authors: Hubert Baniecki, Przemyslaw Biecek
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-025-06896-w arXiv:2503.08636
+      URL: http://arxiv.org/abs/2503.08636v2
+
+  [357] (score 1) Concave Utility Reinforcement Learning with Zero-Constraint Violations
+      Authors: Mridul Agarwal, Qinbo Bai, Vaneet Aggarwal
+      Year: 2021  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2109.05439
+      URL: http://arxiv.org/abs/2109.05439v3
+
+  [358] (score 1) LETS Forecast: Learning Embedology for Time Series Forecasting
+      Authors: Abrar Majeedi, Viswanatha Reddy Gajjala, Satya Sai Srinath Namburi GNVV...
+      Year: 2025  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2506.06454
+      URL: http://arxiv.org/abs/2506.06454v2
+
+  [359] (score 1) An Empirical Analysis of Federated Learning Models Subject to Label-Flipping Adversarial Attack
+      Authors: Kunal Bhatnagar, Sagana Chattanathan, Angela Dang...
+      Year: 2024  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/978-3-031-83157-7_15 arXiv:2412.18507
+      URL: http://arxiv.org/abs/2412.18507v1
+
+  [360] (score 1) A Learning Framework for n-bit Quantized Neural Networks toward FPGAs
+      Authors: Jun Chen, Liang Liu, Yong Liu...
+      Year: 2020  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1109/TNNLS.2020.2980041 arXiv:2004.02396
+      URL: http://arxiv.org/abs/2004.02396v1
+
+  [361] (score 1) Multi-objective Model-based Policy Search for Data-efficient Learning with Sparse Rewards
+      Authors: Rituraj Kaushik, Konstantinos Chatzilygeroudis, Jean-Baptiste Mouret
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1806.09351
+      URL: http://arxiv.org/abs/1806.09351v3
+
+  [362] (score 1) Reinforcement Learning
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-17
+      URL: https://doi.org/10.1201/9781420067194-17
+
+  [363] (score 1) Evolutionary Learning
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-16
+      URL: https://doi.org/10.1201/9781420067194-16
+
+  [364] (score 1) Probability and Learning
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-12
+      URL: https://doi.org/10.1201/9781420067194-12
+
+  [365] (score 1) Learning with Trees
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-10
+      URL: https://doi.org/10.1201/9781420067194-10
+
+  [366] (score 1) Probabilistic Learning
+      Authors: Stephen Marsland
+      Year: 2014  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/b17476-7
+      URL: https://doi.org/10.1201/b17476-7
+
+  [367] (score 1) Algorithmic Stability
+      Authors: 
+      Year: 2018  Citations: 0  Venue: Foundations of Machine Learning
+      Sources: crossref  doi:10.7551/mitpress/10290.003.0016
+      URL: https://doi.org/10.7551/mitpress/10290.003.0016
+
+  [368] (score 1) Decision by Committee: Ensemble Learning
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-11
+      URL: https://doi.org/10.1201/9781420067194-11
+
+  [369] (score 1) Algorithmic red teaming approaches to secure LLMs
+      Authors: Shaurya Jauhari
+      Year: 2026  Citations: 0  Venue: Machine Learning with Applications
+      Sources: crossref  doi:10.1016/j.mlwa.2025.100815
+      URL: https://doi.org/10.1016/j.mlwa.2025.100815
+
+  [370] (score 1) Algorithmic Trading: Automation and Monitoring
+      Authors: Jason Guevara, Ričards Bulavs, Oskars Linares
+      Year: 2026  Citations: 0  Venue: Algorithmic Trading via AI/Machine Learning with R
+      Sources: crossref  doi:10.1201/9781003750451-8
+      URL: https://doi.org/10.1201/9781003750451-8
+
+  [371] (score 1) Federated Learning
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_16
+      URL: https://doi.org/10.1007/978-981-96-9689-5_16
+
+  [372] (score 1) Algorithmic Stability Analysis
+      Authors: 
+      Year: 2023  Citations: 0  Venue: Mathematical Analysis of Machine Learning Algorithms
+      Sources: crossref  doi:10.1017/9781009093057.008
+      URL: https://doi.org/10.1017/9781009093057.008
+
+  [373] (score 1) Transfer Learning
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_15
+      URL: https://doi.org/10.1007/978-981-96-9689-5_15
+
+  [374] (score 1) Chapter 9: Reinforcement Learning
+      Authors: 
+      Year: 2024  Citations: 0  Venue: Algorithmic Mathematics in Machine Learning
+      Sources: crossref  doi:10.1137/1.9781611977882.ch9
+      URL: https://doi.org/10.1137/1.9781611977882.ch9
+
+  [375] (score 1) Chapter 2: Basic Supervised Learning Algorithms
+      Authors: 
+      Year: 2024  Citations: 0  Venue: Algorithmic Mathematics in Machine Learning
+      Sources: crossref  doi:10.1137/1.9781611977882.ch2
+      URL: https://doi.org/10.1137/1.9781611977882.ch2
+
+  [376] (score 1) Probabilistic Linear Solvers: Algorithmic Scaffold
+      Authors: 
+      Year: 2022  Citations: 0  Venue: Probabilistic Numerics
+      Sources: crossref  doi:10.1017/9781316681411.025
+      URL: https://doi.org/10.1017/9781316681411.025
+
+  [377] (score 1) Compute Optimizations
+      Authors: 
+      Year: 2026  Citations: 0  Venue: Shipping Machine Learning Systems
+      Sources: crossref  doi:10.1017/9781009127356.008
+      URL: https://doi.org/10.1017/9781009127356.008
+
+  [378] (score 1) The Longest Transition or Multiple Revolutions? Curves and Steps in the Record of Human Origins1
+      Authors: J.A.J. Gowlett
+      Year: 2014  Citations: 0  Venue: Lucy to Language
+      Sources: crossref  doi:10.1093/acprof:osobl/9780199652594.003.0006
+      URL: https://doi.org/10.1093/acprof:osobl/9780199652594.003.0006
+
+  [379] (score 1) Multi-variant learning
+      Authors: Alan R. Jones
+      Year: 2018  Citations: 0  Venue: Learning, Unlearning and Re-learning Curves
+      Sources: crossref  doi:10.4324/9781315160092-6
+      URL: https://doi.org/10.4324/9781315160092-6
+
+  [380] (score 1) Equivalent Unit Learning
+      Authors: Alan R. Jones
+      Year: 2018  Citations: 0  Venue: Learning, Unlearning and Re-learning Curves
+      Sources: crossref  doi:10.4324/9781315160092-5
+      URL: https://doi.org/10.4324/9781315160092-5
+
+  [381] (score 1) An Academy Customer Experience Benchmark Observation
+      Authors: Erik Bean
+      Year: 2017  Citations: 0  Venue: Internet Learning
+      Sources: crossref  doi:10.18278/il.5.1.3
+      URL: https://doi.org/10.18278/il.5.1.3
+
+  [382] (score 1) Unlearning and re-learning techniques
+      Authors: Alan R. Jones
+      Year: 2018  Citations: 0  Venue: Learning, Unlearning and Re-learning Curves
+      Sources: crossref  doi:10.4324/9781315160092-4
+      URL: https://doi.org/10.4324/9781315160092-4
+
+  [383] (score 1) Unit Learning Curve – Cost Driver Segmentation
+      Authors: Alan R. Jones
+      Year: 2018  Citations: 0  Venue: Learning, Unlearning and Re-learning Curves
+      Sources: crossref  doi:10.4324/9781315160092-3
+      URL: https://doi.org/10.4324/9781315160092-3
+
+  [384] (score 1) Setting a benchmark
+      Authors: 
+      Year: 2005  Citations: 0  Venue: Learning Disability Practice
+      Sources: crossref  doi:10.7748/ldp.8.6.9.s8
+      URL: https://doi.org/10.7748/ldp.8.6.9.s8
+
+  [385] (score 1) CULTIVATING CONCEPTUAL CHANGE WITH BENCHMARK LESSONS
+      Authors: 
+      Year: 2013  Citations: 0  Venue: Thinking Practices in Mathematics and Science Learning
+      Sources: crossref  doi:10.4324/9780203053119-14
+      URL: https://doi.org/10.4324/9780203053119-14
+
+  [386] (score 0) Introduction
+      Authors: 
+      Year: 2011  Citations: 4  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-5
+      URL: https://doi.org/10.1201/9781420067194-5
+
+  [387] (score 0) Python
+      Authors: 
+      Year: 2011  Citations: 2  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-20
+      URL: https://doi.org/10.1201/9781420067194-20
+
+  [388] (score 0) The Multi-Layer Perceptron
+      Authors: 
+      Year: 2011  Citations: 2  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-7
+      URL: https://doi.org/10.1201/9781420067194-7
+
+  [389] (score 0) Memory Efficient Multi-Scale Line Detector Architecture for Retinal Blood Vessel Segmentation
+      Authors: Hamza Bendaoudi, Farida Cheriet, J. M. Pierre Langlois
+      Year: 2016  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1612.09524
+      URL: http://arxiv.org/abs/1612.09524v1
+
+  [390] (score 0) Impact of Traditional Sparse Optimizations on a Migratory Thread Architecture
+      Authors: Thomas B. Rolinger, Christopher D. Krieger
+      Year: 2018  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:1812.05955
+      URL: http://arxiv.org/abs/1812.05955v1
+
+  [391] (score 0) Graphical Models
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-19
+      URL: https://doi.org/10.1201/9781420067194-19
+
+  [392] (score 0) Linear Discriminants
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-6
+      URL: https://doi.org/10.1201/9781420067194-6
+
+  [393] (score 0) Dimensionality Reduction
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-14
+      URL: https://doi.org/10.1201/9781420067194-14
+
+  [394] (score 0) Preliminaries
+      Authors: Stephen Marsland
+      Year: 2014  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/b17476-2
+      URL: https://doi.org/10.1201/b17476-2
+
+  [395] (score 0) Optimisation and Search
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-15
+      URL: https://doi.org/10.1201/9781420067194-15
+
+  [396] (score 0) Gaussian Processes
+      Authors: Stephen Marsland
+      Year: 2014  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/b17476-18
+      URL: https://doi.org/10.1201/b17476-18
+
+  [397] (score 0) Radial Basis Functions and Splines
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-8
+      URL: https://doi.org/10.1201/9781420067194-8
+
+  [398] (score 0) Markov Chain Monte Carlo (MCMC) Methods
+      Authors: 
+      Year: 2011  Citations: 0  Venue: Machine Learning
+      Sources: crossref  doi:10.1201/9781420067194-18
+      URL: https://doi.org/10.1201/9781420067194-18
+
+  [399] (score 0) Clustering
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_3
+      URL: https://doi.org/10.1007/978-981-96-9689-5_3
+
+  [400] (score 0) Ensembles
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_12
+      URL: https://doi.org/10.1007/978-981-96-9689-5_12
+
+  [401] (score 0) Regression
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_9
+      URL: https://doi.org/10.1007/978-981-96-9689-5_9
+
+  [402] (score 0) Back Matter
+      Authors: 
+      Year: 2024  Citations: 0  Venue: Algorithmic Mathematics in Machine Learning
+      Sources: crossref  doi:10.1137/1.9781611977882.bm
+      URL: https://doi.org/10.1137/1.9781611977882.bm
+
+  [403] (score 0) Model Selection
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_11
+      URL: https://doi.org/10.1007/978-981-96-9689-5_11
+
+  [404] (score 0) Performance Evaluation
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_8
+      URL: https://doi.org/10.1007/978-981-96-9689-5_8
+
+  [405] (score 0) Dimension Reduction
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_5
+      URL: https://doi.org/10.1007/978-981-96-9689-5_5
+
+  [406] (score 0) Local Models
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_7
+      URL: https://doi.org/10.1007/978-981-96-9689-5_7
+
+  [407] (score 0) Online Clustering
+      Authors: Jeremiah D. Deng
+      Year: 2026  Citations: 0  Venue: Machine Learning: Foundations, Methodologies, and Applications Machine Learning with Julia
+      Sources: crossref  doi:10.1007/978-981-96-9689-5_4
+      URL: https://doi.org/10.1007/978-981-96-9689-5_4
+
+  [408] (score 0) Introduction and objectives
+      Authors: Alan R. Jones
+      Year: 2018  Citations: 0  Venue: Learning, Unlearning and Re-learning Curves
+      Sources: crossref  doi:10.4324/9781315160092-1
+      URL: https://doi.org/10.4324/9781315160092-1
+
+  [409] (score 0) The cost impact of collaborative working
+      Authors: Alan R. Jones
+      Year: 2018  Citations: 0  Venue: Learning, Unlearning and Re-learning Curves
+      Sources: crossref  doi:10.4324/9781315160092-8
+      URL: https://doi.org/10.4324/9781315160092-8
+
+  [410] (score 5) [survey] Training Compute-Optimal Transformer Models: A Review of Scaling Laws, Allocation, and Practice
+      Authors: Alexander Memming
+      Year: None  Citations: 0  Venue: 
+      Sources: crossref  doi:10.2139/ssrn.7142719
+      URL: https://doi.org/10.2139/ssrn.7142719
+
+  [411] (score 4) [survey] From Euclidean to Graph-Structured Data: A Survey of Collaborative Learning
+      Authors: Rémi Bourgerie, Šarūnas Girdzijauskas, Viktoria Fodor
+      Year: 2026  Citations: 0  Venue: arXiv
+      Sources: arxiv  arXiv:2609.02984
+      URL: http://arxiv.org/abs/2609.02984v1
+
+  [412] (score 3) [survey] Learning Curves for Decision Making in Supervised Machine Learning: A Survey
+      Authors: Felix Mohr, Jan N. van Rijn
+      Year: 2022  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-024-06619-7 arXiv:2201.12150
+      URL: http://arxiv.org/abs/2201.12150v2
+
+  [413] (score 3) [survey] Emotion in Reinforcement Learning Agents and Robots: A Survey
+      Authors: Thomas M. Moerland, Joost Broekens, Catholijn M. Jonker
+      Year: 2017  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-017-5666-0 arXiv:1705.05172
+      URL: http://arxiv.org/abs/1705.05172v1
+
+  [414] (score 3) [survey] Review of: "Machine Learning Methods in Algorithmic Trading: An Experimental Evaluation of Supervised Learning Techniques for Stock Price"
+      Authors: W Gao
+      Year: 2023  Citations: 0  Venue: 
+      Sources: crossref  doi:10.32388/n3cm1z
+      URL: https://doi.org/10.32388/n3cm1z
+
+  [415] (score 3) [survey] Review for "Benchmark Maturity in MOF Adsorption Machine Learning: When Do Conclusions Become Scientifically Reliable?"
+      Authors: 
+      Year: 2026  Citations: 0  Venue: 
+      Sources: crossref  doi:10.1039/d6dd00351f/v1/review2
+      URL: https://doi.org/10.1039/d6dd00351f/v1/review2
+
+  [416] (score 2) [survey] Active learning for data streams: a survey
+      Authors: Davide Cacciarelli, Murat Kulahci
+      Year: 2023  Citations: 0  Venue: arXiv
+      Sources: arxiv  doi:10.1007/s10994-023-06454-2 arXiv:2302.08893
+      URL: http://arxiv.org/abs/2302.08893v4
+
+  [417] (score 2) [survey] Review of "Scaling laws in Hall-inertial range turbulence"
+      Authors: 
+      Year: 2019  Citations: 0  Venue: 
+      Sources: crossref  doi:10.5194/angeo-2019-69-rc1
+      URL: https://doi.org/10.5194/angeo-2019-69-rc1
+
+  [418] (score 2) [survey] Review of "Marginal cost curves for water footprint reduction in irrigated agriculture: guiding a cost-effective reduction of crop water consumption to a benchmark or permit level"
+      Authors: 
+      Year: 2017  Citations: 0  Venue: 
+      Sources: crossref  doi:10.5194/hess-2017-63-rc5
+      URL: https://doi.org/10.5194/hess-2017-63-rc5
+
+  [419] (score 2) [survey] Review comment on &amp;amp;#8220;Marginal cost curves for water footprint reduction in irrigated agriculture: guiding a cost-effective reduction of crop water consumption to a benchmark or permit level&amp;amp;#8221;
+      Authors: 
+      Year: 2017  Citations: 0  Venue: 
+      Sources: crossref  doi:10.5194/hess-2017-63-rc1
+      URL: https://doi.org/10.5194/hess-2017-63-rc1
+
+Total: 419 unique papers (ranked; surveys sunk to the bottom).

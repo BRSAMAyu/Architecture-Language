@@ -1,0 +1,72 @@
+2026-12-18
+Generalizing Guess–Verify–Refine:
+Self-Sampling for Exact Top-K in Long-Context
+Sparse Attention Across GPU Generations
+Long Cheng*, Ritchie Zhao, Yue Weng, Min Li, Timmy Liu, Xianjie Qiao, Kefeng Duan,
+Meng Wang, Yu-Jung Chen, Xiaoming Chen, Bita Darvish Rouhani, June Yang*
+NVIDIA
+Abstract
+In long-context sparse attention, radix selection scans each score row repeatedly. Temporal Guess–Verify–
+Refine (GVR) accelerates exact top-𝐾selection by exploiting correlations between decoding steps. We present
+self-sampling GVR, a stateless generalization for both prefill and decode. On the streaming path, two ranks
+from a sector-aligned current-row sample guide candidate admission and concentrate 256 histogram bins near
+rank 𝐾. One pass counts and stages candidates. After verifying that at least 𝐾scores qualify and all are
+staged, with recovery if either fails, GVR refines the crossing bin exactly. On B200, 2,342 of 2,372 nonsplit
+streaming cases (98.74%) succeeded on the first pass; with candidates and bins fixed, the sampled upper
+anchor cut median crossing-bin occupancy from 94 scores to 11. Across 9,746 FP32 DeepSeek-V3.2/V4 cases,
+GVR achieved 4.98–6.10× geometric-mean speedups over same-GPU radix on H100 SXM, H200, H20-3e, B200
+and Rubin R100, and 1.49× over the per-case fastest of radix, SGLang, FlashInfer, DeepSelect and HPC-Ops
+on B200. At batch 1,024, B200 roofline efficiency averages 38.4–42.2% across the three models, peaking at
+63.7–75.1%. Cross-GPU predictions separate transfer and residual time, with errors governed by parallelism
+and dispatch on Hopper and bandwidth calibration on Rubin. In TensorRT-LLM on 4–32 GB300s, GVR
+improved per-user generation rates over radix across all 81 valid DeepSeek-V4 Pro AgentX configurations
+(median +6.5%), projecting a 10.6% gain at 1,000 output tokens/s/GPU under continuous allocation. On
+eight B200s, single-request time per output token fell 9.2–18.7% without speculation and 5.7–14.2% with three
+speculative tokens.
+Keywords: top-K selection, sparse attention, GPU algorithms, LLM inference, roofline, performance portability
+1. Introduction
+Sparse attention bounds the cost of long-context inference by letting each query attend to a few
+thousand cached tokens. In DeepSeek Sparse Attention (DSA), a lightweight indexer scores every
+cached position and an exact top-𝐾selector picks the 𝐾positions, 512 to 2,048 in DeepSeek-V3.2
+and V4, that the attention kernel will read [1,2]. GLM-5 and the sparse layers of Kimi K3.1 Pro
+adopt the same design [3,4]. The selector runs for every query row of every sparse layer, in decode
+and in prefill. Its input grows with the context: a 1M-token DeepSeek-V4 context gives indexer rows
+of 262,127 scores, and one decode launch can carry 1,024 such rows. Its output does not grow. A
+row of 131,072 FP32 scores occupies 512 KiB, while its 1,024 selected INT32 indices occupy 4 KiB.
+Any unread score could belong to the answer, so an exact selector must read the whole row at least
+once. What it can control is the extra work spent locating the boundary between the 𝐾winners
+and the rest. Radix selection, the basis of most production GPU selectors [5,6], finds that boundary
+one key digit at a time. It must histogram the entire row before it knows which digit bucket holds
+the 𝐾-th score, then traverse the row again to collect that bucket. The first digit separates little,
+because indexer scores are concentrated in a narrow range: across 560 captured DeepSeek rows, the
+leading 8 bits of the order-preserving FP32 key left a median of 2,662.5 scores in the bucket that
+contains rank 𝐾, even after the scores below a common floor were discarded (Section 5.3). On a
+B200 GPU, the production radix selector of TensorRT-LLM [7] takes 50.9 𝜇s for one 262,127-score
+* Correspondence
+Long Cheng (loncheng@nvidia.com)
+June Yang (juney@nvidia.com)
+This work has been submitted to the IEEE for possible publication.
+Copyright may be transferred without notice, after which this version may no longer be accessible.
+arXiv:2612.38217v1  [cs.DC]  23 Dec 2026
+Generalizing Guess–Verify–Refine for Long-Context Sparse Attention
+DeepSeek-V4 Pro row, although one read of the row at the sustained bandwidth takes 0.15𝜇s. For a
+batch of 1,024 such rows it takes 1,149 𝜇s against a single-read bound of 150 𝜇s.
+The first Guess–Verify–Refine (GVR) selector [8] changed the order of this work. GVR guesses a
+threshold, verifies with exact full-row counts that it admits at least 𝐾and at most a buffer’s worth
+of scores, and refines the boundary exactly among the admitted candidates. A wrong guess costs
+time, never correctness. Its first form predicted the threshold from the previous decode step: the
+current scores at the previous step’s top-𝐾indices estimate the current 𝐾-th score. Later predictors
+such as LiteTopK [9] and DoSA [10] move prediction into the indexer (Section 6).
+Temporal GVR exploits overlap between consecutive top-𝐾sets. On near-64K decodes, per-layer
+mean overlap ranges from 5.7% to 86.7% (Appendix A). Prefill and the first decode step have no
+previous top-𝐾set to draw on.
+We present self-sampling GVR, which applies the same verification and refinement principles to
+thresholds estimated from the current row. This removes the need for per-request selection history,
+simplifying CUDA Graph replay and prefill–decode handoff. The idea goes back to Floyd and
+Rivest’s SELECT [11]: a random sample brackets the target order statistic, and an exact partition of
+the full input makes the bracket safe. On a GPU, however, the scarce resources are full-row passes,
+synchronization and on-chip capacity, not comparisons. Self-sampling GVR reads the sample in
+sector-aligned windows inside the selection kernel and sizes it to target a fixed number of samples
+in the admitted tail. One rank sets a threshold based on the target candidate count. A second
+focuses 256 histogram bins near rank 𝐾. A fused pass counts and stages candidates. After verifying
+coverage and compl

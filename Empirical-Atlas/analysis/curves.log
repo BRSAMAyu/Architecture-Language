@@ -1,0 +1,55 @@
+method        Mamba   TF  TF-ft  TTT-Linear  TTT-Linear-T  TTT-MLP  TTT-MLP-T
+corpus ctx_K                                                                 
+Books  1      1.109  1.0    NaN       0.988           NaN    0.912        NaN
+       2      1.129  1.0    NaN       1.033           NaN    0.958        NaN
+       4      1.323  1.0  1.014       1.228           NaN    1.164        NaN
+       8      1.585  1.0  1.404       1.704           NaN    1.627        NaN
+       16     2.035  1.0  2.098       2.495           NaN    2.457        NaN
+       32     3.286  1.0  3.412       4.250           NaN    4.199        NaN
+Pile   2      1.026  1.0    NaN       1.051         0.699    0.997      0.812
+       8      1.447  1.0    NaN       1.731         1.171    1.730      1.347
+method        Mamba   TF  TF-ft  TTT-Linear  TTT-Linear-T  TTT-MLP  TTT-MLP-T
+corpus ctx_K                                                                 
+Books  1      1.086  1.0    NaN       1.014           NaN    0.942        NaN
+       2      1.116  1.0    NaN       1.017           NaN    0.959        NaN
+       4      1.289  1.0  1.059       1.134           NaN    1.120        NaN
+       8      1.546  1.0  1.285       1.709           NaN    1.623        NaN
+       16     1.912  1.0  1.834       2.610           NaN    2.419        NaN
+       32     2.829  1.0  2.784       4.077           NaN    4.059        NaN
+Pile   2      1.089  1.0    NaN       1.124         0.637    1.023      0.807
+       8      1.535  1.0    NaN       1.728         1.405    1.649      1.414
+method         Mamba      TF  TF-ft  ...  TTT-Linear-T  TTT-MLP  TTT-MLP-T
+corpus ctx_K                         ...                                  
+Books  1      10.378  10.489    NaN  ...           NaN   10.599        NaN
+       2       9.943  10.073    NaN  ...           NaN   10.118        NaN
+       4       9.659   9.953  9.940  ...           NaN    9.791        NaN
+       8       9.610  10.167  9.722  ...           NaN    9.571        NaN
+       16      9.679  10.897  9.640  ...           NaN    9.480        NaN
+       32      9.800  12.330  9.747  ...           NaN    9.554        NaN
+Pile   2       6.686   6.696    NaN  ...         6.954    6.724      6.854
+       8       6.494   6.676    NaN  ...         6.643    6.364      6.504
+
+[8 rows x 7 columns]
+method                 Mamba         TF      TF-ft  TTT-Linear   TTT-MLP
+interp target_ppl                                                       
+linear 10          10.013333  28.329053  10.174887    6.948065  6.978879
+       11           5.219959  21.234312   5.182768    4.515632  4.521983
+       12           3.092910  14.139572   2.754292    2.596092  2.065086
+log    10           8.601162  28.259433   8.283055    6.649138  6.730584
+       11           4.237002  17.615019   4.105836    3.435968  3.306564
+       12           2.223195  11.441339   2.233098    1.897778  1.728136
+   corpus  ctx_K   method  ...     TF_ppl  saved_bits_vs_TF  linear_ppl
+9   Books      1  TTT-MLP  ...  12.645503         -0.008480   12.958772
+10  Books      1  TTT-MLP  ...  11.327878         -0.014474   11.811404
+11  Books      1  TTT-MLP  ...  10.488839         -0.015010   10.731481
+21  Books      2  TTT-MLP  ...  12.337134          0.020200   12.395789
+22  Books      2  TTT-MLP  ...  10.956576          0.002906   11.290526
+23  Books      2  TTT-MLP  ...  10.072787         -0.006454   10.247704
+36  Books      4  TTT-MLP  ...  12.469222          0.077271   12.047544
+37  Books      4  TTT-MLP  ...  10.950487          0.046996   10.952807
+38  Books      4  TTT-MLP  ...   9.952599          0.023640    9.919778
+51  Books      8  TTT-MLP  ...  13.179660          0.179502   11.873158
+52  Books      8  TTT-MLP  ...  11.386064          0.132229   10.752108
+53  Books      8  TTT-MLP  ...  10.167395          0.087282    9.699778
+
+[12 rows x 8 columns]

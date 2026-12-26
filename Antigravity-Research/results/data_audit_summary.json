@@ -1,0 +1,274 @@
+{
+  "inventory": {
+    "nb201": {
+      "rows": 46875,
+      "unique_models": 15625,
+      "datasets": 3,
+      "modality": "Vision"
+    },
+    "nds": {
+      "rows": 200391,
+      "unique_models": 199946,
+      "datasets": 2,
+      "modality": "Vision"
+    },
+    "lcdb_0.1.0_summary": {
+      "rows": 72224,
+      "raw_trials_streamed": 1953371,
+      "unique_learners": 20,
+      "datasets": 248,
+      "modality": "Tabular"
+    },
+    "tabzilla": {
+      "rows": 3281,
+      "unique_learners": 22,
+      "datasets": 176,
+      "modality": "Tabular"
+    },
+    "tabarena": {
+      "rows": 2408,
+      "unique_learners": 19,
+      "datasets": 193,
+      "modality": "Tabular"
+    },
+    "graphgym": {
+      "rows": 7828,
+      "unique_configs": 4291,
+      "datasets": 15,
+      "modality": "Graph"
+    },
+    "timm_imagenet": {
+      "rows": 1556,
+      "unique_models": 1266,
+      "with_gmacs": 1556,
+      "modality": "Vision"
+    },
+    "openclip_scaling": {
+      "rows": 1312,
+      "unique_models": 5,
+      "datasets": 41,
+      "modality": "Multimodal"
+    },
+    "chinchilla_svg": {
+      "rows": 245,
+      "modality": "Language"
+    },
+    "olmo_ladder": {
+      "rows": 30,
+      "unique_runs": 30,
+      "modality": "Language"
+    },
+    "pythia_v1": {
+      "rows": 6554,
+      "unique_runs": 21,
+      "tasks": 8,
+      "modality": "Language"
+    },
+    "epoch_ai_models": {
+      "rows": 3746,
+      "with_compute": 1432,
+      "with_params": 2390,
+      "modality": "Multi"
+    },
+    "paper_controlled_tables": {
+      "rows": 283,
+      "papers": 5,
+      "unique_models": 47,
+      "datasets": 26,
+      "modality": "Language/Diffusion/Tabular/Audio"
+    },
+    "literature_index_dedup": 16621
+  },
+  "totals": {
+    "total_dedup_observations": 342987,
+    "total_raw_observations_incl_lcdb_folds_and_epoch": 2227880,
+    "literature_papers_dedup": 16621,
+    "modalities": [
+      "Audio",
+      "Diffusion",
+      "Graph",
+      "Language",
+      "Multimodal",
+      "Tabular",
+      "Vision"
+    ],
+    "year_span_data": "1950-2026 (Epoch AI + literature + primary benchmarks)"
+  },
+  "effective_sample_sizes": {
+    "nb201_icc0.5": 1184.8341232227488,
+    "nds_icc0.5": 1355.4006296283403,
+    "lcdb_task_learner_neff": 4367.0,
+    "lcdb_kish_by_dataset": 214.8076372151495,
+    "graphgym_icc0.5": 512.6454961077474,
+    "tabzilla_dataset_alg": 3281.0,
+    "openclip_arch_ds": 205.0,
+    "paper_controlled_models_scales": 71.0
+  },
+  "noise_floor_summary": [
+    {
+      "dataset_regime": "NDS_CIFAR10_reruns_exact",
+      "n_groups": 4,
+      "variation_source": "random_seed_rerun",
+      "raw_metric": "best_top1_err",
+      "median_std_abs": 0.1611483605417804,
+      "median_cv_pct": 2.558615459202259,
+      "p90_cv_pct": 3.477295173175923,
+      "acc_median_cv_pct": 0.1740079736236233,
+      "local_slope_per_lnC": 0.8107331548078328,
+      "implied_meff_noise_median_pct": 19.876868188519712,
+      "implied_meff_noise_p90_pct": 28.78432804279806
+    },
+    {
+      "dataset_regime": "NDS_CIFAR10_lr_wd_HPO_sweep",
+      "n_groups": 139,
+      "variation_source": "hpo_lr_wd_recipe_plus_arch_bin",
+      "raw_metric": "best_top1_err",
+      "median_std_abs": 22.07263803898392,
+      "median_cv_pct": 118.90048369793145,
+      "p90_cv_pct": 132.73330233555646,
+      "acc_median_cv_pct": 26.994929418675888,
+      "local_slope_per_lnC": 1.8862982289710006,
+      "implied_meff_noise_median_pct": 1170.156325228849,
+      "implied_meff_noise_p90_pct": 1787.5221794366284
+    },
+    {
+      "dataset_regime": "NB201_ImageNet16-120_iso_param_flop_cells",
+      "n_groups": 26,
+      "variation_source": "cell_topology_at_exact_iso_param_flop",
+      "raw_metric": "test_top1_err",
+      "median_std_abs": 3.324288143018398,
+      "median_cv_pct": 5.505480140864986,
+      "p90_cv_pct": 7.534293243319484,
+      "acc_median_cv_pct": 8.579515787394978,
+      "local_slope_per_lnC": 4.974501052762861,
+      "implied_meff_noise_median_pct": 66.82656426762787,
+      "implied_meff_noise_p90_pct": 95.69696420208159
+    },
+    {
+      "dataset_regime": "NB201_cifar10_iso_param_flop_cells",
+      "n_groups": 26,
+      "variation_source": "cell_topology_at_exact_iso_param_flop",
+      "raw_metric": "test_top1_err",
+      "median_std_abs": 0.7998519142295609,
+      "median_cv_pct": 10.21234911636494,
+      "p90_cv_pct": 35.15091712760531,
+      "acc_median_cv_pct": 0.8795768170894589,
+      "local_slope_per_lnC": 4.588917467929623,
+      "implied_meff_noise_median_pct": 17.43007844049174,
+      "implied_meff_noise_p90_pct": 99.3826720781717
+    },
+    {
+      "dataset_regime": "NB201_cifar100_iso_param_flop_cells",
+      "n_groups": 26,
+      "variation_source": "cell_topology_at_exact_iso_param_flop",
+      "raw_metric": "test_top1_err",
+      "median_std_abs": 1.800695229657383,
+      "median_cv_pct": 5.777711364269777,
+      "p90_cv_pct": 15.063007168926259,
+      "acc_median_cv_pct": 2.6138689368288333,
+      "local_slope_per_lnC": 6.050269818250459,
+      "implied_meff_noise_median_pct": 29.762230177332583,
+      "implied_meff_noise_p90_pct": 106.681751928155
+    },
+    {
+      "dataset_regime": "LCDB_0.1.0_outer_inner_CV",
+      "n_groups": 11938,
+      "variation_source": "data_subsampling_cv_folds",
+      "raw_metric": "test_err_rate",
+      "median_std_abs": 0.02250596550546224,
+      "median_cv_pct": 10.553324625286841,
+      "p90_cv_pct": 37.30328417621333,
+      "acc_median_cv_pct": 3.482495979202035,
+      "local_slope_per_lnC": 0.01616702375859817,
+      "implied_meff_noise_median_pct": 100.49136086520993,
+      "implied_meff_noise_p90_pct": 712.523462011035
+    },
+    {
+      "dataset_regime": "GraphGym_GNN_multiseed",
+      "n_groups": 7828,
+      "variation_source": "random_seed_reported_std",
+      "raw_metric": "val_accuracy",
+      "median_std_abs": 0.0095,
+      "median_cv_pct": 2.031831134564644,
+      "p90_cv_pct": 14.944913440964795,
+      "acc_median_cv_pct": 2.031831134564644,
+      "local_slope_per_lnC": NaN,
+      "implied_meff_noise_median_pct": 3.5372393263856914,
+      "implied_meff_noise_p90_pct": 23.146742507515818
+    },
+    {
+      "dataset_regime": "OLMo_ladder_1xC_reruns",
+      "n_groups": 5,
+      "variation_source": "identical_run_rerun_diff",
+      "raw_metric": "c4_ce_loss",
+      "median_std_abs": 0.0004411932102120387,
+      "median_cv_pct": 0.01535100847719979,
+      "p90_cv_pct": 0.020498939961358906,
+      "acc_median_cv_pct": 0.01535100847719979,
+      "local_slope_per_lnC": 0.05,
+      "implied_meff_noise_median_pct": 0.8823864204240773,
+      "implied_meff_noise_p90_pct": 1.411683402763289
+    },
+    {
+      "dataset_regime": "Pythia_v1_zeroshot_eval_stderr",
+      "n_groups": 5528,
+      "variation_source": "finite_eval_benchmark_stderr",
+      "raw_metric": "zeroshot_acc",
+      "median_std_abs": 0.011636154334663584,
+      "median_cv_pct": 2.5122565103334407,
+      "p90_cv_pct": 7.262730392025679,
+      "acc_median_cv_pct": 2.5122565103334407,
+      "local_slope_per_lnC": NaN,
+      "implied_meff_noise_median_pct": NaN,
+      "implied_meff_noise_p90_pct": NaN
+    }
+  ],
+  "flop_convention_spread_median_pct": 10.815663700456813,
+  "flop_convention_spread_max_pct": 55.65457639213322,
+  "anomalies": {
+    "nds_flops_field_is_macs": "NDS JSON 'flops' field matches MACs convention (2 FLOPs per MAC); multiplied by 2.0 to standardize to FLOPs.",
+    "nb201_degenerate_cells_err_ge_85pct": 1524,
+    "nb201_missing_per_seed_in_naslib_pickle": "nb201_all.pickle in NASLib stores averaged floats per (arch, dataset) rather than individual seed trajectories.",
+    "lcdb_nonfinite_logloss_filtered": 0,
+    "lcdb_compute_flops_not_recorded": "LCDB records wall-clock traintime (hardware-dependent), NOT FLOPs; FLOPs must be labeled analytical_complexity_estimate.",
+    "epoch_ai_missing_compute_pct": 61.772557394554184,
+    "timm_missing_gmacs_count": 0
+  },
+  "olmo_rerun_pairs": [
+    {
+      "run": "190M-1xC",
+      "loss_orig": 3.600973129272461,
+      "loss_rerun": 3.599918842315674,
+      "abs_diff": 0.0010542869567871094,
+      "rel_diff_pct": 0.029282121185733874
+    },
+    {
+      "run": "1B-1xC",
+      "loss_orig": 3.063071012496948,
+      "loss_rerun": 3.0635383129119873,
+      "abs_diff": 0.0004673004150395066,
+      "rel_diff_pct": 0.015254780914509037
+    },
+    {
+      "run": "370M-1xC",
+      "loss_orig": 3.3942558765411377,
+      "loss_rerun": 3.3948447704315186,
+      "abs_diff": 0.0005888938903808594,
+      "rel_diff_pct": 0.01734821505830686
+    },
+    {
+      "run": "3B-1xC",
+      "loss_orig": 2.8743460178375244,
+      "loss_rerun": 2.8737220764160156,
+      "abs_diff": 0.0006239414215087891,
+      "rel_diff_pct": 0.021709604384560297
+    },
+    {
+      "run": "760M-1xC",
+      "loss_orig": 3.2020273208618164,
+      "loss_rerun": 3.201113224029541,
+      "abs_diff": 0.0009140968322753906,
+      "rel_diff_pct": 0.02855151549046313
+    }
+  ]
+}

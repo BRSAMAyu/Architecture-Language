@@ -1,0 +1,2413 @@
+                                                                                                                                                                                                           2026-11-16
+
+
+
+                                             ArchSpace: Recording, Reviewing, and
+                                             Referencing LLM Architecture Research
+                                             Jie Wang1,4 , Tong Zhu1 , Jiahao Kuang1,4 , Zhe Xu1 , Mowen Ruan1,3 , Yunkai Chai1,3 , Yuliang Liu1,3,5,8 ,
+                                             Dehong Zheng1,2 , Rubin Wei1 , Yu Cheng1,7 , Bowen Zhou1,6 ,
+                                             Tao Ji1,2,† , Zhouhan Lin1,3,† and Qi Zhang1,2
+                                             1
+                                                 Shanghai AI Laboratory, 2 Fudan University, 3 Shanghai Jiao Tong University, 4 East China Normal University,
+                                             5
+                                                 Shanghai Innovation Institute, 6 Tsinghua University, 7 Nanyang Technological University, 8 Nanjing University
+
+
+
+
+arXiv:2611.17332v2 [cs.CL] 13 Nov 2026
+                                             Model architecture shapes the scaling behavior, training efficiency, and inference cost of LLMs, making it a
+                                             central focus of both industry and academia. In industry, teams such as those behind DeepSeek, Qwen, and
+                                             Kimi routinely introduce architectural innovations, yet public reports rarely document which ideas succeeded,
+                                             which were abandoned, and why. In academia, limited compute and inconsistent baselines often restrict
+                                             evaluations to small-scale, single-point comparisons, making it difficult to establish whether improvements
+                                             hold at larger scales or translate into broader impact. ArchSpace addresses both gaps as a public platform for
+                                             Recording, Reviewing, and Referencing Architecture Research: each proposal is recorded with its experiments and
+                                             reasoning, reviewed by the community, and referenced by later work. To evaluate ideas before costly large-scale
+                                             training, ArchSpaceleverages scaling laws to predict model loss at larger scales from smaller experiments, a
+                                             practice widely adopted in industry. We provide initial references that make the platform usable: Qwen3.5 and
+                                             OLMo3 baselines, fitted scaling laws, and a reusable training recipe. Ideas validated through this review can in
+                                             turn become new baselines, and ArchSpace thereby aims to broaden the range of ideas that shape the next
+                                             generation of models.
+
+                                                                                             https://www.archspace.live/ § GitHub õ Training dataset
+                                                                                                Qwen3.5 baseline collection OLMo3 baseline collection
+
+                                                                    Universities and independent researchers only                            With industry participation                Industry share (right axis)
+                                                                    750                                                                                                                                    100%
+
+
+
+                                                 Number of papers
+                                                                                      74.6%      73.1%      70.1%       73.5%        77.5%      73.9%      73.3%
+                                                                                                                                                                                                                Industry share
+                                                                          60.7%                                                                                       63.3%     60.6%    57.7%   58.6%     75%
+                                                                    500
+
+                                                                                                                                                                                                                  of papers
+                                                                                                                                                                                                     290   50%
+                                                                    250                                                                   172        178        187                211 166 226 205
+                                                                                                      125                                                                  159 137
+                                                                          44 68
+                                                                                           106
+                                                                                                 46         46
+                                                                                                                  108        100
+                                                                                                                                     50         63         68         92                                   25%
+                                                                                      36                                36
+                                                                     0                                                                                                                                     0%
+                                                                          23Q4        24Q1       24Q2       24Q3        24Q4         25Q1       25Q2       25Q3       25Q4      26Q1     26Q2    26Q3
+                                                                          96.1%                  90.2%      95.4%                    96.2%                            93.9%
+                                                                                      88.4%                             87.2%                   87.0%      87.3%                                           100%
+                                                                                                                                                                                                 77.9%
+
+
+                                         Total citations
+                                                           40,000                                                                                                               68.4%    72.0%
+                                                                                                                                                                                                                Industry share
+                                                                                                  32,944                                                                                                   75%
+
+                                                                                                                                                                                                                  of citations
+                                                                            20,699                                                                                                                         50%
+                                                           20,000                                             10,813               13,999
+                                                                                        10,003
+                                                                                               3,562                       5,651                      4,152    4,426                                       25%
+                                                                          832        1,317                  521         829      560      4943,296 602      289      423 914 288 739             61 215
+                                                                     0                                                                                                                                     0%
+                                                                          23Q4        24Q1       24Q2       24Q3        24Q4         25Q1       25Q2       25Q3       25Q4      26Q1     26Q2    26Q3
+                                                                                                                                   Publication date
+                                             Figure 1: Academic architecture research receives a disproportionately small citation share, motivating
+                                             ArchSpace’s goal of broader visibility and recognition.
+                                                           † Corresponding authors.
+                            ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+1. Introduction
+Architecture forms the foundation of a large language model (LLM), shaping its performance, scaling behavior,
+and efficiency during training and inference. When teams such as DeepSeek, Qwen, and Kimi release new
+open models, they also introduce architectural changes and innovations. Validating these designs involves
+costly training experiments. However, the experiments and trade-offs behind most models remain inaccessible,
+leaving the community with little account of which ideas succeeded, which were abandoned, and why. An open
+and complete record of validation would therefore be as valuable to subsequent research as a new idea itself.
+    The value of such records also depends on whether researchers discover the documented ideas and build
+on them. However, much of the attention to new architectures is concentrated on research from industry: our
+survey1 shows that academic work accounts for about a third of the papers but receives less than 10% of the
+citations (Figure 1). Academic ideas need greater visibility and proper validation so that the community can
+discuss these ideas and draw inspiration from them, and even explore new architectural designs on these bases.
+   We therefore introduce ArchSpace, a public platform for Recording, Reviewing, and Referencing Architecture
+Research. Each proposal is recorded with its experiments and reasoning, reviewed by the community to check
+whether the results support the conclusion, and referenced by later work. To evaluate the architectural changes
+described in each proposal, the validation framework uses scaling laws [9, 13] to compare models across
+multiple compute budgets, a systematic and standard practice widely used in industry [5, 6, 11, 16, 17, 20].
+   As initial references, we provide Qwen3.5 and OLMo3 baselines. Validated architecture innovations can in
+turn become new baselines for later work. ArchSpace aims to build a community around these contributions,
+where the research process is openly documented and a wider range of ideas can gain visibility and recognition.
+
+
+2. An Open Community for Architecture Research
+ArchSpace aims to build an open community for Recording, Reviewing, and Referencing Architecture Research.
+Each proposal is recorded with its experiments and reasoning, reviewed by the community to check whether
+the results support the conclusion, and referenced by later work.
+     Contributing to ArchSpace begins with an Architecture Proposal issue, which states the proposed change,
+its rationale, the baseline, and the validation plan (Figure 2). Community discussion helps contributors refine
+the architectural idea and plan a fair comparison with the baseline. Contributors then implement and evaluate
+the proposed architecture under the validation framework (Section 3) and submit their work for public review
+through a pull request (PR) linked to the issue. The PR links to the implementation, configurations, checkpoints,
+training logs, evaluation results, and reproduction instructions. It also records failed trials and search choices so
+readers can trace how the conclusion was reached. Community reviewers then use this record to check whether
+the implementation matches the proposal, the comparison is reproducible, and the experiments support the
+conclusion. The verified PR is then merged into ArchSpace for future reference, and the proposed architecture
+can serve as a new baseline.
+    Our broader aim is for reviewed PRs to have the same standing as traditional research papers and become
+the primary way to communicate and cite contributions in ArchSpace. A PR combines a complete account of the
+contribution with direct links to the resources needed to reproduce and extend the work. Follow-up PRs can link
+to earlier contributions, so researchers can trace how architectural ideas develop across studies. By bringing
+these contributions together, ArchSpace aims to provide a shared foundation for subsequent architecture
+research.
+
+
+3. The ArchSpace Validation Framework
+ArchSpace standardizes architecture comparisons through a two-phase validation framework (Figure 2). Phase I
+tests whether the proposed architecture improves the compute–loss trend across the five budgets of the scaling
+ladder. Phase II trains 1B models on 150B+10B tokens to test whether the gain persists through longer training
+and to evaluate downstream capabilities directly.
+  1 See Appendix F for survey details.
+
+
+
+
+                                                                                                                   2
+                            ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+
+    START           Design idea                         Architecture Proposal issue                           Ü Community discussion
+    State the change, baseline, and validation plan; assess novelty, feasibility, and experimental design.
+
+
+    PHASE I          Scaling across compute budgets
+    Same data and tokenizer as the baseline.
+    Scaling ladder (training FLOPs)
+              1 × 1018               3 × 1018                   1 × 1019                  3 × 1019                       1 × 1020
+                                                                     choose one setting
+
+     Setting 1                                   Setting 2                                  Setting 3
+     Baseline-optimal points                     IsoFLOP size sweep                         LR/BS-tuned IsoFLOP
+
+
+
+
+                                                                                               Learning rate
+       Loss                                       Loss
+
+
+
+
+                    Training FLOPs                        Model size (FLOPs/token)                                Batch size
+
+
+
+
+     Sizes               baseline-optimal        Sizes              4–6 per budget          Sizes                   4–6 per budget
+     LR, BS                         reused       LR, BS                       reused        LR, BS                       4 × 4 grid
+     Fit                              𝐿(𝐶)
+                                      ̂︀         Fit                      𝐿(𝑀, 𝐷)
+                                                                           ̂︀               Fit                      𝐿(𝑀, 𝐷, 𝜂, 𝐵)
+                                                                                                                     ̂︀
+     FLOPs                      1.4 × 1020       FLOPs                   7.2 × 1020         FLOPs                        1.2 × 1022
+
+    Compare compute–loss curves with the baseline at matched compute.
+
+                                                                      Scaling gain supported
+
+    PHASE II         Training 1B models on 150B+10B tokens
+    Same data, context schedule, and token counts as the baseline.                                               FLOPs 1.2–1.5 × 1021
+
+                     150B-token pretraining                                    10B-token long-context mid-training
+                     Dolma 3 Pool 150B sample                                          Dolma 3 Longmino Mix (50B)
+                            8K context                                                         64K context
+
+
+
+                         Base Main evaluation                                 Base Main and Base Long-Context evaluation
+
+
+    Compare Base Main results after each stage and Base Long-Context results after mid-training.
+
+                                                                      Gains confirmed
+    CONTRIBUTE              Records for future reference
+                                                                                          Review
+                            Ð                Ö                |                 A                               ¥
+      Pull request   Code & config      Checkpoint     Training logs    Conclusion                Verified                     Merged
+    Future proposals can cite the evidence, reproduce comparisons, and build on the implementation.
+
+
+
+Figure 2: The ArchSpace contribution workflow. Phase I compares the proposed architecture with its baseline
+across the scaling ladder; the three settings differ in their reuse of model size, token count, learning rate (LR),
+and batch size (BS). Phase II tests whether gains persist through longer training and evaluates downstream
+capabilities. Reviewed records support future reference. Here, 𝐿    ̂︀ denotes predicted loss; 𝐶 is training FLOPs,
+𝑀 training FLOPs per token, 𝐷 the training token count, 𝜂 LR, and 𝐵 BS.
+
+
+
+
+                                                                                                                                        3
+                           ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+    To isolate the effect of the architectural change, the proposed architecture and its baseline use the same
+training data, tokenizer, and validation data in both phases. The ArchSpace training dataset provides official
+OLMo 3 mixtures pre-tokenized with the OLMo 3 tokenizer [19].2 In our training dataset, the data for
+pretraining in both phases come from the Dolma 3 Pool 150B sample, and the data for Phase II long-context
+mid-training come from the Dolma 3 Longmino Mix (50B).
+
+
+3.1. Phase I: Scaling across compute budgets
+Architectural gains can vary with the compute budget, so Phase I validates the proposed architecture against
+its baseline across multiple budgets using fitted scaling laws that estimate each architecture’s lowest achievable
+loss [9, 13]. The proposed architecture is considered an improvement if its compute-optimal loss curve lies
+on the Pareto frontier. The validation loss 𝐿 used for fitting is computed as the equal-weight average over the
+eleven domains of the original OLMo 3 validation set [19] (Appendix C). Throughout the report, loss refers to
+this validation loss.
+    Let 𝑀 denote a model’s scale in training FLOPs per token at its training context length,3 𝐷 the number
+of training tokens, and 𝐶 = 𝑀 𝐷 the total training FLOPs. At a fixed budget 𝐶, increasing 𝑀 leaves fewer
+tokens for training, with 𝐷 = 𝐶/𝑀 . To fit a scaling law for each architecture, ArchSpace sweeps the five
+compute budgets 𝐶𝑗 of its scaling ladder: 1 × 1018 , 3 × 1018 , 1 × 1019 , 3 × 1019 , and 1 × 1020 FLOPs. The
+largest-budget runs dominate the training cost, while runs at smaller budgets add modest compute. Training
+models across the scaling ladder therefore enables systematic comparisons between architectures at little
+additional computational cost.
+   We provide three settings that differ in the scope of hyperparameter search. Broader searches require
+more training runs and therefore a larger total FLOPs budget. When the proposed architecture is similar to its
+baseline, the optimal learning rate (LR) and batch size (BS) can also be similar for the two architectures. The
+baseline’s search results can then be reused to reduce the cost of validation. The choice of setting therefore
+depends on the extent of the architectural change and the available compute.
+   At each budget of the scaling ladder, Setting 1 reuses the baseline’s compute-optimal settings, including
+model size, training token count, LR, and BS. Setting 2 performs an IsoFLOP sweep over model size and training
+token count while reusing the baseline’s LR and BS. Setting 3 additionally tunes LR and BS during the IsoFLOP
+sweep (Figure 2).
+
+Setting 1: baseline-optimal settings. Setting 1 trains one model per budget. The baseline’s scaling law gives
+the target model scale 𝑀 * (𝐶𝑗 ) (Section 4.2). A realizable model of the proposed architecture rarely has exactly
+this scale, so the model with training FLOPs per token closest to the target should be selected. The selected
+model is trained either for the token count given by the baseline’s compute-optimal curve, allowing the budget
+to shift slightly, or at the fixed budget 𝐶𝑗 , accepting a small departure from the optimal model size and training
+token count (Appendix C.4). LR and BS should be taken from the best measured baseline recipe at the same
+budget and closest model scale (Appendix B). The five measured losses are then used to fit a power law in
+compute, following Kaplan et al. [13], with the irreducible loss term used in the Chinchilla law [9]:
+
+                                                  𝐿(𝐶)
+                                                  ̂︀   = 𝐿∞ + 𝛼𝐶 𝐶 −𝛾𝐶 .                                                      (1)
+
+The fitting parameters are the irreducible loss 𝐿∞ , amplitude 𝛼𝐶 , and exponent 𝛾𝐶 .
+
+Setting 2: IsoFLOP sweep over model size and training data. An IsoFLOP sweep compares models of
+different sizes trained with the same total compute budget, adjusting the training token count for each size [9].
+This comparison identifies the combination of model size and training tokens that gives the lowest loss at that
+budget. Setting 2 searches four to six model sizes at each budget of the scaling ladder. The selected sizes
+should bracket the expected optimum for the proposed architecture. LR and BS should be reused from the best
+measured recipe of the nearest baseline model–budget group, as in Setting 1. The losses measured across these
+IsoFLOP sweeps are used to fit 𝐿(𝑀,
+                                  ̂︀   𝐷) using the coupled form in Equation 3. This law describes how loss
+varies with model scale and training token count.
+  2 Tokenizer identifier: allenai/dolma2-tokenizer.
+   3 Computing 𝑀 across architectures requires a consistent convention for counting forward and backward FLOPs. We use Megatron-LM
+
+as a reference.
+
+
+
+                                                                                                                                4
+                          ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+Setting 3: LR- and BS-tuned IsoFLOP. At each model–budget configuration in the size sweep, the LR–BS
+search starts from the baseline’s predicted optima (Appendix C.4) or, at an imposed BS, from the optimal LR at
+that BS (Equation 13). The grid can be adjusted to the proposed architecture and the available compute; we
+use a 4 × 4 grid as an example. The losses from the sweeps over model size, LR, and BS are used to fit the full
+scaling law ̂︀
+            𝐿(𝑀, 𝐷, 𝜂, 𝐵) in Equation 2, where 𝜂 and 𝐵 denote LR and BS.
+
+
+3.2. Phase II: Training 1B models on 150B+10B tokens
+Phase II tests whether gains measured on the scaling ladder persist through longer training and context
+extension, and evaluates downstream capabilities. The framework adopts 1B parameters as a reasonable
+model size for this evaluation, with pretraining on about 150B tokens at 8K context followed by long-context
+mid-training on 10B tokens at 64K.4
+    For pretraining, the LR and BS predicted by the Phase I scaling laws provide a good starting point for
+hyperparameter search. In practice, the predicted optima differ from the best measured settings, so we conduct
+a further search over LR and BS. We then use the selected pretrained checkpoint for long-context mid-training
+and tune LR and BS with the pretraining settings as a reference (Section 5). As in Phase I, researchers can
+directly reuse the tuned settings, or run their own search when additional compute is available.
+    Runs are compared at the final checkpoint of each training stage, after its LR schedule completes, because
+intermediate rankings can reverse during LR decay (Appendix E.3). Downstream capabilities are evaluated
+with OLMES [7]5 using the evaluation suites introduced in OLMo 3 [19]. After pretraining, the Base Main
+suite tests general capabilities, involving mathematical reasoning and question answering. After long-context
+mid-training, evaluation focuses on the Base Long-Context suite, with RULER [10] as the primary development
+signal and HELMET [29] for complementary evaluation. The Base Main suite is also rerun to check whether
+the capabilities developed during pretraining are retained. The proposed architecture should use the same
+evaluation configuration as the baseline, so differences in their scores reflect only architectural differences.
+
+
+4. Phase I: Baseline Ladders and Scaling Laws
+Hybrid architectures have become a mainstream design choice for LLMs. We therefore select Qwen3.5 and
+OLMo3 as baselines. Qwen3.5 interleaves three Gated DeltaNet layers [28] with one full-attention layer [24],
+whereas OLMo3 interleaves three sliding-window attention layers with one full-attention layer [19].
+    For each architecture, we provide a baseline ladder: a series of models trained at the five compute budgets
+of the scaling ladder, with LR and BS swept within each model–budget group. We fit a scaling law to each
+ladder’s measured losses to obtain the compute-optimal model size and training token count, together with
+predicted optima. We then test the loss predictions on extrapolation runs at larger budgets to validate the
+effectiveness of the fitted scaling laws.
+
+
+4.1. Experimental setup
+The models in both ladders are pretrained on the Dolma 3 Pool 150B sample using the shared OLMo 3 tokenizer
+(Section 3) and 8K-token sequences. Training combines Muon [12, 15] with AdamW (Appendix B.1) under a
+warmup–stable–decay (WSD) schedule [11], with a square-root cooldown over the final 20% of updates [8].
+    Following Phase I Setting 3 (Section 3.1), we conduct IsoFLOP experiments by sweeping an outer grid of
+model sizes and compute budgets (Figure 3). Within each model–budget group, we further sweep an inner
+grid of LR and BS to find the best hyperparameters (Figures 4 and 9). Appendices A and B specify the model
+sizes and LR–BS grids for each ladder.
+  4 Context length and BS use binary multiples (1K = 210 ); token and parameter counts use decimal multiples (1B = 109 ).
+  5 https://github.com/allenai/olmes
+
+
+
+
+                                                                                                                            5
+                            ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 1: Coefficients of the base surface 𝐿* (Equation 3), fitted to the lowest measured loss of each model–budget
+group. 𝑀 is in FLOPs per token and 𝐷 in tokens.
+
+                              Baseline      𝐿∞            𝛼𝑀        𝛾𝑀            𝛼𝐷       𝛾𝐷     𝛾𝑀 𝐷
+                              Qwen3.5     1.722    6.77 × 104    0.520     1.90 × 104    0.453    0.505
+                              OLMo3       1.488    3.96 × 105    0.576     5.99 × 104    0.475    0.402
+
+
+
+4.2. Analysis method
+
+Fitting the scaling law in two stages. We fit a scaling law in two stages to describe how loss varies with
+model scale 𝑀 (training FLOPs per token), training token count 𝐷, LR 𝜂, and BS 𝐵:
+
+                              𝐿(𝑀,
+                              ̂︀   𝐷, 𝜂, 𝐵) = 𝐿* (𝑀, 𝐷) + ∆𝐿(𝑀, 𝐷, 𝜂, 𝐵),                    ∆𝐿 ≥ 0.                               (2)
+
+Here the base surface 𝐿* (𝑀, 𝐷) gives the minimum loss achievable under the given model scale and training
+token count. The LR–BS term ∆𝐿 gives the additional loss when LR or BS departs from its optimal value. At
+the predicted optimal LR and BS, ∆𝐿 = 0 and 𝐿 ̂︀ = 𝐿* .
+
+    In the first stage, we fit 𝐿* (𝑀, 𝐷) to the lowest measured loss from each LR–BS inner grid, following
+OpenEuroLLM [1]. In the second stage, we fit ∆𝐿 using the losses of all swept runs across both outer and inner
+grids. We hold the fitted 𝐿* fixed during this stage to preserve the IsoFLOP curves fitted to the group minima
+(Appendix D.2).
+   Both stages minimize the sum of Huber losses on the differences between predicted and measured log loss.
+The Huber loss grows quadratically for small differences and linearly once their magnitude exceeds a threshold.
+Appendix C.2 gives the exact definition, threshold, and fitting objectives.
+
+Modeling the minimum loss across model and data scales. For the base surface, we extend the Chinchilla
+law [9]6 with a coupling exponent 𝛾𝑀 𝐷 , following Skaling [27] and OpenEuroLLM [1]:
+                                                                       )︀𝛾𝑀 𝐷
+                             𝐿* (𝑀, 𝐷) = 𝐿∞ + 𝛼𝑀 𝑀 −𝛾𝑀 + 𝛼𝐷 𝐷−𝛾𝐷
+                                                 (︀
+                                                                              ,                   (3)
+
+Here 𝐿∞ is the irreducible loss. The amplitudes 𝛼𝑀 and 𝛼𝐷 set the magnitudes of the model and data terms.
+The exponents 𝛾𝑀 and 𝛾𝐷 determine how these terms decrease as 𝑀 and 𝐷 increase, while 𝛾𝑀 𝐷 controls their
+interaction. The amplitudes and exponents are all positive.
+   When 𝛾𝑀 𝐷 = 1, the two power-law terms add directly, recovering the Chinchilla form with 𝑀 as model
+scale. We call this the additive form and fit it as an ablation to the standard coupled form (Appendix D.1).
+Table 1 gives the fitted coefficients of the coupled base surface for each baseline ladder.
+
+Modeling loss away from the optimal LR and BS. We first model the optimal LR 𝜂 * and BS 𝐵 * as power laws
+in 𝑀 and 𝐷, a form used in StepLaw [14], OpenEuroLLM [1], and Microsoft Law [3]:
+
+                     𝜂 * = 𝛼𝜂 𝑀 𝛾𝜂,𝑀 𝐷𝛾𝜂,𝐷 ,         𝐵 * = 𝛼𝐵 𝑀 𝛾𝐵,𝑀 𝐷𝛾𝐵,𝐷 ,            ℎ = 𝛼ℎ 𝑀 𝛾ℎ,𝑀 𝐷𝛾ℎ,𝐷 .                      (4)
+
+We also model the curvature scale ℎ > 0 in the same way, which will be used in the LR–BS term ∆𝐿 (Equation 5).
+The fitting parameters are 𝛼□ > 0 and 𝛾□,△ , with □ ∈ {𝜂, 𝐵, ℎ} and △ ∈ {𝑀, 𝐷}.
+    To guide the form of ∆𝐿, we use the optimization proxy for Muon-type methods [25, 26]. Starting from
+this proxy, we derive two hyperbolic cosine (cosh) terms that describe its joint dependence on LR and BS in
+log space (Appendix C.1). We therefore model the loss increase away from 𝜂 * and 𝐵 * with two cosh terms.
+With 𝜂̃︀ = ln(𝜂/𝜂 * ) and 𝐵
+                          ̃︀ = ln(𝐵/𝐵 * ) denoting the deviations of LR and BS from their optima in log space, the
+LR–BS term is                                  [︁                     ]︁     (︁           )︁
+                         ∆𝐿(𝑀, 𝐷, 𝜂, 𝐵) = 2ℎ cosh(̃︀  𝜂 − 𝛾𝜂,𝐵 ̃︀
+                                                               𝐵) − 1 + 2ℎ𝜌 cosh 𝐵  ̃︀ − 1                     (5)
+
+    This decomposition lets us obtain the optimal LR for any chosen BS. At that BS, the second term in Equation 5
+gives the minimum loss increase achievable by optimizing LR, while the first term gives the additional increase
+   6 Chinchilla uses parameter count 𝑁 as model scale, whereas DeepSeek LLM uses training FLOPs per token 𝑀 [5]. 𝑁 and 𝑀 are
+
+approximately interchangeable when fitting scaling laws because 𝑀 ≈ 6𝑁 . We use 𝑀 to represent model scale because it reflects training
+compute more accurately.
+
+
+                                                                                                                                     6
+                       ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 2: Power laws and shape parameters of the LR–BS term (Equations 4 and 5). The exponent 𝛾𝜂,𝐵 is fixed
+at 1/2. 𝑀 is in FLOPs per token; 𝐷 and 𝐵 * are in tokens.
+
+                             Parameter           Qwen3.5                   OLMo3
+                              *                   −0.408   −0.152          −0.389
+                             𝜂             421𝑀        𝐷            269𝑀        𝐷−0.154
+                             𝐵*            36.8𝑀 −0.047 𝐷+0.485     47.3𝑀 −0.036 +0.457
+                                                                                 𝐷
+                             ℎ             17.9𝑀 −0.075 𝐷−0.242     14.0𝑀 −0.097 𝐷−0.203
+                             (𝛾𝜂,𝐵 , 𝜌)        (0.5, 1.16)              (0.5, 1.15)
+
+Table 3: Loss-prediction errors of the full fixed-slope scaling laws on the swept runs. Mean absolute percentage
+error (MAPE) is reported at group minima (Best-point) and over all runs (All-point); P95 is the 95th percentile
+of absolute percentage error over all runs.
+
+                             Baseline     Best-point MAPE      All-point MAPE         P95
+                             Qwen3.5                 0.22%              0.25%       0.80%
+                             OLMo3                   0.17%              0.27%       0.69%
+
+
+from using a different LR. The optimal LR therefore makes the first term zero. This minimum occurs at
+𝜂 = 𝜂 * (𝐵/𝐵 * )𝛾𝜂,𝐵 , where the curvature in log LR is 2ℎ. Thus, 𝛾𝜂,𝐵 determines how the optimal LR changes
+with BS, while ℎ controls how sharply loss rises around that LR.
+    With LR optimized at each BS, the second term describes how the minimum loss varies with BS. Its curvature
+in log BS at 𝐵 * is 2ℎ𝜌, so 𝜌 > 0 is the ratio of this curvature to the curvature 2ℎ in log LR. We fit one 𝜌 per
+baseline ladder. Appendix C.1 derives the optimal LR at a fixed BS and the curvature expressions.
+   Table 2 summarizes the power laws and shape parameters of the LR–BS term for each baseline ladder.
+
+
+4.3. Loss prediction and hyperparameter selection
+We evaluate loss predictions across the scaling ladder and at larger compute budgets, then examine how the
+predicted optima can guide LR–BS searches.
+
+Fit quality across the scaling ladder. We compare the base-surface predictions with each model–budget
+group’s lowest measured loss (Figure 3) and the full-law predictions with the losses of all swept runs. We report
+mean absolute percentage error (MAPE) at the group minima (Best-point) and over all swept runs (All-point),
+as defined in Appendix C.3.
+    We first compare the coupled surface with the additive ablation, which fixes 𝛾𝑀 𝐷 = 1 and is fitted to the
+same group minima. For the fitted range 0 < 𝛾𝑀 𝐷 < 1, the coupled form makes the loss reductions from model
+scale and training data reinforce each other; the additive form keeps them independent (Appendix D.1). Both
+forms have fitted IsoFLOP minima within the swept range of model sizes, but the additive form deviates most
+from the measured losses at the smallest and largest budgets (Figure 3, bottom row). Its best-point MAPE is
+0.48% for Qwen3.5 and 0.62% for OLMo3, compared with 0.13% and 0.11% for the coupled surface (Table 20).
+The coupled surface therefore fits the measured IsoFLOP minima more closely across the scaling ladder.
+   We then evaluate the full scaling laws, which fit the measured losses of all swept runs with a MAPE of
+0.25% for Qwen3.5 and 0.27% for OLMo3 (Table 3). Residuals show no trend across budgets, so the laws do
+not systematically over- or underpredict loss at any budget (Appendix C.3).
+    We also compare the fitted LR–BS term with the measured loss differences in every model–budget group
+of the Qwen3.5 ladder (Figure 4); Figure 9 in Appendix C.3 shows the corresponding OLMo3 results. The
+measured loss differences follow the fitted contours, including the tilt that couples the optimal LR to the BS.
+
+Loss prediction at larger compute budgets. We next test loss predictions at larger budgets by freezing
+the fitted coefficients and training models using the ladder training setup and validation data (Figure 5 and
+Table 4). These runs use the largest swept models and new 32-layer models, trained near the compute-optimal
+combination of model size and training token count at up to about ten times the largest swept budget.
+
+
+                                                                                                               7
+                                ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+               (a) Qwen3.5: coupled                                                (b) OLMo3: coupled
+
+
+                                                                                                                      1 £ 10 18
+         3.8
+                                                    1 £ 10 18
+                                                                                                                                       3 £ 10 18
+         3.6
+                                                                     3 £ 10 18
+
+         3.4
+ L
+                                                                                                                                       1 £ 10 19
+  Loss
+         3.2                                                         1 £ 10 19
+
+         3.0                                                                                                                           3 £ 10 19
+                                                                     3 £ 10 19
+         2.8
+                                                                     1 £ 10 20                                                         1 £ 10 20
+
+               (c) Qwen3.5: additive                                               (d) OLMo3: additive
+
+         3.8
+                                                    1 £ 10 18                                                         1 £ 10 18
+                                                                                                                                       3 £ 10 18
+         3.6
+                                                                     3 £ 10   18
+
+
+         3.4
+ L
+                                                                                                                                       1 £ 10 19
+  Loss                                                               1 £ 10 19
+         3.2
+
+
+
+
+         3.0                                                                                                                           3 £ 10 19
+                                                                     3 £ 10 19
+                                                                                                                                       1 £ 10 20
+                                                                     1 £ 10 20
+         2.8
+
+
+
+
+                       1                   3                    10                        1                   3                   10
+
+
+                       Model scale   M   (GFLOPs per token)                               Model scale   M   (GFLOPs per token)
+
+
+
+
+Figure 3: Coupled and additive base surfaces for each baseline ladder. Circles mark the lowest measured
+loss per model–budget group; curves show the surfaces 𝐿* (𝑀, 𝐷) fitted to these losses. Table 1 gives the
+coupled-surface coefficients, Table 20 compares fit errors, and Table 16 lists the measured minima.
+
+Table 4: Extrapolation runs beyond the largest swept budget, 1 × 1020 FLOPs. Predictions use the frozen
+                                                         𝐿/𝐿 − 1. Daggers mark model sizes beyond the swept
+coefficients and each run’s LR and BS. Relative error is ̂︀
+range. Table 18 gives the recipes, and Figure 5 compares the measured losses with the compute-optimal curve.
+
+                                 Baseline      Model             FLOPs        TPP         𝐿        𝐿
+                                                                                                   ̂︀         Error
+                                 Qwen3.5       1.79B      2.00 × 1020          9.1    2.6290   2.6337       +0.18%
+                                 Qwen3.5       2.64B†     4.43 × 1020          9.4    2.5418   2.5498       +0.31%
+                                 OLMo3         1.91B      2.98 × 1020         11.8    2.6131   2.6053       −0.30%
+                                 OLMo3         3.36B†     9.80 × 1020         12.9    2.4888   2.4766       −0.49%
+                                 Mean absolute percentage error                                              0.32%
+
+
+
+   The best measured loss at each swept budget lies within 0.5% of the compute-optimal curve of 𝐿* , and the
+extrapolation losses follow this curve beyond the swept range (Figure 5). At the LR and BS used in training,
+the frozen scaling laws also predict the extrapolation losses within 0.5%, with a MAPE of 0.32% (Table 4),
+comparable to the MAPE on the swept runs. Appendix C.5 gives the training recipes and compares predictions
+from 𝐿* alone with those from the full scaling law.
+
+Using predicted optima to guide LR–BS searches. Finally, we compare the predicted optimal LR and BS with
+the best measured configuration in each model–budget group (Table 22). The predicted optimal LR, however,
+differs from the best measured LR with a MAPE of 35.1% for Qwen3.5 and 23.1% for OLMo3. The Setting 3
+search should therefore be initialized with these predicted optima, and the final recipe should be selected
+using the measured losses. Appendices D.3 and D.4 examine how alternative LR–BS forms and methods for
+estimating the optima affect prediction accuracy.
+    We also use the predicted optima to initialize the LR–BS search for the longer pretraining in Phase II
+(Figure 6). To compare training length across model sizes, we use tokens per parameter (TPP), 𝐷/𝑁 , where
+𝑁 is the parameter count excluding the input embedding. The extrapolation runs follow the fitted compute-
+optimal path to larger models and budgets while remaining in the TPP range of the ladders. In contrast, Phase II
+
+
+                                                                                                                                                   8
+                                                           ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+                                               1 £ 10 18                  3 £ 10 18               1 £ 10 19                     3 £ 10 19                  1 £ 10 20
+
+                                 1e-2
+                                 7e-3
+                         93M     5e-3
+
+                                 2e-3
+
+                                 7e-3                                                                                                                                         0.20
+                                 5e-3
+                         202M    2e-3
+                                 1e-3
+
+
+
+
+                                                                                                                                                                                 Measured loss above group minimum
+                                                                                                                                                                              0.15
+                                 5e-3
+
+
+
+
+Peak learning rate by model
+                                 3e-3
+                         407M    2e-3
+                                 1e-3
+                                                                                                                                                                              0.10
+                                 3e-3
+                                 2e-3
+                         736M
+                                 1e-3
+                                 8e-4
+                                                                                                                                                                              0.05
+
+                                 2e-3
+
+                         1.21B   1e-3
+                                 7e-4
+                                 5e-4                                                                                                                                         0.00
+
+
+                                 2e-3
+
+                         1.79B   1e-3
+                                 7e-4
+                                 5e-4
+                                        128K     512K       2M     128K     512K      2M   128K     512K        2M       128K     512K        2M    128K     512K      2M
+                                                                                           Batch size (tokens)
+
+Figure 4: LR–BS dependence of loss in the Qwen3.5 baseline ladder. Colors show the measured loss above each
+group minimum, and contours show the fitted LR–BS term ∆𝐿 at intervals of 0.02. Crosses mark predicted
+optima and stars the best measured configurations; empty panels are outside the sweep. Table 2 gives the
+fitted laws.
+
+
+                                                           Compute-optimal L ¤             Best measured per swept budget                     Extrapolation run
+
+                                     Qwen3.5                                                                    OLMo3
+                              3.50
+                              3.25
+                              3.00
+Loss L
+                              2.75                                                    1.79B, +0.18%                                                                    1.91B, −0.30%
+                              2.50
+                                                                           2.64B, +0.31%                                                                     3.36B, −0.49%
+                                1 × 1018                1 × 1019           1 × 1020         1 × 1021          1 × 1018             1 × 1019            1 × 1020          1 × 1021
+                                                             Training FLOPs C                                                               Training FLOPs C
+
+Figure 5: Measured extrapolation losses compared with the compute-optimal loss min𝑀 𝐷=𝐶 𝐿* (𝑀, 𝐷). Labels
+                                    ̂︀ − 1 of the full scaling law at each run’s LR and BS, with the coefficients
+give the relative prediction errors 𝐿/𝐿
+held fixed (Table 4).
+
+
+                                                                                                                                                                                                                     9
+                                             ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+                                             Compute-optimal D ¤ (M)                  3 £ 10   18
+                                                                                                                         3 £ 10   19
+                                                                                                                                            Extrapolation run
+                                             1   £ 10   18
+                                                                                      1 £ 10
+                                                                                               19
+                                                                                                                         1 £ 10
+                                                                                                                                  20
+                                                                                                                                            Phase II pretraining
+
+                               Qwen3.5                                            100 TPP                                     OLMo3                                       100 TPP
+
+                    1 × 1011                                                          10 TPP                       1 × 1011                                               10 TPP
+
+
+
+Training tokens D                                                                              Training tokens D
+                    1 × 1010                                                                                       1 × 1010
+
+                     1 × 109                                                                                        1 × 109
+
+                     1 × 108                                                                                        1 × 108
+                                         1                   3            10              30                                            1           3              10       30
+                                     Model scale M (GFLOPs per token)                                                                  Model scale M (GFLOPs per token)
+
+Figure 6: Model scale and token counts in the baseline ladders, extrapolation runs (Section 4.3), and Phase II
+pretraining (Section 5). Solid curves show the fitted compute-optimal paths 𝐷* (𝑀 ); dotted lines indicate
+approximately 10 and 100 tokens per parameter (TPP).
+
+Table 5: Within-study comparisons of the coupled form (Equation 3) and the additive Chinchilla form [9]. The
+table denotes each study’s outer exponent by 𝛾𝑁 𝐷 , corresponding to 𝛾𝑀 𝐷 in Equation 3. SK is the Skaling
+study’s own grid of training runs; RMSE denotes root mean square error. Prediction errors are evaluated on
+runs excluded from fitting in prior studies and at the swept group minima in this report.
+
+                                 Study                           Data                      𝛾𝑁 𝐷                    Check                       Coupled      Additive
+                                 Skaling [27]                    Farseer grid              0.41                    Larger 𝑁 , 𝐷; MAPE           2.31%        2.46%
+                                 Skaling [27]                    SK grid                   0.31                    Larger 𝑁 , 𝐷; MAPE           0.70%        5.17%
+                                 OpenEuroLLM [1]                 OpenEuroLLM ladder        0.41                    Largest model; RMSE          0.0056       0.0174
+                                 This report                     Qwen3.5                   0.51                    Group minima; MAPE           0.13%        0.48%
+                                 This report                     OLMo3                     0.40                    Group minima; MAPE           0.11%        0.62%
+
+
+
+pretraining uses about 130–160 TPP, compared with 10–14 TPP in the longest ladder runs at the Phase II
+model scales. This combination of model scale and token exposure lies outside the swept range, so we search
+over LR and BS directly in Phase II (Section 5).
+
+
+4.4. Comparison with scaling laws from prior work
+We next compare the coupled and additive base surfaces within each study that reports both (Table 5). In
+our baseline ladders and in prior work, the coupled form matches the measured losses more closely than the
+additive form. The fitted coupling exponents are 𝛾𝑀 𝐷 = 0.51 for Qwen3.5 and 0.40 for OLMo3, compared
+with 0.31–0.41 for Skaling and 0.41 for OpenEuroLLM.
+     We also compare laws for optimal LR and BS, evaluating each law from prior work on the path for which
+it is defined (Table 6 and Figure 7). At a fixed model scale, optimal BS follows a power law in data size
+with fitted exponents from 0.46 to 0.57 (Table 6), close to the 𝐷1/2 prediction derived from the Muon-type
+proxy [25] in Appendix C.1. The fitted power laws for 𝐵 * also have a negative exponent in 𝑀 for each baseline
+ladder (Table 2); the optimal BS therefore depends on both 𝑀 and 𝐷 (Table 19). By contrast, the optimal-LR
+exponents vary more across studies, whose optimizers, schedules, and parameterizations differ. We therefore
+fit a separate LR law to each baseline ladder.
+
+
+4.5. Implications for the validation framework
+
+The settings of Section 3.1 reuse the baseline ladders in two ways. Settings 1 and 2 use the best measured
+recipes of the nearest model–budget groups (Appendix B), and Setting 3 starts its LR–BS search from the
+predicted optima (Appendix C.4). At a BS imposed by hardware, the search starts from the predicted optimal
+LR at that BS, given by Equation 13 in Appendix C.1.
+
+
+                                                                                                                                                                                 10
+                                                        ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+
+                              OpenEuroLLM                    StepLaw          Porian Law            This report, Qwen3.5                                    This report, OLMo3         DeepSeek LLM
+
+                                      (a) Optimal LR at 20 TPP                                                                            (b) Optimal BS at 20 TPP
+
+
+
+
+  Optimal learning rate ´ ¤                                                                             Batch size B ¤ (tokens)
+                              5e-3                                                                                                 2M
+                              2e-3
+                                                                                                                                  512K
+                              1e-3
+                              5e-4                                                                                                128K
+                                          0.1          0.2              0.5        1            2                                             0.1         0.2            0.5       1         2
+                                            Parameters N (B), 20 tokens per parameter                                                           Parameters N (B), 20 tokens per parameter
+                                      (c) Optimal LR on the compute-optimal path                                                          (d) Optimal BS on the compute-optimal path
+
+
+
+
+  Optimal learning rate ´ ¤                                                                             Batch size B ¤ (tokens)
+                              4e-3                                                                                                 1M
+
+
+                              2e-3                                                                                                512K
+
+                                                                                                                                  256K
+                              1e-3
+                                     1 × 1018                     1 × 1019                   1 × 1020                                    1 × 1018                  1 × 1019               1 × 1020
+                                                  Training compute C (FLOPs)                                                                            Training compute C (FLOPs)
+
+Figure 7: Baseline scaling laws for optimal LR and BS compared with laws from prior work. Panels (a, b)
+compare the laws at 20 TPP with OpenEuroLLM [1], StepLaw [14], and Porian Law [23]; panels (c, d) compare
+the laws with those of DeepSeek LLM [5] at compute-optimal model sizes and training token counts. Baseline
+curves span the swept sizes and budgets; curves for prior work use the reported coefficients under each study’s
+parameter-count convention. Table 6 gives the exponents.
+
+
+
+
+Table 6: Scaling exponents of optimal LR and BS, measured as log–log slopes. The row blocks show exponents for
+a fixed model with varying data, for models of different sizes at 20 TPP, and for compute-optimal combinations
+of model size and training token count, respectively. When 𝑁 varies, we evaluate the baseline laws at the
+swept model sizes and the laws from prior work at 0.1B–2B parameters under each study’s parameter-count
+convention; when 𝐶 varies, slopes are measured over 1 × 1018 –1 × 1020 FLOPs. The proxy row is theoretical;
+the other rows describe fitted laws. Figure 7 plots the laws as 𝑁 or 𝐶 varies.
+
+                                                Path                                   Law                                                          𝜂 * exponent   𝐵 * exponent
+                                                Fixed model, varying 𝐷                 Shulgin et al. [25] (proxy)                                      −0.250            +0.500
+                                                                                       OpenEuroLLM [1]                                                  +0.086            +0.460
+                                                                                       StepLaw [14]                                                     +0.307            +0.571
+                                                                                       This report, Qwen3.5                                             −0.152            +0.485
+                                                                                       This report, OLMo3                                               −0.154            +0.457
+                                                20 TPP, varying 𝑁                      OpenEuroLLM [1]                                                  −0.331            +0.605
+                                                                                       StepLaw [14]                                                     −0.406            +0.571
+                                                                                       Porian Law [23]                                                  −0.360            +0.703
+                                                                                       This report, Qwen3.5                                             −0.549            +0.440
+                                                                                       This report, OLMo3                                               −0.531            +0.422
+                                                Compute-optimal, varying 𝐶             DeepSeek LLM [5]                                                 −0.125            +0.327
+                                                                                       This report, Qwen3.5                                             −0.271            +0.238
+                                                                                       This report, OLMo3                                               −0.260            +0.234
+
+
+
+
+                                                                                                                                                                                                      11
+                           ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 7: Predicted optima and losses for Phase II pretraining from the frozen scaling laws. 𝜂 * and 𝐵 * are
+the predicted optimal LR and BS; the conditional LR is evaluated at BS 4M (Equation 13). 𝐿 and 𝐿     ̂︀ are the
+measured and predicted losses for runs using the baseline recipe in Table 23; relative error is 𝐿/𝐿 − 1.
+                                                                                                ̂︀
+
+           Baseline        Model        TPP          𝜂*         𝐵*      𝜂 * (· | 𝐵=4M)             𝐿       𝐿
+                                                                                                           ̂︀     Error
+           Qwen3.5         1.21B       129.8    7.49e-4       3.29M              8.26e-4     2.4878    2.5256   +1.52%
+           OLMo3           1.00B       156.9     7.5e-4       2.61M              9.28e-4     2.5374    2.5516   +0.56%
+
+Table 8: Qwen3.5 1B pretraining sweep on about 150B tokens: measured loss and Base Main scores, with
+predictions 𝐿                                        ̂︀ − 1. MC denotes multiple choice; GenQA denotes
+            ̂︀ from the frozen scaling law. Error is 𝐿/𝐿
+generative question answering.
+
+                                                                                           Base Main
+            𝜂         𝐵            𝐿           𝐿
+                                               ̂︀     Error     Score    Math      MC-STEM        MC-NonSTEM    GenQA
+            8e-4      2M     2.5004      2.5159     +0.62%      27.3       2.6             26.0          28.8    51.8
+            1e-3      2M     2.5088      2.5171     +0.33%      26.9       2.6             24.2          29.0    52.0
+            2e-3      2M     2.4958      2.5260     +1.21%      27.6       2.9             25.6          29.5    52.3
+            8e-4      4M     2.5120      2.5138     +0.07%      27.1       2.5             26.7          28.6    50.5
+            1e-3      4M     2.5055      2.5140     +0.34%      27.1       2.6             26.4          28.0    51.6
+            2e-3      4M     2.4933      2.5190     +1.03%      27.4       2.7             25.7          28.8    52.3
+            3e-3      4M     2.4878      2.5256     +1.52%      27.9       3.2             27.0          28.8    52.6
+            4e-3      4M     2.4941      2.5328     +1.55%      28.0       2.9             27.4          29.4    52.4
+            5e-3      4M     2.4969      2.5400     +1.73%      27.3       2.9             25.4          28.3    52.5
+            3e-3      8M     2.4985      2.5255     +1.08%      27.4       2.8             26.3          28.6    51.7
+            5e-3      8M     2.4920      2.5352     +1.73%      27.5       2.8             26.7          28.0    52.4
+
+
+
+    Phase II pretraining uses much higher token counts at the 1B scale (Section 4.3). Its direct LR–BS search
+also starts from the predicted optima (Section 5).
+
+
+5. Phase II: 1B Baselines and Training Recipe
+To provide reusable baselines for the longer training and downstream evaluation in Phase II (Section 3.2), we
+train 1B Qwen3.5 and OLMo3 models on 150B tokens at 8K context, followed by 10B tokens of long-context
+mid-training at 64K. Both baselines use the same data, token counts, and schedules within each training stage.
+We tune LR and BS for Qwen3.5, then reuse the selected baseline recipe for OLMo3 without tuning.
+   Validation loss and downstream task scores favor different recipes. We therefore select recipes from the
+Pareto frontier using validation loss and the Base Main score for pretraining, and long-context scores and the
+Base Main score for mid-training. Section 5.3 reports the baselines’ downstream evaluation results; Table 8
+reports the complete pretraining sweep; Appendix E gives the configurations and detailed analyses, including
+the complete mid-training sweep.
+
+
+5.1. Pretraining beyond the compute-optimal ladder
+
+The Qwen3.5 pretraining run reaches about 130 TPP, compared with about 10 TPP in the longest ladder run at
+this model scale. We tune LR and BS for this longer training, starting from the predicted optima of the frozen
+scaling law (Table 7). At BS 4M, the predicted optimal LR is about 8e-4. Table 8 gives the complete sweep,
+with loss predictions and Base Main scores.
+    The final loss of every pretraining run is within 1% of the lowest measured loss, yet the lowest loss and
+the highest Base Main score occur at different recipes. The selected recipe uses LR 3e-3 and BS 4M (Table 8);
+its LR is about 3.6 times the predicted optimum at the same BS. This choice relies on results from the final
+checkpoints of completed schedules: lower-LR runs have lower loss during the stable phase, but the run with
+the selected higher-LR recipe has the lowest loss after the final decay (Appendix E.3).
+   The pretraining runs also test predictions outside the fitting regime: they extend beyond their baseline
+ladders in TPP and use a different warmup schedule (Appendix E.2). The frozen Qwen3.5 scaling law
+
+
+                                                                                                                          12
+                                    ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+                                LR 3e-4        LR 1e-3           LR 3e-3         BS 8M                          Pretrained checkpoint
+
+
+                                LR 5e-4        LR 1.5e-3         BS 4M           Selected (1e-3/4M)
+
+
+
+
+                   (a) RULER                                    (b) HELMET                                      (c) Base Main score
+
+
+              80
+                                                           45
+
+
+
+
+ –100)
+                                                                                                         46.0
+
+                                                           40
+              60
+
+
+
+
+   Score (0
+                                                                                                         45.5
+                                                           35
+
+
+              40
+                                                           30                                            45.0
+
+
+
+                                                           25
+              20
+                                                                                                         44.5
+
+
+                   4K     8K       16K      32K      64K        8K         16K       32K          64K             4       4         3      3      3
+                                                                                                                3       5         1     1       3
+                                                                                                                 e-      e-        e-    .5      e-
+                                                                                                                                           e
+                                                                                                                                            -
+                        Evaluation length (tokens)                   Evaluation length (tokens)
+
+                                                                                                                         Peak learning rate
+
+
+
+
+Figure 8: Qwen3.5 long-context mid-training sweep: RULER (a) and HELMET (b) scores at each evaluation
+length, and the Base Main score against the peak LR (c). Base Main input limits are 8K for the pretrained
+checkpoint and 64K after mid-training. Tables 25 and 26 give the full results.
+
+Table 9: 64K RULER and HELMET scores before and after long-context mid-training at BS 4M. The Qwen3.5
+rows compare the selected LR (1e-3), the final pretraining LR (3e-4), and the LR with the highest HELMET
+score (1.5e-3). OLMo3 reuses the baseline recipe without tuning. Tables 25 and 28 give the full sweep and the
+OLMo3 scores after each stage, respectively.
+
+                                   Checkpoint                                              RULER ↑         HELMET ↑
+                                   Qwen3.5
+                                   Pretrained checkpoint                                          17.5                23.3
+                                   Mid-trained at the final pretraining LR (3e-4)                 51.9                37.8
+                                   Mid-trained at the selected LR (1e-3)                          57.0                39.1
+                                   Highest HELMET (1.5e-3)                                        56.0                40.0
+                                   OLMo3
+                                   Pretrained checkpoint                                           2.7                 7.4
+                                   Mid-trained with the baseline recipe (1e-3)                    36.1                29.6
+
+
+overpredicts every pretraining loss, with a MAPE of about 1% (Appendix E.2). For OLMo3, the scaling law
+predicts the baseline loss within 0.6% (Table 7).
+
+
+5.2. Long-context mid-training
+We then extend the pretrained model’s context window to 64K through long-context mid-training. The Qwen3.5
+sweep tests peak LR values from the final pretraining LR to the pretraining peak, using the pretraining BS
+of 4M and a doubled BS of 8M. Each run restores the model and optimizer state of the selected pretrained
+checkpoint and trains on the same 10B tokens.
+    Using RULER as the primary development signal (Section 3.2), we select LR 1e-3 and BS 4M for mid-training
+(Figure 8 and Table 25). At 64K, the length targeted by Phase II, this recipe yields the highest RULER score:
+57.0, compared with 51.9 when mid-training uses the final pretraining LR (Table 9). The sweep also shows that
+the LR yielding the highest measured score is higher at BS 8M than at BS 4M for both RULER and HELMET at
+64K (Appendix E.4). The baseline recipe combines the selected settings for pretraining and mid-training: peak
+LR 3e-3 with BS 4M for pretraining, followed by 1e-3 with BS 4M for long-context mid-training (Table 23).
+    The Qwen3.5 search across both training stages costs about 1.6 × 1022 FLOPs. By comparison, reusing the
+selected recipe for a single run of both stages costs about 1.47 × 1021 FLOPs for Qwen3.5 and 1.24 × 1021 FLOPs
+for OLMo3, each less than a tenth of the search cost.
+
+
+
+
+                                                                                                                                                      13
+                       ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 10: Base Main task and family scores for both baselines before and after long-context mid-training.
+Evaluation uses input limits of 8K for the pretrained checkpoints and 64K after mid-training.
+
+                                                       Qwen3.5                     OLMo3
+                    Task                       Pretrained   Mid-trained    Pretrained   Mid-trained
+                    Base Main score                  27.9          46.3         26.2           40.5
+                    Math                              3.2          18.6           2.1          16.4
+                     GSM8K                            5.3          32.0           3.1          29.1
+                     GSM Symbolic                     1.7          12.3           1.1           9.9
+                     MATH                             2.5          11.4           2.1          10.2
+                    MC-STEM                          27.0          51.3         25.2           43.8
+                     ARC                             26.5          67.2         24.6           54.7
+                     MedMCQA                         31.3          37.2         30.9           34.1
+                     MedQA                           23.3          29.9         21.4           25.2
+                     MMLU STEM                       25.7          42.3         22.8           36.2
+                     SciQ                            28.1          79.8         26.3           68.7
+                    MC-NonSTEM                       28.8          59.3         27.7           49.2
+                     CoQA (MC)                       26.6          77.5         27.2           61.2
+                     CSQA                            21.2          48.4         19.5           39.8
+                     DROP (MC)                       25.2          42.6         25.7           33.5
+                     Jeopardy (MC)                   24.6          60.9         26.2           47.3
+                     MMLU Humanities                 25.7          51.1         24.2           42.4
+                     MMLU Other                      28.3          52.1         25.1           46.3
+                     MMLU Social Sciences            27.3          54.7         22.7           46.8
+                     Natural Questions (MC)          25.7          54.6         24.4           44.1
+                     PIQA                            50.3          62.5         50.1           58.5
+                     Social IQa                      36.0          63.9         33.6           60.4
+                     SQuAD (MC)                      25.6          84.3         25.9           61.4
+                    GenQA                            52.6          56.0         49.8           52.4
+                      Basic Skills                   71.6          77.9         69.0           75.1
+                      CoQA                           55.9          59.3         54.3           55.2
+                      DROP                           25.9          41.0         23.6           35.6
+                      HellaSwag                      62.8          60.4         58.9           57.0
+                      Jeopardy                       32.7          30.1         27.6           24.4
+                      LAMBADA                        60.3          57.2         57.9           54.8
+                      Natural Questions              12.9          15.1         13.0           13.7
+                      SQuAD                          77.6          88.2         72.1           83.9
+                      WinoGrande                     73.5          74.7         71.8           72.3
+
+
+
+5.3. Baseline capability results
+We next present downstream evaluation results for the pretrained and mid-trained checkpoints of both baselines
+on the Base Main and Base Long-Context suites of OLMo 3 [19]. Qwen3.5 uses the selected recipe, and OLMo3
+reuses it without tuning. OLMo3 uses about 16% less compute across the two training stages and a different
+inference implementation. The analysis therefore focuses on changes across training stages within each baseline.
+   The Base Main score gives equal weight to Math, multiple-choice STEM (MC-STEM), multiple-choice
+non-STEM (MC-NonSTEM), and generative QA (GenQA); code tasks are excluded. Within each family, task
+and subtask scores are averaged with equal weights at each level according to the OLMES hierarchy. Base Main
+evaluation uses an input limit of 8K after pretraining and 64K after mid-training.
+  After mid-training, the Base Main score rises from 27.9 to 46.3 for Qwen3.5 and from 26.2 to 40.5 for
+OLMo3 (Table 10). All four family averages increase. Within GenQA, however, HellaSwag, Jeopardy, and
+LAMBADA scores decrease for each baseline.
+    For the Base Long-Context suite, we also report RULER and HELMET scores at each evaluation length,
+using the same tasks, examples, and input limits across checkpoints (Table 11). The pretrained scores are
+reference measurements rather than selection criteria. RULER averages the scores from its 13 tasks with equal
+weights. Our HELMET [29] score gives equal weight to five categories: synthetic recall, retrieval-augmented
+generation, passage re-ranking, many-shot in-context learning, and long-document QA. Each category score
+averages its task scores equally; tasks scored by a model judge are excluded.
+
+
+
+                                                                                                             14
+                           ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 11: Base Long-Context suite results [19]: RULER and HELMET before and after long-context mid-training,
+at each evaluation length. Tables 26 and 27 give the full sweep and the 64K category scores, respectively.
+
+                                                           RULER                           HELMET
+                Baseline      Checkpoint      4K      8K    16K    32K     64K     8K     16K    32K    64K
+                Qwen3.5       Pretrained    65.1    58.4   34.0    23.8   17.5    35.9   24.1    22.9   23.3
+                Qwen3.5       Mid-trained   81.2    74.4   71.2    65.3   57.0    46.3   42.8    40.9   39.1
+                OLMo3         Pretrained    69.4    51.9    7.9     4.1    2.7    34.6    8.1     9.1    7.4
+                OLMo3         Mid-trained   75.3    63.2   52.4    43.3   36.1    42.1   37.1    34.7   29.6
+
+
+
+   At 64K, Qwen3.5’s RULER score rises from 17.5 to 57.0 and its HELMET score from 23.3 to 39.1; OLMo3’s
+scores rise from 2.7 to 36.1 and from 7.4 to 29.6. Both baselines achieve 64K long-context capability with the
+same two-stage recipe, tuned for Qwen3.5 and reused without tuning for OLMo3. Researchers can reuse the
+checkpoints, baseline recipe, and Base Main and Base Long-Context results in subsequent Phase II comparisons.
+
+
+6. Related Work
+Open research resources. Shared baselines and documented evaluations support reproducible model com-
+parisons. OLMo 3 [19] releases training data, recipes, and intermediate checkpoints, while OLMES [7]
+standardizes evaluation choices that affect comparisons between models. Using OLMo 3 data and OLMES
+evaluation, ArchSpace connects reusable architecture baselines to a continuing public contribution process:
+proposals, implementations, experimental records, reasoning, and reviews remain linked for later citation and
+reuse (Section 2).
+
+Scaling laws for architecture comparison. Kaplan et al. [13] established power-law relationships between
+language-model loss, model size, data, and compute. Chinchilla [9] used IsoFLOP profiles and an additive loss
+surface to determine compute-optimal model sizes and training token counts. DeepSeek LLM [5] represented
+model scale by non-embedding FLOPs per token, while Porian et al. [23] showed how output-layer compute,
+warmup, and optimizer tuning explain discrepancies in compute-optimal scaling. These studies provide the
+basis for Phase I’s IsoFLOP comparisons with consistent accounting of training FLOPs (Section 3.1).
+    The form of the loss surface determines how predictions vary across model sizes and training token counts.
+Skaling [27] couples the model and data terms through an outer exponent, reducing systematic residuals of
+the additive Chinchilla form. OpenEuroLLM [1] fitted this coupled surface to the lowest measured loss of each
+model–budget group. We adopt the coupled form and this fitting target for the base surface 𝐿* (𝑀, 𝐷), using
+training FLOPs per token 𝑀 as model scale, and add an LR–BS term to describe loss away from the predicted
+optima (Section 4.2).
+
+Hyperparameter scaling and loss modeling. Hyperparameter scaling laws range from relationships along a
+prescribed training path to functions of model size and token count. DeepSeek LLM [5] fits optimal LR and BS
+along the compute-optimal path, whereas the Porian Law [23] describes a path at about 20 TPP. Microsoft
+Law [3] models optimal LR as a product of powers of model size and token count at a fixed BS, estimating
+the optima from quadratic fits in log LR. StepLaw [14] uses this product form for LR and a token-count-only
+power law for BS. OpenEuroLLM [1] first estimates optima from a quadratic surface in the original LR and BS
+coordinates within each model–budget group, then fits product power laws for both LR and BS. We fit power
+laws for the optima through the losses of all swept runs and compare prior laws along the paths on which they
+are defined (Sections 4.2 and 4.4).
+    Optimization theory provides a complementary basis for modeling the effect of LR and BS on loss. Shulgin
+et al. [25] derive a proxy for Muon-type optimization, and Su [26] analyzes generalized power-law proxies by
+minimizing first over LR and then over BS. Starting from the fixed-momentum Muon-type proxy, we derive its
+cosh representation in log space. This representation and the proxy’s square-root scaling of optimal LR with BS
+motivate our fixed-slope LR–BS term, which we combine with fitted power laws for the optima and curvature
+(Section 4.2; Appendix C.1).
+
+Architecture evaluation after context extension. OlmPool [2] directly studies how architectural choices affect
+
+
+                                                                                                               15
+                       ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+long-context extension, finding that short-context metrics poorly predict the resulting long-context capabilities.
+It trains 7B models on about 140B pretraining tokens followed by 10B long-context tokens. Phase II adopts the
+same sequence of pretraining and long-context mid-training, using 1B models trained on 150B+10B tokens to
+evaluate architectural gains beyond the compute–loss comparisons of Phase I (Section 3.2). RULER [10] tests
+retrieval, multi-hop tracing, aggregation, and question answering with synthetic tasks; HELMET [29] covers a
+broader range of downstream applications. Phase II uses these benchmarks in the Base Long-Context suite and
+evaluates general capabilities with the Base Main suite (Section 5.3).
+
+
+7. Conclusion
+ArchSpace records, reviews, and references architecture experiments under a standardized validation framework
+with shared data and evaluation. In Phase I, loss is compared across the compute budgets of the scaling ladder.
+Phase II then evaluates downstream capabilities in 1B models after pretraining on 150B tokens and after
+long-context mid-training on 10B tokens. We provide Qwen3.5 and OLMo3 baseline ladders, fitted scaling
+laws, measured recipes, and Phase II baselines as initial references for this workflow.
+    The scaling laws combine a coupled base surface with a fixed-slope cosh LR–BS term and fit the measured
+losses from both baseline ladders with a MAPE of 0.25%–0.27%. The coupled base surface fits the group
+minima more accurately than its additive ablation, and the fitted coupling exponents and data exponents of
+optimal BS are close to those in prior work. The frozen laws predict extrapolation losses at up to ten times the
+largest swept budget with a MAPE of 0.32%. These laws also give compute-optimal model sizes and training
+token counts. Locating optimal LR, however, is harder than predicting loss, so we use the predicted optima to
+initialize direct recipe searches.
+   In Phase II, Qwen3.5’s selected pretraining LR is about 3.6 times the predicted optimum at the same BS.
+Loss predictions nevertheless remain close to the measurements for both baselines. Long-context mid-training
+then raises the Base Main scores and establishes 64K long-context capability for both baselines. The recipe
+tuned for Qwen3.5 also yields large gains for OLMo3 when reused without tuning.
+   With these baselines, ArchSpace offers the community an ongoing cycle of architecture research. Contrib-
+utors introduce an idea through an Architecture Proposal, evaluate it under the validation framework, and
+submit the resulting record for public review. A Verified contribution can then become a new baseline for the
+next proposal. The reviewed records let later studies reproduce comparisons and reuse implementations. This
+cycle addresses the gaps identified at the start of this report: incomplete public records of the experiments
+and reasoning behind successful and unsuccessful architectural decisions, and research attention concentrated
+around industrial releases. ArchSpace aims to broaden the range of ideas that receive public review, citation,
+and recognition, making today’s baselines the starting points for tomorrow’s architecture research.
+
+
+
+
+                                                                                                               16
+                      ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+References
+[1] Niccolò Ajroldi, Diana Alexandra Onutu, Haider Al-Tahan, Jörg Franke, Sampo Pyysalo, Jenia Jitsev, and
+    Aaron Klein. Deriving scaling laws for openeurollm models: Learning rate, batch size and loss, 2026.
+    URL https://arxiv.org/abs/2608.28308. 4.2, 4.2, 5, 7, 6, 6, C.1, C.2, 19, D.4
+[2] Amanda Bertsch, Luca Soldaini, Matthew R. Gormley, Graham Neubig, Hannaneh Hajishirzi, Kyle Lo, and
+    Dirk Groeneveld. Cracks in the foundation: Seemingly minor architectural choices impact long context
+    extension. In Third Conference on Language Modeling, 2026. URL https://openreview.net/forum?
+    id=CwECRFqBoH. 6
+[3] Johan Bjorck, Alon Benhaim, Vishrav Chaudhary, Furu Wei, and Xia Song. Scaling optimal lr across token
+    horizons. In Y. Yue, A. Garg, N. Peng, F. Sha, and R. Yu, editors, International Conference on Learning Repre-
+    sentations, volume 2025, pages 83640–83657, 2025. URL https://proceedings.iclr.cc/paper_
+    files/paper/2025/file/cffa22c56c0df3b3edb1df8a9ad67804-Paper-Conference.pdf.
+    4.2, 6, C.1
+
+[4] Stephen Boyd and Lieven Vandenberghe. Convex Optimization. Cambridge University Press, March
+    2004. ISBN 9780511804441. doi: 10.1017/cbo9780511804441. URL http://dx.doi.org/10.1017/
+    CBO9780511804441. C.1
+[5] DeepSeek-AI, Xiao Bi, Deli Chen, Guanting Chen, Shanhuang Chen, Damai Dai, Chengqi Deng, Honghui
+    Ding, Kai Dong, Qiushi Du, Zhe Fu, Huazuo Gao, Kaige Gao, Wenjun Gao, Ruiqi Ge, Kang Guan, Daya
+    Guo, Jianzhong Guo, Guangbo Hao, Zhewen Hao, Ying He, Wenjie Hu, Panpan Huang, Erhang Li, Guowei
+    Li, Jiashi Li, Yao Li, Y. K. Li, Wenfeng Liang, Fangyun Lin, A. X. Liu, Bo Liu, Wen Liu, Xiaodong Liu, Xin Liu,
+    Yiyuan Liu, Haoyu Lu, Shanghao Lu, Fuli Luo, Shirong Ma, Xiaotao Nie, Tian Pei, Yishi Piao, Junjie Qiu,
+    Hui Qu, Tongzheng Ren, Zehui Ren, Chong Ruan, Zhangli Sha, Zhihong Shao, Junxiao Song, Xuecheng
+    Su, Jingxiang Sun, Yaofeng Sun, Minghui Tang, Bingxuan Wang, Peiyi Wang, Shiyu Wang, Yaohui Wang,
+    Yongji Wang, Tong Wu, Y. Wu, Xin Xie, Zhenda Xie, Ziwei Xie, Yiliang Xiong, Hanwei Xu, R. X. Xu,
+    Yanhong Xu, Dejian Yang, Yuxiang You, Shuiping Yu, Xingkai Yu, B. Zhang, Haowei Zhang, Lecong Zhang,
+    Liyue Zhang, Mingchuan Zhang, Minghua Zhang, Wentao Zhang, Yichao Zhang, Chenggang Zhao, Yao
+    Zhao, Shangyan Zhou, Shunfeng Zhou, Qihao Zhu, and Yuheng Zou. Deepseek llm: Scaling open-source
+    language models with longtermism, 2024. URL https://arxiv.org/abs/2401.02954. 1, 6, 7, 6, 6
+[6] Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle,
+    Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, Amy Yang, Angela Fan, Anirudh Goyal,
+    Anthony Hartshorn, Aobo Yang, Archi Mitra, Archie Sravankumar, Artem Korenev, Arthur Hinsvark,
+    Arun Rao, Aston Zhang, Aurelien Rodriguez, Austen Gregerson, Ava Spataru, Baptiste Roziere, Bethany
+    Biron, Binh Tang, Bobbie Chern, Charlotte Caucheteux, Chaya Nayak, Chloe Bi, Chris Marra, Chris
+    McConnell, Christian Keller, Christophe Touret, Chunyang Wu, Corinne Wong, Cristian Canton Ferrer,
+    Cyrus Nikolaidis, Damien Allonsius, Daniel Song, Danielle Pintz, Danny Livshits, Danny Wyatt, David
+    Esiobu, Dhruv Choudhary, Dhruv Mahajan, Diego Garcia-Olano, Diego Perino, Dieuwke Hupkes, Egor
+    Lakomkin, Ehab AlBadawy, Elina Lobanova, Emily Dinan, Eric Michael Smith, Filip Radenovic, Francisco
+    Guzmán, Frank Zhang, Gabriel Synnaeve, Gabrielle Lee, Georgia Lewis Anderson, Govind Thattai, Graeme
+    Nail, Gregoire Mialon, Guan Pang, Guillem Cucurell, Hailey Nguyen, Hannah Korevaar, Hu Xu, Hugo
+    Touvron, Iliyan Zarov, Imanol Arrieta Ibarra, Isabel Kloumann, Ishan Misra, Ivan Evtimov, Jack Zhang,
+    Jade Copet, Jaewon Lee, Jan Geffert, Jana Vranes, Jason Park, Jay Mahadeokar, Jeet Shah, Jelmer van der
+    Linde, Jennifer Billock, Jenny Hong, Jenya Lee, Jeremy Fu, Jianfeng Chi, Jianyu Huang, Jiawen Liu, Jie
+    Wang, Jiecao Yu, Joanna Bitton, Joe Spisak, Jongsoo Park, Joseph Rocca, Joshua Johnstun, Joshua Saxe,
+    Junteng Jia, Kalyan Vasuden Alwala, Karthik Prasad, Kartikeya Upasani, Kate Plawiak, Ke Li, Kenneth
+    Heafield, Kevin Stone, Khalid El-Arini, Krithika Iyer, Kshitiz Malik, Kuenley Chiu, Kunal Bhalla, Kushal
+    Lakhotia, Lauren Rantala-Yeary, Laurens van der Maaten, Lawrence Chen, Liang Tan, Liz Jenkins, Louis
+    Martin, Lovish Madaan, Lubo Malo, Lukas Blecher, Lukas Landzaat, Luke de Oliveira, Madeline Muzzi,
+    Mahesh Pasupuleti, Mannat Singh, Manohar Paluri, Marcin Kardas, Maria Tsimpoukelli, Mathew Oldham,
+    Mathieu Rita, Maya Pavlova, Melanie Kambadur, Mike Lewis, Min Si, Mitesh Kumar Singh, Mona Hassan,
+    Naman Goyal, Narjes Torabi, Nikolay Bashlykov, Nikolay Bogoychev, Niladri Chatterji, Ning Zhang,
+    Olivier Duchenne, Onur Çelebi, Patrick Alrassy, Pengchuan Zhang, Pengwei Li, Petar Vasic, Peter Weng,
+    Prajjwal Bhargava, Pratik Dubal, Praveen Krishnan, Punit Singh Koura, Puxin Xu, Qing He, Qingxiao
+
+
+                                                                                                                17
+                 ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+Dong, Ragavan Srinivasan, Raj Ganapathy, Ramon Calderer, Ricardo Silveira Cabral, Robert Stojnic,
+Roberta Raileanu, Rohan Maheswari, Rohit Girdhar, Rohit Patel, Romain Sauvestre, Ronnie Polidoro,
+Roshan Sumbaly, Ross Taylor, Ruan Silva, Rui Hou, Rui Wang, Saghar Hosseini, Sahana Chennabasappa,
+Sanjay Singh, Sean Bell, Seohyun Sonia Kim, Sergey Edunov, Shaoliang Nie, Sharan Narang, Sharath
+Raparthy, Sheng Shen, Shengye Wan, Shruti Bhosale, Shun Zhang, Simon Vandenhende, Soumya Batra,
+Spencer Whitman, Sten Sootla, Stephane Collot, Suchin Gururangan, Sydney Borodinsky, Tamar Herman,
+Tara Fowler, Tarek Sheasha, Thomas Georgiou, Thomas Scialom, Tobias Speckbacher, Todor Mihaylov,
+Tong Xiao, Ujjwal Karn, Vedanuj Goswami, Vibhor Gupta, Vignesh Ramanathan, Viktor Kerkez, Vincent
+Gonguet, Virginie Do, Vish Vogeti, Vítor Albiero, Vladan Petrovic, Weiwei Chu, Wenhan Xiong, Wenyin
+Fu, Whitney Meers, Xavier Martinet, Xiaodong Wang, Xiaofang Wang, Xiaoqing Ellen Tan, Xide Xia,
+Xinfeng Xie, Xuchao Jia, Xuewei Wang, Yaelle Goldschlag, Yashesh Gaur, Yasmine Babaei, Yi Wen, Yiwen
+Song, Yuchen Zhang, Yue Li, Yuning Mao, Zacharie Delpierre Coudert, Zheng Yan, Zhengxing Chen, Zoe
+Papakipos, Aaditya Singh, Aayushi Srivastava, Abha Jain, Adam Kelsey, Adam Shajnfeld, Adithya Gangidi,
+Adolfo Victoria, Ahuva Goldstand, Ajay Menon, Ajay Sharma, Alex Boesenberg, Alexei Baevski, Allie
+Feinstein, Amanda Kallet, Amit Sangani, Amos Teo, Anam Yunus, Andrei Lupu, Andres Alvarado, Andrew
+Caples, Andrew Gu, Andrew Ho, Andrew Poulton, Andrew Ryan, Ankit Ramchandani, Annie Dong, Annie
+Franco, Anuj Goyal, Aparajita Saraf, Arkabandhu Chowdhury, Ashley Gabriel, Ashwin Bharambe, Assaf
+Eisenman, Azadeh Yazdan, Beau James, Ben Maurer, Benjamin Leonhardi, Bernie Huang, Beth Loyd,
+Beto De Paola, Bhargavi Paranjape, Bing Liu, Bo Wu, Boyu Ni, Braden Hancock, Bram Wasti, Brandon
+Spence, Brani Stojkovic, Brian Gamido, Britt Montalvo, Carl Parker, Carly Burton, Catalina Mejia, Ce Liu,
+Changhan Wang, Changkyu Kim, Chao Zhou, Chester Hu, Ching-Hsiang Chu, Chris Cai, Chris Tindal,
+Christoph Feichtenhofer, Cynthia Gao, Damon Civin, Dana Beaty, Daniel Kreymer, Daniel Li, David Adkins,
+David Xu, Davide Testuggine, Delia David, Devi Parikh, Diana Liskovich, Didem Foss, Dingkang Wang,
+Duc Le, Dustin Holland, Edward Dowling, Eissa Jamil, Elaine Montgomery, Eleonora Presani, Emily Hahn,
+Emily Wood, Eric-Tuan Le, Erik Brinkman, Esteban Arcaute, Evan Dunbar, Evan Smothers, Fei Sun, Felix
+Kreuk, Feng Tian, Filippos Kokkinos, Firat Ozgenel, Francesco Caggioni, Frank Kanayet, Frank Seide,
+Gabriela Medina Florez, Gabriella Schwarz, Gada Badeer, Georgia Swee, Gil Halpern, Grant Herman,
+Grigory Sizov, Guangyi, Zhang, Guna Lakshminarayanan, Hakan Inan, Hamid Shojanazeri, Han Zou,
+Hannah Wang, Hanwen Zha, Haroun Habeeb, Harrison Rudolph, Helen Suk, Henry Aspegren, Hunter
+Goldman, Hongyuan Zhan, Ibrahim Damlaj, Igor Molybog, Igor Tufanov, Ilias Leontiadis, Irina-Elena
+Veliche, Itai Gat, Jake Weissman, James Geboski, James Kohli, Janice Lam, Japhet Asher, Jean-Baptiste
+Gaya, Jeff Marcus, Jeff Tang, Jennifer Chan, Jenny Zhen, Jeremy Reizenstein, Jeremy Teboul, Jessica
+Zhong, Jian Jin, Jingyi Yang, Joe Cummings, Jon Carvill, Jon Shepard, Jonathan McPhie, Jonathan Torres,
+Josh Ginsburg, Junjie Wang, Kai Wu, Kam Hou U, Karan Saxena, Kartikay Khandelwal, Katayoun Zand,
+Kathy Matosich, Kaushik Veeraraghavan, Kelly Michelena, Keqian Li, Kiran Jagadeesh, Kun Huang, Kunal
+Chawla, Kyle Huang, Lailin Chen, Lakshya Garg, Lavender A, Leandro Silva, Lee Bell, Lei Zhang, Liangpeng
+Guo, Licheng Yu, Liron Moshkovich, Luca Wehrstedt, Madian Khabsa, Manav Avalani, Manish Bhatt,
+Martynas Mankus, Matan Hasson, Matthew Lennie, Matthias Reso, Maxim Groshev, Maxim Naumov,
+Maya Lathi, Meghan Keneally, Miao Liu, Michael L. Seltzer, Michal Valko, Michelle Restrepo, Mihir
+Patel, Mik Vyatskov, Mikayel Samvelyan, Mike Clark, Mike Macey, Mike Wang, Miquel Jubert Hermoso,
+Mo Metanat, Mohammad Rastegari, Munish Bansal, Nandhini Santhanam, Natascha Parks, Natasha
+White, Navyata Bawa, Nayan Singhal, Nick Egebo, Nicolas Usunier, Nikhil Mehta, Nikolay Pavlovich
+Laptev, Ning Dong, Norman Cheng, Oleg Chernoguz, Olivia Hart, Omkar Salpekar, Ozlem Kalinli, Parkin
+Kent, Parth Parekh, Paul Saab, Pavan Balaji, Pedro Rittner, Philip Bontrager, Pierre Roux, Piotr Dollar,
+Polina Zvyagina, Prashant Ratanchandani, Pritish Yuvraj, Qian Liang, Rachad Alao, Rachel Rodriguez,
+Rafi Ayub, Raghotham Murthy, Raghu Nayani, Rahul Mitra, Rangaprabhu Parthasarathy, Raymond Li,
+Rebekkah Hogan, Robin Battey, Rocky Wang, Russ Howes, Ruty Rinott, Sachin Mehta, Sachin Siby,
+Sai Jayesh Bondu, Samyak Datta, Sara Chugh, Sara Hunt, Sargun Dhillon, Sasha Sidorov, Satadru Pan,
+Saurabh Mahajan, Saurabh Verma, Seiji Yamamoto, Sharadh Ramaswamy, Shaun Lindsay, Shaun Lindsay,
+Sheng Feng, Shenghao Lin, Shengxin Cindy Zha, Shishir Patil, Shiva Shankar, Shuqiang Zhang, Shuqiang
+Zhang, Sinong Wang, Sneha Agarwal, Soji Sajuyigbe, Soumith Chintala, Stephanie Max, Stephen Chen,
+Steve Kehoe, Steve Satterfield, Sudarshan Govindaprasad, Sumit Gupta, Summer Deng, Sungmin Cho,
+Sunny Virk, Suraj Subramanian, Sy Choudhury, Sydney Goldman, Tal Remez, Tamar Glaser, Tamara
+Best, Thilo Koehler, Thomas Robinson, Tianhe Li, Tianjun Zhang, Tim Matthews, Timothy Chou, Tzook
+Shaked, Varun Vontimitta, Victoria Ajayi, Victoria Montanez, Vijai Mohan, Vinay Satish Kumar, Vishal
+Mangla, Vlad Ionescu, Vlad Poenaru, Vlad Tiberiu Mihailescu, Vladimir Ivanov, Wei Li, Wenchen Wang,
+
+
+                                                                                                      18
+                       ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+     Wenwen Jiang, Wes Bouaziz, Will Constable, Xiaocheng Tang, Xiaojian Wu, Xiaolan Wang, Xilun Wu,
+     Xinbo Gao, Yaniv Kleinman, Yanjun Chen, Ye Hu, Ye Jia, Ye Qi, Yenda Li, Yilin Zhang, Ying Zhang, Yossi
+     Adi, Youngjin Nam, Yu, Wang, Yu Zhao, Yuchen Hao, Yundi Qian, Yunlu Li, Yuzi He, Zach Rait, Zachary
+     DeVito, Zef Rosnbrick, Zhaoduo Wen, Zhenyu Yang, Zhiwei Zhao, and Zhiyu Ma. The llama 3 herd of
+     models, 2024. URL https://arxiv.org/abs/2407.21783. 1
+ [7] Yuling Gu, Oyvind Tafjord, Bailey Kuehl, Dany Haddad, Jesse Dodge, and Hannaneh Hajishirzi. OLMES: A
+     standard for language model evaluations. In Luis Chiruzzo, Alan Ritter, and Lu Wang, editors, Findings of
+     the Association for Computational Linguistics: NAACL 2025, pages 5020–5048, Albuquerque, New Mexico,
+     April 2025. Association for Computational Linguistics. ISBN 979-8-89176-195-7. doi: 10.18653/v1/
+     2025.findings-naacl.282. URL https://aclanthology.org/2025.findings-naacl.282/. 3.2, 6
+ [8] Alexander Hägele, Elie Bakouch, Atli Kosson, Loubna Ben Allal, Leandro Von Werra, and Martin
+     Jaggi. Scaling laws and compute-optimal training beyond fixed training durations. In A. Globerson,
+     L. Mackey, D. Belgrave, A. Fan, U. Paquet, J. Tomczak, and C. Zhang, editors, Advances in Neural In-
+     formation Processing Systems, volume 37, pages 76232–76264. Curran Associates, Inc., 2024. doi:
+     10.52202/079017-2427. URL https://proceedings.neurips.cc/paper_files/paper/2024/
+     file/8b970e15a89bf5d12542810df8eae8fc-Paper-Conference.pdf. 4.1, B.3, E.3
+ [9] Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford,
+     Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Thomas Hennigan, Eric Noland,
+     Katherine Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karén Si-
+     monyan, Erich Elsen, Oriol Vinyals, Jack Rae, and Laurent Sifre. An empirical analysis of compute-optimal
+     large language model training. In S. Koyejo, S. Mohamed, A. Agarwal, D. Belgrave, K. Cho, and A. Oh,
+     editors, Advances in Neural Information Processing Systems, volume 35, pages 30016–30030. Curran Asso-
+     ciates, Inc., 2022. doi: 10.52202/068431-2176. URL https://proceedings.neurips.cc/paper_
+     files/paper/2022/file/c1e2faff6f588870935f114ebe04a3e5-Paper-Conference.pdf. 1,
+     3.1, 3.1, 4.2, 5, 6, C.4, 19, D.1
+[10] Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, and Boris
+     Ginsburg. RULER: What’s the real context size of your long-context language models? In First Conference
+     on Language Modeling, 2024. URL https://openreview.net/forum?id=kIoBbc76Sy. 3.2, 6
+
+[11] Shengding Hu, Yuge Tu, Xu Han, Ganqu Cui, Chaoqun He, Weilin Zhao, Xiang Long, Zhi Zheng, Yewei
+     Fang, Yuxiang Huang, Xinrong Zhang, Zhen Leng Thai, Chongyi Wang, Yuan Yao, Chenyang Zhao, Jie
+     Zhou, Jie Cai, Zhongwu Zhai, Ning Ding, Chao Jia, Guoyang Zeng, Dahai Li, Zhiyuan Liu, and Maosong
+     Sun. MiniCPM: Unveiling the potential of small language models with scalable training strategies. In First
+     Conference on Language Modeling, 2024. URL https://openreview.net/forum?id=3X2L2TFr0f.
+     1, 4.1, B.3
+
+[12] Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker Newhouse, and Jeremy Bern-
+     stein. Muon: An optimizer for hidden layers in neural networks, 2024. URL https://kellerjordan.
+     github.io/posts/muon/. 4.1, B.1
+[13] Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott
+     Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. Scaling laws for neural language models, 2020. URL
+     https://arxiv.org/abs/2001.08361. 1, 3.1, 6
+[14] Houyi Li, Wenzhen Zheng, Qiufeng Wang, Hanshan Zhang, Zili Wang, Shijie Xuyang, Yuantao Fan,
+     Zhenyu Ding, Haoying Wang, Ning Ding, Shuigeng Zhou, Xiangyu Zhang, and Daxin Jiang. Predictable
+     scale: Part i, step law – optimal hyperparameter scaling law in large language model pretraining, 2025.
+     URL https://arxiv.org/abs/2503.04715. 4.2, 7, 6, 6, B.3, 19
+
+[15] Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu,
+     Enzhe Lu, Junjie Yan, Yanru Chen, Huabin Zheng, Yibo Liu, Shaowei Liu, Bohong Yin, Weiran He, Han
+     Zhu, Yuzhi Wang, Jianzhou Wang, Mengnan Dong, Zheng Zhang, Yongsheng Kang, Hao Zhang, Xinran
+     Xu, Yutao Zhang, Yuxin Wu, Xinyu Zhou, and Zhilin Yang. Muon is scalable for llm training, 2025. URL
+     https://arxiv.org/abs/2502.16982. 4.1, B.1
+
+
+
+                                                                                                            19
+                       ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+[16] MiniMax, Aonian Li, Bangwei Gong, Bo Yang, Boji Shan, Chang Liu, Cheng Zhu, Chunhao Zhang,
+     Congchao Guo, Da Chen, Dong Li, Enwei Jiao, Gengxin Li, Guojun Zhang, Haohai Sun, Houze Dong,
+     Jiadai Zhu, Jiaqi Zhuang, Jiayuan Song, Jin Zhu, Jingtao Han, Jingyang Li, Junbin Xie, Junhao Xu,
+     Junjie Yan, Kaishun Zhang, Kecheng Xiao, Kexi Kang, Le Han, Leyang Wang, Lianfei Yu, Liheng Feng,
+     Lin Zheng, Linbo Chai, Long Xing, Meizhi Ju, Mingyuan Chi, Mozhi Zhang, Peikai Huang, Pengcheng
+     Niu, Pengfei Li, Pengyu Zhao, Qi Yang, Qidi Xu, Qiexiang Wang, Qin Wang, Qiuhui Li, Ruitao Leng,
+     Shengmin Shi, Shuqi Yu, Sichen Li, Songquan Zhu, Tao Huang, Tianrun Liang, Weigao Sun, Weixuan Sun,
+     Weiyu Cheng, Wenkai Li, Xiangjun Song, Xiao Su, Xiaodong Han, Xinjie Zhang, Xinzhu Hou, Xu Min,
+     Xun Zou, Xuyang Shen, Yan Gong, Yingjie Zhu, Yipeng Zhou, Yiran Zhong, Yongyi Hu, Yuanxiang Fan,
+     Yue Yu, Yufeng Yang, Yuhao Li, Yunan Huang, Yunji Li, Yunpeng Huang, Yunzhi Xu, Yuxin Mao, Zehan
+     Li, Zekang Li, Zewei Tao, Zewen Ying, Zhaoyang Cong, Zhen Qin, Zhenhua Fan, Zhihang Yu, Zhuo
+     Jiang, and Zijia Wu. Minimax-01: Scaling foundation models with lightning attention, 2025. URL
+     https://arxiv.org/abs/2501.08313. 1
+[17] Mistral AI. Mistral large 4. Technical report, Mistral AI, 2026. URL https://huggingface.co/
+     mistralai/Mistral-Large-4-1T-A52B/blob/main/assets/technical_report.pdf. 1
+[18] Toan Q. Nguyen and Julian Salazar. Transformers without tears: Improving the normalization of self-
+     attention. In Jan Niehues, Rolando Cattoni, Sebastian Stüker, Matteo Negri, Marco Turchi, Thanh-Le Ha,
+     Elizabeth Salesky, Ramon Sanabria, Loic Barrault, Lucia Specia, and Marcello Federico, editors, Proceedings
+     of the 16th International Conference on Spoken Language Translation, Hong Kong, November 2-3 2019.
+     Association for Computational Linguistics. URL https://aclanthology.org/2019.iwslt-1.17/.
+     B.2
+[19] Team Olmo, Allyson Ettinger, Amanda Bertsch, Bailey Kuehl, David Graham, David Heineman, Dirk
+     Groeneveld, Faeze Brahman, Finbarr Timbers, Hamish Ivison, Jacob Morrison, Jake Poznanski, Kyle Lo,
+     Luca Soldaini, Matt Jordan, Mayee Chen, Michael Noukhovitch, Nathan Lambert, Pete Walsh, Pradeep
+     Dasigi, Robert Berry, Saumya Malik, Saurabh Shah, Scott Geng, Shane Arora, Shashank Gupta, Taira
+     Anderson, Teng Xiao, Tyler Murray, Tyler Romero, Victoria Graf, Akari Asai, Akshita Bhagia, Alexander
+     Wettig, Alisa Liu, Aman Rangapur, Chloe Anastasiades, Costa Huang, Dustin Schwenk, Harsh Trivedi,
+     Ian Magnusson, Jaron Lochner, Jiacheng Liu, Lester James V. Miranda, Maarten Sap, Malia Morgan,
+     Michael Schmitz, Michal Guerquin, Michael Wilson, Regan Huff, Ronan Le Bras, Rui Xin, Rulin Shao, Sam
+     Skjonsberg, Shannon Zejiang Shen, Shuyue Stella Li, Tucker Wilde, Valentina Pyatkin, Will Merrill, Yapei
+     Chang, Yuling Gu, Zhiyuan Zeng, Ashish Sabharwal, Luke Zettlemoyer, Pang Wei Koh, Ali Farhadi, Noah A.
+     Smith, and Hannaneh Hajishirzi. Olmo 3, 2026. URL https://arxiv.org/abs/2512.13961. 3, 3.1,
+     3.2, 4, 5.3, 11, 6, C, E.1
+[20] OpenAI, Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman,
+     Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, Red Avila, Igor Babuschkin, Suchir
+     Balaji, Valerie Balcom, Paul Baltescu, Haiming Bao, Mohammad Bavarian, Jeff Belgum, Irwan Bello,
+     Jake Berdine, Gabriel Bernadett-Shapiro, Christopher Berner, Lenny Bogdonoff, Oleg Boiko, Madelaine
+     Boyd, Anna-Luisa Brakman, Greg Brockman, Tim Brooks, Miles Brundage, Kevin Button, Trevor Cai,
+     Rosie Campbell, Andrew Cann, Brittany Carey, Chelsea Carlson, Rory Carmichael, Brooke Chan, Che
+     Chang, Fotis Chantzis, Derek Chen, Sully Chen, Ruby Chen, Jason Chen, Mark Chen, Ben Chess, Chester
+     Cho, Casey Chu, Hyung Won Chung, Dave Cummings, Jeremiah Currier, Yunxing Dai, Cory Decareaux,
+     Thomas Degry, Noah Deutsch, Damien Deville, Arka Dhar, David Dohan, Steve Dowling, Sheila Dunning,
+     Adrien Ecoffet, Atty Eleti, Tyna Eloundou, David Farhi, Liam Fedus, Niko Felix, Simón Posada Fishman,
+     Juston Forte, Isabella Fulford, Leo Gao, Elie Georges, Christian Gibson, Vik Goel, Tarun Gogineni, Gabriel
+     Goh, Rapha Gontijo-Lopes, Jonathan Gordon, Morgan Grafstein, Scott Gray, Ryan Greene, Joshua Gross,
+     Shixiang Shane Gu, Yufei Guo, Chris Hallacy, Jesse Han, Jeff Harris, Yuchen He, Mike Heaton, Johannes
+     Heidecke, Chris Hesse, Alan Hickey, Wade Hickey, Peter Hoeschele, Brandon Houghton, Kenny Hsu,
+     Shengli Hu, Xin Hu, Joost Huizinga, Shantanu Jain, Shawn Jain, Joanne Jang, Angela Jiang, Roger
+     Jiang, Haozhun Jin, Denny Jin, Shino Jomoto, Billie Jonn, Heewoo Jun, Tomer Kaftan, Łukasz Kaiser, Ali
+     Kamali, Ingmar Kanitscheider, Nitish Shirish Keskar, Tabarak Khan, Logan Kilpatrick, Jong Wook Kim,
+     Christina Kim, Yongjik Kim, Jan Hendrik Kirchner, Jamie Kiros, Matt Knight, Daniel Kokotajlo, Łukasz
+     Kondraciuk, Andrew Kondrich, Aris Konstantinidis, Kyle Kosic, Gretchen Krueger, Vishal Kuo, Michael
+     Lampe, Ikai Lan, Teddy Lee, Jan Leike, Jade Leung, Daniel Levy, Chak Ming Li, Rachel Lim, Molly Lin,
+     Stephanie Lin, Mateusz Litwin, Theresa Lopez, Ryan Lowe, Patricia Lue, Anna Makanju, Kim Malfacini,
+
+
+                                                                                                             20
+                        ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+     Sam Manning, Todor Markov, Yaniv Markovski, Bianca Martin, Katie Mayer, Andrew Mayne, Bob McGrew,
+     Scott Mayer McKinney, Christine McLeavey, Paul McMillan, Jake McNeil, David Medina, Aalok Mehta,
+     Jacob Menick, Luke Metz, Andrey Mishchenko, Pamela Mishkin, Vinnie Monaco, Evan Morikawa, Daniel
+     Mossing, Tong Mu, Mira Murati, Oleg Murk, David Mély, Ashvin Nair, Reiichiro Nakano, Rajeev Nayak,
+     Arvind Neelakantan, Richard Ngo, Hyeonwoo Noh, Long Ouyang, Cullen O’Keefe, Jakub Pachocki, Alex
+     Paino, Joe Palermo, Ashley Pantuliano, Giambattista Parascandolo, Joel Parish, Emy Parparita, Alex
+     Passos, Mikhail Pavlov, Andrew Peng, Adam Perelman, Filipe de Avila Belbute Peres, Michael Petrov,
+     Henrique Ponde de Oliveira Pinto, Michael, Pokorny, Michelle Pokrass, Vitchyr H. Pong, Tolly Powell,
+     Alethea Power, Boris Power, Elizabeth Proehl, Raul Puri, Alec Radford, Jack Rae, Aditya Ramesh, Cameron
+     Raymond, Francis Real, Kendra Rimbach, Carl Ross, Bob Rotsted, Henri Roussez, Nick Ryder, Mario
+     Saltarelli, Ted Sanders, Shibani Santurkar, Girish Sastry, Heather Schmidt, David Schnurr, John Schulman,
+     Daniel Selsam, Kyla Sheppard, Toki Sherbakov, Jessica Shieh, Sarah Shoker, Pranav Shyam, Szymon
+     Sidor, Eric Sigler, Maddie Simens, Jordan Sitkin, Katarina Slama, Ian Sohl, Benjamin Sokolowsky, Yang
+     Song, Natalie Staudacher, Felipe Petroski Such, Natalie Summers, Ilya Sutskever, Jie Tang, Nikolas
+     Tezak, Madeleine B. Thompson, Phil Tillet, Amin Tootoonchian, Elizabeth Tseng, Preston Tuggle, Nick
+     Turley, Jerry Tworek, Juan Felipe Cerón Uribe, Andrea Vallone, Arun Vijayvergiya, Chelsea Voss, Carroll
+     Wainwright, Justin Jay Wang, Alvin Wang, Ben Wang, Jonathan Ward, Jason Wei, CJ Weinmann, Akila
+     Welihinda, Peter Welinder, Jiayi Weng, Lilian Weng, Matt Wiethoff, Dave Willner, Clemens Winter, Samuel
+     Wolrich, Hannah Wong, Lauren Workman, Sherwin Wu, Jeff Wu, Michael Wu, Kai Xiao, Tao Xu, Sarah
+     Yoo, Kevin Yu, Qiming Yuan, Wojciech Zaremba, Rowan Zellers, Chong Zhang, Marvin Zhang, Shengjia
+     Zhao, Tianhao Zheng, Juntang Zhuang, William Zhuk, and Barret Zoph. Gpt-4 technical report, 2024.
+     URL https://arxiv.org/abs/2303.08774. 1
+[21] Bowen Peng, Jeffrey Quesnelle, Honglu Fan, and Enrico Shippole. Yarn: Efficient context window
+     extension of large language models. In B. Kim, Y. Yue, S. Chaudhuri, K. Fragkiadaki, M. Khan,
+     and Y. Sun, editors, International Conference on Learning Representations, volume 2024, pages
+     31932–31951, 2024. URL https://proceedings.iclr.cc/paper_files/paper/2024/file/
+     874a4d89f2d04b4bcf9a2c19545cf040-Paper-Conference.pdf. E.1
+[22] Thomas Pethick, Wanyun Xie, Kimon Antonakopoulos, Zhenyu Zhu, Antonio Silveti-Falls, and Volkan
+     Cevher. Training deep learning models with norm-constrained LMOs. In Aarti Singh, Maryam Fazel, Daniel
+     Hsu, Simon Lacoste-Julien, Felix Berkenkamp, Tegan Maharaj, Kiri Wagstaff, and Jerry Zhu, editors,
+     Proceedings of the 42nd International Conference on Machine Learning, volume 267 of Proceedings of
+     Machine Learning Research, pages 49069–49104. PMLR, 13–19 Jul 2025. URL https://proceedings.
+     mlr.press/v267/pethick25a.html. C.1
+[23] Tomer Porian, Mitchell Wortsman, Jenia Jitsev, Ludwig Schmidt, and Yair Carmon. Resolv-
+     ing discrepancies in compute-optimal scaling of language models. In A. Globerson, L. Mackey,
+     D. Belgrave, A. Fan, U. Paquet, J. Tomczak, and C. Zhang, editors, Advances in Neural Informa-
+     tion Processing Systems, volume 37, pages 100535–100570. Curran Associates, Inc., 2024. doi:
+     10.52202/079017-3189. URL https://proceedings.neurips.cc/paper_files/paper/2024/
+     file/b6341525cd84f3be0ef203e4d7cd8556-Paper-Conference.pdf. 7, 6, 6, B.3
+[24] Qwen Team. Qwen3.5: Towards native multimodal agents, February 2026. URL https://qwen.ai/
+     blog?id=qwen3.5. 4
+[25] Egor Shulgin, Dimitri von Rütte, Tianyue H. Zhang, Niccolò Ajroldi, Bernhard Schölkopf, and Antonio
+     Orvieto. Deriving hyperparameter scaling laws via modern optimization theory, 2026. URL https:
+     //arxiv.org/abs/2603.15958. 4.2, 4.4, 6, 6, C.1, C.1, 19
+[26] Jianlin Su. Deconstructing scaling laws: A trio of optimization, architecture, and data, Jul 2026. URL
+     https://kexue.fm/archives/11833. 4.2, 6, C.1
+[27] Mathurin Videau, Badr Youbi-Idrissi, David Lopez-Paz, and Kartik Ahuja. Skaling: Chinchilla’s exponents
+     meet kaplan’s coupling, 2026. URL https://arxiv.org/abs/2608.07222. 4.2, 5, 6, C.4, 19, D.1
+[28] Songlin Yang, Jan Kautz, and Ali Hatamizadeh. Gated delta networks: Improving mamba2 with delta rule.
+     In Y. Yue, A. Garg, N. Peng, F. Sha, and R. Yu, editors, International Conference on Learning Representations,
+     volume 2025, pages 29687–29707, 2025. URL https://proceedings.iclr.cc/paper_files/
+     paper/2025/file/4904fad153f6434a7bcf04465d4be2cc-Paper-Conference.pdf. 4, B.2
+
+                                                                                                                21
+                      ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+[29] Howard Yen, Tianyu Gao, Minmin Hou, Ke Ding, Daniel Fleischer, Peter Izsak, Moshe Wasserblat, and
+     Danqi Chen. Helmet: How to evaluate long-context models effectively and thoroughly. In Y. Yue, A. Garg,
+     N. Peng, F. Sha, and R. Yu, editors, International Conference on Learning Representations, volume 2025,
+     pages 98914–98965, 2025. URL https://proceedings.iclr.cc/paper_files/paper/2025/
+     file/f5332c8273d02729730a9c24dec2135e-Paper-Conference.pdf. 3.2, 5.3, 6
+
+
+
+
+                                                                                                         22
+                        ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 12: Model shapes, parameter counts, and per-token training FLOPs for the Qwen3.5 and OLMo3 baselines.
+𝑑 and 𝑑ff are model and feed-forward widths; 𝑁 excludes the input embedding and 𝑁total includes it. 𝑀 is
+training FLOPs per token and includes the cost of attention at an 8K-token context length. Daggers mark models
+used only in the extrapolation runs of Section 4.3.
+
+             Baseline   Model     Layers       𝑑      𝑑ff              𝑁            𝑁total               𝑀
+             Qwen3.5    93M            8    512    2048        92,907,872     144,288,096        676,930,560
+                        202M          12    768    2560       202,411,608     279,481,944      1,483,310,592
+                        407M          16   1024    3584       407,475,072     510,235,520      2,922,792,960
+                        736M          20   1280    4608       735,791,320     864,241,880      5,161,536,000
+                        1.21B         24   1536    5632     1,212,956,256   1,367,096,928      8,353,115,136
+                        1.79B         28   1792    6144     1,794,704,408   1,974,535,192     12,231,937,536
+                        2.64B†        32   2048    7168     2,642,291,200   2,847,812,096     17,765,535,744
+             OLMo3      85M            8    512    2048        84,951,552     136,331,776        635,489,280
+                        176M          12    768    2560       176,198,400     253,268,736      1,340,195,328
+                        346M          16   1024    3584       346,096,640     448,857,088      2,579,699,712
+                        614M          20   1280    4608       613,520,640     741,971,200      4,467,248,640
+                        1.00B         24   1536    5632     1,003,636,224   1,157,776,896      7,153,837,056
+                        1.91B         28   2048    7168     1,908,639,744   2,114,160,640     13,212,758,016
+                        3.36B†        32   2560    9216     3,361,016,320   3,617,917,440     22,681,697,280
+
+
+
+A. Architecture Configurations
+Table 12 lists the Qwen3.5 and OLMo3 model shapes, parameter counts, and per-token training FLOPs. The
+baseline models use dense SwiGLU feed-forward blocks and untied input embeddings and output heads; all
+baseline series use the initialization described in Appendix B.2.
+   Qwen3.5 repeats three Gated DeltaNet layers followed by one gated full-attention layer. Each full-attention
+head has dimension 256. The query/key–value head counts are 4/1, 6/1, 8/1, 10/2, 12/2, and 14/2 for the six
+swept sizes in ascending order, and 16/2 for the 2.64B extrapolation model. In Gated DeltaNet layers, the
+key/value head counts are 4/8, 6/12, 8/16, 10/20, 12/24, 14/28, and 16/32 in the same model order. The
+key and value heads each have dimension 128, and the convolution kernel has size 4. Qwen3.5 uses rotary
+position embeddings (RoPE) with base 1 × 107 and rotary fraction 0.25, and RMS normalization (RMSNorm)
+with 𝜖 = 1 × 10−6 .
+    OLMo3 repeats three sliding-window attention layers with a 4,096-token window followed by one full-
+attention layer. The numbers of query, key, and value heads are equal. Across the six swept sizes in ascending
+order, the head counts are 8, 8, 16, 16, 24, and 32, with corresponding head dimensions of 64, 96, 64, 80, 64,
+and 64. The 3.36B extrapolation model has 32 heads of dimension 80. OLMo3 uses RoPE with base 500,000,
+query–key normalization, and reordered RMSNorm with 𝜖 = 1 × 10−6 .
+
+
+B. Training Recipe and Best Measured Recipes
+B.1. Optimizer and parameter groups
+AdamW updates the input embeddings, the output head, and the scalar, vector, and convolution parameters.
+Muon optimizes all other two-dimensional matrix parameters, including projection and feed-forward matrices
+(Table 13). AdamW uses betas (0.9, 0.95) and gradient-norm clipping at 1.0; clipping is disabled for the Muon
+parameters.
+    Muon approximately orthogonalizes gradient momentum, preserving its singular-vector directions while
+bringing the singular values toward one [12]. We use momentum 0.9 and approximate the orthogonaliza-
+tion with five Newton–Schulz iterations using a fifth-degree polynomial, avoiding an explicit singular-value
+decomposition. Following the Muon update rule [15], the optimization part of the matrix update is
+                                                    √︀
+                                    ∆𝑊𝑡 = −𝜂𝑡 0.2 max(𝑑out , 𝑑in ) 𝑂𝑡 ,                                  (6)
+
+where 𝑂𝑡 is the approximately orthogonalized momentum, 𝑑out and 𝑑in are the dimensions of the matrix being
+orthogonalized, and 𝜂𝑡 is the scheduled LR. The root mean square of 𝑂𝑡 varies with the matrix dimensions.
+
+
+                                                                                                               23
+                       ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 13: Optimizer assignments and weight decay for Qwen3.5 and OLMo3. Gated DeltaNet (GDN) rows
+apply only to Qwen3.5.
+
+                         Parameters                                Optimizer    Weight decay
+                         Input embedding matrix                    AdamW                     0
+                         Output head matrix                        AdamW                   0.1
+                         Normalization weights                     AdamW                     0
+                         GDN decay and time-step parameters        AdamW                     0
+                         GDN depthwise convolution weights         AdamW                   0.1
+                         All other 2D matrix parameters            Muon                    0.1
+
+
+The square-root factor compensates for this variation, and the factor 0.2 scales the update to a magnitude near
+that of AdamW. These factors let the two optimizers share 𝜂𝑡 ; the reported LR specifies the peak of this shared
+schedule.
+
+B.2. Initialization
+
+All baseline series use a scaled truncated-normal initialization adapted from a Megatron-based training recipe.
+The base initialization scale depends on model width as in Nguyen and Salazar [18]; residual output projections
+are additionally scaled with depth. For model width 𝑑 and block count 𝑛layers , the scales are
+                                               √︂
+                                                   2               𝜎base
+                                       𝜎base =       ,     𝜎out = √         .                               (7)
+                                                  5𝑑                𝑛layers
+Embeddings, input projections, convolution weights, and the output head use a zero-mean normal distribution
+with scale 𝜎base ; residual output projections in the Gated DeltaNet and attention layers and in the feed-forward
+networks use 𝜎out . Each normal distribution is truncated at three standard deviations on either side of zero.
+Finally, normalization weights are initialized to one.
+     Gated DeltaNet represents its decay rate with a logarithmic parameter so that the rate remains positive [28].
+We initialize this parameter as log 𝐴, with 𝐴 sampled uniformly between 1 × 10−2 and 16. The time-step bias
+is initialized by applying the inverse softplus to a value sampled log-uniformly between 1 × 10−3 and 1 × 10−1 .
+
+B.3. Schedule and search grids
+
+The shared WSD schedule [11] warms up the LR over 33.6M (225 ) tokens, holds it at the peak, and decays it
+over the final 20% of updates to 10% of the peak with a square-root profile [8]. The stable phase is independent
+of the total training length. We therefore reuse this phase across runs that differ only in budget, then apply a
+separate LR decay for each budget, reducing the cost of the sweeps. The Phase II schedules are specified in
+Appendix E.1.
+   We choose LR values around the expected optimum, with lower values for deeper models (Table 14). This
+choice follows the decrease in optimal LR with model size reported by the Porian Law [23] and StepLaw [14].
+The tested BS values range from 128K to 2M tokens; for each model–budget pair, they give 500–200,000
+updates and keep warmup below 20% of the training tokens.
+   The baseline’s Setting 1 curve plots the best measured loss at each budget (Table 15). Setting 1 and Setting 2
+reuse the best measured LR and BS from the model–budget groups listed in Table 16. The predicted optima in
+Table 17 initialize the Setting 3 search.
+
+
+C. Scaling-Law Fitting and Validation
+The scaling laws are fitted to validation losses measured at the final checkpoints after WSD decay. Validation
+loss is averaged with equal weights over eleven domains, as specified in Section 3.1: C4 English, Dolma books,
+Dolma common crawl, Dolma pes2o, Dolma Reddit, Dolma Stack, Dolma Wiki, ICE, M2D2 S2ORC, Pile, and
+WikiText-103 [19].
+
+
+                                                                                                               24
+                        ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+
+Table 14: Peak LR values tested in the Qwen3.5 and OLMo3 baseline ladders, grouped by model depth. Each
+LR value is tested at BS 128K, 256K, 512K, 1M, and 2M tokens where feasible.
+
+                                             Layers           𝜂 grid
+                                             8                2e-3, 5e-3, 7e-3, 1e-2
+                                             12               1e-3, 2e-3, 5e-3, 7e-3
+                                             16               1e-3, 2e-3, 3e-3, 5e-3
+                                             20               8e-4, 1e-3, 2e-3, 3e-3
+                                             24 and 28        5e-4, 7e-4, 1e-3, 2e-3
+
+
+
+
+Table 15: Best measured recipe of each baseline at each compute budget.
+
+                             Baseline       FLOPs       Model              𝐷       𝜂      𝐵           𝐿
+                             Qwen3.5        1 × 1018    93M       1.48B         1e-2   512K    3.4743
+                             Qwen3.5        3 × 1018    202M      2.02B         2e-3   512K    3.2553
+                             Qwen3.5        1 × 1019    407M      3.42B         2e-3   512K    3.0346
+                             Qwen3.5        3 × 1019    736M      5.81B         3e-3   512K    2.8768
+                             Qwen3.5        1 × 1020    1.21B     12.0B         2e-3     1M    2.7127
+                             OLMo3          1 × 1018    176M      746M          5e-3   256K    3.5170
+                             OLMo3          3 × 1018    176M      2.24B         2e-3   512K    3.2975
+                             OLMo3          1 × 1019    346M      3.88B         2e-3   512K    3.0837
+                             OLMo3          3 × 1019    614M      6.72B         2e-3   512K    2.9083
+                             OLMo3          1 × 1020    1.00B     14.0B         1e-3   512K    2.7468
+
+
+
+
+Table 16: Best measured recipe in each model–budget group.
+
+                                            Qwen3.5                                            OLMo3
+             FLOPs      Model           𝐷       𝜂        𝐵             𝐿       Model      𝐷       𝜂         𝐵        𝐿
+             1 × 1018   93M       1.48B      1e-2      512K     3.4743         85M     1.57B   5e-3       512K   3.5361
+                        202M      674M       5e-3      256K     3.4804         176M    746M    5e-3       256K   3.5170
+                        407M      342M       2e-3      128K     3.5826         346M    388M    5e-3       128K   3.6323
+                        736M      194M       3e-3      128K     3.7343         614M    224M    3e-3       128K   3.7505
+             3 × 1018   93M       4.43B      1e-2        1M     3.3180         85M     4.72B   5e-3       512K   3.3793
+                        202M      2.02B      2e-3      512K     3.2553         176M    2.24B   2e-3       512K   3.2975
+                        407M      1.03B      2e-3      256K     3.2656         346M    1.16B   2e-3       256K   3.3238
+                        736M      581M       2e-3      256K     3.3553         614M    672M    2e-3       256K   3.3811
+                        1.21B     359M       1e-3      128K     3.4568         1.00B   419M    2e-3       128K   3.5039
+                        1.79B     245M       2e-3      128K     3.5713         1.91B   227M    1e-3       128K   3.6810
+             1 × 1019   93M       14.8B      1e-2        1M     3.2115         85M     15.7B   5e-3         1M   3.2741
+                        202M      6.74B      2e-3      512K     3.0846         176M    7.46B   2e-3       512K   3.1284
+                        407M      3.42B      2e-3      512K     3.0346         346M    3.88B   2e-3       512K   3.0837
+                        736M      1.94B      3e-3      512K     3.0597         614M    2.24B   2e-3       512K   3.0979
+                        1.21B     1.20B      1e-3      256K     3.1161         1.00B   1.40B   2e-3       256K   3.1603
+                        1.79B     818M       1e-3      256K     3.1839         1.91B   757M    1e-3       256K   3.2705
+             3 × 1019   93M       44.3B      5e-3        2M     3.1612         85M     47.2B   2e-3         1M   3.2144
+                        202M      20.2B      2e-3        1M     2.9750         176M    22.4B   2e-3         1M   3.0290
+                        407M      10.3B      2e-3      512K     2.8892         346M    11.6B   2e-3       512K   2.9336
+                        736M      5.81B      3e-3      512K     2.8768         614M    6.72B   2e-3       512K   2.9083
+                        1.21B     3.59B      1e-3      512K     2.8953         1.00B   4.19B   1e-3       512K   2.9279
+                        1.79B     2.45B      1e-3      512K     2.9271         1.91B   2.27B   1e-3       512K   2.9893
+             1 × 1020   202M      67.4B      2e-3       2M      2.9017         176M    74.6B   2e-3         1M   2.9575
+                        407M      34.2B      3e-3       2M      2.7834         346M    38.8B   2e-3         1M   2.8232
+                        736M      19.4B      2e-3       1M      2.7292         614M    22.4B   2e-3         1M   2.7579
+                        1.21B     12.0B      2e-3       1M      2.7127         1.00B   14.0B   1e-3       512K   2.7468
+                        1.79B     8.18B      1e-3       1M      2.7226         1.91B   7.57B   1e-3       512K   2.7593
+
+
+
+
+                                                                                                                          25
+                       ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+C.1. LR–BS term
+
+Deriving the proxy’s cosh form. To guide the form of ∆𝐿, we use convergence analysis to describe how LR
+and BS affect optimization. Our baseline ladders use Muon, and Pethick et al. [22] show that an idealized form
+of Muon belongs to the class of methods based on a linear minimization oracle. For these methods, Shulgin
+et al. [25] construct an optimization proxy from bounds on a gradient-norm measure of stationarity during
+training, under smoothness and gradient-noise assumptions. With a fixed model, fixed momentum, constant
+LR, and enough training steps to neglect the transient term, they use the three-term proxy
+                                              𝑎1 𝐵   𝑎2
+                              𝑄(𝜂, 𝐵; 𝐷) =         + √ + 𝑎3 𝜂,            𝑎1 , 𝑎2 , 𝑎3 > 0.                  (8)
+                                              𝐷𝜂      𝐵
+The positive coefficients absorb the fixed-model and momentum constants. The first term describes incomplete
+optimization within the training budget and decreases with the number of training steps 𝐷/𝐵 and with LR.
+The second represents gradient noise and decreases with BS. The third comes from the smoothness bound and
+grows with the size of each update.
+                                                                                 *
+                                                                                         √︀
+     At a fixed BS, differentiating with respect to LR gives the minimum at 𝜂𝑄     (𝐵) = 𝑎1 𝐵/(𝑎3 𝐷), where the
+                                                                                                           *
+first and third terms are equal. To derive the cosh form, we express LR relative to this optimum as 𝑟 = 𝜂/𝜂𝑄 (𝐵).
+                                                                        −1                  𝑥   −𝑥
+The sum of the first and third terms is then proportional to 𝑟 + 𝑟 . Using cosh 𝑥 = (𝑒 + 𝑒 )/2, we obtain
+the increase above this minimum:
+                                                       √︂
+                                                          𝑎1 𝑎3 𝐵
+                        𝑄(𝜂, 𝐵; 𝐷) − min 𝑄(𝜂, 𝐵; 𝐷) =              (𝑟 + 𝑟−1 − 2)
+                                       𝜂                     𝐷
+                                                         √︂         [︃     (︃        )︃    ]︃                 (9)
+                                                            𝑎1 𝑎3 𝐵              𝜂
+                                                     =2                cosh ln *        −1 .
+                                                               𝐷              𝜂𝑄 (𝐵)
+
+Thus, cosh expresses the balance between the inverse-LR and proportional-LR terms in log coordinates.
+Multiplying or dividing the optimal LR by the same factor gives the same increase in the proxy.
+   Substituting the optimal LR at each BS leaves
+
+                                                          𝑎1 𝑎3 √
+                                                       √︂
+                                                                    𝑎2
+                                     min 𝑄(𝜂, 𝐵; 𝐷) = 2           𝐵+√ .                                     (10)
+                                      𝜂                    𝐷         𝐵
+The first√ term increases with BS, while the second decreases. Minimizing their sum gives the optimal BS
+  *              √                                        *    *   *
+𝐵𝑄   = 𝑎2 𝐷/(2 𝑎1 𝑎3 ) and the corresponding optimal LR 𝜂𝑄  = 𝜂𝑄 (𝐵𝑄 ) ∝ 𝐷−1/4 . This order of minimization
+                                                                                               *
+follows Shulgin et al. [25] and the general-exponent treatment of Su [26]. With ℎ𝑄 = 𝑎3 𝜂𝑄       and 𝑄* =
+     *   *
+𝑄(𝜂𝑄 , 𝐵𝑄 ; 𝐷) = 4ℎ𝑄 , we then rewrite the full proxy as
+                                                [︃     (︃   )︃   ]︃
+                                      *           1      𝐵
+                               𝑄 − 𝑄 = 4ℎ𝑄 cosh      ln * − 1
+                                                  2 𝐵𝑄
+                                             √︃     [︃     (︃         )︃   ]︃                               (11)
+                                                𝐵                𝜂
+                                       + 2ℎ𝑄     *     cosh ln *         −1 .
+                                                𝐵𝑄             𝜂𝑄 (𝐵)
+
+The first term is the increase after optimizing LR at the chosen BS; the second is the additional increase from
+using another LR at that BS. Equations 9 and 11 are exact identities for the three-term proxy in Equation 8.
+     The proxy’s second-order expansion gives a local quadratic form for the LR–BS dependence. Writing
+             *       ̃︀𝑄 = ln(𝐵/𝐵 * ), we obtain
+𝜂̃︀𝑄 = ln(𝜂/𝜂𝑄 ) and 𝐵           𝑄
+                                   [︃(︂           )︂2        ]︃
+                               *             1 ̃︀     1 ̃︀ 2    (︁                )︁
+                                                                           ̃︀𝑄 |)3 .
+                        𝑄 − 𝑄 = ℎ𝑄     𝜂̃︀𝑄 − 𝐵𝑄 + 𝐵𝑄 + 𝑂 (|̃︀     𝜂𝑄 | + |𝐵                                (12)
+                                             2        2
+
+Thus the slope of optimal log LR in log BS is 1/2, and the curvature in log BS after optimizing LR is half the
+curvature in log LR at the optimum. The expansion generally has third-order terms because the LR amplitude
+in Equation 11 varies with BS.
+
+
+                                                                                                              26
+                        ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+Adapting the proxy to validation loss. Using the proxy’s structure to model final validation loss is a heuristic
+step. We use the peak LR of the WSD runs in place of the proxy’s constant LR; these runs use approximate
+Muon updates and auxiliary AdamW (Appendix B.1). We fit the validation-loss optima and curvature scale
+with the power laws in Equation 4. The power laws for the optima have precedents in Section 6; the law for
+                                                                 *
+ℎ is our modeling extension of the fixed-model relation ℎ𝑄 = 𝑎3 𝜂𝑄  ∝ 𝐷−1/4 . All exponents in 𝑀 and 𝐷 are
+fitted to validation losses.
+     For the local shape, we retain the proxy’s slope 𝛾𝜂,𝐵 = 1/2 and fit the curvature ratio 𝜌 > 0, shared across
+model sizes and token counts within each baseline ladder. A quadratic dependence of validation loss on log LR
+at fixed BS also has a fitting precedent in Bjorck et al. [3]. To describe loss farther from the predicted optima, we
+replace each squared log deviation 𝑥2 by 2(cosh 𝑥−1). The expansion 2(cosh 𝑥−1) = 𝑥2 +𝑥4 /12+𝑂(𝑥6 ) shows
+that, at the same coefficient values, this choice preserves the quadratic terms while specifying faster growth
+away from the optimum. This replacement in both directions is the heuristic choice that gives Equation 5.
+  Relative to the exact proxy, the adopted form makes two changes to the BS dependence.
+                                                                                     √︁   It uses an LR
+                                                                                         *
+amplitude ℎ shared across BS values at fixed 𝑀, 𝐷, replacing the proxy’s amplitude ℎ𝑄 𝐵/𝐵𝑄 . It also uses
+2ℎ𝜌(cosh 𝐵̃︀ − 1) for the BS dependence after optimizing LR, replacing 4ℎ𝑄 [cosh(𝐵
+                                                                                 ̃︀𝑄 /2) − 1]. With 𝜌 = 1/2 and
+matching optima and curvature scale, the two forms agree through second order; their higher-order terms
+differ. Appendix D.3 evaluates these modeling choices by comparing the complete forms, including a fitted
+form that retains the proxy shape.
+
+Deriving the optimal LR at a specified BS. For the adopted loss model at fixed 𝑀, 𝐷, 𝐵, the derivative
+𝜕∆𝐿/𝜕̃︀            𝜂 − 𝛾𝜂,𝐵 ̃︀
+       𝜂 = 2ℎ sinh(̃︀      𝐵) vanishes at 𝜂̃︀ = 𝛾𝜂,𝐵 ̃︀
+                                                    𝐵. The predicted optimal LR at that BS is therefore
+
+                                   𝜂 * (𝑀, 𝐷 | 𝐵) ≡ arg min ̂︀
+                                                             𝐿(𝑀, 𝐷, 𝜂, 𝐵)
+                                                          𝜂
+                                                               [︂
+                                                                       𝐵
+                                                                             ]︂𝛾𝜂,𝐵                             (13)
+                                                  = 𝜂 * (𝑀, 𝐷)                      .
+                                                                  𝐵 * (𝑀, 𝐷)
+
+Thus 𝛾𝜂,𝐵 is both the power-law exponent of optimal LR in BS and the slope 𝜕 ln 𝜂 * (𝑀, 𝐷 | 𝐵)/𝜕 ln 𝐵. It
+determines how the best LR changes when a different BS is chosen.
+                    ̃︀ = ln[𝜂/𝜂 * (𝑀, 𝐷 | 𝐵)], the full scaling law becomes
+   Using 𝜂̃︀ − 𝛾𝜂,𝐵 𝐵
+
+                             𝐿(𝑀, 𝐷, 𝜂, 𝐵) = 𝐿* (𝑀, 𝐷) + 2ℎ𝜌(cosh 𝐵
+                             ̂︀                                   ̃︀ − 1)
+                                                                                                                (14)
+                                                  [︂    (︂                )︂   ]︂
+                                                                 𝜂
+                                             + 2ℎ cosh ln *                  −1 .
+                                                           𝜂 (𝑀, 𝐷 | 𝐵)
+
+The first line is the minimum predicted loss at the chosen BS, attained by optimizing LR. The second line is the
+additional loss from choosing a different LR at that BS. Consequently, 𝜌 controls how quickly the minimum
+predicted loss rises as BS moves away from 𝐵 * after LR has been adjusted. If LR is held fixed while BS changes,
+the optimal LR also shifts, and both terms contribute. The coefficients of the LR–BS term are fitted together in
+the second stage (Appendix C.2). After fitting, Equation 13 gives the optimal LR for each specified BS, as in the
+fixed-BS analysis of OpenEuroLLM [1].
+
+Curvature and the role of 𝜌. Expanding Equation 5 around the predicted optima gives
+                                   [︁                      ]︁  (︁           )︁
+                            ∆𝐿 = ℎ (̃︀         ̃︀ 2 + 𝜌𝐵
+                                      𝜂 − 𝛾𝜂,𝐵 𝐵)      ̃︀ 2 + 𝑂 (|̃︀    ̃︀ 4 .
+                                                                  𝜂| + |𝐵|)                                     (15)
+
+For ℎ, 𝜌 > 0, this quadratic is positive definite and has elliptical contours around the predicted optimum. The
+Hessian H is the matrix of second derivatives with respect to (̃︀      𝐵), evaluated at this optimum with 𝑀, 𝐷
+                                                                     𝜂, ̃︀
+fixed:                                             (︂                  )︂
+                                                        1      −𝛾𝜂,𝐵
+                                           H = 2ℎ               2          .                               (16)
+                                                      −𝛾𝜂,𝐵 𝛾𝜂,𝐵    +𝜌
+The curvature scale ℎ equals 𝐻𝜂𝜂 /2, half the curvature with respect to LR in log space. The off-diagonal
+entry describes the LR–BS coupling, with 𝛾𝜂,𝐵 = −𝐻𝜂𝐵 /𝐻𝜂𝜂 . Optimizing LR at each BS leaves min𝜂̃︀ ∆𝐿 =
+
+
+
+                                                                                                                  27
+                         ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+         ̃︀ − 1), whose curvature at 𝐵 * is 2ℎ𝜌. Hence
+2ℎ𝜌(cosh 𝐵
+                                      𝑑2
+                                                      ⃒
+                                                      ⃒
+                                            min𝜂̃︀ ∆𝐿⃒⃒              2
+                                     𝑑𝐵̃︀ 2             𝐵=0
+                                                              𝐻𝐵𝐵 − 𝐻𝜂𝐵 /𝐻𝜂𝜂
+                               𝜌=                           =                .                                    (17)
+                                                        ̃︀
+                                             𝐻𝜂𝜂                   𝐻𝜂𝜂
+The numerator is the curvature in log BS after optimizing LR; the denominator is the curvature in log LR at the
+optimum. The numerator is the Schur complement of 𝐻𝜂𝜂 [4].
+    This ratio has a direct interpretation when comparing BS values near 𝐵 * . If LR is optimized at every BS,
+the leading loss increase is ℎ𝜌𝐵̃︀ 2 . If LR is instead held at 𝜂 * , the leading increase is ℎ(𝛾 2 + 𝜌)𝐵
+                                                                                                        ̃︀ 2 . The extra
+                                                                                                 𝜂,𝐵
+ 2
+𝛾𝜂,𝐵 arises because the fixed LR moves away from the optimal LR as BS changes. Fitting 𝜌 therefore allows the
+remaining sensitivity to BS after optimizing LR to be estimated separately from the fixed slope 𝛾𝜂,𝐵 .
+
+C.2. Fitting procedure
+The coefficients are fitted in two stages, one per term of the law. Let 𝑔 index the model–budget groups, 𝐿𝑔,min
+denote the lowest measured loss of group 𝑔, and (𝑀𝑔 , 𝐷𝑔 ) denote its model scale and token count. The first
+stage fits the base surface of Equation 3 to these group minima by optimizing 𝜑 = (𝐿∞ , 𝛼𝑀 , 𝛾𝑀 , 𝛼𝐷 , 𝛾𝐷 , 𝛾𝑀 𝐷 ):
+                                                                          {︃
+                     ∑︁                                                     𝑟2 /2,          |𝑟| ≤ 𝛿,
+                min      𝐻𝛿 (ln 𝐿* (𝑀𝑔 , 𝐷𝑔 ; 𝜑) − ln 𝐿𝑔,min ) , 𝐻𝛿 (𝑟) =                                    (18)
+                  𝜑
+                      𝑔
+                                                                            𝛿 (|𝑟| − 𝛿/2) , |𝑟| > 𝛿,
+with equal weight for every group. We use the threshold of OpenEuroLLM [1], 𝛿 = 0.001. Table 19 compares
+Huber and squared losses on log-loss residuals.
+   The second stage holds 𝐿* fixed and fits the parameters 𝜃 of ∆𝐿 using the measured loss of every run 𝑖 in
+every group:               ∑︁
+                       min      𝐻𝛿 (ln[𝐿* (𝑀𝑖 , 𝐷𝑖 ) + ∆𝐿(𝑀𝑖 , 𝐷𝑖 , 𝜂𝑖 , 𝐵𝑖 ; 𝜃)] − ln 𝐿𝑖 ) ,          (19)
+                             𝜃
+                                  𝑖
+with the same Huber loss and threshold as Equation 18 and equal weight for every run. Both fitting stages use
+bounded nonlinear optimization in log-normalized coordinates, retaining the solution with the lowest objective
+across several random starts. Tables 1 and 2 in Section 4.2 report the fitted base-surface coefficients and LR–BS
+parameters.
+
+C.3. Additional fit diagnostics
+We compare predicted and measured losses for the swept runs used for fitting. The extrapolation runs and
+Phase II pretraining runs are excluded from fitting; their loss predictions are checked separately in Section 4.3
+and Appendix E.2.
+                                           ̂︀ 𝑖 /𝐿𝑖 − 1, the all-point MAPE is (1/𝑛) ∑︀ |𝑒𝑖 |. The best-point MAPE
+      For 𝑛 runs with relative errors 𝑒𝑖 = 𝐿                                           𝑖
+applies the same formula to the lowest-loss run of each model–budget group, and P95 is the 95th percentile of
+|𝑒𝑖 |.
+   For the OLMo3 ladder, Figure 9 compares the fitted and measured dependence of loss on LR and BS,
+complementing the Qwen3.5 results in Figure 4. The predictions use the coefficients in Table 2.
+
+C.4. Compute-optimal model size, training data, and predicted optima
+
+Following the Chinchilla analysis [9] and its extension in Skaling [27], we minimize 𝐿* (𝑀, 𝐷) subject to
+𝑀 𝐷 = 𝐶 to obtain the optimal model size and training token count. Substituting 𝐷 = 𝐶/𝑀 into Equation 3
+gives the stationarity condition 𝛾𝑀 𝛼𝑀 (𝑀 * )−𝛾𝑀 = 𝛾𝐷 𝛼𝐷 (𝐷* )−𝛾𝐷 . The positive outer exponent does not
+change the minimizer, so with 𝑀 * 𝐷* = 𝐶,
+                         (︂       )︂1/(𝛾𝑀 +𝛾𝐷 )
+                            𝛾𝑀 𝛼𝑀
+                 *
+               𝑀 (𝐶) =                          𝐶 𝛾𝐷 /(𝛾𝑀 +𝛾𝐷 ) ,        𝐷* (𝐶) = 𝐶/𝑀 * (𝐶),        (20)
+                            𝛾𝐷 𝛼𝐷
+                         (︂       )︂1/𝛾𝐷
+                            𝛾𝐷 𝛼𝐷
+               𝐷* (𝑀 ) =                 𝑀 𝛾𝑀 /𝛾𝐷 .                                                 (21)
+                            𝛾𝑀 𝛼𝑀
+
+
+                                                                                                                     28
+                                                           ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+
+                                               1 £ 10 18                3 £ 10 18                 1 £ 10 19               3 £ 10 19               1 £ 10 20
+
+                                 1e-2
+                                 7e-3
+                         85M     5e-3
+
+                                 2e-3
+
+                                 7e-3                                                                                                                              0.20
+                                 5e-3
+                         176M    2e-3
+                                 1e-3
+
+
+
+
+                                                                                                                                                                      Measured loss above group minimum
+                                                                                                                                                                   0.15
+                                 5e-3
+
+
+
+
+Peak learning rate by model
+                                 3e-3
+                         346M    2e-3
+                                 1e-3
+                                                                                                                                                                   0.10
+                                 3e-3
+                                 2e-3
+                         614M
+                                 1e-3
+                                 8e-4
+                                                                                                                                                                   0.05
+
+                                 2e-3
+
+                         1.00B   1e-3
+                                 7e-4
+                                 5e-4                                                                                                                              0.00
+
+
+                                 2e-3
+
+                         1.91B   1e-3
+                                 7e-4
+                                 5e-4
+                                        128K     512K      2M    128K     512K      2M   128K       512K      2M   128K     512K      2M   128K     512K      2M
+                                                                                             Batch size (tokens)
+
+Figure 9: LR–BS dependence of loss in the OLMo3 baseline ladder. Colors show the measured loss above each
+group minimum, and contours show the fitted LR–BS term ∆𝐿 at intervals of 0.02. Crosses mark predicted
+optima and stars the best measured configurations; empty panels are outside the sweep. Table 2 gives the
+fitted laws.
+
+
+Equation 20 gives the optimal model scale and token count for a given budget, while Equation 21 gives the
+token count on the compute-optimal curve at a given model scale. Evaluating Equation 4 at the optimal model
+size and training token count then gives the predicted optimal LR and BS. If the BS is fixed, minimizing over
+the LR leaves the term 2𝜌ℎ [cosh ln(𝐵/𝐵 * ) − 1], which must also be included when re-optimizing model size
+and training token count.
+   Substituting Equation 20 into Equation 3 makes both the model term and the data term proportional to
+𝐶 −𝛾𝑀 𝛾𝐷 /(𝛾𝑀 +𝛾𝐷 ) . The resulting loss has the form of Equation 1, with 𝛾𝐶 = 𝛾𝑀 𝐷 𝛾𝑀 𝛾𝐷 /(𝛾𝑀 + 𝛾𝐷 ).
+   Setting 1 of Section 3.1 uses the baseline’s compute-optimal curve to choose the model size and training token
+count. A realizable shape of the proposed architecture has model scale 𝑀 , which rarely satisfies 𝑀 = 𝑀 * (𝐶𝑗 )
+exactly for a compute budget 𝐶𝑗 . The training token count is then set in one of two ways:
+
+                                           size first:                        𝐷 = 𝐷* (𝑀 ),                         training budget 𝑀 𝐷* (𝑀 );                               (22)
+                                                                                         *
+                                           budget first:                      𝑀 ≈ 𝑀 (𝐶𝑗 ),                         𝐷 = 𝐶𝑗 /𝑀, training budget 𝐶𝑗 .                          (23)
+
+In the size-first construction, the model scale is fixed and the token count should be chosen so that the model
+scale and token count lie exactly on the baseline’s optimal curve; the training budget can differ from 𝐶𝑗 . In the
+budget-first construction, a model scale near the optimum should be chosen, and the token count should be set
+
+
+                                                                                                                                                                                                29
+                       ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 17: Compute-optimal model sizes and training token counts, together with predicted optima of the
+adopted fixed-slope scaling laws. Daggers mark model scales beyond the swept range. The predictions at
+1 × 1021 FLOPs are extrapolations beyond the swept budgets.
+
+                   Baseline   FLOPs       𝑀 * (GFLOPs/token)       𝐷*         𝜂*       𝐵*           𝐿*
+                   Qwen3.5    1 × 1018                   1.02    978M    3.82e-3     315K    3.4649
+                   Qwen3.5    3 × 1018                   1.70    1.76B   2.84e-3     409K    3.2457
+                   Qwen3.5    1 × 1019                   2.99    3.35B   2.05e-3     545K    3.0370
+                   Qwen3.5    3 × 1019                   4.98    6.02B   1.52e-3     707K    2.8716
+                   Qwen3.5    1 × 1020                   8.73    11.5B   1.10e-3     942K    2.7142
+                   Qwen3.5    1 × 1021                  25.5†    39.2B   5.87e-4    1.59M    2.4706
+                   OLMo3      1 × 1018                  0.981    1.02B   3.53e-3     286K    3.5147
+                   OLMo3      3 × 1018                   1.61    1.86B   2.65e-3     371K    3.2949
+                   OLMo3      1 × 1019                   2.78    3.60B   1.94e-3     491K    3.0812
+                   OLMo3      3 × 1019                   4.56    6.58B   1.46e-3     636K    2.9084
+                   OLMo3      1 × 1020                   7.85    12.7B   1.07e-3     843K    2.7405
+                   OLMo3      1 × 1021                  22.2†    45.0B   5.85e-4    1.41M    2.4726
+
+
+Table 18: LR and BS used for the extrapolation runs whose measured and predicted losses are compared in
+Table 4.
+
+                                          Baseline     Model        𝜂     𝐵
+                                          Qwen3.5      1.79B     8e-4    1M
+                                          Qwen3.5      2.64B     6e-4    1M
+                                          OLMo3        1.91B     8e-4    1M
+                                          OLMo3        3.36B     6e-4    2M
+
+
+to keep the budget at 𝐶𝑗 . The resulting model size and training token count differ slightly from their optimal
+values.
+   Table 17 gives the compute-optimal model sizes and training token counts from the fitted base surfaces and
+the predicted optimal LR and BS of the adopted fixed-slope laws at the five compute budgets and at 1 × 1021
+FLOPs. These continuous predictions complement the best measured recipes of Appendix B. The predicted
+model sizes and training token counts should be used to choose model shapes in Setting 1 and the ranges of
+model sizes searched in Setting 2 and Setting 3. The predicted optima provide the initial LR and BS for the
+Setting 3 search.
+
+
+C.5. Extrapolation recipes
+
+We test the frozen fixed-slope laws of Section 4.2 by comparing their predictions with the measured losses of
+the extrapolation runs (Table 4). Table 18 gives the LR and BS used in these runs. A single recipe is used for
+each model–budget pair, and the predicted LR–BS term ranges from 0.00004 to 0.0018. The base surface 𝐿*
+alone predicts loss with a MAPE of 0.33% on these runs, so they mainly test the base surface. For the largest
+swept model of each baseline ladder, we also predict the loss reduction from its best measured 1 × 1020 recipe
+to its extrapolation recipe with a relative error below 6%.
+
+
+D. Formula Design Choices and Ablations
+The ablations examine the base surface, fitting procedure, LR–BS term, and the estimation of the optima to
+explain the scaling-law choices summarized in Table 19. Within each baseline ladder, alternative base surfaces
+are fitted to the same group minima, and alternative LR–BS forms are fitted to losses from the same swept
+runs. Comparisons use the MAPE defined in Appendix C.3.
+
+
+
+
+                                                                                                            30
+                             ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 19: Design choices of the scaling law for the baseline ladders.
+
+ Component             Alternatives                                           Selected
+ Base surface          Additive form of Chinchilla [9] (𝛾𝑀 𝐷 = 1);            Coupled form, Equation 3 (Appendix D.1)
+                       coupled form of Skaling and
+                       OpenEuroLLM [1, 27]
+ Fitting objective     Squared log-loss residuals; Huber loss on              Huber loss with 𝛿 = 0.001 when fitting 𝐿* and
+                       log-loss residuals, as in Skaling and                  Δ𝐿, Equations 18 and 19; best-point MAPE of
+                       OpenEuroLLM                                            𝐿* is 0.13% (Qwen3.5) and 0.11% (OLMo3),
+                                                                              compared with 0.13% and 0.12% for the
+                                                                              squared loss
+ Fitting order         𝐿* and Δ𝐿 fitted together; 𝐿* fitted first and         Two-stage fit (Appendix D.2)
+                       held fixed while Δ𝐿 is fitted
+ Estimating the        Quadratic surfaces fitted to each group’s losses,      One shared LR–BS term (Appendix D.4)
+ optima                then power laws fitted to the minima of those
+                       surfaces, following OpenEuroLLM; one LR–BS
+                       term fitted to losses from all runs
+ Form of Δ𝐿            Proxy shape of Shulgin et al. [25] with fitted         Cosh form with 𝛾𝜂,𝐵 = 1/2, Equation 5
+                       power laws for its optima and amplitude;               (Appendix D.3)
+                       log-quadratic form based on the proxy’s
+                       second-order expansion, with fitted slope and
+                       curvature ratio; cosh form with a fitted slope;
+                       cosh form with the proxy’s slope 𝛾𝜂,𝐵 = 1/2
+ Optimal BS            𝐵 * depending on 𝐷 only, as in StepLaw [14];           Depends on 𝑀 and 𝐷 for all baseline ladders
+                       𝐵 * depending on 𝑀 and 𝐷, as in
+                       OpenEuroLLM
+
+Table 20: Coupled and additive base surfaces fitted to the same group minima. MAPE is evaluated on those
+minima; 𝑀 is in FLOPs per token and 𝐷 in tokens. Figure 3 compares their IsoFLOP curves with measurements.
+
+                  Baseline      Form        𝐿∞            𝛼𝑀       𝛾𝑀            𝛼𝐷        𝛾𝐷    𝛾𝑀 𝐷     MAPE
+                  Qwen3.5       Coupled    1.722   6.77 × 104    0.520    1.90 × 104     0.453   0.505    0.13%
+                  Qwen3.5       Additive   2.300   3.61 × 104    0.537    1.28 × 103     0.364   1.000    0.48%
+                  OLMo3         Coupled    1.488   3.96 × 105    0.576    5.99 × 104     0.475   0.402    0.11%
+                  OLMo3         Additive   2.348   8.52 × 104    0.580    1.37 × 103     0.365   1.000    0.62%
+
+
+
+D.1. Coupled versus additive base surface
+The coupled surface of Equation 3 reduces to the additive form of Chinchilla [9] when 𝛾𝑀 𝐷 = 1. Skaling
+motivates the coupling through the mixed derivative [27]. With 𝑋 = 𝛼𝑀 𝑀 −𝛾𝑀 and 𝑌 = 𝛼𝐷 𝐷−𝛾𝐷 ,
+
+                                     𝜕 2 𝐿*
+                                              = 𝛾𝑀 𝐷 (𝛾𝑀 𝐷 − 1)𝛾𝑀 𝛾𝐷 𝑋𝑌 (𝑋 + 𝑌 )𝛾𝑀 𝐷 −2 ,                               (24)
+                                𝜕 ln 𝑀 𝜕 ln 𝐷
+which vanishes for the additive form and is negative for 0 < 𝛾𝑀 𝐷 < 1. The coupled form thus allows the effect
+of model scale to depend on training data. To test the value of this interaction, we fit the additive form to the
+same group minima, retaining the same LR–BS term.
+   Table 20 gives the coefficients and best-point MAPE of both base surfaces. Figure 3 compares their IsoFLOP
+curves with the measured minima, and Section 4.3 discusses the comparison.
+
+
+D.2. Fitting order
+In the two-stage procedure, we fit 𝐿* first and hold it fixed while fitting ∆𝐿 (Appendix C.2). We test whether
+fitting the two terms simultaneously gives more accurate loss predictions. Both approaches use the same
+functional forms and equal weighting. The LR–BS term takes the log-quadratic form ℎ[(̃︀             ̃︀ 2 + 𝜌𝐵
+                                                                                           𝜂 − 𝛾𝜂,𝐵 𝐵)      ̃︀ 2 ]
+(Appendix C.1); its slope 𝛾𝜂,𝐵 and curvature ratio 𝜌 are fitted in both approaches. Table 21 reports errors on
+the swept runs and on runs excluded from fitting.
+
+
+                                                                                                                            31
+                           ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 21: Fitting-order ablation with a log-quadratic LR–BS term whose slope and curvature ratio are fitted.
+Two-stage fitting estimates 𝐿* from group minima and holds it fixed while fitting ∆𝐿; simultaneous fitting
+estimates both from the losses of all swept runs.
+
+                                                                         MAPE
+                                  𝐿* , best-point                     𝐿, best-point
+                                                                      ̂︀                                 𝐿, all-point
+                                                                                                         ̂︀
+
+              Baseline     Two-stage     Simultaneous         Two-stage       Simultaneous       Two-stage     Simultaneous
+              Swept runs
+              Qwen3.5          0.13%                0.16%           0.21%             0.21%           0.28%              0.27%
+              OLMo3            0.11%                0.24%           0.19%             0.18%           0.31%              0.29%
+              Runs excluded from fitting
+              Qwen3.5 extrapolation runs                                                              0.27%              0.23%
+              OLMo3 extrapolation runs                                                                0.39%              0.07%
+              Qwen3.5 150B-token pretraining                                                          0.96%              1.17%
+
+
+Table 22: Each alternative LR–BS form is fitted using the same base surface and losses from all swept runs.
+The Best-point and All-point columns report loss MAPE on group minima and all runs; the 𝜂 * and 𝐵 * columns
+report MAPE against the best measured configuration of each group. Parameter counts include the base surface.
+Bold marks the adopted form.
+
+                                                        Qwen3.5: MAPE                                   OLMo3: MAPE
+                                              Best-          All-                             Best-     All-
+         Form of Δ𝐿           Parameters      point         point        𝜂*           𝐵*      point    point            𝜂*       𝐵*
+         Proxy shape                   15   0.29%       0.46%       40.57%     73.85%      0.26%      0.53%    28.90%        75.58%
+         Log-quadratic                 17   0.21%       0.28%       34.49%     23.19%      0.19%      0.31%    22.47%        30.41%
+         Cosh, fitted slope            17   0.21%       0.25%       50.04%     24.33%      0.17%      0.27%    23.19%        26.59%
+         Cosh, 𝛾𝜂,𝐵 = 1/2              16   0.22%       0.25%       35.10%     21.42%      0.17%      0.27%    23.11%        26.68%
+
+
+
+   On the swept runs, the base surface from two-stage fitting predicts the group minima more accurately,
+while simultaneous fitting gives similar or lower loss error across all points by allowing 𝐿* and ∆𝐿 to adjust
+together. For runs excluded from fitting, simultaneous fitting predicts loss more accurately on the extrapolation
+runs but less accurately on the 150B-token pretraining sweep. We retain two-stage fitting because it preserves
+the fit of the base surface to the group minima used to determine the IsoFLOP curves and compute-optimal
+model sizes and training token counts.
+
+
+D.3. Form of the LR–BS term
+
+We compare four LR–BS forms to test how accurately they predict loss and locate the optimal LR and BS
+(Table 22). The alternatives are a form that retains the proxy shape (Appendix C.1), the log-quadratic form,
+and cosh forms with fitted or fixed LR–BS slopes. The log-quadratic form generalizes the proxy’s second-order
+expansion in Equation 12 by fitting the slope and curvature ratio. Each alternative uses power laws for its
+optima and amplitude, with optimal BS depending on both 𝑀 and 𝐷 (Section 4.4). We fit these forms using
+the same fitted base surface and losses from all swept runs. Alongside loss MAPE, the table reports the MAPE
+of the predicted optima relative to the best measured configuration of each model–budget group.
+    The form that retains the proxy shape has the largest loss error across all swept runs. Compared with the
+log-quadratic form, both cosh forms reduce all-point loss MAPE from 0.28% to 0.25% for Qwen3.5 and from
+0.31% to 0.27% for OLMo3. Fitting the slope gives 𝛾𝜂,𝐵 = 0.77 for Qwen3.5 and 0.51 for OLMo3, with nearly
+the same loss MAPE as fixing it. For Qwen3.5, however, fitting the slope raises the MAPE of the predicted
+optimal LR to 50.0%, compared with 34.5% for the log-quadratic form. Compared with fitting the cosh slope,
+fixing it gives an LR MAPE of 35.1% with one fewer parameter and nearly the same loss MAPE. We therefore
+adopt the cosh form with 𝛾𝜂,𝐵 = 1/2 for both baseline ladders. Section 4.3 compares the resulting contours
+with the measured LR–BS dependence.
+
+
+
+
+                                                                                                                                      32
+                       ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 23: Phase II baseline recipe, selected for Qwen3.5 and reused for OLMo3 without tuning (Section 5).
+
+              Stage                        Context     Tokens        𝜂     𝐵          Warmup        Final 𝜂
+              Pretraining                        8K    157.4B     3e-3    4M    2,000 updates         3e-4
+              Long-context mid-training         64K     10.7B     1e-3    4M      200 updates            0
+
+
+D.4. Shared versus per-group estimation of the optima
+
+We test whether estimating the optima separately for each model–budget group is more accurate than using
+the shared LR–BS term. OpenEuroLLM estimates the optima by fitting a quadratic surface to the losses in
+each group [1]. We fit each quadratic in log LR and log BS, retaining fits with a full-rank design matrix, a
+positive-definite quadratic, and a minimum strictly inside the convex hull of the tested points. These fits cover
+24 of the 27 groups for Qwen3.5 and 25 of 27 for OLMo3. We then fit power laws in 𝑀 and 𝐷 to the retained
+minima.
+   When evaluated against these minima, the per-group power laws attain lower MAPE than the shared LR–BS
+term, which is fitted to losses from all swept runs. The LR errors are 11.3% versus 16.6% for Qwen3.5 and
+5.4% versus 12.5% for OLMo3. The BS errors are 9.9% versus 10.5% for Qwen3.5 and 6.2% versus 7.5% for
+OLMo3.
+   The per-group power laws, however, predict only the optimal LR and BS. The shared LR–BS term also
+predicts loss away from its optima and the optimal LR at a fixed BS (Equation 13). We therefore retain the
+shared term, using the per-group minima as a separate check of its predicted optima. At an imposed BS, the LR
+predicted by the shared term should be used to initialize the Setting 3 search (Section 3.1).
+
+
+E. Phase II Baselines: Configuration and Results
+E.1. Configuration and evaluation
+
+The Qwen3.5 and OLMo3 Phase II baselines use the 24-layer shapes in Table 12 and the shared optimizer and
+initialization settings in Appendix B. Pretraining uses 8K context and a 2,000-update warmup. A square-root
+decay over the final 20% of updates reduces the LR to 10% of its peak.
+   Each long-context mid-training run then restores the model and optimizer state of the selected pretrained
+checkpoint and trains on about 10B tokens of the Dolma 3 Longmino Mix (50B) at 64K context. This stage uses
+a 200-update warmup followed by a stable LR and a square-root decay to zero over the final 20% of updates.
+   Long-context mid-training retains document boundaries within the 64K sequences [19]. Attention is causal
+within each document and masked across documents, and rotary positions restart at each boundary.
+    At 64K context, Qwen3.5 retains its pretraining RoPE base of 1 × 107 and rotary fraction of 0.25 without
+further positional scaling. By contrast, OLMo3 applies YaRN scaling [21] with factor 8 to the rotary embeddings
+of its full-attention layers; its sliding-window layers retain their pretraining position encoding.
+    The LR and BS selected in Appendices E.2 and E.4 form the Qwen3.5 baseline recipe, which OLMo3 reuses
+for both stages (Table 23). Section 5.3 describes the evaluation of the resulting checkpoints and reports the
+principal Base Main and Base Long-Context results.
+
+
+E.2. Pretraining sweep
+The Qwen3.5 pretraining sweep starts from the predicted optima in Table 7. At BS 4M, the tested peak LR
+values extend up to 5e-3 and bracket the LR of the lowest-loss recipe. Fewer LR values are tested at BS 2M and
+8M. Table 8 lists every run with its Base Main scores and the loss predicted by the frozen scaling law. Figure 6
+shows the sweep’s TPP relative to the baseline ladders.
+   The pretraining sweep extends beyond the baseline ladder in TPP and uses a different warmup schedule.
+The ladder uses a fixed token count for warmup, whereas the sweep uses a fixed update count. The sweep’s
+warmup fraction therefore increases with BS (Appendix E.1).
+
+
+                                                                                                              33
+                                         ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 24: Qwen3.5 benchmark results at the end of pretraining for the selected recipe and alternatives from
+Table 8. MMLU uses length-normalized accuracy; bits per byte is measured on the reference answer. These
+evaluations are separate from the Base Main suite.
+
+                                          Metric                                            3e-3/4M                  2e-3/4M        2e-3/2M
+                                          Validation loss 𝐿                                              2.4878        2.4933         2.4958
+                                          ARC-Challenge accuracy ↑                                       24.8%         25.5%           27.2%
+                                          MMLU humanities accuracy ↑                                     25.4%         24.6%           25.9%
+                                          MMLU social sciences accuracy ↑                                26.4%         26.6%           30.0%
+                                          MMLU STEM accuracy ↑                                           25.1%         27.0%           27.8%
+                                          Basic-skills coding accuracy ↑                                 60.7%         64.3%           63.8%
+                                          MBPP bits per byte ↓                                            0.590         0.588           0.600
+                                          Minerva Math bits per byte ↓                                    0.610         0.607           0.616
+
+
+                                                      BS 2M              BS 4M                           BS 8M             Selected recipe
+
+
+
+
+                                       (a) Loss before the decay                                                 (b) Reduction during the decay
+
+                                2.68
+             L                                                                                           0.175
+
+
+
+
+                                                                                        Loss reduction
+              Validation loss
+                                2.66
+
+                                                                                                         0.150
+
+
+                                2.64
+
+                                                                                                         0.125
+
+                                2.62
+
+                                                                                                         0.100
+
+                                2.60
+
+
+                                           1e-3           2e-3    3e-3           5e-3                               1e-3            2e-3     3e-3   5e-3
+
+
+                                                   Peak learning rate                                                       Peak learning rate
+
+
+
+
+Figure 10: Loss measured before decay (a) and reduction during decay (b) in the Qwen3.5 pretraining sweep.
+Subtracting the reduction from the loss before decay gives the final loss in Table 8, showing how recipe rankings
+change during decay.
+
+
+   The frozen scaling law overpredicts every measured loss, with a MAPE of 1.02%. At the selected recipe, the
+overprediction is 1.52% for the full law and 1.03% for the base surface alone. The selected LR lies above the
+predicted optimum at the same BS, so the LR–BS term increases the overprediction (Section 5.1).
+    Downstream task rankings differ from the ranking by final validation loss. Table 24 compares the lowest-loss
+recipe with close alternatives on benchmarks evaluated separately from the Base Main suite. A higher-loss
+alternative performs best on each benchmark shown, and the best recipe varies by task. We consider these
+task-dependent rankings when selecting the pretraining recipe (Section 5.1).
+
+
+E.3. Effect of the decay
+
+The pretraining runs change rank during LR decay (Figure 10). Before decay, loss increases with peak LR at
+every tested BS; across all runs, 8e-4/4M ranks first and 3e-3/4M eighth. During decay, loss falls by 0.09 to
+0.18, generally more at higher peak LR, consistent with the sharp loss reduction during the cooldown of WSD
+schedules [8]. At the final checkpoint, 3e-3/4M ranks first and 8e-4/4M last. This reversal supports comparing
+the final checkpoints of complete schedules, as required in Phase II.
+
+
+E.4. Long-context mid-training
+The scaling laws are fitted to losses measured in the baseline ladders and do not apply to long-context mid-
+training. We therefore sweep LR and BS directly for Qwen3.5 rather than starting from predicted optima. At
+the pretraining BS of 4M, peak LR ranges from the final pretraining LR, 3e-4, to the pretraining peak, 3e-3;
+fewer LR values are tested at a doubled BS of 8M. Table 25 reports Base Main scores and 64K RULER and
+HELMET scores for every run.
+
+
+                                                                                                                                                           34
+                          ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 25: Qwen3.5 long-context mid-training sweep: Base Main scores and 64K RULER and HELMET scores
+for every run. Long-context scores for the pretrained checkpoint are reference measurements. Base Main input
+limits are 8K for the pretrained checkpoint and 64K for the mid-trained checkpoints. Figure 8 plots the Base
+Main and long-context scores, and Table 26 gives long-context results at each evaluation length.
+
+                                                            Base Main                                        64K
+        𝜂        𝐵                 Score    Math      MC-STEM         MC-NonSTEM           GenQA    RULER        HELMET
+        Pretrained checkpoint       27.9      3.2            27.0                 28.8      52.6      17.5          23.3
+        3e-4     4M                 44.5     15.5            49.8                 56.4      56.2      51.9         37.8
+        5e-4     4M                 45.5     17.3            50.6                 57.9      56.3      52.6         38.4
+        1e-3     4M                 46.3     18.6            51.3                 59.3      56.0      57.0         39.1
+        1.5e-3   4M                 46.3     19.8            50.4                 59.2      55.8      56.0         40.0
+        3e-3     4M                 45.5     20.7            49.3                 58.0      54.2      53.7         37.5
+        1e-3     8M                 45.9     17.7           51.4                  58.3      56.4      53.8         37.2
+        1.5e-3   8M                 46.4     19.6           50.7                  59.5      55.7      54.7         38.3
+        3e-3     8M                 45.7     20.1           50.0                  57.9      54.6      56.4         40.0
+
+Table 26: Long-context scores for the Qwen3.5 mid-training sweep and the OLMo3 baseline checkpoints; scores
+for the pretrained checkpoints are reference measurements. Figure 8a,b plots the sweep results; Table 27
+breaks down the 64K scores by category.
+
+                                                           RULER                             HELMET
+                 𝜂          𝐵               4K       8K     16K     32K    64K       8K     16K    32K    64K
+                 Qwen3.5
+                 Pretrained checkpoint     65.1     58.4   34.0     23.8   17.5     35.9    24.1   22.9   23.3
+                 3e-4       4M             77.2     71.9   69.1     61.3   51.9     45.5    42.5   39.9   37.8
+                 5e-4       4M             78.8     74.3   70.1     61.6   52.6     45.7    41.7   39.1   38.4
+                 1e-3       4M             81.2     74.4   71.2     65.3   57.0     46.3    42.8   40.9   39.1
+                 1.5e-3     4M             79.2     75.0   72.2     65.6   56.0     47.7    45.5   42.1   40.0
+                 3e-3       4M             81.6     76.9   71.1     63.0   53.7     45.4    42.3   40.0   37.5
+                 1e-3       8M             80.0     73.7   70.2     62.1   53.8     45.4    43.4   39.8   37.2
+                 1.5e-3     8M             80.4     74.4   70.5     64.7   54.7     46.6    44.6   41.0   38.3
+                 3e-3       8M             79.3     75.0   69.3     65.7   56.4     47.4    45.4   43.2   40.0
+                 OLMo3
+                 Pretrained checkpoint     69.4     51.9    7.9      4.1    2.7     34.6     8.1    9.1    7.4
+                 1e-3     4M               75.3     63.2   52.4     43.3   36.1     42.1    37.1   34.7   29.6
+
+
+
+   Doubling BS lowers the 64K RULER and HELMET scores at LR 1e-3 but raises them at 3e-3. At BS 8M, both
+scores increase with LR up to the largest tested value.
+   Long-context mid-training also preserves RULER performance as the evaluation length grows (Figure 8a and
+Table 26). At 64K, beyond the 8K pretraining window, the pretrained checkpoint retains 27% of its 4K RULER
+score, compared with 66%–71% for the mid-trained checkpoints. Among the tested recipes, the selected run
+has the highest RULER score at 64K, the length targeted by Phase II, while 3e-3/4M scores highest at 4K and
+8K. Table 27 gives the 64K scores by category.
+   We also reuse the Qwen3.5 baseline recipe for OLMo3 without further tuning. Table 28 reports the resulting
+Base Main scores and the 64K RULER and HELMET scores after each training stage.
+
+
+F. Literature Survey Methodology
+The survey covers language-model architecture studies from November 2023 to October 2026, including
+multimodal models, with no minimum parameter count. Eligible papers described changes to a model’s internal
+computation and reported training or evaluation experiments. Studies limited to data, optimization, prompting,
+or execution efficiency were excluded unless they included architectural changes.
+
+
+                                                                                                                           35
+                          ArchSpace: Recording, Reviewing, and Referencing LLM Architecture Research
+
+
+Table 27: Qwen3.5 category scores at 64K; scores for the pretrained checkpoint are reference measurements.
+RULER categories are needle-in-a-haystack retrieval (Retr.), multi-hop tracing (Multi-hop), aggregation (Aggr.),
+and question answering (QA). HELMET categories are synthetic recall (Recall), retrieval-augmented generation
+(RAG), passage re-ranking (Rerank), many-shot in-context learning (ICL), and long-document QA (LongQA).
+
+                                                 RULER                                     HELMET
+           𝜂         𝐵              Retr.   Multi-hop    Aggr.     QA   Recall     RAG     Rerank    ICL    LongQA
+           Pretrained checkpoint    19.8          9.2     13.7   16.5     6.9      24.5       0.1   69.0      15.8
+           3e-4      4M             67.0        16.4      21.4   40.0    38.1      44.5       0.2   76.4      30.0
+           5e-4      4M             68.7        17.0      21.6   37.0    40.9      44.8       0.4   73.8      32.1
+           1e-3      4M             73.5        18.4      28.4   39.0    44.1      44.5       2.2   75.8      29.0
+           1.5e-3    4M             71.5        18.2      27.3   42.0    41.2      45.7       2.4   78.0      32.9
+           3e-3      4M             68.9        18.4      22.6   41.5    33.8      44.8       2.6   77.2      29.2
+           1e-3      8M             69.3        21.0      24.8   37.0    38.2      42.2       1.9   75.8      27.8
+           1.5e-3    8M             70.0        20.8      25.6   40.0    41.8      45.2       1.3   74.4      28.6
+           3e-3      8M             71.7        16.4      26.2   45.0    40.6      45.5       3.4   79.0      31.5
+
+
+Table 28: OLMo3 results with the Qwen3.5 recipe reused without tuning. Base Main input limits change from
+8K after pretraining to 64K after mid-training. Long-context scores for the pretrained checkpoint are reference
+measurements. Tables 10 and 26 give task-level Base Main results and long-context scores at each evaluation
+length, respectively.
+
+                                                            Base Main                                       64K
+        Checkpoint                 Score     Math       MC-STEM     MC-NonSTEM            GenQA     RULER    HELMET
+        Pretrained checkpoint        26.2     2.1           25.2                 27.7      49.8       2.7          7.4
+        Mid-trained (1e-3/4M)        40.5    16.4           43.8                 49.2      52.4      36.1         29.6
+
+
+    To identify eligible papers, we searched titles and abstracts across all arXiv categories, then used AI-assisted
+screening and targeted full-text checks.
+   Figure 1 compares work from universities and independent researchers alone with work involving industry.
+We classified a paper as work involving industry if at least one author was affiliated with a company, gov-
+ernment body, independent research institution, or non-university nonprofit, including dual affiliations. We
+obtained affiliations from formal publications or arXiv versions and also used verified information about authors’
+employment at the time of publication; funding alone did not determine the group.
+   Each paper was counted once by publication date, using its earliest documented public release or its first
+arXiv submission when no earlier date was established. The figure spans 23Q4–26Q3, with 2,919 papers in
+the paper-count plot. The three-month periods are labeled Q1 for February–April, Q2 for May–July, Q3 for
+August–October, and Q4 for November–January of the following year.
+    The citation plot contains 117,629 cumulative citations to 2,859 papers from the same periods. We retrieved
+citation counts from Semantic Scholar on October 31, 2026. We matched papers to Semantic Scholar records
+only when both the arXiv identifiers and normalized titles agreed; unmatched papers were excluded. In each
+plot, bars show group totals and the line shows the share of papers or citations for work involving industry.
+Citation totals are grouped by publication date and are unadjusted for paper count or age.
+
+
+
+
+                                                                                                                         36
+

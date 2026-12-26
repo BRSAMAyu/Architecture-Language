@@ -1,0 +1,8 @@
+label,start,end,score,metric,at_start,at_end,F0,F1,ratio
+ImageNet   ≥ 70%,2014,2016,0.7,image,SPPNet,Xception,6.11e+18,1.2e+18,5.091666666666667
+ImageNet   ≥ 75%,2015,2016,0.75,image,ResNet-50,Xception,4.04e+18,1.2e+18,3.3666666666666667
+GPQA   ≥ 50%,2024,2025,0.5,mean_score,DeepSeek-V3,Qwen3-30B-A3B,3.3e+24,6.48e+23,5.092592592592592
+GPQA   ≥ 50%   保守,2024,2025,0.5,score_low,DeepSeek-V3,Llama 4 Maverick,3.3e+24,2.244000000001e+24,1.4705882352934623
+GPQA   ≥ 70%,2025,2026,0.7,mean_score,DeepSeek-R1 (May 2025),Mistral 5 Nano Preview,3.3e+24,8.44e+23,3.9099526066350707
+科学、数学均 ≥ 70%,2025,2026,0.7,joint,deepseek-reasoner,mistral-5-0-nano_max,4.2e+24,8.44e+23,4.976303317535545
+科学、数学均 ≥ 80%,2025,2026,0.8,joint,deepseek-reasoner,mistral-5-0-nano_max,4.2e+24,8.44e+23,4.976303317535545

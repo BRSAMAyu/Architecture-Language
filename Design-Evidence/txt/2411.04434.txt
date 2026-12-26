@@ -1,0 +1,1422 @@
+                                         Scaling Laws for Pre-training Agents and World Models
+                                         Tim Pearce∗ , Tabish Rashid∗ , Dave Bignell, Raluca Georgescu, Sam Devlin, Katja Hofmann
+                                         Microsoft Research
+                                         ∗
+                                           Equal contribution
+
+                                         December 19, 2024
+
+
+                                         The performance of embodied agents has been shown to improve by increasing model pa-
+                                         rameters, dataset size, and compute. This has been demonstrated in domains from robotics
+                                         to video games, when generative learning objectives on offline datasets (pre-training) are
+                                         used to model an agent’s behavior (imitation learning) or their environment (world model-
+
+
+
+
+arXiv:2411.04434v2 [cs.LG] 18 Dec 2024
+                                         ing). This paper characterizes the role of scale in these tasks more precisely. Going beyond
+                                         the simple intuition that ‘bigger is better’, we show that the same types of power laws found
+                                         in language modeling also arise in world modeling and imitation learning (e.g. between loss
+                                         and optimal model size). However, the coefficients of these laws are heavily influenced by
+                                         the tokenizer, task & architecture – this has important implications on the optimal sizing
+                                         of models and data.
+
+
+                                         1. Introduction
+                                         Much progress in AI in the early 2020’s has been driven by increasing model size, dataset size, and
+                                         training compute. Whilst conceptually simple, the importance of this practice has led to an emerging
+                                         subfield studying the science of scaling. This field answers questions such as how to estimate the benefit
+                                         of increased compute investment, or how to optimally trade-off model and dataset size.
+                                         The role of scale in pre-training is until now best understood in the context of large language models
+                                         (LLMs). Following the observation that the empirical relationship between loss and key scaling quantities
+                                         can be accurately described by power laws [25], ensuing work studied the precise trade-off between model
+                                         and dataset size [20], as well as considerations about inference compute [41], repeated training data [31],
+                                         parameter counting [35], and more (Section 2.1).
+                                         In comparison, less is understood about scaling in embodied AI. Recent high-impact works show increas-
+                                         ing model and dataset size can lead to ever more capable agents for two pre-training objectives; behavior
+                                         cloning (BC) [2, 7, 39] and world modeling (WM) [9, 15, 21, 48]. Such works typically demonstrate the
+                                         benefit of scale through ablations over a few model sizes, shown in terms of downstream agent perfor-
+                                         mance, confirming the intuition that ‘bigger is better’ ([42] provide an aggregated analysis). However, this
+                                         leaves a large gap to the precise understanding of scale in LLMs, where for a given increase in compute,
+                                         models can be sized optimally, and their performance accurately predicted.
+                                         This paper helps close this gap. Similar to the study of scale in LLMs, we focus on the effect of scaling on a
+                                         generative pre-training loss (rather than on downstream agent performance, or reward- or representation-
+                                         centric objectives), in the infinite data regime, on a fixed offline dataset. Under this setting, we train
+                                         families of transformers on next-token prediction tasks using architectures popular in both world modeling
+                                         and BC tasks. This leads to several contributions, summarized in Figure 1.
+
+                                         • Scaling laws similar to those in LLMs can be observed in world modeling with tokenized observations
+                                           and actions (Section 4.1, Figure 1a).
+
+
+                                         ©2024 Microsoft. All rights reserved                                                                        1
+                         (a) WM-Token-256                                                         (b) WM-Token-540
+
+        5 × 100                                       Noptimal ∝ C 0.49
+                                                                                          0
+                                                                                                                              Noptimal ∝ C 0.62
+                                                                                 5 × 10
+                                                      Doptimal ∝ C 0.51                                                       Doptimal ∝ C 0.38
+        4 × 100
+ Loss                    15M params
+                                                                          Loss   4 × 100          4M params
+                                                                                                  11M params
+                         27M params                                                               27M params
+        3 × 100          52M params
+                         110M params
+                                                                                                  52M params
+                                                                                                  110M params
+                         206M params                                                              206M params
+                         Efficient frontier                                                       Efficient frontier
+                         L 0.1 C 0.07                                                             L 0.1 C 0.05
+                           17         18                   19        20          3 × 100                 17
+                         10               10          10        10                                        10                      1019
+                                                   FLOPs                                                                  FLOPs
+                          (c) BC-Token-540                                                             (d) BC-CNN
+                                                                                              0
+        4.8 × 10 1                                    Noptimal ∝ C 0.32           4 × 10                                      Noptimal ∝ C 0.66
+
+                   1                                  Doptimal ∝ C 0.78          3.9 × 100                                    Doptimal ∝ C 0.34
+        4.6 × 10
+                                                                                 3.8 × 100
+ Loss   4.4 × 10 1                                                        Loss
+                                                                                 3.7 × 100           3M params
+                              2M params                                                              10M params
+                              4M params                                                              26M params
+        4.2 × 10 1            11M params                                         3.6 × 100           51M params
+                              27M params                                                             108M params
+
+                                                                                 3.5 × 100
+                              Efficient frontier                                                     Efficient frontier
+                   1       L 0.1 C 0.03                                                              L 3.56 C 0.31
+         4 × 10         16       17                    18            19
+                                                                                        1015             16
+                                                                                                         10        17
+                                                                                                                          10     1018      1019
+                   10                10              10         10
+                                                   FLOPs                                                                   FLOPs
+Figure 1: This paper observes that scaling laws, as originally found in LLMs, also emerge in the tasks
+of world modeling and BC, when studying the pre-training loss on large datasets of human behavior.
+(a) (b) For world modeling, the power law coefficient determining optimal model size is affected by the
+compression rate of the tokenizer. (c) In BC with tokenized image observations (BC-Token), small models
+need a large FLOPs budget to saturate, making these scaling laws less clear cut. (d) However, moving to
+a single continuous embedding per observation remedies this (BC-CNN), producing prototypical scaling
+laws and a more balanced optimal model size coefficient.
+
+
+• The optimal trade-off between model and dataset size in world modeling is influenced by the tokenizer’s
+  compression rate (number of tokens per observation) (Section 4.1, Figure 1a & b).
+• Scaling laws for BC with tokenized observations are harder to observe under modest compute budgets.
+  The optimal trade-off favors smaller models and more data (Section 4.2, Figure 1c).
+• Scaling laws similar to those in LLMs can once again be observed in BC with one continuous encoding
+  per observation (Section 4.2, Figure 1d).
+• Our findings can be understood through small-scale language modeling experiments (Section 5).
+
+Organization. Section 2.1 provides detailed related work, contrasting the current understanding of
+scaling in embodied AI with other domains, and justifying pre-training loss as a proxy for online reward.
+Section 3 introduces details for our main experiments, including the architectures & datasets considered,
+and details of scaling laws analyses. Section 4 presents our main results in world modeling and BC.
+
+
+                                                                                                                                                  2
+Section 5 presents insights behind our main results, including a set of tiny-scale language experiments
+mimicking aspects of our main experiments. Section 6 discusses our findings and notes limitations.
+
+
+2. Background
+This section introduces related work, and outlines arguments and evidence supporting using pre-training
+loss to study scaling in embodied AI.
+
+
+2.1. Related work
+Scaling laws origin. The term scaling laws is used throughout the engineering and physical sciences
+to denote power law relationships between two quantities, e.g. duration of a volcanic eruption and the
+probability of it continuing [10]. The name derives from the scale-invariant 1 property of power laws.
+While early work suggested that power laws could be good empirical descriptors of pre-training loss in
+deep learning [18, 40], it was [25] who provided a comprehensive study of power laws in transformer
+LLMs, and popularized the usage of scaling laws in this context.
+Scaling laws in LLMs. As the real-world value of LLMs was understood, scaling in LLMs became a
+high-priority research topic. [20] conducted a precise analysis into the trade-off of model and dataset size,
+finding they should be increased in equal proportions. This conflicted with the suggestion that model
+size should be prioritized [25] – an incorrect conclusion that [35] showed largely arose from counting only
+non-embedding parameters.
+Many other aspects of LLM scaling analyses are beginning to be refined. [44] revisited the methodology
+used to find scaling coefficients. [16] found that multiple independent cosine schedules could be repro-
+duced more efficiently through a constant learning rate with multiple short decays, or stochastic weight
+averaging. [35] & [36] found that well-tuned constant learning rates were sufficient to recover certain
+coefficients. [5] study the effect of various hyperparameters on scaling. [31] looked at repeated epochs,
+finding up to four epochs produce negligible departures from the infinite data regime. [41] factored in
+inference compute to the definition of what is compute-optimal. [24] study the link between pre-training
+loss and downstream performance. A further line of research aims to explain why power laws are such a
+good descriptor of empirical deep learning [1, 23, 29].
+Scaling laws in image and video generation. Scaling laws have also been observed in auto-regressive
+modeling of video and images [17, 46]. [17] found the optimal trade off between model and dataset size
+to match their reported LLM coefficient (Noptimal ∝ C 0.7 ) and was not affected by tokenizer. Our
+experiments offer different findings in the domain of world modeling – using updated methodologies to
+measure this trade-off [20], we find it is affected by the tokenizer.
+Scaling in embodied AI. Compared to LLMs, an understanding of scale in embodied settings is less
+advanced. Early successes in competitive games showed that running reinforcement learning (RL) at scale
+could surpass human performance [4, 43]. In self-play RL, power laws were observed between certain
+quantities by [33]. Meanwhile, [19] noted that, in general, reward signals do not follow power laws, and
+defined a transformation of reward (intrinsic performance) that created self-consistent scaling laws.
+Inspired by the effectiveness of scaling in LLMs, embodied AI research has recently begun to explore
+the effectiveness of generative pre-training objectives on offline datasets, when executed at scale. This
+includes behavior cloning objectives in video games [2, 37], robotics [6, 8, 7, 34], or multiple domains [39],
+1 For two variables x & y, the power law y = axb is invariant to scaling x by a constant c.
+
+Formally: a(cx)b = cb axb =⇒ cb y = cb axb =⇒ y = axb .
+
+
+
+                                                                                                            3
+                                          NetHack                                                                                     Bank Heist                                                                                           Breakout                                                                                          Space Invaders
+                                     & R U U H O D W L R Q   5                                                                 & R U U H O D W L R Q   5                                          î                        & R U U H O D W L R Q   5                                                                      & R U U H O D W L R Q   5       
+                                                                                                                                                                                                                                                                                                                                                                                                         
+
+
+
+                                                                                                                                                                                                                         î                                                                                                              
+                                                                                                                                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                                                                                                    
+
+
+
+
+                                                                                   O R J    P R G H O  V L ] H                                                                     O R J10  P R G H O  V L ] H 
+                                                                                     
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                       O R J10  P R G H O  V L ] H 
+                                                                                                                                                                                                                                                                                                     O R J10  P R G H O  V L ] H 
+                                                                                                                                                                                                                                                                                                                                                                                                         
+
+
+
+
+ 2 Q O L Q H  U H W X U Q
+                                                                                                                                                                                          
+
+                                                                                                                                                                                                                                                                                                 
+
+                                                                                                                                                                                          
+                                                                                                                                                                                                                         î                                                                                                        î       
+                                                                                                                                                                                                                                                                                                                                                                                                         
+                                                                                     
+                                                                                                                      
+                                                                                        2 Q O L Q H  U H W X U Q                                                                           2 Q O L Q H  U H W X U Q                                                                                     2 Q O L Q H  U H W X U Q
+                                                                                                                                                                                                                                                                                                       
+                                                                                                                                                                                       
+                                                                                                                                                                                                                                                                                                                                      î    
+                                                                                                                                                                                                                                                                                                                                                                                                         
+                                                                                     
+                                                                                                                                                                                                                                                                                                 
+                                                                                                                                                                                                                                                                                                                                                 
+                                                                                                                                                                                                                                                                                                                                   î                                                               
+                                                                                     
+                                                                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                                                                                                                                                                      
+                                                                                                                                                                                                                                                                                                                                                          
+                                   3 U H  W U D L Q L Q J  O R V V                                                                   3 U H  W U D L Q L Q J  O R V V                                                                        3 U H  W U D L Q L Q J  O R V V                                                                     3 U H  W U D L Q L Q J  O R V V
+
+       Figure 2: Our meta-analysis of [47] evidences that pre-training loss is strongly correlated with reward in
+       BC tasks when in the infinite data regime.
+
+
+
+       as well as world modeling objectives [9, 21, 48]. In these studies, the benefit of scale is generally shown
+       through increasing model size on a specific downstream task of interest (e.g. measured by completion
+       rate) – an aggregated survey is provided by [42].
+       [47] offer a valuable initial investigation into scaling laws for BC. They fit power laws to both BC pre-
+       training loss and online return, when scaling width of single-layer LSTM models on datasets generated by
+       fixed high-reward policies. We extend this line of investigation by studying transformer models trained on
+       datasets of human behavior, discovering effects of architecture choices on scaling coefficients. In addition
+       we study scaling laws in world models for the first time.
+
+
+       2.2. Pre-training loss as a proxy for performance
+       A major difference between scaling research in LLMs and embodied AI is that LLM research uses pre-
+       training loss as the main variable of interest, while embodied AI has focused on downstream online task
+       performance. This handicaps embodied AI scaling research – measuring online performance for a single
+       model checkpoint in complex environments like robotics or modern video games is expensive in time and
+       hardware, requiring multiple repeated runs to allow statistically significant comparisons. Furthermore,
+       models may first require a period of fine-tuning before evaluation. By contrast, pre-training loss is
+       available for free at any point of a model’s training.
+       We believe embodied AI’s focus stems from reports that validation loss is only weakly correlated with
+       online performance [22, 27]. However, such observations have been made with fixed-sized training datasets
+       and held out validation sets, where effects of overfitting may be slightly beneficial. In contrast, scaling
+       law studies are conducted in an infinite data regime, where datapoints are not trained on more than
+       once, making train and test losses equivalent, and overfitting effects not applicable.
+       To evidence that pre-training loss can be a good proxy for online return in the infinite data regime,
+       we conducted a meta-analysis of [47], who were able to roll out a large number of checkpoints for two
+       reasons. 1) They used simple lightweight environments (Atari & NetHack). 2) Their demonstration
+       policy was high-skill removing any need for fine-tuning. Figure 2 plots online environment return vs.
+       pre-training loss for several environments (computed by tabulating pairs of points from Figure 6 & 10
+       in [47]). The correlation coefficient for all environments is stronger that -0.94. Figure 3 shares evidence
+       from our experiments that pre-training loss is well correlated with the video-generation quality of world
+       models – providing correlation coefficients around 0.8. Further details in Appendix D.
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                     4
+             
+                               6 L ] H     0                                                                                                                      6 L ] H     0
+                               6 L ] H     0                                                                                             î                    6 L ] H     0
+                               6 L ] H     0                                                                                                                      6 L ] H     0
+                               6 L ] H      0                                                                                                                    6 L ] H      0
+                               6 L ] H      0                                                                                                                    6 L ] H      0
+  ) 9 '                     6 L ] H      0                                                                            / 3 , 3 6                               6 L ] H      0
+                                                                                                                                             î     
+
+
+                                                                             Correlation, R = 0.83                                                                                                              Correlation, R = 0.77
+                                                                                                                                                                                             
+                                                                         / R V V                                                                                                                               / R V V
+
+
+Figure 3: Our experiments suggest pre-training loss is a good proxy for world model quality. Further
+details in Appendix D.
+
+
+
+More intuitively, improving a next-token prediction loss in BC and WM requires models to ‘know more’
+about behaviors and the environment, creating more useful pre-trained checkpoints for specialization to
+downstream tasks. In BC, better predicting the next action in a dataset of human behavior requires
+understanding the objectives human’s are trying to complete, alternative social behaviors they might
+choose to perform, as well as making in-context inferences about the skill level and mental state of
+individuals. In WM, decreasing next-token prediction loss might follow a curriculum, first requiring a
+model to capture basic shapes and colors, then textures and physics, followed by rare object interactions,
+and finally even complex stochastic elements in the environment such as other intelligent agents.
+
+
+3. Methodology
+This section provides details for our main experiments. We describe the pre-training tasks, architectures,
+and datasets considered. We also detail the methodology used in the scaling law analyses.
+
+
+3.1. Tasks
+We consider trajectories constructed as sequences of alternating observations ot and actions at for
+timestep t ∈ N. In this work, observations are always images, ot ∈ R3×w×h and any continuous ac-
+tions are discretized during preprocessing leaving, at ∈ {0, 1}da .
+Given this data format, we consider two tasks. World modeling (WM) [14] predicts future observations
+from previous observations and actions. This allows an agent to explicitly understand how its environment
+works, which can be used for planning, or dyna-style RL [45]. Behavior cloning (BC) predicts the future
+actions that the dataset’s demonstrators take [3]. This creates a policy that can be directly used to
+act in the environment, either as-is or following further fine-tuning. Concretely, these two tasks require
+modeling the following quantities,
+
+                                                                        World modeling: P (ot+1 |ot . . . ot−k , at . . . at−k ),                                                                                                                              (1)
+                                                                     Behavior cloning: P (at |ot . . . ot−k , at−1 . . . at−k−1 ).                                                                                                                             (2)
+
+This work focuses on generative pre-training aiming to model this full conditional probability distribution.
+We leave a study of scaling laws for alternative objectives, e.g., explicitly targeting representation learning
+[32] or reward-centric models [15], to future work.
+
+
+
+
+                                                                                                                                                                                                                                                                   5
+              WM-Token                                             BC-Token                                                    BC-CNN
+
+               Transformer                                          Transformer
+                                          …                                                        …                          Transformer
+                                                                                                                 CNN
+    VQGAN                                              VQGAN                                                    Encoder
+    Encoder                                            Encoder
+                                                                                                                                            …
+
+
+
+
+Figure 4: The World Modelling (WM) and Behavior Cloning (BC) tasks & architecture combinations
+considered in this work. The fire symbol signifies trainable components, the ice symbol signifies frozen
+pre-trained components.
+
+
+
+3.2. Architectures
+All experiments revolve around GPT-2 style causal transformers [38] as the core of the model. However
+we consider two different methods for inputting image observations, summarized in Figure 4. Section 3.4
+details how we measure the model size of each.
+Tokenized architecture. Our first architecture tokenizes each image observation into multiple discrete
+tokens. This is done with a frozen VQGAN encoder Encθ (ot ) → zt , where zt ∈ {1, 2, ..., Vo }dz , for vocab-
+ulary size Vo and latent dimension dz . Discretized actions are mapped to a non-overlapping vocabulary.
+Following tokenization, training sequences take the form,
+
+                      [zt1 , zt2 , ..., ztdz , a1t , a2t , ..., adt a , zt+1
+                                                                         1      2
+                                                                             , zt+1       dz
+                                                                                    , ...zt+1 , a1t+1 , a2t+1 , ..., adt+1
+                                                                                                                        a
+                                                                                                                           , ...],          (3)
+
+where each item of the sequence is an integer within our vocabulary. A transformer is then trained to
+maximize the likelihood of either the latent image tokens (world modeling), or action tokens (BC).
+This tokenized architecture is widely used both in world modeling [30] and BC tasks [6]. Gato [39] used
+a similar design but with continuous patches rather than discrete tokens. Our implementation tests both
+a ‘small’ (28M parameters, dz = 256) and ‘large’ (150M parameters, dz = 540) VQGAN – further details
+in Appendix A.
+CNN architecture. Our second architecture differs in two ways. 1) Each image observation is input
+into the transformer as a single continuous embedding, extracted from a small trainable convolutional
+neural network (CNN). 2) Action dimensions are predicted independently (rather than in series), assuming
+                 Qda
+P (at | . . . ) ≈ i=1 P (ait | . . . ). A single forward pass of the transformer is needed per action prediction.
+This produces an architecture similar to [2] (VPT additionally used a transformer-XL and a refined
+hierarchical action space). Our implementation uses an Impala-style [11] CNN with 0.6M parameters for
+embedding image observations.
+
+
+3.3. Datasets
+This paper focuses on the effect of scaling on the pre-training loss over an offline dataset. To study this
+cleanly, datasets must meet two criteria.
+
+   1. Dataset size. Repeated training on the same data alters the effect of scaling – datasets should be
+      large enough that training is done in the infinite data regime.
+
+
+
+                                                                                                                                             6
+Figure 5: Example trajectories from a dataset of 8.6 years of human gameplay in the video game Bleeding
+Edge across 7 maps.
+
+
+
+  2. Dataset diversity. The behavior and environment must contain enough richness and variety that
+     pre-training loss does not saturate across model sizes tested.
+
+Many existing benchmark datasets fail to fulfill these criteria – if not due to limited size, then because
+behavior is generated from a pre-trained fixed policy, or the environment is too simple.
+Our work primarily focuses on a dataset of human behavior collected in a video game Bleeding Edge.
+This is a fast-paced 4 vs 4 multiplayer game, with a range of characters, abilities and maps. Game play
+is highly complex due to the cooperative and competitive dynamics. Success requires selecting high-level
+strategies (e.g. choosing which map regions to fight for), as well as fine-grained reactive control during
+combat. Figure 5 shows example sequences from our dataset.
+Supported by the game’s developer Ninja Theory, we compiled a dataset of 8.6 years of anonymized game
+play, containing both image observations and controller actions. We refer to this as the 7 map dataset.
+We also use a subset of this for some experiments, of around 1.1 years from a single map, which we name
+the Sky Garden dataset. Appendix A.3 provides further details.
+As a secondary dataset we use RT-1 [8], comprising 14 days of human’s operating a robotic arm doing
+a range of manipulation tasks such as ‘pick banana from white bowl’. Using this smaller dataset allows
+us both to verify that conclusions on the large-scale video games dataset hold in a real-world robotics
+domain, and also allows us to run several small scale ablations in WM. Appendix C provides further
+details about the dataset and tokenizers used.
+
+
+3.4. Scaling analysis methodology
+We study the relationship between several quantities defined below.
+
+   • Model size N , the total number of trainable parameters (ignoring VQGAN parameters for WM-
+     Token & BC-Token, but including the fixed-size CNN for BC-CNN). Embedding parameters are
+     included in the count following [35].
+
+
+                                                                                                        7
+   • Dataset size D, the total number of inputs the transformer sees during training. For WM-Token and
+     BC-Token this is dz + da per observation & action pair, and for BC-CNN this is one per observation
+     & action pair.
+   • Compute C, the number of floating point operations (FLOPs) used during training. The common
+     approximation of C = 6N D [25] is used.
+   • Loss L, the standard classification cross-entropy loss (all targets are discretized). We assume
+     training loss is an accurate proxy for test loss (Appendix A.3.1 analyzes further).
+
+More specifically, we are interested in ‘compute-optimal’ versions of each quantity. For loss, this is defined
+as the minimal loss possible for a given FLOPs budget,
+
+                                      Loptimal (C) =      min        L(N, D),                               (4)
+                                                       s.t. C=6N D
+
+where L(N, D) is the empirical loss achieved with an N parameter model trained on D tokens. We
+further define optimal model and dataset sizes as the configuration that produce this minimal loss given
+a FLOPs budget,
+
+                            Noptimal (C), Doptimal (C) =        argmin       L(N, D).                       (5)
+                                                           N,D s.t. C=6N D
+
+
+Scaling analysis. The heart of scaling law analysis is fitting power law relationships predicting these
+compute-optimal quantities. For predicting optimal model and dataset size, we use,
+
+                                N̂optimal (C) = a0 C a     D̂optimal (C) = b0 C b ,                         (6)
+
+with fitted constants a0 , a, b0 , b.2 We consider two methods to fit these relationships, introduced by [20].
+Their Method 1, which we term Frontier fit, classifies efficient models as those falling on the efficient
+frontier (see Figure 1). Coefficients can then be estimated straightforwardly through a line of best fit on
+a plot of FLOPs vs parameters or data for these efficient models.
+Frontier fit is our preferred method when available – it avoids making any assumptions about the training
+curves, directly fitting the best models observed. However, it requires training models past the point where
+they are the optimal configuration (seen on a loss-FLOPs plot as overlapping curves). In some of our
+experiments (BC-Token and Section 5.1), this was not possible.
+In these situations, we resort to Method 3 of [20], which we term Parametric fit. This fits the coefficients
+α, β, Nc , Dc , E to a parametric loss form,
+                                                         Nc  Dc
+                                         L̂(N, D) =         + β + E,                                        (7)
+                                                         Nα  D
+to the empirical training curves. In our implementation, we use SciPy’s curve_fit function. We find
+a = β/(α + β), b = α/(α + β). This makes a very strong assumption about the training curves, but allows
+coefficients to be estimated at a smaller compute budget.
+For loss prediction we use the form recommended by [35],
+
+                                        L̂optimal (N, D) = c0 C −c + E.                                     (8)
+
+We again use the curve_fit function, fitted to models along the efficient frontier. During fitting, we set
+bounds on the variables: c0 ∈ [0, ∞], c ∈ [−1, 1], E ∈ [0.1, ∞].
+2 Note that by subscribing to C = 6N D we find a = 1 − b; N ∝ C a =⇒ C/D ∝ C a =⇒ D ∝ C 1−a . Hence, at times we
+
+only describe relationships in terms of N ∝ C a , with N ∝ D1−a implied.
+
+
+
+                                                                                                              8
+Table 1: Summary of fitted scaling coefficients for our main experiments. Note that we favor the Frontier
+fit when available, and only use the Parametric fit for BC-Token-540 (see Section 3.4).
+
+                                                  Frontier fit                                                                              Parametric fit
+                 Experiment              Noptimal ∝ C a Doptimal ∝ C b                                                               Noptimal ∝ C a Doptimal ∝ C b
+
+                 WM-Token-256                                                    0.49                                      0.51                                   0.52                                     0.48
+                 WM-Token-540                                                    0.62                                      0.37                                   0.78                                     0.22
+                 BC-Token-540                                                    N/A                                       N/A                                    0.32                                     0.68
+                 BC-CNN                                                          0.66                                      0.34                                   0.47                                     0.53
+
+
+Training details. While early scaling studies conducted sweeps over multiple cosine decays of differing
+lengths [20, 25], follow up work found this redundant [16, 35, 36]. We follow the approach of using
+a constant learning rate per model, so each requires only one training run. We aim to train models
+until they have passed their compute efficient FLOPs budget. We only modify the parameters of the
+transformer, following the configurations documented in Appendix A.
+
+
+4. Scaling analysis in embodied AI
+This section presents our main results. We begin by considering the scaling laws for the task of world
+modelling in Section 4.1 with two different tokenizers (turning image observations into 256 and 540
+tokens for the small and large variants respectively). Section 4.2 then considers the task of BC both with
+tokenized and CNN architectures. Finally, Section 4.3 tests the extrapolation capability of these scaling
+laws for the task of world modeling.
+
+
+4.1. Scaling analysis in world modeling
+
+       6 × 100                             15M params                            109          Best model given FLOPs                                       1011          Best model given FLOPs
+                                           27M params                                         Power law, a=0.49                                                          Power law, b=0.51
+                                           52M params
+                                           110M params
+
+
+
+
+                                                            Optimal parameters
+                                           206M params
+
+
+
+
+                                                                                                                                          Optimal tokens
+                                           Parametric fit
+
+
+Loss   4 × 100                                                                   108                                                                       1010
+
+
+       3 × 100
+                                                                                                                                                           109
+                   1017   1018    1019        1020                                     1017             1018             1019     1020                            1017             1018             1019     1020
+                            FLOPs                                                                                      FLOPs                                                                      FLOPs
+
+Figure 6: WM-Token scaling with dz =256 tokens per image observation. Left shows the parametric fit.
+Middle & right show the frontier fit estimating optimal model & dataset size respectively.
+
+
+
+Figures 6 & 7 present our results for the task of world modeling, with the scaling law coefficients sum-
+marized in Table 1. For WM-Token-256 we find that the optimal coefficients for model and dataset size
+are both ≈ 0.5, e.g. one should increase both model and dataset size in the same proportions. This
+matches the scaling laws observed in LLMs [20]. Increasing the number of tokens per image to 540 for
+WM-Token-540 changes the optimal trade-off between model and dataset size, skewing towards model
+size; Noptimal = 0.62, Doptimal = 0.37. We discuss this further in Section 5.3.
+
+
+
+                                                                                                                                                                                                                    9
+       6 × 100
+                                                       4M params
+                                                       11M params                            109          Best model given FLOPs
+                                                                                                          Power law, a=0.62
+                                                                                                                                                                                                      Best model given FLOPs
+                                                                                                                                                                                                      Power law, b=0.37
+                                                       27M params
+                                                       52M params
+
+
+
+
+                                                                        Optimal parameters
+                                                       110M params
+
+
+
+
+                                                                                                                                                                       Optimal tokens
+       5 × 100                                         206M params
+                                                                                                                                                                                        1010
+                                                       Parametric fit
+                                                                                             108
+Loss
+       4 × 100
+                                                                                             107
+                                                                                                                                                                                        109
+                   1016         1017       1018       1019                                                  1017            1018    1019               1020                                             1017            1018    1019               1020
+                                        FLOPs                                                                                 FLOPs                                                                                       FLOPs
+
+Figure 7: WM-Token scaling with dz =540 tokens per image observation. Left shows the parametric fit.
+Middle & right show the frontier fit estimating optimal model & dataset size respectively. Compared to
+the results for WM-Token-256, the power law coefficient for Noptimal increases from 0.49 to 0.62.
+
+
+
+Appendix Figure C.2 visualizes the power law fits for the RT-1 robotics dataset, confirming that this
+predictable scaling behavior is not specific to human behavior in video games, and also emerges on
+real-world robotics tasks with high-skill human operators.
+
+
+4.2. Scaling analysis in behavior cloning
+
+                                                       2M params                                                                              Best model given FLOPs                                                                     Best model given FLOPs
+                                                       4M params
+                                                       11M params                                                                                                                       1012
+                                                       27M params
+
+
+
+
+                                                                        Optimal parameters
+                                                       Parametric fit
+
+
+
+
+                                                                                                                                                                       Optimal tokens
+       5 × 10 1
+                                                                                             107
+Loss
+
+
+                                                                                                                                                                                        1011
+       4 × 10 1
+                 1016          1017       1018        1019                                         1018                                       1019                                             1018                                      1019
+                                        FLOPs                                                                                      FLOPs                                                                                       FLOPs
+
+Figure 8: BC-Token scaling with dz = 540 tokens per image observation. Models above 2M parameters
+do not saturate over the FLOPs range considered and coefficients can not be inferred using the frontier
+fit method.
+
+
+
+                                                       3M params                                          Best model given FLOPs                                                                     Best model given FLOPs
+                                                       10M params                                         Power law, a=0.66                                                                          Power law, b=0.33
+       4.2 × 100                                       26M params
+                                                       51M params
+
+
+
+
+                                                                        Optimal parameters
+                                                       108M params                           108
+
+
+                                                                                                                                                                       Optimal tokens
+        4 × 100                                        Parametric fit
+
+
+Loss
+       3.8 × 100
+                                                                                             107                                                                                        109
+       3.6 × 100
+
+                        1015          1016     1017       1018                                     1016              1017              1018              1019                                 1016              1017              1018              1019
+                                          FLOPs                                                                                    FLOPs                                                                                      FLOPs
+
+Figure 9: BC-CNN scaling. Left shows the parametric fit. Middle & right show the frontier fit estimat-
+ing optimal model & dataset size respectively. Compared to the results for BC-Token the model sizes
+considered compute-optimal are considerably larger. The power law coefficient for Noptimal also increases
+significantly from 0.32 to 0.66 skewing towards scaling model size as opposed to dataset size when scaling
+up compute.
+
+
+
+
+                                                                                                                                                                                                                                                                  10
+We present our results on the scaling law coefficients for BC-Token in Figure 8. Despite sharing an ar-
+chitecture with WM-Token-540 we now observe the opposite dependence on model and dataset sizes.
+The coefficients skew heavily towards dataset size; Noptimal = 0.32, Doptimal = 0.68 (compared to
+Noptimal = 0.62, Doptimal = 0.37 – explained in Section 5.1). Furthermore, under the same compute
+budget the compute-optimal model sizes are significantly smaller. For a compute budget of 1018 and 1019
+FLOPs we find that model sizes of 2M and 11M are compute-optimal for BC-Token-540 compared to
+27M and 110M for WM-Token-540. In our experiments, we observe the losses for the BC-Token models
+take much longer to plateau leading to less overlap between model sizes. This results in the frontier fit
+not being suitable for accurately estimating the scaling law coefficients, hence we rely on the parametric
+fit for these results.
+To better understand the change in the scaling law coefficients, we now consider the BC-CNN architecture
+for the task of BC in Figure 9. For this architecture, we observe that the coefficients now skew towards
+model size (similarly to those in [47]), with Noptimal = 0.66, and Doptimal = 0.34. Section 5.2 provides
+more intuition on the differences between the WM-Token and BC-Token setups that lead to this change.
+Further to studying the differences in scaling law coefficients between tasks and architectures, we also
+study the accuracy of extrapolation.
+
+
+4.3. Extrapolation in world modeling
+
+                                                                                     Best model given FLOPs                                                         Best model given FLOPs
+                                                                                     Power law, a=0.49                                                              Power law, b=0.51
+                                                                          109        894M                                                               11          894M
+                                                                                                                                                   10
+
+
+
+                                                     Optimal parameters
+       4 × 100
+
+                                                                                                                                  Optimal tokens
+Loss             15M params
+
+       3 × 100
+                 27M params
+                 52M params
+                                                                          108                                                                      1010
+                 110M params
+                 206M params
+                 894M params
+                 Efficient frontier
+                 L 0.1 C 0.07                                                                                                                      109
+                            18
+                               10             1020                        107 1017           1018             1019  1020   1021                              1017          1018              1019  1020   1021
+                                      FLOPs                                                                   FLOPs                                                                          FLOPs
+
+Figure 10: Testing the extrapolation capability of our derived scaling law for WM-Token-256 by training
+an 894M parameter model with an order of magnitude more compute than was used for the scaling law
+analyses. We observe good agreement between our predicted optimal loss/model size/number of training
+tokens (dotted lines) and our actual training run.
+
+
+
+To test the extrapolation accuracy of our derived scaling laws, we train a 894M parameter WM-Token-
+256 model with an order of magnitude more compute than used for the scaling law analyses. Figure 10
+presents both the learning curve as well as the extrapolated lines derived from the Frontier fit method.
+We take the point with the loss value closest to our extrapolated loss curve (∼ 1.58 × 1021 FLOPS), and
+mark it on the Frontier fit extrapolations. We observe very good agreement between that point and our
+compute-optimal predictions for both model and dataset size, demonstrating the accuracy of our derived
+scaling laws. The gap between our prediction and the actual training run suggests we could further
+optimize the hyperparameters (learning rate and batch size in particular) for the 894M parameter model,
+which was not extensively tuned due to compute requirements.
+
+
+
+
+                                                                                                                                                                                                                 11
+5. Further analysis
+Section 4 made several observations about the effect of scale in the pre-training of embodied agents. This
+section aims to understand these results further, and provide intuition for why they occur. Specifically
+we target three questions.
+   • Q1: Why does BC-Token produce training curves that do not plateau, while WM-Token does, given
+     an identical architecture and dataset? (Section 5.1)
+   • Q2: Why does moving from BC-Token to BC-CNN resolve this issue? (Section 5.2)
+   • Q3: Why does increasing the tokens per image observation (256 to 540) lead to an increase in the
+     optimal model size coefficient (0.49 to 0.62)? (Section 5.3)
+
+
+5.1. Q1: BC-Token vs. WM-Token
+The lack of saturation of BC-Token models compared to WM-Token models can be attributed to two
+factors. The first is a sparser loss. A single observation-action pair is discretized into dz + da total tokens.
+With the large VQGAN tokenizer, world modeling receives supervision for dz /(dz +da ) = 540/556 ≈ 97%
+tokens, while BC is supervised for da /(dz + da ) = 16/556 ≈ 3% of tokens.
+The second factor is the granularity of the targets. The large tokenizer creates a world modeling vo-
+cabulary size of 4096. Each vocabulary item roughly corresponds to a specific color and texture for an
+image patch. Many vocabulary items may only be used to model specific map regions or special abilities.
+Hence, the world modeling loss is very granular. On the other hand, a player can take the same action
+in multiple different situations – continue straight could be used to escape an enemy, chase an enemy, or
+navigate to a checkpoint. Hence, the supervision for BC is more vague and abstracted. We can think of
+this as a super-classed label.
+To demonstrate the effect of these two factors on optimal model size coefficients, we run a set of tiny-scale
+experiments in language modeling. Transformers are trained on next-character prediction, on a dataset
+of Shakespeare text3 using a single character for each token. Model sizes are varied from 4k parameters
+to 17M parameters. Context length is fixed at 16 characters/tokens.
+Figure 11 (left) shows training curves over all 16 tokens, followed by a sparse loss where supervision is only
+provided from the final token (middle), and then additionally under a super-classed setting (right). This
+super-classes the final target – rather than using all 128 ASCII characters, they are randomly shuffled
+into one of two macro classes.
+These modifications are intended to mirror the effect of moving from WM-Token to BC-Token. We
+compute optimal model size coefficients using the parametric fit as most models are not trained long
+enough for the frontier fit method. Indeed, we see that the coefficient drops from 0.63 to 0.15 with both
+the sparse and super-classed loss. This matches the magnitude of decrease seen in Table 1 from 0.66 to
+0.32, indicating that the proposed mechanisms explain our findings.
+
+
+5.2. Q2: BC-Token vs. BC-CNN
+Despite the same non-granular loss signal, why does switching architecture from BC-Token to BC-CNN
+makes the loss of similar model sizes plateau under a much smaller compute budget?
+Consider each architecture using a transformer with 1M parameters. Observe from Figure 4 that BC-
+Token receives dz + da = 556 inputs for every action ât it predicts, while BC-CNN receives just one
+3 Shakespeare character dataset from: https://github.com/karpathy/nanoGPT
+
+
+
+
+                                                                                                             12
+                      Dense loss                                       Sparse loss                          Sparse loss, super-classed
+        Noptimal ∝ C 0.63 , Doptimal ∝ C 0.37 Noptimal ∝ C 0.50 , Doptimal ∝ C 0.50 Noptimal ∝ C 0.15 , Doptimal ∝ C 85
+       3 × 100
+                                     3.81k params                                        3.81k params                                         3.81k params
+                                     8.75k params            3 × 100                     8.75k params            7 × 10 1                     8.75k params
+                                     0.06M params                                        0.06M params                                         0.06M params
+                                     0.11M params                                        0.11M params                                         0.11M params
+                                     0.28M params
+                                     1.08M params
+                                                                                         0.28M params
+                                                                                         1.08M params
+                                                                                                                 6 × 10 1                     0.28M params
+                                                                                                                                              1.08M params
+                                     4.23M params                                        4.23M params                                         4.23M params
+Loss   2 × 100                       16.75M params
+                                                      Loss   2 × 100                     16.75M params
+                                                                                                          Loss                                16.75M params
+                                     Parametric fit                                      Parametric fit          5 × 10 1                     Parametric fit
+
+
+
+                                                                                                                 4 × 10 1
+
+                   1013           1015                                 1013           1015                                  1013           1015
+                          FLOPs                                               FLOPs                                                FLOPs
+
+Figure 11: Training curves and parametric fit for character modeling experiments. The standard dense
+LLM loss has been modified to reflect properties of BC – a sparse loss (one of 16 tokens), and then
+additionally super-classing the targets into two classes.
+
+
+
+input for every action predicted. Hence, BC-Token uses around 556 times more compute in its action
+prediction (556 × 2 × 1M ≈ 1 × 109 FLOPs) than BC-CNN (1 × 2 × 1M ≈ 2 × 106 FLOPs). This means
+that even with the same number of parameters, BC-Token can learn a far more expressive function than
+BC-CNN. Hence, BC-Token requires far more tokens to match this expressivity, and training curves for
+a given model size plateau much later.
+
+
+5.3. Q3: WM-Token-256 vs. WM-Token-540
+Finally, we seek to understand why the optimal model size coefficient increases when moving from the 256
+to the 540 token VQGAN. As the number of tokens per image observation are increased, the compression
+rate of the tokenized representation decreases. We would expect that each individual token becomes easier
+to predict in this less compressed representation. This would mean a less expressive function is needed
+(smaller model size), but also a smaller number of examples would need to be seen (smaller dataset size).
+It is less clear what ratios these ingredients decrease in, and hence what effect a lower compression rate
+has on the optimal model size coefficient.
+Using the small scale RT-1 dataset, we conduct a more thorough investigation of the effect of tokens-
+per-image observation on scaling coefficients. First we train a range of image tokenizers with zo ∈
+[16, 36, 64, 100, 256], visualized in Figure C.1. For each VQVAE, we then train a range of WM-Token
+model sizes N ∈ [0.08M, 0.2M, 0.28M, 0.54M, 0.99M ], and measure scaling coefficients using the frontier
+fit method, repeating three times.
+Figure 12 plots all coefficient vs. tokens-per-image – we observe that the optimal parameter scaling
+coefficient increases with decreasing compression.
+To investigate whether compression affects the optimal model size coefficient outside of embodied domains,
+we ran a small scale experiment in language modeling using two text representations; 1) ASCII character-
+level tokenization. (low compression) 2) GPT-2 tokenizer (high compression). We used the BookCorpus
+dataset [50], and trained models past their compute-optimal point, so the Frontier fit method could be
+used for coefficient estimation.
+Appendix B shows results. Under the character-level tokenizer (low compression), we find Noptimal ∝
+C 0.66 . For the GPT-2 tokenizer (high compression), we find Noptimal ∝ C 0.44 . Hence, in language the
+more compressed representation also leads to a lower optimal model size coefficient.
+
+
+
+
+                                                                                                                                                               13
+                                            Efficient frontier method
+                                            Fit
+                                     0.64
+
+
+
+                         a where N C a
+                                     0.62
+                                     0.60
+                                     0.58
+                                     0.56
+                                                                         102
+                                                            Tokens per image
+Figure 12: RT-1 experiments. Optimal parameter coefficient vs. number of tokens per observation, with
+three repeated runs per VQVAE.
+
+
+
+6. Discussion & conclusion
+This paper establishes a deeper understanding of scaling laws for world modeling and behavior cloning,
+two tasks that underpin embodied AI applications in domains such as video games and robotics. Focusing
+on generative pre-training of such models, we show that it is possible to recover scaling laws similar to
+those established in the LLM literature. Establishing such a link is key to making efficient use of available
+resources, and to training compute-optimal models.
+Considering the task of world modeling, we find that models can be smoothly scaled following best
+practices and insights from the LLM literature. Surprisingly, the scaling coefficients for our WM-Token-
+256 architecture very closely match those established for LLMs. Comparing to our WM-Token-540 model
+and additional analysis, we further establish that scaling is affected by the tokenizer’s compression rate.
+Turning to pre-training BC policies for agents, the choice of architecture is extremely important in deter-
+mining optimal scaling behavior. When using architectures with tokenized image observations, dataset
+size should be increased much more rapidly than model size. Meanwhile, for BC-CNN architectures,
+model size should be increased faster than dataset size.
+Limitations. While we show that scaling laws can be precisely described in the infinite data regime
+and for appropriate architectures, future work is needed to establish scaling laws for alternative models
+and under varying dataset quality. In addition, we focus on loss as an intermediate quantity that can be
+effectively optimized in pre-training. Many additional considerations are required for effective AI models,
+such as downstream task performance and model inference times. How valuable scaling laws can be in
+providing insights relevant to those choices remains an open question.
+Ethics Statement. Data for this project was provided via a partnership with Ninja Theory, who
+collected a large corpus of human gameplay data for their game Bleeding Edge. Data collection was covered
+by an End User License Agreement (EULA) and our use of the data was governed by a data sharing
+agreement with the game studio, and approved by our institution’s IRB. This data was recorded between
+September 2020 and October 2022. To minimize risk to human subjects, any personally identifiable
+information (Xbox user ID) was removed from the data. The resulting data was cleaned to remove errors
+and data from bad actors.
+
+
+
+
+                                                                                                          14
+References
+ [1]   Bahri, Y., Dyer, E., Kaplan, J., Lee, J., & Sharma, U. (2024). Explaining neural scaling laws. Proceedings
+       of the National Academy of Sciences, 121 (27), e2311878121.
+ [2]   Baker, B., Akkaya, I., Zhokov, P., Huizinga, J., Tang, J., Ecoffet, A., Houghton, B., Sampedro, R., & Clune,
+       J. (2022). Video pretraining (vpt): Learning to act by watching unlabeled online videos. Advances in Neural
+       Information Processing Systems, 35, 24639–24654.
+ [3]   Bakker, P., Kuniyoshi, Y., et al. (1996). Robot see, robot do: An overview of robot imitation. AISB96
+       Workshop on Learning in Robots and Animals, 5, 3–11.
+ [4]   Berner, C., Brockman, G., Chan, B., Cheung, V., Debiak, P., Dennison, C., Farhi, D., Fischer, Q., Hashme,
+       S., Hesse, C., et al. (2019). Dota 2 with large scale deep reinforcement learning. arXiv preprint arXiv:1912.06680.
+ [5]   Bi, X., Chen, D., Chen, G., Chen, S., Dai, D., Deng, C., Ding, H., Dong, K., Du, Q., Fu, Z., et al. (2024).
+       Deepseek llm: Scaling open-source language models with longtermism. arXiv preprint arXiv:2401.02954.
+ [6]   Bousmalis, K., Vezzani, G., Rao, D., Devin, C., Lee, A. X., Bauza, M., Davchev, T., Zhou, Y., Gupta, A.,
+       Raju, A., et al. (2023). Robocat: A self-improving foundation agent for robotic manipulation. arXiv preprint
+       arXiv:2306.11706.
+ [7]   Brohan, A., Brown, N., Carbajal, J., Chebotar, Y., Chen, X., Choromanski, K., Ding, T., Driess, D., Dubey,
+       A., Finn, C., et al. (2023). Rt-2: Vision-language-action models transfer web knowledge to robotic control.
+       arXiv preprint arXiv:2307.15818.
+ [8]   Brohan, A., Brown, N., Carbajal, J., Chebotar, Y., Dabis, J., Finn, C., Gopalakrishnan, K., Hausman, K.,
+       Herzog, A., Hsu, J., et al. (2022). Rt-1: Robotics transformer for real-world control at scale. arXiv preprint
+       arXiv:2212.06817.
+ [9]   Bruce, J., Dennis, M. D., Edwards, A., Parker-Holder, J., Shi, Y., Hughes, E., Lai, M., Mavalankar, A.,
+       Steigerwald, R., Apps, C., et al. (2024). Genie: Generative interactive environments. Forty-first International
+       Conference on Machine Learning.
+[10]   Cannavò, F., & Nunnari, G. (2016). On a possible unified scaling law for volcanic eruption durations.
+       Scientific reports, 6 (1), 22289.
+[11]   Espeholt, L., Soyer, H., Munos, R., Simonyan, K., Mnih, V., Ward, T., Doron, Y., Firoiu, V., Harley,
+       T., Dunning, I., et al. (2018). Impala: Scalable distributed deep-rl with importance weighted actor-learner
+       architectures. International conference on machine learning, 1407–1416.
+[12]   Esser, P., Rombach, R., & Ommer, B. (2021). Taming transformers for high-resolution image synthesis.
+       Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 12873–12883.
+[13]   Falcon, W., & The PyTorch Lightning team. (2019, March). PyTorch Lightning (Version 1.4). https://doi.
+       org/10.5281/zenodo.3828935
+[14]   Ha, D., & Schmidhuber, J. (2018). World models. arXiv preprint arXiv:1803.10122.
+[15]   Hafner, D., Lillicrap, T., Norouzi, M., & Ba, J. (2020). Mastering atari with discrete world models. arXiv
+       preprint arXiv:2010.02193.
+[16]   Hägele, A., Bakouch, E., Kosson, A., Allal, L. B., Von Werra, L., & Jaggi, M. (2024). Scaling laws and
+       compute-optimal training beyond fixed training durations. arXiv preprint arXiv:2405.18392.
+[17]   Henighan, T., Kaplan, J., Katz, M., Chen, M., Hesse, C., Jackson, J., Jun, H., Brown, T. B., Dhariwal, P.,
+       Gray, S., et al. (2020). Scaling laws for autoregressive generative modeling. arXiv preprint arXiv:2010.14701.
+[18]   Hestness, J., Narang, S., Ardalani, N., Diamos, G., Jun, H., Kianinejad, H., Patwary, M. M. A., Yang, Y.,
+       & Zhou, Y. (2017). Deep learning scaling is predictable, empirically. arXiv preprint arXiv:1712.00409.
+[19]   Hilton, J., Tang, J., & Schulman, J. (2023). Scaling laws for single-agent reinforcement learning. arXiv
+       preprint arXiv:2301.13442.
+[20]   Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., Casas, D. d. L., Hendricks,
+       L. A., Welbl, J., Clark, A., et al. (2022). Training compute-optimal large language models. arXiv preprint
+       arXiv:2203.15556.
+[21]   Hu, A., Russell, L., Yeo, H., Murez, Z., Fedoseev, G., Kendall, A., Shotton, J., & Corrado, G. (2023). Gaia-1:
+       A generative world model for autonomous driving. arXiv preprint arXiv:2309.17080.
+[22]   Hussenot, L., Andrychowicz, M., Vincent, D., Dadashi, R., Raichuk, A., Ramos, S., Momchev, N., Girgin,
+       S., Marinier, R., Stafiniak, L., et al. (2021). Hyperparameter selection for imitation learning. International
+       Conference on Machine Learning, 4511–4522.
+[23]   Hutter, M. (2021). Learning curve theory. arXiv preprint arXiv:2102.04074.
+
+
+
+
+                                                                                                                    15
+[24]   Isik, B., Ponomareva, N., Hazimeh, H., Paparas, D., Vassilvitskii, S., & Koyejo, S. (2024). Scaling laws for
+       downstream task performance of large language models. arXiv preprint arXiv:2402.04177.
+[25]   Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu,
+       J., & Amodei, D. (2020). Scaling laws for neural language models. arXiv preprint arXiv:2001.08361.
+[26]   Karpathy, A. (2022). NanoGPT.
+[27]   Li, X., Hsu, K., Gu, J., Pertsch, K., Mees, O., Walke, H. R., Fu, C., Lunawat, I., Sieh, I., Kirmani, S., et al.
+       (2024). Evaluating real-world robot manipulation policies in simulation. arXiv preprint arXiv:2405.05941.
+[28]   Liu, Z., Mao, H., Wu, C.-Y., Feichtenhofer, C., Darrell, T., & Xie, S. (2022, March). A ConvNet for the
+       2020s [arXiv:2201.03545 [cs]]. https://doi.org/10.48550/arXiv.2201.03545
+[29]   Maloney, A., Roberts, D. A., & Sully, J. (2022). A solvable model of neural scaling laws. arXiv preprint
+       arXiv:2210.16859.
+[30]   Micheli, V., Alonso, E., & Fleuret, F. (2022). Transformers are sample-efficient world models. arXiv preprint
+       arXiv:2209.00588.
+[31]   Muennighoff, N., Rush, A., Barak, B., Le Scao, T., Tazi, N., Piktus, A., Pyysalo, S., Wolf, T., & Raffel, C. A.
+       (2024). Scaling data-constrained language models. Advances in Neural Information Processing Systems, 36.
+[32]   Nair, S., Rajeswaran, A., Kumar, V., Finn, C., & Gupta, A. (2022). R3m: A universal visual representation
+       for robot manipulation. arXiv preprint arXiv:2203.12601.
+[33]   Neumann, O., & Gros, C. (2022). Scaling laws for a multi-agent reinforcement learning model. arXiv preprint
+       arXiv:2210.00849.
+[34]   Padalkar, A., Pooley, A., Jain, A., Bewley, A., Herzog, A., Irpan, A., Khazatsky, A., Rai, A., Singh, A.,
+       Brohan, A., et al. (2023). Open x-embodiment: Robotic learning datasets and rt-x models. arXiv preprint
+       arXiv:2310.08864.
+[35]   Pearce, T., & Song, J. (2024). Reconciling kaplan and chinchilla scaling laws. TMLR.
+[36]   Porian, T., Wortsman, M., Jitsev, J., Schmidt, L., & Carmon, Y. (2024). Resolving discrepancies in compute-
+       optimal scaling of language models. arXiv preprint arXiv:2406.19146.
+[37]   Raad, M. A., Ahuja, A., Barros, C., Besse, F., Bolt, A., Bolton, A., Brownfield, B., Buttimore, G., Cant,
+       M., Chakera, S., et al. (2024). Scaling instructable agents across many simulated worlds. arXiv preprint
+       arXiv:2404.10179.
+[38]   Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., Sutskever, I., et al. (2019). Language models are
+       unsupervised multitask learners. OpenAI blog.
+[39]   Reed, S., Zolna, K., Parisotto, E., Colmenarejo, S. G., Novikov, A., Barth-Maron, G., Gimenez, M., Sulsky,
+       Y., Kay, J., Springenberg, J. T., et al. (2022). A generalist agent. arXiv preprint arXiv:2205.06175.
+[40]   Rosenfeld, J. S., Rosenfeld, A., Belinkov, Y., & Shavit, N. (2019). A constructive prediction of the general-
+       ization error across scales. arXiv preprint arXiv:1909.12673.
+[41]   Sardana, N., & Frankle, J. (2023). Beyond chinchilla-optimal: Accounting for inference in language model
+       scaling laws. arXiv preprint arXiv:2401.00448.
+[42]   Sartor, S., & Thompson, N. (2024). Neural scaling laws for embodied ai. arXiv preprint arXiv:2405.14005.
+[43]   Silver, D., Schrittwieser, J., Simonyan, K., Antonoglou, I., Huang, A., Guez, A., Hubert, T., Baker, L.,
+       Lai, M., Bolton, A., et al. (2017). Mastering the game of go without human knowledge. nature, 550 (7676),
+       354–359.
+[44]   Su, H., Tian, Z., Shen, X., & Cai, X. (2024). Unraveling the mystery of scaling laws: Part i. arXiv preprint
+       arXiv:2403.06563.
+[45]   Sutton, R. S. (2018). Reinforcement learning: An introduction. A Bradford Book.
+[46]   Tian, K., Jiang, Y., Yuan, Z., Peng, B., & Wang, L. (2024). Visual autoregressive modeling: Scalable image
+       generation via next-scale prediction. arXiv preprint arXiv:2404.02905.
+[47]   Tuyls, J., Madeka, D., Torkkola, K., Foster, D., Narasimhan, K. R., & Kakade, S. M. (2023). Scaling laws
+       for imitation learning in single-agent games. arXiv preprint.
+[48]   Yang, M., Du, Y., Ghasemipour, K., Tompson, J., Schuurmans, D., & Abbeel, P. (2023). Learning interactive
+       real-world simulators. arXiv preprint arXiv:2310.06114.
+[49]   Yu, J., Li, X., Koh, J. Y., Zhang, H., Pang, R., Qin, J., Ku, A., Xu, Y., Baldridge, J., & Wu, Y. (2022).
+       Vector-quantized image modeling with improved vqgan. ICLR.
+[50]   Zhu, Y., Kiros, R., Zemel, R., Salakhutdinov, R., Urtasun, R., Torralba, A., & Fidler, S. (2015). Aligning
+       books and movies: Towards story-like visual explanations by watching movies and reading books. The IEEE
+       International Conference on Computer Vision (ICCV).
+
+
+                                                                                                                    16
+The appendix is organized as follows.
+
+   • Appendix A contains details on the training of the model configurations, hyperparameters, and a
+     description of the datasets used.
+   • Appendix B contains results from Section 5.3.
+   • Appendix C contains further details on training world models on robotics.
+   • Appendix D contains further results demonstrating the link between pre-training loss and perfor-
+     mance.
+
+
+A. Scaling experiments further details
+This section provides experimental details for all experiments on the primary Bleeding Edge dataset.
+
+
+A.1. Hyperparameters
+We trained two VQGANs from scratch with reconstruction losses.
+
+   • BE-Small. Based on [12], uses dz = 256, Vo = 4096, h = w = 128, with 28M parameters, and a
+     CNN design. It was trained on a single SkyGarden Bleeding Edge map.
+   • BE-Large. Based on [49], uses dz = 540, Vo = 4096, h = 180, w = 300, with 150M parameters,
+     and a vision transformer design. It was trained on all seven Bleeding Edge maps.
+
+We selected the numbers of tokens per image based on qualitative assessment of reconstructions. We
+found that 256 tokens per image was the minimum that still allowed a reconstruction to capture the
+majority of salient gameplay details. However certain details still were lacking, such as an enemy player’s
+health bars – hence we also considered a 540 token version that provided a higher quality reconstruction.
+BC-CNN details. We use h = w = 128. The 0.6M paramter CNN is similar to that used by [2], however
+it uses ConvNext blocks [28]. The CNN produces an embedding of size 1024 which is then put through
+a linear layer to obtain a vector matching the transformer’s embedding dimension.
+Transformer configurations are given in Table A.1. We describe the parameters for the WM-Token
+architecture. Note that MLP layers are four times the width of embed dim. Model configurations
+roughly followed the model configurations used in Table A9 of [20], where residual stream dimension,
+number of layers, and number of heads were roughly increased proportionally.
+
+
+A.2. Training details
+All transformers are trained with a variant of nanoGPT [26] using PyTorch Lightning [13].
+This section lists key hyperparameters. Note that it was important to find optimization settings that
+produced the lowest possible loss for a given model size. In general larger models require smaller learning
+rates. Our approach first optimized the smallest model through a grid sweep, we would then sequentially
+run a sweep over the next largest model, starting at the smaller model’s optimized learning rate. Table
+3-6 provide final settings.
+
+
+
+
+                                                                                                        17
+Table A.1: Transformer configurations. Here N is listed for the tokenized architectures. Parameter count
+varies slightly for BC-CNN due to inclusion of the embedding CNN and differing numbers of embedding
+parameters sizes.
+
+                               N    Layers    Num heads       Embed dim
+
+                            2M            3               3             180
+                            4M            4               4             240
+                            11M           6               6             360
+                            15M           4               4             512
+                            27M           8               8             512
+                            52M          10              10             640
+                            110M         15              12             768
+                            206M         16              16            1024
+                            894M         23              14            1792
+
+
+       Table A.2: Hyperparameters for WM-Token with dz =256 tokens per image observation.
+
+              N     Seq len    Context length      Tokens per update          Learning rate
+
+            15M           10               2,720                 522,240             0.0007
+            27M           10               2,720                 522,240             0.0007
+            52M           10               2,720                 522,240             0.0007
+            110M          10               2,720                 522,240             0.0007
+            206M          10               2,720                 522,240            0.00057
+            894M          10               2,720                     2M             0.00028
+
+
+       Table A.3: Hyperparameters for WM-Token with dz =540 tokens per image observation.
+
+              N     Seq len    Context length      Tokens per update          Learning rate
+
+            4M            10               5,560                 533,760              0.005
+            11M           10               5,560                 533,760              0.001
+            27M           10               5,560                 533,760              0.001
+            52M           10               5,560                 533,760              0.001
+            110M          10               5,560                 533,760             0.0005
+            206M          10               5,560                 533,760             0.0005
+
+
+A.3. Dataset details
+Image observations were stored in MP4 format at 60fps, alongside binary files containing the associated
+controller actions. A time code extracted from the game was stored for each frame, to ensure actions and
+frames remained in sync at training time.
+The 7 Maps dataset comprised 60,986 matches, yielding 530,713 individual player trajectories (each
+around 9 minutes), totaling 27.89 TiB on disk. This amounted to around 8.6 years of gameplay. After
+
+
+                                                                                                     18
+        Table A.4: Hyperparameters for BC-Token with dz =540 tokens per image observation.
+
+              N     Seq len     Context length       Tokens per update       Learning rate
+
+             2M           10                5,560                  533,760             0.0005
+             4M           10                5,560                  533,760             0.0005
+             11M          10                5,560                  533,760             0.0001
+             27M          10                5,560                  533,760             0.0001
+
+
+                                Table A.5: Hyperparameters for BC-CNN.
+
+               N     Seq len     Context length      Items per update        Learning rate
+
+              2M           10                   10                   2560             0.0003
+              3M           10                   10                   2560             0.0003
+              10M          10                   10                   2560             0.0003
+              26M          10                   10                   2560             0.0003
+              51M          10                   10                   2560             0.0003
+
+
+downsampling to 10Hz (the frequency models are trained on), this equated to 1.63B frames. This was
+then divided into training / validation / test sets by dividing the matches with an 80:10:10 split.
+Our filtered Sky Garden dataset used the same 80:10:10 split and 10Hz downsampling, but focused on
+just one map, yielding 71,940 individual player trajectories, or 355.5M frames (around 1.12 years of game
+play).
+For discretizing the controller actions, while the buttons are natively discrete, we discretize the x and y
+values of the left and right joysticks into eleven buckets.
+
+
+A.3.1. Infinite data regime allowed FLOPs
+We wish to study scaling in the infinite data regime, where training loss is not significantly effected by
+models repeatedly training on the same datapoints which can lead to overfitting effects. This section
+calculates the number of training tokens allowed for each model family trained in this work. Viewing
+Figure 1 alongside these numbers confirms that models remain in the infinite data regime for all our
+experiments.
+WM-Token-540, BC-Token-540. We trained on the 7 maps dataset, with 1.63B observation-action
+pairs. Models used the tokenized architecture with the large VQGAN, so each observation-action pair
+creates 540 + 16 = 556 transformer inputs, for a total of 1.63B×556 = 906B training tokens. [31] observe
+that tokens may be reused up to four times with negligible departure from the infinite data regime. This
+produces 3.6T tokens. For a 200M parameter model the compute allowed by the infinite data regime is
+C = 6N D = 6 × 200M × 3.6T = 4.3 × 1021 FLOPs.
+WM-Token-256. This is trained on the Sky Garden dataset, with 355M observation-action pairs.
+Each pair is split into 256 + 16 = 272 tokens, for 97B training tokens, or 97B×4 = 386B effective
+tokens. For a 200M parameter model the compute allowed by the ‘infinite data regime’ is C = 6N D =
+6 × 200M × 386B = 4.6 × 1020 FLOPs.
+
+
+                                                                                                        19
+BC-CNN. Trained on 7 maps dataset, but now with one token per observation-action pair, this creates a
+possible 1.63B×4 = 6.52B effective tokens. A 50M parameter model uses C = 6N D = 6×50M×6.52B =
+2.0 × 1018 FLOPs.
+
+
+B. Further analysis details
+Experimental results supporting Section 5.3.
+
+       3 × 100                               8.64k params
+                                             0.05M params
+                                                                                              Best model given FLOPs
+                                                                                              Power law, a=0.66
+                                                                                                                                                                      Best model given FLOPs
+                                                                                                                                                                      Power law, b=0.34
+                                             0.1M params
+                                             0.27M params
+
+
+
+
+                                                              Optimal parameters
+                                             0.63M params
+
+
+
+
+                                                                                                                                              Optimal tokens
+                                             Parametric fit
+                                                                                   105
+                0                                                                                                                                              103
+Loss   2 × 10
+
+                                                                                   104
+
+                    1012     1013     1014       1015                                        1012               1013     1014          1015                          1012              1013     1014          1015
+                                FLOPs                                                                              FLOPs                                                                  FLOPs
+
+Figure B.1: Relating to Section 5.3, character-level (low compression). Utilising the frontier fit (middle
+and right) we derive the power law coefficient for Noptimal as 0.66 and Doptimal as 0.34.
+
+
+
+                                             0.81M params                                           Best model given FLOPs                                            Best model given FLOPs
+                                                                                   4 × 106
+                                             1.66M params                                           Power law, a=0.44                                                 Power law, b=0.56
+                0                            2.11M params
+       6 × 10                                3.28M params
+                                                                                   3 × 106
+
+
+                                                              Optimal parameters
+                                             4.64M params
+
+
+
+
+                                                                                                                                              Optimal tokens
+                                             Parametric fit                                                                                                    103
+       5 × 100                                                                     2 × 106
+Loss
+
+                                                                                      106
+       4 × 100
+                                                                                   6 × 105
+                      1014        1015           1016                                                1014                       1015                                    1014                           1015
+                                FLOPs                                                                                   FLOPs                                                                  FLOPs
+
+Figure B.2: Relating to Section 5.3, GPT-2 tokenizer (high compression). Utilising the frontier fit (middle
+and right) we derive the power law coefficient for Noptimal as 0.44 and Doptimal as 0.56, an increase from
+0.66 in Figure B.1 found when utilising a lower compression character-level tokenizer.
+
+
+
+
+                                                                                                                                                                                                                20
+C. World modeling for robotics experimental details
+This section provides experimental details for WM experiments on the secondary RT-1 dataset.
+
+
+C.1. Dataset
+We resized the RT-1 dataset to 128x128 pixels per image. For action labels, we take the 3D world_vector
+coordinates, combined with the 1D gripper_closedness_action vector, to make an action vector with
+four dimensions. All are in the range -1 to 1, and these are discretized into 500 evenly spaced buckets.
+
+
+C.2. VQVAEs
+We trained a set of five VQVAEs using the implementation from https://github.com/nadavbh12/VQ-V
+AE. We set zo ∈ [16, 36, 64, 100, 256] and Vo = 4096, training each VQVAE for 40,000 updates on batches
+of 128. Reconstructions are visualized in Figure C.1.
+
+
+
+
+Figure C.1: VQVAE reconstructions on the RT-1 dataset for differing numbers of tokens per observation,
+zo ∈ [16, 36, 64, 100, 256].
+
+
+
+
+C.3. Transformer training details
+Table C.1 provides training details for the model sizes tested. Figure C.2 shows one example set of
+training curves per VQVAE.
+
+
+                    Table C.1: Hyperparameters for WM-Token in RT-1 experiments.
+
+              N      Seq len    Context length      Tokens per update       Learning rate
+
+            0.08M           2           2(zo + 4)                  34,000              0.01
+            0.2M            2           2(zo + 4)                  34,000             0.005
+            0.28M           2           2(zo + 4)                  34,000             0.004
+            0.54M           2           2(zo + 4)                  34,000            0.0027
+            0.99M           2           2(zo + 4)                  34,000             0.002
+
+
+
+
+                                                                                                     21
+                                                              zo = 16, Noptimal ∝ C 0.56 , Noptimal ∝ D0.44
+                                                                                              106
+                                                    0.08M params                                      Best model given FLOPs                                           Best model given FLOPs
+                                                    0.2M params                                       Power law, a=0.56                                                Power law, b=0.44
+                                                    0.28M params
+       4 × 100
+                                                    0.54M params
+
+
+
+
+                                                                         Optimal parameters
+                                                    0.99M params
+
+
+
+
+                                                                                                                                          Optimal tokens
+                                                    Efficient frontier
+                                                    Parametric fit
+Loss                                                                                                                                                       103
+       3 × 100
+
+                                                                                              105
+                0
+       2 × 10
+                       1013                  1014                 1015                                 1013                        1014                                 1013                        1014
+                                         FLOPs                                                                                 FLOPs                                                            FLOPs
+                                                              zo = 36, Noptimal ∝ C 0.60 , Noptimal ∝ D0.40
+                                                    0.08M params                                      Best model given FLOPs                                           Best model given FLOPs
+                                                    0.2M params
+                                                    0.28M params
+                                                                                              106     Power law, a=0.60                                                Power law, b=0.40
+
+
+       4 × 100
+                                                    0.54M params
+
+
+
+
+                                                                         Optimal parameters
+                                                    0.99M params
+
+
+
+
+                                                                                                                                          Optimal tokens
+                                                    Efficient frontier
+                                                    Parametric fit
+Loss                                                                                                                                                       103
+       3 × 100
+
+
+                                                                                              105
+       2 × 100
+                       1013                  1014                 1015                                 1013                        1014                                 1013                        1014
+                                         FLOPs                                                                                 FLOPs                                                            FLOPs
+                                                              zo = 64, Noptimal ∝ C 0.61 , Noptimal ∝ D0.39
+                                                                                                      Best model given FLOPs                                           Best model given FLOPs
+       4 × 100                                                                                106
+                                                                                                      Power law, a=0.61                                                Power law, b=0.39
+
+
+
+
+                                                                         Optimal parameters                                               Optimal tokens
+       3 × 100
+Loss                0.08M params
+                                                                                                                                                           103
+                    0.2M params
+                    0.28M params
+                    0.54M params
+                    0.99M params
+                    Efficient frontier                                                        105
+       2 × 100      Parametric fit
+
+                    1013                    1014                  1015                              1013                          1014                             1013                            1014
+                                         FLOPs                                                                                 FLOPs                                                            FLOPs
+                                                            zo = 100, Noptimal ∝ C 0.60 , Noptimal ∝ D0.40
+                                                    0.08M params                                      Best model given FLOPs                                           Best model given FLOPs
+                                                    0.2M params
+                                                    0.28M params
+                                                                                              106     Power law, a=0.60                                                Power law, b=0.40
+                0
+       4 × 10                                       0.54M params
+
+
+
+
+                                                                         Optimal parameters
+                                                    0.99M params
+
+
+
+
+                                                                                                                                          Optimal tokens
+                                                    Efficient frontier
+                                                    Parametric fit
+Loss                                                                                                                                                       103
+       3 × 100
+
+
+                                                                                              105
+                    1013                    1014                  1015                              1013                          1014                             1013                            1014
+                                         FLOPs                                                                                 FLOPs                                                            FLOPs
+                                                            zo = 256, Noptimal ∝ C 0.65 , Noptimal ∝ D0.34
+                0
+       5 × 10                                       0.08M params                                      Best model given FLOPs
+                                                                                                                                                           3 × 103
+                                                                                                                                                                            Best model given FLOPs
+                                                    0.2M params
+                                                    0.28M params
+                                                                                              106     Power law, a=0.65                                                     Power law, b=0.34
+
+                                                    0.54M params
+
+
+
+
+                                                                         Optimal parameters
+       4 × 100                                      0.99M params                                                                                           2 × 103
+
+
+                                                                                                                                          Optimal tokens
+                                                    Efficient frontier
+                                                    Parametric fit
+Loss
+       3 × 100                                                                                                                                                   103
+
+                                                                                              105                                                          6 × 102
+
+                    1013                    1014                  1015                              1013                          1014                                 1013                         1014
+                                         FLOPs                                                                                 FLOPs                                                             FLOPs
+
+Figure C.2: RT-1 experiments. Note that the optimal parameter coefficient increases with the number
+of tokens per observation.
+
+
+
+
+                                                                                                                                                                                                           22
+D. Pre-training loss vs. world modeling metrics
+This section presents evidence for pre-training loss correlating with WM performance. We use metrics
+commonly used to assess the quality of the world models [48], originally developed in the video gener-
+ation literature. Conditioned on an initial real frame and a sequence of real actions, we compare the
+observations generated by a world model, with the real sequence of observations, measuring FVD and
+LPIPS. Specifically, we generate 1024 videos each of 10 seconds. We perform this for various checkpoints
+on each size in our WM-Token-256 set of models. This allows a plot of the checkpoint pre-training loss
+vs video generation metric to be assessed.
+Figure 3 shows results. We find correlations of 0.77, 0.83 for LPIPS and FVD respectively. Two early
+checkpoints from the 894M model are the only significant anomalies to trend of metrics improving with
+loss. This evidences the strong relationship between pre-training loss and world model quality.
+
+
+
+
+                                                                                                     23
+

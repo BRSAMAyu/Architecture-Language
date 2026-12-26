@@ -1,0 +1,11 @@
+from pathlib import Path
+x=Path('src/credit.py').read_text().replace("root=Path(\"e16\")","root=Path(\"e18\")")
+x=x.replace('self.head(layer_norm(x+self.ff(x),(h,)).flatten(1))','self.head(layer_norm(x+self.ff(x),(h,))[:,-1,:])')
+x=x.replace('    init=digest(m.parameters());shared=', '''    parent_init=digest(m.parameters())
+    last=m.head.weight.detach()[:,-h:].clone()*math.sqrt(8)
+    m.head=nn.Linear(h,C,bias=False)
+    with t.no_grad():m.head.weight.copy_(last)
+    init=digest(m.parameters());shared=''')
+x=x.replace('32*h*h+8*h*C','32*h*h+h*C').replace('meta=dict(chunk=chunk','meta=dict(parent_init=parent_init,chunk=chunk')
+x=x.replace('[1,2,4]))','[1,8]))').replace('Frozen E16','Frozen E18')
+Path('src/last.py').write_text(x)

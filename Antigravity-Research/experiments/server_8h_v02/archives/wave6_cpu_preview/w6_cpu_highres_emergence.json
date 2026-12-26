@@ -1,0 +1,2949 @@
+{
+  "n_runs": 64,
+  "rows": [
+    {
+      "job": "W5A-S_mem_bij4-48-w0-31400-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.8745,
+          "delta_qswap_bits": -0.1226,
+          "qswap_flip_rate": 0.6152,
+          "delta_kshuf_bits": -0.006,
+          "kshuf_flip_rate": 0.0195,
+          "delta_dshuf_bits": -0.0231,
+          "dshuf_flip_rate": 0.2363,
+          "gdn_ret125_live": 0.219085,
+          "gdn_beta_mean": 0.49112
+        },
+        {
+          "step": 3514,
+          "actual_f": 9376715713120,
+          "orig_nll_bits": 0.4122,
+          "delta_qswap_bits": 6.051,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.5962,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": 0.0001,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 6e-06,
+          "gdn_beta_mean": 0.18425
+        },
+        {
+          "step": 4096,
+          "actual_f": 10929717575680,
+          "orig_nll_bits": 0.4124,
+          "delta_qswap_bits": 5.819,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.6082,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": 0.0005,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 4.4e-05,
+          "gdn_beta_mean": 0.21249
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-48-w0-32600-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 5.0979,
+          "delta_qswap_bits": -0.0161,
+          "qswap_flip_rate": 0.9434,
+          "delta_kshuf_bits": 0.0203,
+          "kshuf_flip_rate": 0.123,
+          "delta_dshuf_bits": 0.0615,
+          "dshuf_flip_rate": 0.4199,
+          "gdn_ret125_live": 0.234293,
+          "gdn_beta_mean": 0.50852
+        },
+        {
+          "step": 3513,
+          "actual_f": 9375116232576,
+          "orig_nll_bits": 4.0019,
+          "delta_qswap_bits": 0.0081,
+          "qswap_flip_rate": 0.584,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": 0.0027,
+          "dshuf_flip_rate": 0.2227,
+          "gdn_ret125_live": 0.239536,
+          "gdn_beta_mean": 0.51782
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930963873792,
+          "orig_nll_bits": 4.0026,
+          "delta_qswap_bits": -0.0011,
+          "qswap_flip_rate": 0.6445,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0137,
+          "delta_dshuf_bits": 0.0024,
+          "dshuf_flip_rate": 0.2676,
+          "gdn_ret125_live": 0.26496,
+          "gdn_beta_mean": 0.58313
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-48-w2-31401-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.7787,
+          "delta_qswap_bits": 0.1848,
+          "qswap_flip_rate": 0.9512,
+          "delta_kshuf_bits": 0.007,
+          "kshuf_flip_rate": 0.0215,
+          "delta_dshuf_bits": 0.0243,
+          "dshuf_flip_rate": 0.252,
+          "gdn_ret125_live": 0.240388,
+          "gdn_beta_mean": 0.49434
+        },
+        {
+          "step": 3514,
+          "actual_f": 9376715713120,
+          "orig_nll_bits": 0.318,
+          "delta_qswap_bits": 5.4366,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.413,
+          "kshuf_flip_rate": 0.7852,
+          "delta_dshuf_bits": 0.0001,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.0,
+          "gdn_beta_mean": 0.36934
+        },
+        {
+          "step": 4096,
+          "actual_f": 10929717575680,
+          "orig_nll_bits": 0.3425,
+          "delta_qswap_bits": 5.801,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.3139,
+          "kshuf_flip_rate": 0.7852,
+          "delta_dshuf_bits": -0.0002,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.0,
+          "gdn_beta_mean": 0.35233
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-48-w1-31800-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.1669,
+          "delta_qswap_bits": -0.313,
+          "qswap_flip_rate": 0.8242,
+          "delta_kshuf_bits": 0.006,
+          "kshuf_flip_rate": 0.0605,
+          "delta_dshuf_bits": 0.0141,
+          "dshuf_flip_rate": 0.3496,
+          "gdn_ret125_live": 0.243833,
+          "gdn_beta_mean": 0.46981
+        },
+        {
+          "step": 3514,
+          "actual_f": 9377072117056,
+          "orig_nll_bits": 1.2924,
+          "delta_qswap_bits": 4.8355,
+          "qswap_flip_rate": 0.7988,
+          "delta_kshuf_bits": 4.3096,
+          "kshuf_flip_rate": 0.6953,
+          "delta_dshuf_bits": -0.0015,
+          "dshuf_flip_rate": 0.002,
+          "gdn_ret125_live": 0.0,
+          "gdn_beta_mean": 0.22787
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930133008384,
+          "orig_nll_bits": 1.2999,
+          "delta_qswap_bits": 5.0713,
+          "qswap_flip_rate": 0.8965,
+          "delta_kshuf_bits": 4.2492,
+          "kshuf_flip_rate": 0.7168,
+          "delta_dshuf_bits": -0.0007,
+          "dshuf_flip_rate": 0.0039,
+          "gdn_ret125_live": 0.0,
+          "gdn_beta_mean": 0.23333
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-44-w0-32600-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.699,
+          "delta_qswap_bits": -0.0273,
+          "qswap_flip_rate": 0.5371,
+          "delta_kshuf_bits": 0.0209,
+          "kshuf_flip_rate": 0.2441,
+          "delta_dshuf_bits": -0.0124,
+          "dshuf_flip_rate": 0.3457
+        },
+        {
+          "step": 1448,
+          "actual_f": 9375071968768,
+          "orig_nll_bits": 4.0385,
+          "delta_qswap_bits": -0.0026,
+          "qswap_flip_rate": 0.0117,
+          "delta_kshuf_bits": 0.0005,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0
+        },
+        {
+          "step": 4096,
+          "actual_f": 26519540596736,
+          "orig_nll_bits": 4.0023,
+          "delta_qswap_bits": -0.0016,
+          "qswap_flip_rate": 0.4355,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0977,
+          "delta_dshuf_bits": 0.0006,
+          "dshuf_flip_rate": 0.1348
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-44-w1-31800-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 5.0491,
+          "delta_qswap_bits": 0.0562,
+          "qswap_flip_rate": 0.0156,
+          "delta_kshuf_bits": -0.0013,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": -0.0432,
+          "dshuf_flip_rate": 0.0137
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381252539232,
+          "orig_nll_bits": 3.0042,
+          "delta_qswap_bits": 0.0006,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0004,
+          "dshuf_flip_rate": 0.0
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518709731328,
+          "orig_nll_bits": 3.0047,
+          "delta_qswap_bits": -0.0004,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0001,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0002,
+          "dshuf_flip_rate": 0.0
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-44-w0-32400-lr0p001",
+      "task": "S_mem_bij4",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 0,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.54,
+          "delta_qswap_bits": -0.0491,
+          "qswap_flip_rate": 0.4121,
+          "delta_kshuf_bits": 0.0049,
+          "kshuf_flip_rate": 0.0488,
+          "delta_dshuf_bits": 0.0162,
+          "dshuf_flip_rate": 0.2715
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381105575856,
+          "orig_nll_bits": 0.4147,
+          "delta_qswap_bits": 5.7871,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.5142,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518294298624,
+          "orig_nll_bits": 0.413,
+          "delta_qswap_bits": 5.2997,
+          "qswap_flip_rate": 0.998,
+          "delta_kshuf_bits": 4.1367,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": -0.0002,
+          "dshuf_flip_rate": 0.0
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-44-w2-31401-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.588,
+          "delta_qswap_bits": -0.0072,
+          "qswap_flip_rate": 0.4805,
+          "delta_kshuf_bits": 0.0037,
+          "kshuf_flip_rate": 0.0801,
+          "delta_dshuf_bits": 0.0096,
+          "dshuf_flip_rate": 0.2949
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381105575856,
+          "orig_nll_bits": 1.9977,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518294298624,
+          "orig_nll_bits": 1.9938,
+          "delta_qswap_bits": -0.001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0004,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0001,
+          "dshuf_flip_rate": 0.0
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-49-w2-32601-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.7795,
+          "delta_qswap_bits": 0.1311,
+          "qswap_flip_rate": 0.6484,
+          "delta_kshuf_bits": 0.0003,
+          "kshuf_flip_rate": 0.0117,
+          "delta_dshuf_bits": 0.0089,
+          "dshuf_flip_rate": 0.0547,
+          "ssm_ret125_live": 0.324883
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376674170496,
+          "orig_nll_bits": 4.0036,
+          "delta_qswap_bits": 0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.430122
+        },
+        {
+          "step": 4096,
+          "actual_f": 25845799059456,
+          "orig_nll_bits": 4.0045,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.470634
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-47-w2-31801-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.4485,
+          "delta_qswap_bits": 0.0271,
+          "qswap_flip_rate": 0.9902,
+          "delta_kshuf_bits": -0.0017,
+          "kshuf_flip_rate": 0.0059,
+          "delta_dshuf_bits": 0.0007,
+          "dshuf_flip_rate": 0.0391,
+          "ssm_ret125_live": 0.324912
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376226658624,
+          "orig_nll_bits": 3.0095,
+          "delta_qswap_bits": -0.0028,
+          "qswap_flip_rate": 0.8613,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.123799
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844565540864,
+          "orig_nll_bits": 3.0008,
+          "delta_qswap_bits": -0.001,
+          "qswap_flip_rate": 0.7109,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0059,
+          "ssm_ret125_live": 0.082457
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-49-w2-31801-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.9118,
+          "delta_qswap_bits": 0.1261,
+          "qswap_flip_rate": 0.6777,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": 0.0051,
+          "dshuf_flip_rate": 0.0273,
+          "ssm_ret125_live": 0.324908
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376372738368,
+          "orig_nll_bits": 3.0141,
+          "delta_qswap_bits": -0.0,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.373924
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844968194048,
+          "orig_nll_bits": 2.9991,
+          "delta_qswap_bits": 0.0,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0043,
+          "dshuf_flip_rate": 0.2148,
+          "ssm_ret125_live": 0.438626
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-49-w1-31800-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.0488,
+          "delta_qswap_bits": 0.2075,
+          "qswap_flip_rate": 0.7559,
+          "delta_kshuf_bits": 0.0015,
+          "kshuf_flip_rate": 0.0078,
+          "delta_dshuf_bits": 0.0044,
+          "dshuf_flip_rate": 0.0469,
+          "ssm_ret125_live": 0.324925
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376372738368,
+          "orig_nll_bits": 3.0013,
+          "delta_qswap_bits": -0.0003,
+          "qswap_flip_rate": 0.7441,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.195533
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844968194048,
+          "orig_nll_bits": 3.0047,
+          "delta_qswap_bits": -0.0022,
+          "qswap_flip_rate": 0.9043,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.171717
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-49-w0-31800-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.1184,
+          "delta_qswap_bits": -0.0111,
+          "qswap_flip_rate": 0.7559,
+          "delta_kshuf_bits": 0.0009,
+          "kshuf_flip_rate": 0.0078,
+          "delta_dshuf_bits": 0.0078,
+          "dshuf_flip_rate": 0.0469,
+          "ssm_ret125_live": 0.324925
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376372738368,
+          "orig_nll_bits": 3.0258,
+          "delta_qswap_bits": -0.0005,
+          "qswap_flip_rate": 0.0293,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0039,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0273,
+          "ssm_ret125_live": 0.252986
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844968194048,
+          "orig_nll_bits": 3.0024,
+          "delta_qswap_bits": -0.0003,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.241891
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-48-w1-32600-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 5.0374,
+          "delta_qswap_bits": 0.0317,
+          "qswap_flip_rate": 0.9434,
+          "delta_kshuf_bits": -0.008,
+          "kshuf_flip_rate": 0.123,
+          "delta_dshuf_bits": 0.0867,
+          "dshuf_flip_rate": 0.4199,
+          "gdn_ret125_live": 0.234293,
+          "gdn_beta_mean": 0.50852
+        },
+        {
+          "step": 3513,
+          "actual_f": 9375116232576,
+          "orig_nll_bits": 4.0127,
+          "delta_qswap_bits": 0.0015,
+          "qswap_flip_rate": 0.418,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0003,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.02307,
+          "gdn_beta_mean": 0.50728
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930963873792,
+          "orig_nll_bits": 4.0035,
+          "delta_qswap_bits": 0.0041,
+          "qswap_flip_rate": 0.4414,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": 0.0017,
+          "dshuf_flip_rate": 0.1094,
+          "gdn_ret125_live": 0.026517,
+          "gdn_beta_mean": 0.49047
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-47-w0-31800-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.9544,
+          "delta_qswap_bits": 0.0791,
+          "qswap_flip_rate": 0.9766,
+          "delta_kshuf_bits": -0.0023,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0063,
+          "dshuf_flip_rate": 0.082,
+          "ssm_ret125_live": 0.324956
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376226658624,
+          "orig_nll_bits": 3.0055,
+          "delta_qswap_bits": -0.0032,
+          "qswap_flip_rate": 0.8184,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0005,
+          "dshuf_flip_rate": 0.0605,
+          "ssm_ret125_live": 0.104318
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844565540864,
+          "orig_nll_bits": 3.0038,
+          "delta_qswap_bits": -0.0055,
+          "qswap_flip_rate": 0.75,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.025796
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-47-w1-31400-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.6451,
+          "delta_qswap_bits": 0.0433,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": -0.0008,
+          "kshuf_flip_rate": 0.0059,
+          "delta_dshuf_bits": -0.0047,
+          "dshuf_flip_rate": 0.123,
+          "ssm_ret125_live": 0.324884
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376075942560,
+          "orig_nll_bits": 0.3199,
+          "delta_qswap_bits": 5.4266,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.6093,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": 0.0002,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.585003
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844150108160,
+          "orig_nll_bits": 0.3312,
+          "delta_qswap_bits": 5.9301,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.7065,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": -0.0009,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.488278
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-47-w0-32600-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.9567,
+          "delta_qswap_bits": 0.0607,
+          "qswap_flip_rate": 0.9277,
+          "delta_kshuf_bits": 0.0036,
+          "kshuf_flip_rate": 0.0176,
+          "delta_dshuf_bits": 0.0283,
+          "dshuf_flip_rate": 0.127,
+          "ssm_ret125_live": 0.324823
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376528090752,
+          "orig_nll_bits": 4.0148,
+          "delta_qswap_bits": -0.0135,
+          "qswap_flip_rate": 0.9277,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0009,
+          "dshuf_flip_rate": 0.0859,
+          "ssm_ret125_live": 0.053057
+        },
+        {
+          "step": 4096,
+          "actual_f": 25845396406272,
+          "orig_nll_bits": 4.0006,
+          "delta_qswap_bits": 0.0003,
+          "qswap_flip_rate": 0.623,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0019,
+          "dshuf_flip_rate": 0.5254,
+          "ssm_ret125_live": 0.054477
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-44-w1-32600-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.7838,
+          "delta_qswap_bits": -0.0651,
+          "qswap_flip_rate": 0.5371,
+          "delta_kshuf_bits": -0.0082,
+          "kshuf_flip_rate": 0.2441,
+          "delta_dshuf_bits": 0.007,
+          "dshuf_flip_rate": 0.3457
+        },
+        {
+          "step": 1448,
+          "actual_f": 9375071968768,
+          "orig_nll_bits": 4.0258,
+          "delta_qswap_bits": -0.0033,
+          "qswap_flip_rate": 0.6641,
+          "delta_kshuf_bits": -0.0005,
+          "kshuf_flip_rate": 0.0273,
+          "delta_dshuf_bits": -0.0002,
+          "dshuf_flip_rate": 0.0117
+        },
+        {
+          "step": 4096,
+          "actual_f": 26519540596736,
+          "orig_nll_bits": 3.9973,
+          "delta_qswap_bits": 0.0081,
+          "qswap_flip_rate": 0.6953,
+          "delta_kshuf_bits": -0.0006,
+          "kshuf_flip_rate": 0.0312,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.043
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-48-w1-31400-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.8914,
+          "delta_qswap_bits": -0.0987,
+          "qswap_flip_rate": 0.6152,
+          "delta_kshuf_bits": 0.001,
+          "kshuf_flip_rate": 0.0195,
+          "delta_dshuf_bits": -0.0224,
+          "dshuf_flip_rate": 0.2363,
+          "gdn_ret125_live": 0.219085,
+          "gdn_beta_mean": 0.49112
+        },
+        {
+          "step": 3514,
+          "actual_f": 9376715713120,
+          "orig_nll_bits": 0.3249,
+          "delta_qswap_bits": 5.6009,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.4185,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": 0.0033,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.079028,
+          "gdn_beta_mean": 0.21392
+        },
+        {
+          "step": 4096,
+          "actual_f": 10929717575680,
+          "orig_nll_bits": 0.3372,
+          "delta_qswap_bits": 5.932,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.7007,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": 0.0006,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.165454,
+          "gdn_beta_mean": 0.22441
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-44-w1-32400-lr0p001",
+      "task": "S_mem_bij4",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 1,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.5068,
+          "delta_qswap_bits": 0.1194,
+          "qswap_flip_rate": 0.4121,
+          "delta_kshuf_bits": 0.0114,
+          "kshuf_flip_rate": 0.0488,
+          "delta_dshuf_bits": -0.0241,
+          "dshuf_flip_rate": 0.2715
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381105575856,
+          "orig_nll_bits": 2.0018,
+          "delta_qswap_bits": 0.0005,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0008,
+          "dshuf_flip_rate": 0.0
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518294298624,
+          "orig_nll_bits": 2.0049,
+          "delta_qswap_bits": 0.0017,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0026,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0001,
+          "dshuf_flip_rate": 0.0
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-47-w1-32600-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 5.1133,
+          "delta_qswap_bits": -0.0654,
+          "qswap_flip_rate": 0.9277,
+          "delta_kshuf_bits": -0.001,
+          "kshuf_flip_rate": 0.0176,
+          "delta_dshuf_bits": -0.0094,
+          "dshuf_flip_rate": 0.127,
+          "ssm_ret125_live": 0.324823
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376528090752,
+          "orig_nll_bits": 4.0084,
+          "delta_qswap_bits": 0.0001,
+          "qswap_flip_rate": 0.873,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.079945
+        },
+        {
+          "step": 4096,
+          "actual_f": 25845396406272,
+          "orig_nll_bits": 4.0015,
+          "delta_qswap_bits": 0.0002,
+          "qswap_flip_rate": 0.5176,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0007,
+          "dshuf_flip_rate": 0.4004,
+          "ssm_ret125_live": 0.022778
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-47-w3-31401-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.8983,
+          "delta_qswap_bits": 0.1423,
+          "qswap_flip_rate": 0.4922,
+          "delta_kshuf_bits": -0.0012,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0156,
+          "dshuf_flip_rate": 0.0039,
+          "ssm_ret125_live": 0.324857
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376075942560,
+          "orig_nll_bits": 0.3509,
+          "delta_qswap_bits": 5.8386,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.384,
+          "kshuf_flip_rate": 0.7871,
+          "delta_dshuf_bits": -0.0027,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.572383
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844150108160,
+          "orig_nll_bits": 0.3417,
+          "delta_qswap_bits": 5.5904,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.4303,
+          "kshuf_flip_rate": 0.7871,
+          "delta_dshuf_bits": -0.0004,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.527258
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-44-w0-32800-lr0p001",
+      "task": "S_mem_bij8",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 0,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.605,
+          "delta_qswap_bits": -0.0174,
+          "qswap_flip_rate": 0.1172,
+          "delta_kshuf_bits": 0.0023,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": -0.0274,
+          "dshuf_flip_rate": 0.0527
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381252539232,
+          "orig_nll_bits": 3.0282,
+          "delta_qswap_bits": -0.003,
+          "qswap_flip_rate": 0.2227,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0039,
+          "delta_dshuf_bits": 0.0009,
+          "dshuf_flip_rate": 0.0215
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518709731328,
+          "orig_nll_bits": 3.0124,
+          "delta_qswap_bits": 0.0023,
+          "qswap_flip_rate": 0.0176,
+          "delta_kshuf_bits": 0.0154,
+          "kshuf_flip_rate": 0.0059,
+          "delta_dshuf_bits": 0.0003,
+          "dshuf_flip_rate": 0.0
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-49-w2-31401-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.6404,
+          "delta_qswap_bits": -0.1091,
+          "qswap_flip_rate": 0.5098,
+          "delta_kshuf_bits": -0.0002,
+          "kshuf_flip_rate": 0.0137,
+          "delta_dshuf_bits": 0.0011,
+          "dshuf_flip_rate": 0.2656,
+          "ssm_ret125_live": 0.324946
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376222022304,
+          "orig_nll_bits": 0.4282,
+          "delta_qswap_bits": 5.7657,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.7834,
+          "kshuf_flip_rate": 0.7852,
+          "delta_dshuf_bits": 0.0012,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.608545
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844552761344,
+          "orig_nll_bits": 0.4145,
+          "delta_qswap_bits": 5.9856,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.9173,
+          "kshuf_flip_rate": 0.7852,
+          "delta_dshuf_bits": 0.0012,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.560489
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-48-w0-31800-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.9139,
+          "delta_qswap_bits": 0.3756,
+          "qswap_flip_rate": 0.8242,
+          "delta_kshuf_bits": -0.0044,
+          "kshuf_flip_rate": 0.0605,
+          "delta_dshuf_bits": 0.0458,
+          "dshuf_flip_rate": 0.3496,
+          "gdn_ret125_live": 0.243833,
+          "gdn_beta_mean": 0.46981
+        },
+        {
+          "step": 3514,
+          "actual_f": 9377072117056,
+          "orig_nll_bits": 2.3821,
+          "delta_qswap_bits": 1.8474,
+          "qswap_flip_rate": 0.5273,
+          "delta_kshuf_bits": 1.6806,
+          "kshuf_flip_rate": 0.7344,
+          "delta_dshuf_bits": 0.0013,
+          "dshuf_flip_rate": 0.0488,
+          "gdn_ret125_live": 0.461441,
+          "gdn_beta_mean": 0.30543
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930133008384,
+          "orig_nll_bits": 2.2759,
+          "delta_qswap_bits": 1.9084,
+          "qswap_flip_rate": 0.6152,
+          "delta_kshuf_bits": 1.7947,
+          "kshuf_flip_rate": 0.7578,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0566,
+          "gdn_ret125_live": 0.462995,
+          "gdn_beta_mean": 0.31011
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-48-w2-31801-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.8605,
+          "delta_qswap_bits": 0.2666,
+          "qswap_flip_rate": 0.8477,
+          "delta_kshuf_bits": 0.0114,
+          "kshuf_flip_rate": 0.0469,
+          "delta_dshuf_bits": 0.0322,
+          "dshuf_flip_rate": 0.332,
+          "gdn_ret125_live": 0.234228,
+          "gdn_beta_mean": 0.45811
+        },
+        {
+          "step": 3514,
+          "actual_f": 9377072117056,
+          "orig_nll_bits": 0.4009,
+          "delta_qswap_bits": 7.4054,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 6.0928,
+          "kshuf_flip_rate": 0.8691,
+          "delta_dshuf_bits": 0.0001,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.000609,
+          "gdn_beta_mean": 0.15262
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930133008384,
+          "orig_nll_bits": 0.4137,
+          "delta_qswap_bits": 6.817,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 6.1461,
+          "kshuf_flip_rate": 0.8691,
+          "delta_dshuf_bits": 0.0002,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.001193,
+          "gdn_beta_mean": 0.15898
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-44-w2-31801-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.2621,
+          "delta_qswap_bits": -0.069,
+          "qswap_flip_rate": 0.5918,
+          "delta_kshuf_bits": -0.0063,
+          "kshuf_flip_rate": 0.1289,
+          "delta_dshuf_bits": -0.0146,
+          "dshuf_flip_rate": 0.3125
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381252539232,
+          "orig_nll_bits": 3.0058,
+          "delta_qswap_bits": -0.0002,
+          "qswap_flip_rate": 0.1523,
+          "delta_kshuf_bits": 0.0002,
+          "kshuf_flip_rate": 0.0215,
+          "delta_dshuf_bits": -0.0003,
+          "dshuf_flip_rate": 0.0781
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518709731328,
+          "orig_nll_bits": 3.0067,
+          "delta_qswap_bits": 0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": -0.0001,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-44-w2-32601-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.8084,
+          "delta_qswap_bits": 0.0832,
+          "qswap_flip_rate": 0.6211,
+          "delta_kshuf_bits": -0.027,
+          "kshuf_flip_rate": 0.2227,
+          "delta_dshuf_bits": -0.0211,
+          "dshuf_flip_rate": 0.2832
+        },
+        {
+          "step": 1448,
+          "actual_f": 9375071968768,
+          "orig_nll_bits": 4.0114,
+          "delta_qswap_bits": 0.0004,
+          "qswap_flip_rate": 0.3418,
+          "delta_kshuf_bits": -0.0003,
+          "kshuf_flip_rate": 0.1445,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0156
+        },
+        {
+          "step": 4096,
+          "actual_f": 26519540596736,
+          "orig_nll_bits": 4.0074,
+          "delta_qswap_bits": -0.0029,
+          "qswap_flip_rate": 0.7246,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0586,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0664
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-49-w3-32601-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.8358,
+          "delta_qswap_bits": 0.0117,
+          "qswap_flip_rate": 0.6484,
+          "delta_kshuf_bits": 0.0005,
+          "kshuf_flip_rate": 0.0117,
+          "delta_dshuf_bits": 0.008,
+          "dshuf_flip_rate": 0.0547,
+          "ssm_ret125_live": 0.324883
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376674170496,
+          "orig_nll_bits": 4.0168,
+          "delta_qswap_bits": 0.0,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.337408
+        },
+        {
+          "step": 4096,
+          "actual_f": 25845799059456,
+          "orig_nll_bits": 4.0055,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0001,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.16224
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-49-w1-31400-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.7914,
+          "delta_qswap_bits": 0.0428,
+          "qswap_flip_rate": 0.0059,
+          "delta_kshuf_bits": 0.0005,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0142,
+          "dshuf_flip_rate": 0.0039,
+          "ssm_ret125_live": 0.324865
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376222022304,
+          "orig_nll_bits": 1.9973,
+          "delta_qswap_bits": 0.0021,
+          "qswap_flip_rate": 0.543,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0003,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.256192
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844552761344,
+          "orig_nll_bits": 2.0018,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.457,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.242076
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-47-w0-32400-lr0p001",
+      "task": "S_mem_bij4",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 0,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.8081,
+          "delta_qswap_bits": -0.0239,
+          "qswap_flip_rate": 0.9688,
+          "delta_kshuf_bits": -0.0013,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": -0.0229,
+          "dshuf_flip_rate": 0.123,
+          "ssm_ret125_live": 0.32498
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376075942560,
+          "orig_nll_bits": 0.4435,
+          "delta_qswap_bits": 5.6221,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.2188,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": -0.0177,
+          "dshuf_flip_rate": 0.002,
+          "ssm_ret125_live": 0.541891
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844150108160,
+          "orig_nll_bits": 0.4128,
+          "delta_qswap_bits": 5.3311,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.2073,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": -0.007,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.65801
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-48-w2-32601-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.9703,
+          "delta_qswap_bits": -0.0057,
+          "qswap_flip_rate": 0.8301,
+          "delta_kshuf_bits": 0.0148,
+          "kshuf_flip_rate": 0.0898,
+          "delta_dshuf_bits": 0.0338,
+          "dshuf_flip_rate": 0.291,
+          "gdn_ret125_live": 0.227539,
+          "gdn_beta_mean": 0.52163
+        },
+        {
+          "step": 3513,
+          "actual_f": 9375116232576,
+          "orig_nll_bits": 3.5834,
+          "delta_qswap_bits": 1.5298,
+          "qswap_flip_rate": 0.8613,
+          "delta_kshuf_bits": 1.6342,
+          "kshuf_flip_rate": 0.6738,
+          "delta_dshuf_bits": -0.0055,
+          "dshuf_flip_rate": 0.0488,
+          "gdn_ret125_live": 0.416524,
+          "gdn_beta_mean": 0.30578
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930963873792,
+          "orig_nll_bits": 3.5245,
+          "delta_qswap_bits": 1.6375,
+          "qswap_flip_rate": 0.8652,
+          "delta_kshuf_bits": 1.6115,
+          "kshuf_flip_rate": 0.6816,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0215,
+          "gdn_ret125_live": 0.430176,
+          "gdn_beta_mean": 0.25687
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-49-w0-31400-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.9061,
+          "delta_qswap_bits": -0.0441,
+          "qswap_flip_rate": 0.0059,
+          "delta_kshuf_bits": -0.0004,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0079,
+          "dshuf_flip_rate": 0.0039,
+          "ssm_ret125_live": 0.324865
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376222022304,
+          "orig_nll_bits": 2.0053,
+          "delta_qswap_bits": -0.0008,
+          "qswap_flip_rate": 0.7168,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.250557
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844552761344,
+          "orig_nll_bits": 2.0027,
+          "delta_qswap_bits": -0.0019,
+          "qswap_flip_rate": 0.543,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.200491
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-44-w1-31400-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.5091,
+          "delta_qswap_bits": -0.0272,
+          "qswap_flip_rate": 0.4707,
+          "delta_kshuf_bits": -0.0004,
+          "kshuf_flip_rate": 0.0508,
+          "delta_dshuf_bits": -0.0622,
+          "dshuf_flip_rate": 0.2812
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381105575856,
+          "orig_nll_bits": 2.0028,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518294298624,
+          "orig_nll_bits": 2.0013,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.2324,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0156
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-47-w1-31800-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.069,
+          "delta_qswap_bits": 0.1069,
+          "qswap_flip_rate": 0.9766,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0442,
+          "dshuf_flip_rate": 0.082,
+          "ssm_ret125_live": 0.324956
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376226658624,
+          "orig_nll_bits": 3.0243,
+          "delta_qswap_bits": -0.0142,
+          "qswap_flip_rate": 0.2598,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.002,
+          "dshuf_flip_rate": 0.3398,
+          "ssm_ret125_live": 0.417843
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844565540864,
+          "orig_nll_bits": 3.0012,
+          "delta_qswap_bits": 0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0057,
+          "dshuf_flip_rate": 0.3398,
+          "ssm_ret125_live": 0.355519
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-47-w2-32601-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.9995,
+          "delta_qswap_bits": 0.0399,
+          "qswap_flip_rate": 0.959,
+          "delta_kshuf_bits": -0.0013,
+          "kshuf_flip_rate": 0.0215,
+          "delta_dshuf_bits": -0.0375,
+          "dshuf_flip_rate": 0.2148,
+          "ssm_ret125_live": 0.324934
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376528090752,
+          "orig_nll_bits": 4.0088,
+          "delta_qswap_bits": -0.0025,
+          "qswap_flip_rate": 0.6797,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0024,
+          "dshuf_flip_rate": 0.5176,
+          "ssm_ret125_live": 0.032274
+        },
+        {
+          "step": 4096,
+          "actual_f": 25845396406272,
+          "orig_nll_bits": 4.0035,
+          "delta_qswap_bits": 0.0008,
+          "qswap_flip_rate": 0.5762,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": 0.0007,
+          "dshuf_flip_rate": 0.1758,
+          "ssm_ret125_live": 0.495899
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-48-w1-32400-lr0p001",
+      "task": "S_mem_bij4",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 1,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.2329,
+          "delta_qswap_bits": -0.0306,
+          "qswap_flip_rate": 0.9707,
+          "delta_kshuf_bits": 0.0081,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": 0.0108,
+          "dshuf_flip_rate": 0.0996,
+          "gdn_ret125_live": 0.226318,
+          "gdn_beta_mean": 0.48416
+        },
+        {
+          "step": 3514,
+          "actual_f": 9376715713120,
+          "orig_nll_bits": 0.3335,
+          "delta_qswap_bits": 5.5279,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.4035,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": 0.0039,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 6e-06,
+          "gdn_beta_mean": 0.25846
+        },
+        {
+          "step": 4096,
+          "actual_f": 10929717575680,
+          "orig_nll_bits": 0.3229,
+          "delta_qswap_bits": 5.8002,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.7879,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": 0.0022,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 1e-06,
+          "gdn_beta_mean": 0.25932
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-47-w0-31400-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.6477,
+          "delta_qswap_bits": 0.028,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 0.0003,
+          "kshuf_flip_rate": 0.0059,
+          "delta_dshuf_bits": 0.0236,
+          "dshuf_flip_rate": 0.123,
+          "ssm_ret125_live": 0.324884
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376075942560,
+          "orig_nll_bits": 0.4164,
+          "delta_qswap_bits": 5.5845,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.3089,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": -0.0016,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.56396
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844150108160,
+          "orig_nll_bits": 0.4034,
+          "delta_qswap_bits": 5.9174,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.5944,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": 0.0035,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.58084
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-48-w1-32800-lr0p001",
+      "task": "S_mem_bij8",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 1,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.0851,
+          "delta_qswap_bits": -0.1548,
+          "qswap_flip_rate": 0.8926,
+          "delta_kshuf_bits": -0.0023,
+          "kshuf_flip_rate": 0.084,
+          "delta_dshuf_bits": -0.0288,
+          "dshuf_flip_rate": 0.4805,
+          "gdn_ret125_live": 0.231404,
+          "gdn_beta_mean": 0.51532
+        },
+        {
+          "step": 3514,
+          "actual_f": 9377072117056,
+          "orig_nll_bits": 0.4272,
+          "delta_qswap_bits": 6.6118,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 5.8221,
+          "kshuf_flip_rate": 0.8574,
+          "delta_dshuf_bits": -0.0022,
+          "dshuf_flip_rate": 0.0039,
+          "gdn_ret125_live": 0.010877,
+          "gdn_beta_mean": 0.1998
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930133008384,
+          "orig_nll_bits": 0.4399,
+          "delta_qswap_bits": 6.9295,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 6.0498,
+          "kshuf_flip_rate": 0.8574,
+          "delta_dshuf_bits": 0.0004,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.001184,
+          "gdn_beta_mean": 0.19719
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-44-w1-32800-lr0p001",
+      "task": "S_mem_bij8",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 1,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.5683,
+          "delta_qswap_bits": -0.0752,
+          "qswap_flip_rate": 0.1172,
+          "delta_kshuf_bits": 0.0083,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": -0.0169,
+          "dshuf_flip_rate": 0.0527
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381252539232,
+          "orig_nll_bits": 3.0143,
+          "delta_qswap_bits": 0.0009,
+          "qswap_flip_rate": 0.1387,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0039,
+          "delta_dshuf_bits": 0.0003,
+          "dshuf_flip_rate": 0.0859
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518709731328,
+          "orig_nll_bits": 3.013,
+          "delta_qswap_bits": 0.0001,
+          "qswap_flip_rate": 0.4883,
+          "delta_kshuf_bits": 0.0006,
+          "kshuf_flip_rate": 0.0293,
+          "delta_dshuf_bits": 0.0003,
+          "dshuf_flip_rate": 0.0312
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-47-w2-31401-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 2,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.2256,
+          "delta_qswap_bits": -0.1251,
+          "qswap_flip_rate": 0.4922,
+          "delta_kshuf_bits": 0.0017,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0191,
+          "dshuf_flip_rate": 0.0039,
+          "ssm_ret125_live": 0.324857
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376075942560,
+          "orig_nll_bits": 0.3303,
+          "delta_qswap_bits": 5.7149,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.2196,
+          "kshuf_flip_rate": 0.7852,
+          "delta_dshuf_bits": -0.0006,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.574298
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844150108160,
+          "orig_nll_bits": 0.3161,
+          "delta_qswap_bits": 5.6474,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.303,
+          "kshuf_flip_rate": 0.7852,
+          "delta_dshuf_bits": -0.001,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.59793
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-44-w3-32601-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 5.0622,
+          "delta_qswap_bits": -0.1791,
+          "qswap_flip_rate": 0.6211,
+          "delta_kshuf_bits": -0.0413,
+          "kshuf_flip_rate": 0.2227,
+          "delta_dshuf_bits": -0.0306,
+          "dshuf_flip_rate": 0.2832
+        },
+        {
+          "step": 1448,
+          "actual_f": 9375071968768,
+          "orig_nll_bits": 4.0224,
+          "delta_qswap_bits": 0.0017,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": -0.0001,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0002,
+          "dshuf_flip_rate": 0.0
+        },
+        {
+          "step": 4096,
+          "actual_f": 26519540596736,
+          "orig_nll_bits": 4.0052,
+          "delta_qswap_bits": -0.0005,
+          "qswap_flip_rate": 0.6133,
+          "delta_kshuf_bits": -0.0001,
+          "kshuf_flip_rate": 0.0156,
+          "delta_dshuf_bits": 0.0001,
+          "dshuf_flip_rate": 0.1543
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-49-w3-31401-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.4854,
+          "delta_qswap_bits": 0.0837,
+          "qswap_flip_rate": 0.5098,
+          "delta_kshuf_bits": 0.0011,
+          "kshuf_flip_rate": 0.0137,
+          "delta_dshuf_bits": -0.0002,
+          "dshuf_flip_rate": 0.2656,
+          "ssm_ret125_live": 0.324946
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376222022304,
+          "orig_nll_bits": 0.4679,
+          "delta_qswap_bits": 6.2252,
+          "qswap_flip_rate": 0.998,
+          "delta_kshuf_bits": 4.9837,
+          "kshuf_flip_rate": 0.7832,
+          "delta_dshuf_bits": -0.0054,
+          "dshuf_flip_rate": 0.002,
+          "ssm_ret125_live": 0.634712
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844552761344,
+          "orig_nll_bits": 0.352,
+          "delta_qswap_bits": 5.6161,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.5066,
+          "kshuf_flip_rate": 0.7871,
+          "delta_dshuf_bits": -0.0012,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.497545
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-47-w3-32601-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 5.1208,
+          "delta_qswap_bits": -0.1172,
+          "qswap_flip_rate": 0.959,
+          "delta_kshuf_bits": 0.0024,
+          "kshuf_flip_rate": 0.0215,
+          "delta_dshuf_bits": -0.0016,
+          "dshuf_flip_rate": 0.2148,
+          "ssm_ret125_live": 0.324934
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376528090752,
+          "orig_nll_bits": 4.0091,
+          "delta_qswap_bits": -0.0022,
+          "qswap_flip_rate": 0.877,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0005,
+          "dshuf_flip_rate": 0.043,
+          "ssm_ret125_live": 0.084808
+        },
+        {
+          "step": 4096,
+          "actual_f": 25845396406272,
+          "orig_nll_bits": 4.0016,
+          "delta_qswap_bits": -0.0014,
+          "qswap_flip_rate": 0.6641,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.243285
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-49-w0-32400-lr0p001",
+      "task": "S_mem_bij4",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 0,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.8297,
+          "delta_qswap_bits": -0.1994,
+          "qswap_flip_rate": 0.4941,
+          "delta_kshuf_bits": 0.0003,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0139,
+          "dshuf_flip_rate": 0.002,
+          "ssm_ret125_live": 0.324854
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376222022304,
+          "orig_nll_bits": 0.4236,
+          "delta_qswap_bits": 5.6366,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.2135,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": -0.0002,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.520725
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844552761344,
+          "orig_nll_bits": 0.4182,
+          "delta_qswap_bits": 5.3293,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.2318,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": -0.0009,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.555601
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-49-w1-32400-lr0p001",
+      "task": "S_mem_bij4",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 1,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.7568,
+          "delta_qswap_bits": 0.1114,
+          "qswap_flip_rate": 0.4941,
+          "delta_kshuf_bits": -0.0004,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0026,
+          "dshuf_flip_rate": 0.002,
+          "ssm_ret125_live": 0.324854
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376222022304,
+          "orig_nll_bits": 0.3351,
+          "delta_qswap_bits": 5.9646,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.7817,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": -0.0015,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.50041
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844552761344,
+          "orig_nll_bits": 0.3296,
+          "delta_qswap_bits": 5.8664,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.7446,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": -0.0002,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.531877
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-48-w3-32601-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.9063,
+          "delta_qswap_bits": 0.0507,
+          "qswap_flip_rate": 0.8301,
+          "delta_kshuf_bits": 0.0069,
+          "kshuf_flip_rate": 0.0898,
+          "delta_dshuf_bits": 0.0198,
+          "dshuf_flip_rate": 0.291,
+          "gdn_ret125_live": 0.227539,
+          "gdn_beta_mean": 0.52163
+        },
+        {
+          "step": 3513,
+          "actual_f": 9375116232576,
+          "orig_nll_bits": 3.9898,
+          "delta_qswap_bits": 0.0167,
+          "qswap_flip_rate": 0.6406,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": 0.0011,
+          "dshuf_flip_rate": 0.1074,
+          "gdn_ret125_live": 0.0,
+          "gdn_beta_mean": 0.49816
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930963873792,
+          "orig_nll_bits": 4.0001,
+          "delta_qswap_bits": 0.0071,
+          "qswap_flip_rate": 0.6836,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0001,
+          "dshuf_flip_rate": 0.1621,
+          "gdn_ret125_live": 0.0,
+          "gdn_beta_mean": 0.51921
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-44-w0-31400-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.4145,
+          "delta_qswap_bits": 0.0194,
+          "qswap_flip_rate": 0.4707,
+          "delta_kshuf_bits": 0.0005,
+          "kshuf_flip_rate": 0.0508,
+          "delta_dshuf_bits": -0.0069,
+          "dshuf_flip_rate": 0.2812
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381105575856,
+          "orig_nll_bits": 2.0032,
+          "delta_qswap_bits": 0.0003,
+          "qswap_flip_rate": 0.0117,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0195
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518294298624,
+          "orig_nll_bits": 2.0097,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-49-w3-31801-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.0865,
+          "delta_qswap_bits": 0.0022,
+          "qswap_flip_rate": 0.6777,
+          "delta_kshuf_bits": 0.0012,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": 0.0094,
+          "dshuf_flip_rate": 0.0273,
+          "ssm_ret125_live": 0.324908
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376372738368,
+          "orig_nll_bits": 3.0245,
+          "delta_qswap_bits": 0.0,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.428221
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844968194048,
+          "orig_nll_bits": 3.0004,
+          "delta_qswap_bits": 0.0,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.490798
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-47-w0-32800-lr0p001",
+      "task": "S_mem_bij8",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 0,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.8073,
+          "delta_qswap_bits": 0.2417,
+          "qswap_flip_rate": 0.9082,
+          "delta_kshuf_bits": 0.0023,
+          "kshuf_flip_rate": 0.0293,
+          "delta_dshuf_bits": 0.0014,
+          "dshuf_flip_rate": 0.3789,
+          "ssm_ret125_live": 0.324943
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376226658624,
+          "orig_nll_bits": 0.3147,
+          "delta_qswap_bits": 7.818,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 6.4188,
+          "kshuf_flip_rate": 0.8672,
+          "delta_dshuf_bits": 0.0011,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.526611
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844565540864,
+          "orig_nll_bits": 0.2991,
+          "delta_qswap_bits": 6.8563,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 5.9022,
+          "kshuf_flip_rate": 0.8672,
+          "delta_dshuf_bits": 0.0013,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.600738
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-49-w1-32800-lr0p001",
+      "task": "S_mem_bij8",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 1,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.1084,
+          "delta_qswap_bits": 0.1228,
+          "qswap_flip_rate": 0.8887,
+          "delta_kshuf_bits": 0.001,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": 0.0056,
+          "dshuf_flip_rate": 0.0469,
+          "ssm_ret125_live": 0.324917
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376372738368,
+          "orig_nll_bits": 3.009,
+          "delta_qswap_bits": -0.0016,
+          "qswap_flip_rate": 0.707,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0039,
+          "delta_dshuf_bits": 0.0012,
+          "dshuf_flip_rate": 0.0645,
+          "ssm_ret125_live": 0.310987
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844968194048,
+          "orig_nll_bits": 3.0143,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0002,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.345341
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-47-w3-31801-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.3652,
+          "delta_qswap_bits": 0.0506,
+          "qswap_flip_rate": 0.9902,
+          "delta_kshuf_bits": 0.002,
+          "kshuf_flip_rate": 0.0059,
+          "delta_dshuf_bits": 0.0031,
+          "dshuf_flip_rate": 0.0391,
+          "ssm_ret125_live": 0.324912
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376226658624,
+          "orig_nll_bits": 3.0027,
+          "delta_qswap_bits": 0.002,
+          "qswap_flip_rate": 0.8008,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.106904
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844565540864,
+          "orig_nll_bits": 3.0009,
+          "delta_qswap_bits": -0.0009,
+          "qswap_flip_rate": 0.0938,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0007,
+          "dshuf_flip_rate": 0.2148,
+          "ssm_ret125_live": 0.169015
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-49-w0-32800-lr0p001",
+      "task": "S_mem_bij8",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 0,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.3595,
+          "delta_qswap_bits": -0.059,
+          "qswap_flip_rate": 0.8887,
+          "delta_kshuf_bits": 0.0007,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": -0.0079,
+          "dshuf_flip_rate": 0.0469,
+          "ssm_ret125_live": 0.324917
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376372738368,
+          "orig_nll_bits": 3.0109,
+          "delta_qswap_bits": -0.002,
+          "qswap_flip_rate": 0.0332,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0254,
+          "ssm_ret125_live": 0.310992
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844968194048,
+          "orig_nll_bits": 0.382,
+          "delta_qswap_bits": 8.8392,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 7.651,
+          "kshuf_flip_rate": 0.8672,
+          "delta_dshuf_bits": 0.0013,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.527466
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-44-w3-31401-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.8154,
+          "delta_qswap_bits": -0.0284,
+          "qswap_flip_rate": 0.4805,
+          "delta_kshuf_bits": -0.0099,
+          "kshuf_flip_rate": 0.0801,
+          "delta_dshuf_bits": -0.0118,
+          "dshuf_flip_rate": 0.2949
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381105575856,
+          "orig_nll_bits": 2.0058,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0003,
+          "dshuf_flip_rate": 0.0
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518294298624,
+          "orig_nll_bits": 2.0002,
+          "delta_qswap_bits": -0.0,
+          "qswap_flip_rate": 0.127,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0859
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-48-w0-32400-lr0p001",
+      "task": "S_mem_bij4",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 0,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.1043,
+          "delta_qswap_bits": 0.4211,
+          "qswap_flip_rate": 0.9707,
+          "delta_kshuf_bits": -0.0059,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": -0.0154,
+          "dshuf_flip_rate": 0.0996,
+          "gdn_ret125_live": 0.226318,
+          "gdn_beta_mean": 0.48416
+        },
+        {
+          "step": 3514,
+          "actual_f": 9376715713120,
+          "orig_nll_bits": 0.3998,
+          "delta_qswap_bits": 5.0904,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.2357,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": 0.0035,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.023141,
+          "gdn_beta_mean": 0.22826
+        },
+        {
+          "step": 4096,
+          "actual_f": 10929717575680,
+          "orig_nll_bits": 0.4093,
+          "delta_qswap_bits": 5.3634,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.2069,
+          "kshuf_flip_rate": 0.7949,
+          "delta_dshuf_bits": 0.0002,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.02616,
+          "gdn_beta_mean": 0.22688
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-48-w3-31401-lr0p003",
+      "task": "S_mem_bij4",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.047,
+          "delta_qswap_bits": -0.2083,
+          "qswap_flip_rate": 0.9512,
+          "delta_kshuf_bits": -0.0012,
+          "kshuf_flip_rate": 0.0215,
+          "delta_dshuf_bits": 0.0209,
+          "dshuf_flip_rate": 0.252,
+          "gdn_ret125_live": 0.240388,
+          "gdn_beta_mean": 0.49434
+        },
+        {
+          "step": 3514,
+          "actual_f": 9376715713120,
+          "orig_nll_bits": 0.3497,
+          "delta_qswap_bits": 5.5671,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.42,
+          "kshuf_flip_rate": 0.7871,
+          "delta_dshuf_bits": -0.0034,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 5e-06,
+          "gdn_beta_mean": 0.18808
+        },
+        {
+          "step": 4096,
+          "actual_f": 10929717575680,
+          "orig_nll_bits": 0.3415,
+          "delta_qswap_bits": 5.7246,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.5925,
+          "kshuf_flip_rate": 0.7871,
+          "delta_dshuf_bits": -0.0007,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.0002,
+          "gdn_beta_mean": 0.17088
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-44-w0-31800-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 5.0076,
+          "delta_qswap_bits": 0.1041,
+          "qswap_flip_rate": 0.0156,
+          "delta_kshuf_bits": -0.0076,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": -0.0196,
+          "dshuf_flip_rate": 0.0137
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381252539232,
+          "orig_nll_bits": 2.9966,
+          "delta_qswap_bits": -0.0013,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0003,
+          "dshuf_flip_rate": 0.0
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518709731328,
+          "orig_nll_bits": 2.9961,
+          "delta_qswap_bits": 0.0031,
+          "qswap_flip_rate": 0.6016,
+          "delta_kshuf_bits": 0.0001,
+          "kshuf_flip_rate": 0.0703,
+          "delta_dshuf_bits": 0.0001,
+          "dshuf_flip_rate": 0.0234
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-49-w1-32600-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 1,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 5.689,
+          "delta_qswap_bits": 0.1392,
+          "qswap_flip_rate": 0.8652,
+          "delta_kshuf_bits": 0.0007,
+          "kshuf_flip_rate": 0.0078,
+          "delta_dshuf_bits": 0.0032,
+          "dshuf_flip_rate": 0.0312,
+          "ssm_ret125_live": 0.32494
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376674170496,
+          "orig_nll_bits": 4.0207,
+          "delta_qswap_bits": -0.0001,
+          "qswap_flip_rate": 0.0,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.323489
+        },
+        {
+          "step": 4096,
+          "actual_f": 25845799059456,
+          "orig_nll_bits": 4.0074,
+          "delta_qswap_bits": -0.0008,
+          "qswap_flip_rate": 0.1309,
+          "delta_kshuf_bits": -0.0,
+          "kshuf_flip_rate": 0.002,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0039,
+          "ssm_ret125_live": 0.433603
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-48-w3-31801-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.9027,
+          "delta_qswap_bits": 0.0277,
+          "qswap_flip_rate": 0.8477,
+          "delta_kshuf_bits": 0.0013,
+          "kshuf_flip_rate": 0.0469,
+          "delta_dshuf_bits": 0.0191,
+          "dshuf_flip_rate": 0.332,
+          "gdn_ret125_live": 0.234228,
+          "gdn_beta_mean": 0.45811
+        },
+        {
+          "step": 3514,
+          "actual_f": 9377072117056,
+          "orig_nll_bits": 0.3827,
+          "delta_qswap_bits": 7.0635,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 6.4916,
+          "kshuf_flip_rate": 0.8828,
+          "delta_dshuf_bits": -0.0025,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.000353,
+          "gdn_beta_mean": 0.32132
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930133008384,
+          "orig_nll_bits": 0.3969,
+          "delta_qswap_bits": 7.0586,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 6.2763,
+          "kshuf_flip_rate": 0.8828,
+          "delta_dshuf_bits": -0.003,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.000224,
+          "gdn_beta_mean": 0.31618
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-48-w0-32800-lr0p001",
+      "task": "S_mem_bij8",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "world": 0,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.0621,
+          "delta_qswap_bits": 0.0011,
+          "qswap_flip_rate": 0.8926,
+          "delta_kshuf_bits": 0.004,
+          "kshuf_flip_rate": 0.084,
+          "delta_dshuf_bits": -0.0434,
+          "dshuf_flip_rate": 0.4805,
+          "gdn_ret125_live": 0.231404,
+          "gdn_beta_mean": 0.51532
+        },
+        {
+          "step": 3514,
+          "actual_f": 9377072117056,
+          "orig_nll_bits": 0.3034,
+          "delta_qswap_bits": 6.9129,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 6.1963,
+          "kshuf_flip_rate": 0.8672,
+          "delta_dshuf_bits": 0.0011,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.418832,
+          "gdn_beta_mean": 0.20319
+        },
+        {
+          "step": 4096,
+          "actual_f": 10930133008384,
+          "orig_nll_bits": 0.3151,
+          "delta_qswap_bits": 7.0479,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 5.9844,
+          "kshuf_flip_rate": 0.8672,
+          "delta_dshuf_bits": 0.0019,
+          "dshuf_flip_rate": 0.0,
+          "gdn_ret125_live": 0.424806,
+          "gdn_beta_mean": 0.19728
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij16-49-w0-32600-lr0p003",
+      "task": "S_mem_bij16",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "world": 0,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 5.774,
+          "delta_qswap_bits": 0.0386,
+          "qswap_flip_rate": 0.8652,
+          "delta_kshuf_bits": -0.0001,
+          "kshuf_flip_rate": 0.0078,
+          "delta_dshuf_bits": 0.0061,
+          "dshuf_flip_rate": 0.0312,
+          "ssm_ret125_live": 0.32494
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376674170496,
+          "orig_nll_bits": 4.016,
+          "delta_qswap_bits": 0.0001,
+          "qswap_flip_rate": 0.166,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": 0.0,
+          "dshuf_flip_rate": 0.0469,
+          "ssm_ret125_live": 0.342448
+        },
+        {
+          "step": 4096,
+          "actual_f": 25845799059456,
+          "orig_nll_bits": 4.0049,
+          "delta_qswap_bits": -0.0023,
+          "qswap_flip_rate": 0.2461,
+          "delta_kshuf_bits": 0.0,
+          "kshuf_flip_rate": 0.0,
+          "delta_dshuf_bits": -0.0,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.407062
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-44-w3-31801-lr0p003",
+      "task": "S_mem_bij8",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "world": 3,
+      "lr": 0.003,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 4.3143,
+          "delta_qswap_bits": -0.0567,
+          "qswap_flip_rate": 0.5918,
+          "delta_kshuf_bits": -0.0087,
+          "kshuf_flip_rate": 0.1289,
+          "delta_dshuf_bits": -0.0408,
+          "dshuf_flip_rate": 0.3125
+        },
+        {
+          "step": 1449,
+          "actual_f": 9381252539232,
+          "orig_nll_bits": 3.0061,
+          "delta_qswap_bits": 0.0007,
+          "qswap_flip_rate": 0.084,
+          "delta_kshuf_bits": 0.0004,
+          "kshuf_flip_rate": 0.0625,
+          "delta_dshuf_bits": -0.0004,
+          "dshuf_flip_rate": 0.0078
+        },
+        {
+          "step": 4096,
+          "actual_f": 26518709731328,
+          "orig_nll_bits": 3.0042,
+          "delta_qswap_bits": -0.0026,
+          "qswap_flip_rate": 0.1621,
+          "delta_kshuf_bits": 0.0017,
+          "kshuf_flip_rate": 0.0625,
+          "delta_dshuf_bits": -0.0001,
+          "dshuf_flip_rate": 0.0215
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij4-47-w1-32400-lr0p001",
+      "task": "S_mem_bij4",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 1,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 2.8719,
+          "delta_qswap_bits": -0.1294,
+          "qswap_flip_rate": 0.9688,
+          "delta_kshuf_bits": 0.0013,
+          "kshuf_flip_rate": 0.0098,
+          "delta_dshuf_bits": -0.0029,
+          "dshuf_flip_rate": 0.123,
+          "ssm_ret125_live": 0.32498
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376075942560,
+          "orig_nll_bits": 0.334,
+          "delta_qswap_bits": 5.7837,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.7361,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": 0.0013,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.515498
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844150108160,
+          "orig_nll_bits": 0.332,
+          "delta_qswap_bits": 5.7607,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 4.772,
+          "kshuf_flip_rate": 0.8047,
+          "delta_dshuf_bits": 0.0018,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.594391
+        }
+      ]
+    },
+    {
+      "job": "W5A-S_mem_bij8-47-w1-32800-lr0p001",
+      "task": "S_mem_bij8",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "world": 1,
+      "lr": 0.001,
+      "points": [
+        {
+          "step": 0,
+          "actual_f": 0,
+          "orig_nll_bits": 3.8976,
+          "delta_qswap_bits": 0.1301,
+          "qswap_flip_rate": 0.9082,
+          "delta_kshuf_bits": 0.0027,
+          "kshuf_flip_rate": 0.0293,
+          "delta_dshuf_bits": -0.0185,
+          "dshuf_flip_rate": 0.3789,
+          "ssm_ret125_live": 0.324943
+        },
+        {
+          "step": 1486,
+          "actual_f": 9376226658624,
+          "orig_nll_bits": 0.4431,
+          "delta_qswap_bits": 6.9702,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 6.1295,
+          "kshuf_flip_rate": 0.8574,
+          "delta_dshuf_bits": 0.0026,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.536207
+        },
+        {
+          "step": 4096,
+          "actual_f": 25844565540864,
+          "orig_nll_bits": 0.4288,
+          "delta_qswap_bits": 6.9717,
+          "qswap_flip_rate": 1.0,
+          "delta_kshuf_bits": 6.0443,
+          "kshuf_flip_rate": 0.8574,
+          "delta_dshuf_bits": -0.0027,
+          "dshuf_flip_rate": 0.0,
+          "ssm_ret125_live": 0.534359
+        }
+      ]
+    }
+  ]
+}

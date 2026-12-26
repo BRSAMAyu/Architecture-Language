@@ -1,0 +1,100 @@
+[
+  {
+    "arxiv_id": "2612.41051",
+    "title": "Mamba-oil: A Compact State-Space Network with Physical Priors for Oil Spill Segmentation in SAR Imagery",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Mamba-oil: A Compact State-Space Network with Physical Priors for Oil Spill Segmentation in SAR Imagery Artem Vrenev* Artem Malyshko Anton Kanev Department of Information Processing and Control Systems Bauman Moscow State Technical University, Moscow 105005, Russia vrenevav@student.bmstu.ru malyyshkoav@student.bmstu.ru aikanev@bmstu.ru *Correspondi"
+  },
+  {
+    "arxiv_id": "2612.41004",
+    "title": "Efficient Filtering and Selection of Text-to-Image Diffusion Outputs with Conformal Guarantees",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Efficient Filtering and Selection of Text-to-Image Diffusion Outputs with Conformal Guarantees Yahav Cohen Bar-Ilan University, Israel coheny78@biu.ac.il Tom Tirer Bar-Ilan University, Israel tirer.tom@biu.ac.il Abstract Text-to-image (T2I) diffusion and flow models spend sub- stantial computation completing generations that may sub- sequently be r"
+  },
+  {
+    "arxiv_id": "2612.40613",
+    "title": "Certifying Multiple Instance Learning under Sparse Attention Score Perturbations",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Certifying Multiple Instance Learning under Sparse Attention Score Perturbations Mingi Hong 1 Abstract In attention-based multiple instance learning (MIL), a small subset of instances can collec- tively dominate a prediction even when individ- ual attention weights are capped. We propose Coalition-Constrained MIL (CoCoMIL), which constrains the tot"
+  },
+  {
+    "arxiv_id": "2612.40371",
+    "title": "Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks Yujian Chen∗1,2, Hao Jiang1,4, Mingzhi Zhang1,3, Yimeng Chen6 Guang Cheng7, Weijian Luo†5 and Tianyang Hu‡1,4 1Polyadic Research Group 2School of Computer Science, Peking University 3School of Mathematical Sciences, Peking University 4SAGA Lab, The Chinese University of Hong K"
+  },
+  {
+    "arxiv_id": "2612.39043",
+    "title": "SERESA: Selective Recurrence Restriction for State Space Duality Acceleration",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Published as a conference paper at ICLR 2027 SERESA: SELECTIVE RECURRENCE RESTRICTION FOR STATE SPACE DUALITY ACCELERATION Byoungchan Ko1∗ Minseok Kang1∗ Keonyoung Lee1 Chanyoung Kim2 Hyunwoo Kim1 †Dahuin Jung1† 1Department of Artificial Intelligence, Chung-Ang University 2School of Computer Science and Engineering, Soongsil University ABSTRACT Mam"
+  },
+  {
+    "arxiv_id": "2612.38631",
+    "title": "ConvT3: Structured State Kernels for Convolutional State Space Models",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Published as a conference paper at ICLR 2026 CONVT3: STRUCTURED STATE KERNELS FOR CONVO- LUTIONAL STATE SPACE MODELS Jaeyoung Hong∗,1,2, Yun Young Choi∗,1, Joohwan Ko3, Minseon Gwak†,4 1 SolverX, 2 Seoul National University, 3 University of Massachusetts Amherst, 4 Pohang University of Science and Technology ABSTRACT Modeling long spatiotemporal se"
+  },
+  {
+    "arxiv_id": "2612.38217",
+    "title": "Self-Sampling Guess-Verify-Refine: Fast and Exact Top-K Selection for Long-Context Sparse Attention across GPU Generations",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "2026-12-18 Generalizing Guess–Verify–Refine: Self-Sampling for Exact Top-K in Long-Context Sparse Attention Across GPU Generations Long Cheng*, Ritchie Zhao, Yue Weng, Min Li, Timmy Liu, Xianjie Qiao, Kefeng Duan, Meng Wang, Yu-Jung Chen, Xiaoming Chen, Bita Darvish Rouhani, June Yang* NVIDIA Abstract In long-context sparse attention, radix selecti"
+  },
+  {
+    "arxiv_id": "2612.37545",
+    "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Rhine AI Lab : Building a Reasoning Diffusion Language Model with Resource-Efficient Training Andrea Miele*, Riccardo Tripodi*, Robin Faro*, Kimon Protopapas, Aurélien Lucchi, Ilija Bogunovic University of Basel *Equal contribution Abstract. We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason a"
+  },
+  {
+    "arxiv_id": "2612.37444",
+    "title": "GICE: Generalized Image Contrast Enhancement with Diffusion Priors",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "VISUAL COMPUTING LAB POLYU VCLAB • PREPRINT 2026 GICE: Generalized Image Contrast Enhancement with Diffusion Priors Ruodai Cui1 Shuaizheng Liu1,2 Rongyuan Wu1,2 Lei Zhang1,2†, Fellow, IEEE 1 Department of Computing, The Hong Kong Polytechnic University 2 OPPO Research Institute † Corresponding author: Lei Zhang (cslzhang@comp.polyu.edu.hk). {ruodai"
+  },
+  {
+    "arxiv_id": "2612.36664",
+    "title": "Masked Generative Pretraining Improves Cross-Dataset Transfer in Pixel-Space Diffusion",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Masked Generative Pretraining Improves Cross-Dataset Transfer in Pixel-Space Diffusion Shu Wei∗ Jiachen Lei Jiahong Wu† Xiangxiang Chu AMAP, Alibaba Group Abstract Pixel-space diffusion models have recently seen a revival in image generation, yet their training remains less efficient than that of their latent-space counterparts. Existing methods re"
+  },
+  {
+    "arxiv_id": "2612.36394",
+    "title": "Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment Si Yong Lee1, Hawon Park1, Ryangjin Lee1, Yoon Seok Yang2∗ 1Department of Computer Science, Stony Brook University 2Department of Computer Science, The State University of New York, Korea siyong.lee@stonybrook.edu, yoonseok.yang@sunykorea.ac.kr Abstract "
+  },
+  {
+    "arxiv_id": "2612.36086",
+    "title": "MicroAgent: Agentic Learning for Microstructure Quantification from Diffusion MRI",
+    "stopped_at": "p4:Experiments",
+    "chars": 6000,
+    "preview": "MicroAgent: Agentic Learning for Microstructure Quantification from Diffusion MRI Jialan Zhenga,†, Zihan Lia,†,*, Xun Yuanb, Mingxuan Liua, Ziang Wanga, Kasidit Anmahaponga, Hongjia Yanga, Yifei Chena, Rui Lia, Yi Liaob, Haibo Qub, Ziyu Lic,*, and Qiyuan Tiana,* aSchool of Biomedical Engineering, Tsinghua Medicine, Tsinghua University, Beijing 1000"
+  },
+  {
+    "arxiv_id": "2612.36051",
+    "title": "End-to-End Scaling Ladders via Item-Response Scaling Laws",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "2026-12-23 End-to-End Scaling Ladders via Item-Response Scaling Laws Cole Hawkins, Tijmen Blankevoort NVIDIA {chawkins, tblankevoort}@nvidia.com Scaling ladders provide a strong methodology for hill-climbing in pretraining but are uncommon in post- training. This is a major development efficiency challenge as relative post-training compute allocati"
+  },
+  {
+    "arxiv_id": "2612.35924",
+    "title": "Asterism: 3D Parallel Sparse Attention for Large-Scale Graph Transformers",
+    "stopped_at": null,
+    "chars": 6000,
+    "preview": "Asterism: 3D Parallel Sparse Attention for Large-Scale Graph Transformers Cunyang Wei cunyang@umd.edu Department of Computer Science University of Maryland College Park, Maryland, USA Abhinav Bhatele bhatele@cs.umd.edu Department of Computer Science University of Maryland College Park, Maryland, USA Abstract Graph transformers (GTs) have emerged as"
+  }
+]

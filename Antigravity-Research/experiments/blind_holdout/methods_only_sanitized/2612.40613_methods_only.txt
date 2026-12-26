@@ -1,0 +1,172 @@
+Certifying Multiple Instance Learning under
+Sparse Attention Score Perturbations
+Mingi Hong 1
+Abstract
+In attention-based multiple instance learning
+(MIL), a small subset of instances can collec-
+tively dominate a prediction even when individ-
+ual attention weights are capped.
+We propose
+Coalition-Constrained MIL (CoCoMIL), which
+constrains the total attention mass assigned to
+every subset through a size-dependent enve-
+lope.
+For fixed patch evidence, we character-
+ize the exact global worst-case attention redistri-
+bution under sparse score perturbations and de-
+rive tight input-dependent bounds on reachable
+subset mass.
+These bounds yield Sparse Pre-
+fix, an efficient method for certifying predic-
+tion invariance.
+On shared checkpoints across
+three pathology datasets, moderate Coalition’s
+certified lower bound on robust accuracy ex-
+ceeds matched-cap Individual’s attack-based up-
+per bound by 4.58 percentage points (pp) on av-
+erage under unbounded score perturbations with
+a 5% budget. Under the same moderate Coali-
+tion setting, Sparse Prefix improves certified ro-
+bust accuracy by 4.78 pp over exact optimiza-
+tion of the total variation relaxation. Separately,
+Scorer-Only Entropy improves classification per-
+formance by restricting entropy gradients to the
+attention scorer. We also extend certification to
+bounded feature perturbations and characterize
+its limitations across perturbation budgets.
+1. Introduction
+Multiple instance learning (MIL) is a weakly supervised
+learning framework in which each bag receives a single
+label while individual instances remain unlabeled. Iden-
+tifying the instances that support the bag-level prediction is
+therefore a central challenge. In histopathology, for exam-
+ple, a small lesion spanning only a few patches in a whole-
+slide image (WSI) may determine the diagnosis. A model
+1Independent Researcher. Correspondence to: Mingi Hong
+<me@mghong.dev>.
+Preprint. December 25, 2026.
+must therefore identify discriminative evidence under weak
+supervision while remaining robust to errors in estimating
+patch importance.
+Attention-based MIL assigns an importance score to each
+patch and aggregates patch features using normalized atten-
+tion weights (Ilse et al., 2018). Capping individual weights
+limits the influence of any single patch, but a group of high-
+scoring patches can still accumulate substantial attention
+mass.
+Figure 1 illustrates this problem on a PANDA slide. Per-
+turbing just 24 of 476 scores concentrates 60.5% of the at-
+tention mass on the affected patches and changes the pre-
+dicted class, despite an individual cap of approximately
+2.52%. Under the same perturbation and individual cap,
+our coalition constraint limits their collective mass to
+46.7% and preserves the correct prediction. We refer to
+the ability of a small group of patches to dominate a pre-
+diction through their combined attention mass as collective
+attention concentration.
+Prior work encourages the use of diverse cues by masking
+high-weight patches or increasing attention entropy during
+training (Zhang et al., 2024; Tang et al., 2023; Zhang et al.,
+2025). However, these training objectives provide no ex-
+plicit inference-time bound on the attention mass assigned
+to a particular subset. To analyze the effect of collective
+concentration on prediction stability, we consider a setting
+in which patch-level evidence is fixed and only a small
+number of scores are changed.
+Holding patch evidence
+fixed allows us to isolate the effect of attention redistribu-
+tion and determine when errors in importance estimation
+can change a prediction.
+We propose Coalition-Constrained MIL (CoCoMIL). Its
+pooling operator, Coalition-Constrained Attention Pooling
+(CAP), projects Softmax weights onto a feasible set defined
+by size-dependent subset mass constraints. CAP can also
+be applied directly to trained models.
+A key question remains. Given the attention scores of a
+particular slide, how much mass can a subset actually re-
+ceive when only a few scores change? We characterize this
+reachable mass and use the resulting bounds in Sparse Pre-
+fix to certify prediction invariance.
+1
+arXiv:2612.40613v1  [cs.LG]  24 Dec 2026
+Certifying MIL under Sparse Attention Score Perturbations
+(a) WSI and attack
+(b) Perturbed attention
+H&E
+Softmax
+Individual
+Coalition
+S: 24 patches with perturbed scores
+N = 476, k = 12; true ISUP 0
+w′(S) = 99.0%
+ISUP 0 →1
+Flipped
+w′(S) = 60.5%
+ISUP 0 →1
+Flipped
+w′(S) = 46.7%
+ISUP 0 →0
+Certified
+-7
+0
+5
+log2(Nw′
+i + 10−12)
+(c) Attention mass envelopes and observed mass
+(d) Classification margin
+Softmax
+Individual
+Coalition
+0%
+25%
+50%
+75%
+100%
+0
+m = 24
+40
+60
+80
+Subset size j (patches)
+Maximum mass
+Clean
+Perturbed
+Certified lower bound
+-7
+-5
+-3
+-1 0
+1
+3
+5
+7
+9
+Decision boundary
+Softmax
++7.17
+-6.25
+Individual
++7.17
+-0.77
+Coalition
++7.17
+d′ = +1.19
+d = +0.38
+Minimum true-class margin
+Figure 1. Sparse score perturbations on PANDA Fold 5 (N = 476, k = 12, m = 24), using the same SOE checkpoint, features,
+and classifier. (a) H&E image and perturbed set; (b) attention under the same architecture-bounded perturbation for all three pooling
+methods. (c) Theoretical subset mass bounds and observed masses; (d) minimum true-class margins before and after perturbation.
+Coalition’s certified bound of +0.38 holds for every competing class and all architecture-bounded perturbations affecting at most 24
+scores.
+During training, conventional entropy regularization af-
+fects both the attention scorer and the feature adapter. We
+introduce Scorer-Only Entropy (SOE) to restrict direct en-
+tropy gradients to the scorer while preserving the classifi-
+cation gradient path.
+Our contributions are threefold.
+• We introduce CAP and exactly characterize its global
+worst-case attention redistribution under sparse score
+perturbations for general concave coalition envelopes.
+• We show that global total variation (TV) ordering does
+not determine input-specific robustness, derive tight
+bounds on reachable subset mass for each inpu

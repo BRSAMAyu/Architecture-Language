@@ -1,0 +1,1449 @@
+
+================ 2612.40371 (30 pp) ================
+--- p.2 ---
+CDLMs Beat GPT
+2
+ELF-R-L
+(0.65B)
+Lafa
+(0.5B)
+Lafa*
+(0.5B)
+CEDR-L
+(0.64B)
+Lafa*
+(0.6B)
+FloMoT
+(ours)
+0
+15
+30
+45
+60
+(a) HumanEval pass@1 (%)
+22.26
+32.9
+39.6
+40.98
+36.59
+52.44
+Qwen-SFT (AR): 50.61
+Published ~0.6B
+Controlled (Qwen3-0.6B)
+ELF-R-L
+(0.65B)
+Lafa
+(0.5B)
+Lafa*
+(0.5B)
+CEDR-L
+(0.64B)
+Lafa*
+(0.6B)
+FloMoT
+(ours)
+0
+20
+40
+60
+80
+(b) GSM8K accuracy (%)
+55.96
+29.6
+36.7
+68.97
+72.71
+78.85
+Qwen-SFT (AR): 78.01
+Published ~0.6B
+Controlled (Qwen3-0.6B)
+Published continuous (no AR verif.)
+AR-verified self-spec. (*)
+Matched AR baseline (Qwen-SFT)
+FloMoT + IAC (ours, no AR verif.)
+Figure 1 | Intelligence-task performance across ∼0.6B-scale models (Table 1). Left of the divider: published
+∼0.5B–0.65B continuous diffusion/flow baselines under their original protocols. Shaded region: controlled
+comparison from the same Qwen3-0.6B initialization and SFT data. Dashed lines mark the matched AR baseline
+(Qwen-SFT); hatched bars (∗) use inference-time AR self-speculative verification. Without any AR verification,
+FloMoT + IAC surpasses both all ∼0.6B continuous baselines and Qwen-SFT on HumanEval and GSM8K.
+(a)  Prefix encoder
+(b)  Denoiser
+(c)  Adaptive commitment
+clean K/V
+...
+f(x)
+:
+Prefix
+Noisy block
+CDLM head
+zk →zk+1
+K steps
+return
+return
+x
+x
++
++
+0
+1
+NLL gates
+return
+x
++
+...
+Emit
+Regenerate
+... f(x):
+return
+x
++
+Figure 2 | Overview of FloMoT and its verifier-free continuous generation pipeline. (a) A causal Transformer
+encodes prompt and accepted text. (b) A separate denoising Transformer receives clean keys and values at
+every layer and jointly refines noisy token embeddings. The local loop repeats denoising for 𝐾steps; stacked
+boxes denote Transformer layers. The two parameter sets form a MoT-style backbone. (c) IAC reads terminal
+and recent-step confidence from the denoising trajectory to commit a supported prefix; the remaining suffix is
+regenerated. The illustrated code pieces and prediction changes are schematic. The auxiliary training head is
+omitted.
+
+--- p.3 ---
+CDLMs Beat GPT
+3
+modeling (Chen et al., 2026b; Yang et al., 2026b; Luo et al., 2026; Jiang et al., 2026) and extended
+continuous diffusion and flow models to code generation and reasoning (Yang et al., 2026a; Li et al.,
+2026; Cheng, 2026; Chavan et al., 2026). However, the generation capabilities of continuous diffusion
+on challenging tasks remain insufficiently established. Existing continuous generators have either
+underperformed comparable AR baselines or relied on an AR next-token prediction (NTP) verifier at
+inference to correct draft errors. The latter makes it difficult to assess the capabilities of continuous
+diffusion itself. This motivates our central research question: Can a continuous diffusion language
+model outperform comparable autoregressive generation on challenging tasks using only its own denoiser
+and intrinsic signals?
+To investigate this question, we adopt a post-training approach that adapts a pretrained autoregressive
+language model to continuous diffusion. This allows us to leverage existing pretrained capabilities
+while providing a common starting point for comparing the two generation paradigms. Realizing the
+potential of continuous diffusion in this setting requires addressing two key challenges, one in model
+architecture and the other in inference.
+The first challenge lies in adapting pretrained autoregressive architectures to the distinct modeling
+requirements of continuous blockwise generation. The prompt and previously emitted tokens form
+a clean prefix that remains fixed throughout each denoising round, allowing its representations to
+be reused across steps. In contrast, the noisy representations of the upcoming block change at each
+denoising step, benefiting from bidirectional interactions among unresolved token positions. To accom-
+modate these different modeling requirements, we develop FloMoT (Flow Mixture-of-Transformers),
+drawing on Mixture-of-Transformers (Liang et al., 2025). Our architecture pairs a causal prefix
+encoder with a dedicated bidirectional denoising Transformer, both initialized from the pretrained
+AR model. At each layer, the prefix encoder supplies its keys and values to the denoiser. Denoising
+supervision a
+--- p.4 ---
+CDLMs Beat GPT
+4
+0
+5
+10
+15
+20
+25
+30
+Accepted draft tokens per proposal ( / AL ↑)
+Medusa (Vicuna-13B)
+EAGLE-3 (Qwen3-8B)
+EAGLE-2 (LLaMA-3.1-8B)
+DSpine (Qwen3-8B)
+Lafa (Qwen2.5-7B)
+DFlash (Qwen3-8B)
+EAGLE-3 (LLaMA-3.1-8B)
+Sigma-8B (distill-spec)
+FloMoT B=64 (greedy)
+FloMoT B=64 (Top-  0.6 + repair)†
+(a) HumanEval acceptance length
+2.78
+3.65
+4.71
+4.94
+5.4
+6.50
+6.74
+7.33
+15.97
+28.33
+0
+5
+10
+15
+20
+25
+30
+Accepted draft tokens per proposal ( / AL ↑)
+(b) GSM8K acceptance length
+2.64
+3.71
+4.24
+5.67
+5.8
+6.54
+6.23
+11.68
+13.98
+25.78
+AR speculative tree drafters
+Parallel / diffusion / flow drafters
+FloMoT B=64 (strict greedy)
+FloMoT B=64 (Top-  0.6 + repair)†
+Figure 3 | Emergent 𝐵= 64 acceptance length under speculative NTP verification on (a) HumanEval
+and (b) GSM8K. Scaled to 𝐵= 64 with 10 unguided Karras denoising evaluations (no distillation), FloMoT
+naturally attains 15.97/13.98 accepted draft tokens per proposal under strict greedy verification—already
+more than doubling autoregressive tree drafters and surpassing 7B–8B parallel/diffusion drafters including
+distilled Sigma-8B—and reaches 28.33/25.78 with Top-𝑝0.6 single-token internal repair (†relaxes exact greedy
+verification; full protocol and accuracy ablations in Table 2 and Appendix C.5).
+speculation into FloMoT slightly reduces accuracy relative to its verifier-free result. These comparisons
+indicate that adaptive commitment alone is insufficient to reproduce the observed performance and
+that AR self-speculation offers no additional accuracy benefit in our setting.
+Beyond generation quality, we investigate the second potential advantage of continuous diffusion:
+its capacity for parallel prediction over extended token sequences. Since accurate responses can be
+assembled through repeated short commitments, task-level performance alone does not reveal how
+long a continuation the model can jointly predict before updating the clean prefix. To probe this
+capability, we use speculative verification, measuring the number of draft tokens accepted from a
+single denoised block. We scale the training and inference block width to 𝐵= 64 without distillation,
+draft each block using 10 unguided Karras denoising steps, and use t
+
+================ 2612.39043 (32 pp) ================
+--- p.7 ---
+Published as a conference paper at ICLR 2027
+Table 1: Perplexity and SSD core latency across models. Config indicates bit precision for SSDi8,
+state-dimension pruning for GHOST, and local-head ratio for SERESA; speedup is measured relative
+to the corresponding baseline. See Appendix G for GHOST at 25% pruning.
+Model
+Method
+Config.
+Perplexity
+Speed
+Pile
+WikiText-2
+C4
+SSD (ms)
+Speedup
+Mamba2-1.3B
+Baseline
+–
+6.99
+10.42
+14.78
+7.47
+1.00×
+SSDi8
+8-bit
+7.04
+10.55
+14.89
+5.86
+1.27×
+GHOST
+N (50%)
+7.25
+11.77
+15.71
+4.81
+1.55×
+SERESA (ours)
+83.19%
+7.01
+10.43
+14.80
+3.70
+2.02×
+Mamba2-2.7B
+Baseline
+–
+6.28
+9.06
+13.26
+9.37
+1.00×
+SSDi8
+8-bit
+6.30
+9.13
+13.32
+7.17
+1.31×
+GHOST
+N (50%)
+6.61
+10.11
+13.74
+6.25
+1.50×
+SERESA (ours)
+81.25%
+6.29
+9.07
+13.27
+4.76
+1.97×
+Mamba2-8B
+Baseline
+–
+5.99
+7.25
+9.96
+15.76
+1.00×
+SSDi8
+8-bit
+6.06
+7.41
+10.08
+12.33
+1.28×
+GHOST
+N (50%)
+6.58
+7.90
+10.81
+9.50
+1.66×
+SERESA (ours)
+79.49%
+6.01
+7.26
+9.98
+8.85
+1.78×
+Nemotron-H-8B
+Baseline
+–
+7.59
+8.43
+13.57
+15.34
+1.00×
+SSDi8
+8-bit
+7.83
+8.72
+14.09
+12.17
+1.26×
+GHOST
+N (50%)
+8.56
+9.30
+14.98
+9.57
+1.60×
+SERESA (ours)
+78.38%
+7.59
+8.36
+13.54
+8.77
+1.75×
+Inter-Chunk Recurrence Restriction.
+Coverageh of local heads rapidly saturates with R, reach-
+ing 99.58% on average at R = Q, where Q denotes the chunk size, as analyzed in Appendix D.
+This indicates negligible recurrent contributions beyond R. SERESA therefore imposes the length-
+R restriction directly on inter-chunk computation. Global heads construct recurrent states from
+each chunk and propagate them across subsequent chunks, realizing full recurrence over M inter
+h
+,
+which captures contributions across chunks. Local heads, however, require only contributions with
+i−j < R. SERESA bypasses their full inter-chunk recurrence, eliminating operations for i−j ≥R.
+Consequently, the K local heads require neither inter-chunk recurrent states nor recurrence across
+inter-chunk states, thereby reducing computation. This removal eliminates the entire M inter
+h
+, shown
+as the gray region in Figure 2. However, this region also contains boundary-crossing contributions
+within R, highlighted in purple. These contributions must therefore be preserved even when i and j
+reside in different chunk
+--- p.8 ---
+Published as a conference paper at ICLR 2027
+of 83.19%, 81.25%, 79.49%, and 78.38%, respectively. We evaluate perplexity on Pile, WikiText-
+2 (Merity et al., 2017), and C4 (Raffel et al., 2020), along with downstream accuracy. We compare
+against full SSD, SSDi8 (Kim et al., 2026) with its 8-bit kernel, and GHOST (Menezes & Kyrillidis,
+2026) with the state dimension pruned from N = 128 to N = 64. Ablations use Mamba2-2.7B
+unless noted otherwise. The main experiments use an NVIDIA A5000 at batch size 16 and sequence
+length 2,048, with results averaged over 50 runs after 15 warm-ups. Implementation details are pro-
+vided in Appendix E; calibration-set-size sensitivity is examined in Appendix F.
+6.1
+LANGUAGE MODELING PERFORMANCE AND SSD ACCELERATION
+Table 2: Accuracy (%) on WikiHop, Hy-
+perpartisan, and ContractNLI for baseline
+and SERESA (ours).
+Task
+Model
+Baseline
+SERESA
+WikiHop
+Mamba2-1.3B
+25.3%
+25.0%
+Mamba2-2.7B
+27.3%
+27.0%
+Mamba2-8B
+36.0%
+35.0%
+Nemotron-H-8B
+43.3%
+43.0%
+Hyperpartisan
+Mamba2-1.3B
+63.5%
+62.8%
+Mamba2-2.7B
+63.8%
+63.8%
+Mamba2-8B
+45.3%
+45.8%
+Nemotron-H-8B
+74.3%
+73.3%
+ContractNLI
+Mamba2-1.3B
+13.0%
+13.3%
+Mamba2-2.7B
+17.3%
+16.8%
+Mamba2-8B
+48.8%
+48.8%
+Nemotron-H-8B
+28.5%
+30.3%
+We report language-modeling perplexity and SSD core
+speedup across four models in Table 1. SERESA re-
+stricts recurrence in 78–83% of SSD heads while
+maintaining perplexity close to the baseline on Pile,
+WikiText-2, and C4. It achieves SSD core speedups of
+2.02×, 1.97×, 1.78×, and 1.75× on Mamba2-1.3B,
+Mamba2-2.7B, Mamba2-8B, and Nemotron-H-8B, re-
+spectively, outperforming both SSDi8 with INT8 exe-
+cution and GHOST with 50% state-dimension pruning.
+Mamba-3 shows a similar trend with Mamba-2, with
+results and ERL analysis in Appendix H.
+We evaluate downstream accuracy on WikiHop (Welbl
+et al., 2018), Hyperpartisan (Kiesel et al., 2019), and
+ContractNLI (Koreeda & Manning, 2021). Table 2
+shows that absolute accuracy differences from the base-
+line remain within 1.8 percentage points across 12 model–task pairs. The largest decrease is 1.0 point
+for Mamba2-8B on WikiHop and Nemotron-H-8B on Hyperpartisan, while several pairs match or
+exceed the baseline. SERESA also maintains long-con
+--- p.9 ---
+Published as a conference paper at ICLR 2027
+PPL Increase vs. Baseline (%)
+1.5
+1.0
+0.5
+30
+50
+40
+0.0
+20
+~~
+2.0
+y-magnitude
+Random (5 seeds)
+46.49
+37.21
+Cum-decay
+SERESA (ours)
+Learning-based
+20.7921.51
+Pile
+WikiText-2
+17.3316.82
+C4
+(a)
+17.0
+9.20
+15.0 9.15
+9.10
+9.05
+11.0
+9.00
+p* = 81.25%
+PPL
+13.0
+9.0 50%
+Cumulative Head Quantile (%)
+60%
+70%
+80%
+90%
+100%
+(b)
+Figure 4: Ablations on Mamba2-2.7B. (a) Perplexity increase over baseline by head-selection crite-
+rion. (b) WikiText-2 perplexity versus local-head ratio; p⋆= 81.25% is selected by mean ERL.
+Head-Selection Criterion.
+We compare head-selection criteria while fixing the local-head ratio
+at 81.25% and R = 64, with exact boundary correction applied throughout. The alternatives are
+LongMamba-inspired input-dependent cumulative decay (cum-decay) (Ye et al., 2025), the learning-
+based criterion of DuoAttention (Xiao et al., 2025), y-magnitude, and random selection. In Fig-
+ure 4(a), SERESA yields the smallest relative PPL increases over the baseline: 0.26%, 0.12%, and
+0.08% on Pile, WikiText-2, and C4. The corresponding increases are 1.89%, 1.58%, and 0.79%
+for cum-decay, and 0.61%, 1.65%, and 0.60% for learning-based selection. These results show that
+jointly accounting for recurrent contribution to the SSD output and temporal lag improves head
+selection for recurrence restriction.
+Local-Head Budget.
+We vary the local-head ratio while keeping the recurrence length fixed at
+R = 64. As shown in Figure 4(b), the mean-ERL threshold selects a local-head ratio of 81.25%,
+at which WikiText-2 perplexity is 9.07, compared with 9.06 for the baseline. Perplexity increases
+gradually beyond this point and rises sharply as the ratio approaches 100%. A similar sweep on
+Mamba3-SISO-1.5B is provided in Table 15 of Appendix H.
+Table 4: Perplexity and SSD
+core speedup as SERESA com-
+ponents are added sequentially.
+Config.
+Perplexity
+SSD×
+Baseline
+9.06
+1.00×
++ Inter skip
+9.19
+1.91×
++ Intra restriction
+9.20
+2.16×
++ Boundary correction
+9.07
+1.97×
+Component Ablation.
+We evaluate SERESA’s components in
+Table 4. Removing full inter-chunk recurrence yields a perplex-
+ity of 9.19 and a 1.91× SSD speedup. Adding intra-chunk re-
+striction raise
+
+================ 2612.38631 (22 pp) ================
+--- p.8 ---
+Published as a conference paper at ICLR 2026
+Table 1: Evaluation on the Moving-MNIST dataset (Srivastava et al., 2015). We condition on
+100 frames, and then show results after generating 800 and 1200 frames. Bold: best performance.
+Underline: second-best performance.
+Trained on 300 frames
+100 →800
+100 →1200
+Method
+FVD ↓PSNR ↑SSIM ↑LPIPS ↓FVD ↓PSNR ↑SSIM ↑LPIPS ↓
+Transformer (Vaswani et al., 2017)
+159
+12.6
+0.609
+0.287
+265
+12.4
+0.591
+0.321
+Performer (Choromanski et al., 2021)
+234
+13.4
+0.652
+0.379
+275
+13.2
+0.592
+0.393
+CW-VAE (Saxena et al., 2021)
+104
+12.4
+0.592
+0.277
+117
+12.3
+0.585
+0.286
+ConvLSTM (Shi et al., 2015)
+128
+15.0
+0.737
+0.169
+187
+14.1
+0.706
+0.203
+ConvS5 (Smith et al., 2023)
+72
+16.0
+0.761
+0.156
+187
+14.5
+0.678
+0.230
+ConvT3
+79
+16.1
+0.776
+0.146
+118
+15.2
+0.746
+0.179
+Trained on 600 frames
+Transformer
+42
+13.7
+0.672
+0.207
+91
+13.1
+0.631
+0.252
+Performer
+93
+12.4
+0.616
+0.274
+243
+12.2
+0.608
+0.312
+CW-VAE
+94
+12.5
+0.598
+0.269
+107
+12.3
+0.590
+0.280
+ConvLSTM
+91
+15.5
+0.757
+0.149
+137
+14.6
+0.727
+0.180
+ConvS5
+47
+16.4
+0.788
+0.134
+71
+15.6
+0.763
+0.162
+ConvT3
+36
+17.7
+0.823
+0.104
+56
+16.7
+0.795
+0.131
+with ConvS5 at initialization. The other experiment setups for each task are provided in Section D.
+Implementation is available at https://github.com/voltwin-dev/ConvT3.
+5.1
+LONG-RANGE VIDEO MODELING AND GENERATION
+Video modeling requires capturing both spatial structures within each frame and temporal dynamics
+across long sequences. To evaluate such capability, we consider the Moving-MNIST dataset (Srivas-
+tava et al., 2015), a standard benchmark where digits move within a 2D frame.
+Following the task setup in ConvS5 (Smith et al., 2023), we train models to reconstruct 300 or 600
+input frames, and evaluate them at test time by 400, 800, and 1200 future frames from 100 observed
+frames. Baselines include Transformer (Vaswani et al., 2017), Performer (Choromanski et al., 2021),
+ConvLSTM (Shi et al., 2015), CW-VAE (Saxena et al., 2021), and ConvS5.
+ConvT3 consistently outperforms existing baselines, showing significant improvements across nearly
+all metrics. When trained on 300 frames, ConvT3 achieves the best PSNR, SSIM, and LPIPS
+scores and second-best FVD scores for both 800- and 1200-fr
+--- p.9 ---
+Published as a conference paper at ICLR 2026
+Table 2: Evaluation on Shallow-Water and Diffusion-Reaction datasets (Takamoto et al., 2022).
+Complex parameters were counted as two reals. Inference time was measured on A100 GPU. Bold:
+best performance. Underline: second-best performance. Dash: Not provided by source.
+Model
+#Params
+NRMSE ↓
+Time (s)
+Shallow-Water
+Diffusion-Reaction
+Train Step
+Evaluation Step
+AViT-B
+116M
+0.00047
+0.0110
+-
+-
+FNO-B
+115M
+0.00246
+0.0599
+-
+-
+UNet
+7M
+0.083−
+0.84−
+-
+-
+FNO
+927K
+0.0044
+0.12−
+-
+-
+AViT-Ti
+7M
+0.00053
+0.0090
+303 (2.31×)
+2.74 (2.06×)
+ConvS5
+6M
+0.00035
+0.0106
+131 (1.00×)
+1.33 (1.00×)
+ConvT3
+6M
+0.00033
+0.0087
+151 (1.15×)
+1.51 (1.14×)
+As shown in Table 2, ConvT3 achieved the best accuracy on both Shallow-Water and Diffusion-
+Reaction datasets while using significantly fewer parameters compared to large baselines. On
+Shallow-Water, ConvT3 performs comparably to ConvS5, while on Diffusion-Reaction, ConvT3
+achieved a substantial performance gain over ConvS5. Moreover, ConvT3 maintains efficiency close
+to ConvS5, demonstrating both effectiveness and scalability in modeling complex physical dynamics.
+5.2.2
+TRAINING STABILITY
+ConvS5 often exhibited training instability, whereas ConvT3 remained stable under the same ex-
+perimental and model configurations. As one representative instance shown in Figure 4, ConvT3
+maintains a smooth loss curve, while ConvS5 suddenly spikes. This behavior persisted across multiple
+random seeds, suggesting it is not from initialization effects.
+5.3
+MODEL ABLATIONS
+We conduct an ablation study on the standard Moving-MNIST task (Srivastava et al., 2015), predicting
+10 frames from 10 observed frames.
+In Table 3, we evaluate a variant of ConvT3, named MiniT3, which shares the same kernel slice across
+P × P hidden dimensions. This variant introduces structural alternation from ConvS5 to ConvT3,
+while minimizing the additional learnable parameter. Specifically, ConvT3 increases 3P parameters,
+but MiniT3 only increases 3 parameters per layer. Notably, MiniT3 significantly outperformed
+ConvS5 with only 24 additional parameters, demonstrating that the superior performance of ConvT3
+arises from its structural improvements 
+--- p.10 ---
+Published as a conference paper at ICLR 2026
+Table 3: (Ablations: Minimal parameterization.)
+MiniT3 outperformed ConvS5 despite the minimal
+increase in parameter numbers.
+Model
+#Params
+MSE ↓
+MAE ↓
+ConvS5
+24M
+11.57
+23.25
+MiniT3
+24M (+24)
+10.87
+21.64
+Table 4: (Ablations: Off-diagonal proportion.)
+Different proportions gave similar results.
+αH, αW
+MSE ↓
+MAE ↓
+1 (Symmetric)
+10.97
+22.12
+−1 (Skew-symmetric)
+10.99
+22.15
+Table 5: (Ablations: Number of blocks.)
+ConvT3 generally achieved better performance
+than ConvS5 under the same number of blocks.
+Model
+#Blocks
+MSE ↓
+MAE ↓
+ConvS5
+2
+13.15
+27.08
+4
+11.92
+24.64
+6
+11.13
+22.76
+8
+11.57
+23.25
+12
+10.68
+21.80
+ConvT3
+2
+12.91
+25.75
+4
+11.82
+25.31
+6
+11.11
+23.38
+8
+10.99
+22.15
+12
+10.57
+21.77
+Table 6: (Ablations: Kernel size.) The introduction of a 3 × 3 state kernel A, in contrast to
+relying solely on same-sized B and C kernels, resulted in notable performance gains. Bold: better
+performance under the same B and C settings. (More cases are provided in Table 12.)
+Model
+A kernel
+B kernel
+C kernel
+MSE ↓
+MAE ↓
+ConvS5
+1 × 1
+1 × 1
+1 × 1
+14.98
+30.60
+1 × 1
+1 × 1
+3 × 3
+12.74
+24.07
+1 × 1
+3 × 3
+1 × 1
+12.13
+24.35
+1 × 1
+3 × 3
+3 × 3
+11.57
+23.25
+ConvT3
+3 × 3
+1 × 1
+1 × 1
+14.68
+29.65
+3 × 3
+1 × 1
+3 × 3
+11.17
+23.04
+3 × 3
+3 × 3
+1 × 1
+11.69
+23.46
+3 × 3
+3 × 3
+3 × 3
+10.99
+22.15
+unstable dynamics that can hinder learning. This stability-oriented design was reflected in the
+experiments, where the model consistently exhibited smooth convergence and across datasets.
+In theory, ConvT3 can be generalized to N-dimensional data by extending the PTT construction as
+described in Section 3.4. However, our empirical validation was conducted on 2D datasets, which
+are the most prevalent and practically important modalities. The absence of experiments on higher-
+dimensional data remains a limitation of this study. Furthermore, we adopted fixed proportionality
+conditions for the parameterization of PTT tensors. While this choice ensured tractability, it may limit
+flexibility. A natural extension would be to allow these proportionalities to be learnable parameters,
+potentially improving adaptability while retaining structural interpretability.
+ETHICS STATEMENT
+This research
+
+================ 2612.37545 (50 pp) ================
+--- p.1 ---
+Rhine AI Lab
+: Building a Reasoning Diffusion Language
+Model with Resource-Efficient Training
+Andrea Miele*, Riccardo Tripodi*, Robin Faro*, Kimon Protopapas, Aurélien Lucchi, Ilija Bogunovic
+University of Basel
+*Equal contribution
+Abstract. We present Basil 1B, a one-billion-parameter block diffusion language model trained from
+scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B
+tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning
+included, about 2 × 1021 FLOPs, far less than we estimate for the models we compare with. Basil
+uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are
+looped, and self-conditioning between denoising passes. After supervised fine-tuning, we post-train it
+with reinforcement learning, train three domain experts and merge them, rescaling each merged update
+so that the sum does not break the model. On four reasoning benchmarks, Basil matches diffusion models
+of 1.7B to 8B parameters trained with 55 to 185 times more compute, and outperforms autoregressive
+models of its size. Self-speculative decoders and a dedicated inference engine let it commit several tokens
+per forward pass: it generates about 900 tokens per second on one H200 at its best accuracy, and more
+than 1,400 in FP8. We describe the full recipe: the training mixtures, what each stage cost, and the role
+of each component.
+Code: https://github.com/Rhine-AI-Lab/basil
+Project Page: https://basil.rhinelab.ai
+Model, Data, Checkpoints: https://huggingface.co/collections/Rhine-AI/basil
+Correspondence: basil@rhinelab.ai
+rhinelab.ai
+1
+Introduction
+Some small language models reason well, but despite their size, are expensive to train. The strongest models in
+the one-to-two-billion-parameter range are autoregressive. They are pretrained on two to thirty-six trillion tokens,
+and are then refined with distillation from much larger teachers and with reinforcement learning [2, 55, 72, 84].
+Diffusion language models allow fast, parallel decoding in any order: instead of committing one token at a time
+from left to right, they start from noise and refine man
+--- p.2 ---
+times its own (Section 7.3). We open-source the weights, the training and post-training pipeline, the data and
+the intermediate checkpoints, and report the data, tokens and GPU-hours of every stage (Sections 2 and 4;
+Appendix J).
+• A recipe within an academic budget. All pretraining and fine-tuning ran on a single node of eight H200
+GPUs, and the whole pipeline took about 1,900 GPU-hours (Table 29). The code, the data mixtures and the
+licence of every source are listed (Section 4; Appendix E).
+• A post-training recipe for small diffusion reasoners. Four choices matter most: decaying on short verified
+solutions rather than long distilled traces; training on examples both with and without reasoning, so that the
+model keeps both modes; learning from the model’s own verified traces instead of long traces from a much larger
+teacher; and, after reinforcement learning, merging three domain experts with each merged update rescaled
+to the size of a single expert’s, which prevents the collapse of a naive sum (Section 5). We compare three of
+them, the decay mixture, the self-traces and the merge, with an alternative trained under the same conditions
+(Sections 5.7, 8.1 and 8.2).
+• Fast decoding. An inference engine and decoders that decode several tokens per forward pass make Basil 1B
+three times faster than stepwise decoding (one token per forward pass) at the same accuracy, and Basil 1B-TSD
+reaches up to 1,419 tokens per second on one H200 (Section 6).
+• A strict, reproducible evaluation of both reasoning modes and of 16 other models, in 21 configurations,
+under one protocol, with an analysis of the failure modes we observe: repetition loops and reasoning that never
+closes (Sections 7 and 8).
+Main results.
+Figure 1 places Basil among the other models we evaluated, each at its best configuration, on the
+full GSM8K, MATH-500, MBPP and HumanEval test sets, all evaluated on one H200 (Section 7.3). Basil 1B-TSD
+averages 50.9%, on par with SDAR-1.7B (50.8%) and LLaDA-1.5-8B (50.4%) and ahead of Gemma-3-1B (48.2%),
+SmolLM2-1.7B (36.1%), Llama-3.2-1B (36.5%) and OLMo-2-1B (32.5%), with 6 to 185 times less training compute
+than we estimate for each of them. It remains well below Q
+--- p.3 ---
+1021
+1022
+1023
+1024
+Training compute (FLOPs)
+30
+40
+50
+60
+70
+80
+90
+Mean accuracy (%)
+Basil 1B-TSD
+DiffusionGemma-26B
+Uno-7B
+FLARE-4B
+LLaDA-2.1-mini
+Uno-0.9B
+Dream-7B
+SDAR-1.7B
+LLaDA-1.5-8B
+Qwen3-1.7B
+DeepSeek-R1-Distill-1.5B
+MobileLLM-R1.5
+Gemma-3-1B
+Llama-3.2-1B
+SmolLM2-1.7B
+OLMo-2-1B
+Basil
+Diffusion and hybrid
+Autoregressive
+Figure 1: Accuracy against training compute. Unweighted mean accuracy on the full GSM8K, MATH-500,
+MBPP and HumanEval test sets, every model evaluated on one H200 (Table 13), against training FLOPs on a log
+scale. One point per model, at its best configuration; LLaDA-8B is left out because LLaDA-1.5-8B is its fine-tuned
+version, with the same estimated training compute and a higher score (50.4% against 49.6%). Basil matches
+SDAR-1.7B and LLaDA-1.5-8B with 6 to 500 times less training compute than the other models. Basil’s FLOPs
+are counted by its trainer for pretraining and fine-tuning, including the doubled clean-and-noisy row and the loops,
+which make each training token more expensive, plus an estimate of under 8% for post-training (Appendix J); by
+the 6× parameters × tokens rule they would be 5.3 × 1020. FLOPs for the other models are estimates by that
+rule, 6× active parameters × training tokens, including any model they were initialised from, so the comparison if
+anything favours them.
+3
+Model
+3.1
+Backbone
+Table 2: Architecture.
+Configuration
+Stored blocks
+14
+Width / heads
+2048 / 32 (head dim 64)
+KV heads
+32 (no GQA)
+Feed-forward
+GELU, 8192, with biases
+Normalisation
+LayerNorm, gain only
+Positions
+RoPE, base 5 × 105
+Looped blocks
+2–6 (5 of 14)
+Loops S
+U{1..4} train, 4 test
+Vocabulary
+65,536
+Parameters
+Feed-forward (14 blocks)
+469.9M
+Attention QKV
+176.2M
+Attention output
+58.7M
+adaLN modulation
+22.2M
+Token embedding
+134.2M
+Output head (untied)
+134.2M
+Loop write (loopholing)
+4.2M
+Norms, time MLP
+0.6M
+Total
+1,000.3M
+Basil’s denoiser is a diffusion transformer [56] with 14 blocks
+of width 2048 (Table 2). Each block has 32 attention heads
+of dimension 64 with full multi-head attention (no grouped
+keys and values), a fused bias-free QKV projection, and a
+two-matrix GELU feed-forward layer of width 8192. Nor-
+malisation is pre-norm LayerNorm 
+
+================ 2612.36394 (10 pp) ================
+--- p.2 ---
++0.42/ + 0.13/ −0.11 pp of multiply-using int8 accuracy.
+Our contributions are:
+• A spike-driven SSM in which the residual stream is binary
+and all heavy weight layers are accumulate-only (98.6%
+of weight operations), with a soft-reset state-space core
+that is schedule-invariant: the same iterate is trained by
+a parallel scan and deployed as a sequential sweep, giv-
+ing zero label-level train–deploy gap (vs. −20.3 pp under
+ideal LIF deployment on PTB) and no retraining.
+• A parallel input-projected gate, decoupled from the re-
+current state so that the whole gate sequence has constant
+temporal parallel depth and its logit is an associative inte-
+ger sum, turning the per-timestep cross-channel coupling
+of a state-dependent gate (1,200 syncs/PTB sample) into
+a single per-block integer all-reduce and making bit-exact
+channel-parallel deployment possible.
+• A bit-exact power-of-two int8 deployment on the FPGA-
+prototyped MindCore neuromorphic SoC, with test-
+independent calibration-driven precision allocation and
+an analysis showing that, absent normalization, state-
+quantization error compounds along time and depth, so
+the recurrent state, not the weights, is the precision bot-
+tleneck.
+• Mul-Free Firefly, the fully multiplier-free deployed form
+that removes the network’s last real multiplies (the per-
+channel state leak, the event-gate logit, and the in-
+put/output projections) by constraining them to two-term
+additive powers of two (shift-and-add), leaving no multi-
+plier anywhere in the spike core.
+Together these make Firefly a fully multiplier-free spik-
+ing SSM verified bit-exact on real hardware. Across PTB,
+ADFTD, and PTB-XL, trained Firefly matches the strongest
+transformer baselines at 11–110× fewer parameters and one
+to three orders of magnitude lower estimated op-count en-
+ergy, while deployed multiplier-free Firefly runs channel-
+parallel at sub-watt dynamic power.
+Related Work
+State-Space Models and Spiking Variants.
+State-space
+models have emerged as a linear-time alternative to the
+quadratic self-attention of Transformers (Vaswani et al.
+2017). Structured SSMs (Gu, Goel, and Ré 2022; Smith,
+Warrington, and Linderman 2023) and their convolutional
+and 
+--- p.4 ---
+(a) State-dependent gate (prior spike-based SSM)
+(b) Input-projected gate (Firefly, ours)
+Figure 2: Why the gate must be input-projected. (a) The state-dependent gate reads the joint recurrent state, so channel partitioning
+would demand an all-gather every timestep. (b) The input-projected gate depends only on a fixed input window, so its gates
+reduce by one integer all-reduce and the recurrence deploys sequentially or channel-parallel with identical spikes (Fig. 3).
+Wenc, Wdw, Wout all receive binary inputs and are therefore
+accumulate-only (1) (98.6% of weight operations). Readout
+is a rate decode ˆy = Whead
+(︁1
+L
+∑︁
+t s(N)
+t
+)︁
+, where 1/L folds
+into the quantized head scale so hardware uses exact spike
+counts. The full model is shown in Fig. 1, summarized in
+Algorithm 1, and contrasted with SpikeMamba in Table 1.
+Parallel Input-Projected Gating.
+A state-dependent gate
+that reads the instantaneous spike-rate and membrane vari-
+ance has an Ω(L) sequential dependency because those
+statistics depend on past gates (Fig. 2). We instead com-
+pute the gate from the input spikes z with a short window
+k,
+ϕ(zt) =
+[︁
+AvgPoolk(z2)t ∥|zt −zt−1|
+]︁
+,
+gt = Θ
+(︁
+σ(w⊤
+g ϕ(zt) + bg) −τ
+)︁
+,
+(7)
+which depends only on the fixed input window zt−k+1:t
+(k=5) and not on v or g<t; hence {gt} has O(1) tempo-
+ral parallel depth with respect to L. On binary z, z2=z, so
+the first term is a local firing rate and |∆z| marks spike transi-
+tions, a natural event signal (in integer hardware, AvgPoolk
+is a k-step spike count with 1/k folded into the quantized gate
+weights). Training keeps the forward hard and the backward
+smooth with a straight-through estimator. Because the logit
+w⊤
+g ϕ(zt) + bg is an associative sum over channels, channel-
+partitioned cores each contribute a partial sum and a single
+integer all-reduce yields identical gates on every core, the
+property that makes the channel-parallel deployment of the
+next section possible (Fig. 3).
+Schedule-Invariant State-Space Core.
+The motivating
+gated soft-reset LIF recurrence with input current I =
+Wdw∗z and zero initial state (v0=0) holds the membrane
+state whenever the gate is closed (gt=0, no leak, no input, no
+spike, analogous to ∆t
+--- p.5 ---
+PE 0, 0
+Host I/O
+No compute
+PE 0, 1
+HEAD
+ch 0 - 42
+PE 1, 1
+MID
+ch 43 - 85
+PE 1, 0
+TAIL
+ch 86 - 127
+PE0,1
+PE1,1
+PE1,0
+in_proj
+in_proj
+in_proj
+0.44 s
+0
+0.1
+0.2
+0.3
+gather s
+enc
+enc
+enc
+SSM
+SSM
+SSM
+gather z
+out
+out
+out
+gather s
+Firefly Block 1
+Block 2
+Block 2
+Block 2
+Block 3
+Block 3
+Block 3
+Block 4
+Block 4
+Block 4
+gather s
+gather s
+gather s
+head
+Full s
+× 8.38 Speedup
+(b) Channel-parallel mapping
+every PE owns a slice of every block
+seconds per sample (measured on FPGA Hardware 100 MHz) 
+Channel split across the same 3PEs ⇒full utilization (needs the input-projected gate) 
+Gate g
+all 3 PEs concurrent on Firefly Block × N
+all-gather s, z + all-reduce g (bit-exact) 
+PE 0, 0
+Host I/O
+No compute
+PE 0, 1
+in_proj
++ Block 0, 1
+PE 1, 1
+Block 2
+PE 1, 0
+Block 3 + head
+PE0,1
+PE1,1
+PE1,0
+in_proj + Block 0, 1
+Block 2
+Block 3 + head
+3.70 s
+0
+1
+2
+3
+(a) Sequential mapping
+Layers split across PEs ⇒~1/3 mesh utilization 
+seconds per sample (measured on FPGA Hardware 100 MHz) 
+Figure 3: Layer-partitioned vs. channel-parallel deployment on three PEs. (a) Layer-partitioned mapping (labeled Sequential
+in diagram) activates one PE at a time (∼1/3 utilization, 3.70 s scalar and 1.56 s vector). (b) Channel-parallel mapping gives
+each PE a channel slice of every block, communicating only via bit-packed spike all-gathers and one integer gate all-reduce (7)
+(bit-exact to (a)). Matched-kernel parallel mapping yields 2.40–2.66× speedup, reaching 0.65 s vector and 0.44 s multiplier-free
+(8.38× end-to-end, Table 3).
+Algorithm 1 Firefly Multiplier-Free Parallel Inference
+Require: Input xq (int16, 23), PE slice Cp, N=4.
+1: in_proj: 2-term shift-add(xq, W q
+in), shift+bias, LIF →s(0)
+Cp.
+2: for block ℓ= 1 to N do
+3:
+Bit-packed ring all-gather of s(ℓ−1).
+4:
+enc: Accum. active W q
+enc,Cp, shift+BN bias, LIF →zCp.
+5:
+IP-Gate: Partial int32 logit (5-step count, |∆zCp|), all-
+reduce, sign →g.
+6:
+SSM (Cp): I=dwconv4(zCp), K=2 passes (10), hold
+(gt=0), 2-shift leak (12) →sCp.
+7:
+Bit-packed ring all-gather of s.
+8:
+out: Accum. W q
+out,Cp, shift+bias, +s(ℓ−1)
+Cp
+, LIF →s(ℓ)
+Cp.
+9: end for
+10: Gather s(N); head: ∑︁
+t s(N)
+t
+, 2-term W q
+head, argmax.
+Bit-Exact Integer Pipeline.
+All scales are powers of
+two, so
+
+================ 2612.41051 (20 pp) ================
+--- p.4 ---
+VSS Encoder
+ConvSSM Decoder
+Input X (3 × H × W)
+LocalVarianceChannel
++1 channel · 0 params
+ConvStem
+4 → 16 → 32 → 64 · H × W
+Stage 1 · 64 ch · H/2
+omni-scan
+Stage 2 · 128 ch · H/4
+zigzag-scan
+Stage 3 · 256 ch · H/8
+omni-scan
+Stage 4 · 512 ch · H/16
+zigzag + GPR + ASSAM (Figure 2)
+DWT-LL prior
+Haar, 4 levels → H/16
+proj → 512 ch
+RCBA bottleneck
+512 ch · H/16
++
+b
+γ ·
+D4 · depth 2
+256 ch · H/16 · zigzag
+D3 · depth 3
+128 ch · H/8 · zigzag + SSBA
+D2 · depth 2
+64 ch · H/4 · zigzag
+D1 · depth 1
+32 ch · H/2 · zigzag
+Segmentation head
+Conv 1×1 + OilPrototypeAttention
+Output
+5 classes · H × W (bilinear ×2)
+AG
+AG
+AG
+AG
+Deep supervision
+(training only)
+D2: 0.40
+D3: 0.20
+D4: 0.10
+Legend
+■ VSS encoder (green)   ■ RCBA bottleneck (blue)   ■ DWT-LL branch (yellow)
+■ ConvSSM decoder (gray)   ■ Segmentation head + OilPrototypeAttention (pink)
+– – – skip connection via AttentionGate (AG)   ·   ⊕ addition (b = RCBA(s4) + γ·proj(LL))
+Three priors: LocalVarianceChannel (input) · DWT-LL (bottleneck) · OilPrototypeAttention (head)
+Figure 1. Overall architecture of the Mamba-oil model. Green indicates the VSS encoder stages; blue indicates
+the bottleneck, a residual block with channel and spatial attention (RCBA) whose output is summed with the
+gated DWT-LL branch (yellow); grey indicates the ConvSSM decoder with a spatial-spectral boundary-aware
+(SSBA) module at stage D3; pink indicates the segmentation head with OilPrototypeAttention; dashed lines
+indicate skip connections through AttentionGate (AG). Deep supervision is used only during training.
+appends one local-variance channel without trainable parameters and forms a four-channel tensor. This
+tensor is processed by ConvStem, a sequence of three 3 × 3 convolutions with stride 1, BatchNorm,
+and ReLU, which expands the number of channels as 4 →16 →32 →64 while preserving the full
+spatial resolution 𝐻× 𝑊. Downsampling is performed inside the VSS encoder: each of the four stages
+begins with a stride-2 convolution, so the stage outputs have resolutions 𝐻/2, 𝐻/4, 𝐻/8, and 𝐻/16,
+with 64, 128, 256, and 512 channels and depths (2, 2, 4, 2), respectively. Omni-scan is applied at stages
+1 and 3, while zigzag-scan (Yang et al., 2024; Hu et al.
+--- p.5 ---
+Table 1. Distribution of parameters of the Mamba-oil model at inference.
+Component
+Parameters, ×106
+Share, %
+LocalVarianceChannel
+0
+0.00
+ConvStem
+0.024
+0.06
+VSS encoder, stages 1–3
+3.678
+8.50
+VSS encoder, stage 4 (incl. GPR and ASSAM)
+9.562
+22.09
+RCBA bottleneck
+4.770
+11.02
+DWT-LL branch and projector
+0.595
+1.37
+ConvSSM decoder D4–D1 (incl. SSBA and AttentionGate)
+24.658
+56.96
+Segmentation head
+0.0002
+< 0.01
+OilPrototypeAttention
+0.0042
+0.01
+Total
+43.291
+100.0
+2.2
+Local-Variance Channel
+The damping of capillary waves makes the backscatter within an oil slick locally more homogeneous
+than that of the surrounding sea, whereas look-alikes often exhibit heterogeneous texture; such local
+statistics are a classical cue for oil/look-alike discrimination (Brekke and Solberg, 2005). We therefore
+add a local-variance map to the input as an explicit prior.
+For the greyscale projection 𝑔(𝑝) = 1
+3
+∑︁
+𝑐X(𝑐, 𝑝), the variance is computed in a 7 × 7 window Ω𝑝
+with a fixed box filter:
+𝜎2(𝑝) =
+1
+|Ω𝑝|
+∑︁
+𝑞∈Ω𝑝
+𝑔(𝑞)2 −
+(︂
+1
+|Ω𝑝|
+∑︁
+𝑞∈Ω𝑝
+𝑔(𝑞)
+)︂2
+.
+(1)
+The map is normalised per image by its maximum and concatenated with X, giving a four-channel input.
+The module has no trainable parameters and adds less than 0.1 GFLOPs at 512 × 512.
+2.3
+VSS-Based Encoder
+The encoder is a four-stage hierarchy of Visual State Space (VSS) blocks based on VMamba (Liu et al.,
+2024). Each block follows a pre-norm design: the tokens undergo layer normalisation (LN) and are
+processed by selective state-space scanning built on the S6 operator (Gu and Dao, 2024), followed by a
+feed-forward network (FFN) sublayer (hidden dimension 2𝐶); both sublayers have residual connections.
+The scanning pattern alternates across stages. Stages 1 and 3 use omni-scan, based on the four-
+directional cross-scan of VMamba (Liu et al., 2024): the feature map is traversed in row-major and
+column-major order and in the reverse of each, the four sequences are processed by a single SSM with
+shared weights, and the outputs are averaged. Stages 2 and 4 use zigzag-scan, a single boustrophedon
+pass in which consecutive rows are traversed in alternating directions, so that consecutive tokens remain
+spatial neighbours; it is similar in motiv
+--- p.10 ---
+cross-entropy and soft Dice losses is applied; the target mask is resized to the stage resolution by nearest-
+neighbour interpolation. The stage contributions are summed with weights (0.40, 0.30, 0.20, 0.10),
+favouring higher resolutions. The loss enforces a consistent oil signal across the range of slick sizes and
+stabilises gradient propagation to the early encoder stages.
+2.7.4
+Phase-Based Schedule
+The total loss at epoch 𝑘is
+L(𝑘) = Lseg + Laux + 𝑤ms Lms + 𝑤(𝑘)
+Tv LTv + 𝑤(𝑘)
+Lv LLovász,
+(10)
+where 𝑤ms = 0.05 is constant from the first epoch, while the oil-specific losses are introduced stepwise
+(Table 2). The schedule follows a curriculum: the base multiclass segmentation is stabilised first, the
+recall-oriented Tversky loss is then added, and the Lovász surrogate of IoU is introduced last. From
+epoch 31 onwards, the composition of the loss remains fixed until the end of training.
+Table 2. Phase-based weight schedule of the loss function.
+Component
+Phase 1 (1–10)
+Phase 2 (11–30)
+Phase 3 (31–100)
+Frequency-ratio CE
+1.0
+1.0
+1.0
+Jaccard
+1.0
+1.0
+1.0
+Deep supervision (Laux)
+1.0
+1.0
+1.0
+BLV noise
+on
+on
+on
+Oil multi-scale auxiliary (Lms)
+0.05
+0.05
+0.05
+Tverskyoil (𝛼= 0.7)
+0
+0.10
+0.10
+Lovászoil
+0
+0
+0.15
+2.8
+Metrics
+Segmentation quality is evaluated with the Intersection over Union (IoU) and its class-wise average,
+mIoU, the standard metrics for M4D. All metrics are computed at the dataset level: a single confusion
+matrix is accumulated over the whole test set, from which the true-positive (TP𝑐), false-positive (FP𝑐),
+and false-negative (FN𝑐) pixel counts of each class 𝑐are obtained:
+IoU𝑐=
+TP𝑐
+TP𝑐+ FP𝑐+ FN𝑐
+,
+mIoU = 1
+𝐶
+𝐶
+∑︁
+𝑐=1
+IoU𝑐,
+F1 =
+2 TP
+2 TP + FP + FN,
+(11)
+where 𝐶= 5 for M4D. Here 𝐶denotes the number of classes. Dataset-level aggregation avoids the
+instability of per-image averaging on images in which rare classes are absent.
+In the binary oil/non-oil setting, F1, pixel accuracy (ACC), and the IoU of the oil class are reported,
+following Li et al. (2025). Recall is particularly important for operational monitoring, since a missed spill
+is more costly than a false alarm, which is consistent with the recall-oriented Tversky loss (Section 2.7).
+2.9
+Datasets and 

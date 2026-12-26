@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>架构、训练与单位算力效率</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f4;color:#19384b;margin:0;font:16px/1.8 system-ui,"PingFang SC",sans-serif}
+nav{display:flex;gap:24px;white-space:nowrap;padding:12px 5vw;background:#153246;position:sticky;top:0;z-index:5;overflow:auto;font-size:14px}nav a{color:white;text-decoration:none}nav b{color:#95e1ca}main{max-width:1140px;background:white;margin:auto;padding:32px 5vw 120px}
+h1,h2,h3{line-height:1.4}h1{font-size:clamp(24px,3.3vw,38px)}h2{margin-top:46px;border-top:2px solid #c1ded7;padding-top:18px;font-size:23px}h3{margin-top:36px;color:#087368}a{color:#007167}section,article,h1,h2{scroll-margin-top:77px}.wrap,pre,math{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}td,th{border-bottom:1px solid #d6e3e3;padding:9px;text-align:left;vertical-align:top}th{background:#e1f1ec}tr:nth-child(even){background:#f7fafa}li{margin:10px auto}img{width:100%}figure{margin:22px auto}figcaption,small{font-size:14px;color:#526877}figcaption{text-align:center}section{padding:18px;background:#edf6f3;margin-top:45px;border-top:4px solid #097969}section h2{padding:0;border:none;margin:0}input,select,button{max-width:100%;font:inherit;padding:6px;margin:6px 5px;border-radius:4px;border:1px solid #a2baba;background:white}
+#list{max-height:480px;background:white}#list th{position:sticky;top:0}#list td{font-size:13px;overflow-wrap:anywhere}#list td:first-child{min-width:146px}#list table{min-width:760px}button{cursor:pointer;color:#006055}.out{font-weight:bold;color:#005e50;margin-top:12px}.box{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:680px){main{padding:16px}section{padding:10px}.wrap table{min-width:560px}nav{gap:18px}}
+@media print{nav,section{display:none}main{padding:0}tr,img{break-inside:avoid}}
+</style>
+<nav><b>架构效率 / 03</b><a href="#top">报告</a><a href="#db">模型库</a><a href="#calc">精度计算</a><a href="#guide">论文评价手册</a></nav>
+<main><article id="top">REPORT_HERE</article>
+<section id="db"><h2>模型资料库</h2><p>按名称、机构、年份或领域检索。来源为 Epoch AI，原始字段及注释保留在资料包。数字是理论运算量或来源估算，空白表示缺失。</p>
+<input id="find" type="search" placeholder="输入关键词，例如 LSTM" size="26"><select id="keep"><option>全部模型</option><option>有训练量</option><option>报告或计数且标为 Confident</option></select>
+<button id="prev">上一页</button><button id="next">下一页</button><div id="count"></div>
+<div class="wrap" id="list"><table><thead><tr><th>模型与来源</th><th>日期</th><th>领域</th><th>参数</th><th>训练量</th><th>置信标记</th><th>机构</th><th>估算方式</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="calc"><h2>达标倍率能否分辨到 1%？</h2><p>输入两种模型在同一目标下最后未达标和第一次达标的理论成本。可用相同单位的任意倍数。只假定单调，忽略读数误差。</p>
+<div class="box"><label>A 未达标 <input id="al" type="number" value="1" style="width:105px"></label><label>A 达标 <input id="au" type="number" value="2" style="width:105px"></label></div>
+<div class="box"><label>B 未达标 <input id="bl" type="number" value="2" style="width:105px"></label><label>B 达标 <input id="bu" type="number" value="4" style="width:105px"></label></div><div class="out" id="bound"></div>
+<h3>结构预测演示</h3><p>仅对因果序列模型。每组层依次填写层数、显式窗口、读取项数、查询维数、状态更新标记、快速 MLP 标记，用英文逗号分隔。多组用 / 分隔。参考下方手册。</p>
+<label>序列长度<input id="context" value="8192" type="number"></label><br><label>A<input size="46" id="pa" value="3,0,128,128,1,0 / 1,8192,8192,256,0,0"></label><br><label>B<input id="pb" size="46" value="3,4096,4096,64,0,0 / 1,8192,8192,64,0,0"></label>
+<div class="out" id="guess"></div><small>仅供复核公式。组合公式整篇论文留出时的典型误差约 67%，未通过 1% 验收。</small></section>
+<article id="guide">METHOD_HERE</article></main>
+<script>
+const models=MODELS_HERE,co=COEF_HERE,el=id=>document.getElementById(id);let page=0;
+function db(){
+ const q=el('find').value.trim().toLowerCase(),i=el('keep').selectedIndex;
+ const a=models.filter(r=>(!i||+r[4]>0&&(i===1||r[5]==='Confident'&&['Operation counting','Reported','Reported,Operation counting','Operation counting,Reported'].includes(r[8])))&&[r[0],r[1],r[2],r[7]].join(' ').toLowerCase().includes(q));
+ const max=Math.max(1,Math.ceil(a.length/30));page=Math.max(0,Math.min(max-1,page));el('count').textContent=a.length+' 条 · 第 '+(page+1)+' / '+max+' 页';
+ el('rows').replaceChildren();
+ for(const r of a.slice(page*30,page*30+30)){
+ let tr=document.createElement('tr');
+ for(const k of [0,1,2,3,4,5,7,8]){
+ let td=document.createElement('td'),v=r[k]||'';
+ if(k===0&&/^https?:\/\//.test(r[6])){let a=document.createElement('a');a.href=r[6];a.textContent=v;td.append(a)}
+ else td.textContent=(k===3||k===4)&&+v>0?(+v).toExponential(3):v;tr.append(td)}
+ el('rows').append(tr)}
+}
+function rate(){const [a,b,c,d]=['al','au','bl','bu'].map(k=>+el(k).value);
+ const l=c/b,u=d/a,e=Math.sqrt(u/l)-1;
+ el('bound').textContent=(a>0&&b>a&&c>0&&d>c&&Number.isFinite(e))?'成本 B / A 在 '+l.toPrecision(5)+' 至 '+u.toPrecision(5)+' 之间。最佳保守点为 '+Math.sqrt(l*u).toPrecision(5)+'，最坏误差 '+(100*e).toFixed(3)+'%。'+(e<=.01?'预算间隔符合 1% 条件，仍需检查测量误差。':'不能保证 1%。'):'每组都应有两个正数，前者小于后者。'}
+function feature(s,t){let a=0,b=0,c=0;
+for(const row of s.split('/')){let arr=row.split(',');let [n,w,m,q,u,h]=arr.map(Number);
+if(!Number.isInteger(t)||t<1024||t>32768||arr.length!==6||!arr.every(v=>v.trim()&&Number.isSafeInteger(+v))||n<1||m<1||w<0||w>t||q<0||u<0||u>1||h<0||h>1)return null;
+a+=n*Math.min(m-1,q)/m;b+=n*w;c+=n}
+return [a/c,-Math.log1p(b/c/12288)]}
+function calc(){let [a,b]=['pa','pb'].map(k=>feature(el(k).value,+el('context').value));el('guess').textContent=a&&b?'预测成本 B / A　'+['read','work','both'].map((k,j)=>['读出 ','开销 ','组合 '][j]+Math.exp((co[k].select||0)*(a[0]-b[0])+(co[k].paircost||0)*(a[1]-b[1])).toFixed(3)+' 倍').join('　'):'请检查层的 6 个整数和 1024–32768 的输入长度。'}
+el('prev').onclick=()=>{page--;db()};el('next').onclick=()=>{page++;db()};
+el('find').oninput=el('keep').onchange=()=>{page=0;db()};
+for(let k of ['pa','pb','context']) el(k).oninput=calc;
+for(let k of ['al','au','bl','bu']) el(k).oninput=rate;
+db();rate();calc();
+</script></html>

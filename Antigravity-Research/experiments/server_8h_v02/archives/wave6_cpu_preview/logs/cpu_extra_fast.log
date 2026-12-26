@@ -1,0 +1,12 @@
+[CPU EXTRA] Part B (FIRST): 64 high-res Wave 5A emergence runs across 16 workers...
+[CPU EXTRA] Part B DONE (64 runs, 41.2s)
+[CPU EXTRA] Part A: 128 classical fits across 16 workers...
+/root/miniconda3/lib/python3.12/site-packages/sklearn/svm/_base.py:1295: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+/root/miniconda3/lib/python3.12/site-packages/sklearn/svm/_base.py:1295: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+/root/miniconda3/lib/python3.12/site-packages/sklearn/svm/_base.py:1295: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+/root/miniconda3/lib/python3.12/site-packages/sklearn/svm/_base.py:1295: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+[CPU EXTRA ALL DONE] Part A=128 Part B=64 total_s=251.7s

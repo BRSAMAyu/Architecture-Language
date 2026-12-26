@@ -1,0 +1,101 @@
+seed wins [93 93 92 65] sign-changes 28
+depth cohorts count    393.000000
+mean       0.048748
+std        0.015733
+min        0.003297
+25%        0.037272
+50%        0.046667
+75%        0.057483
+max        0.100234
+Name: gap, dtype: float64
+joint sizes budget
+1.000000e+18     55
+3.000000e+18     90
+1.000000e+19    112
+3.000000e+19    113
+1.000000e+20     87
+dtype: int64
+           budget  target  tries family    n  hits   success
+350  1.000000e+19     3.1      1      Q  112    37  0.330357
+351  1.000000e+19     3.1      1      O  112     7  0.062500
+354  1.000000e+19     3.1      4      Q  112    37  0.804301
+355  1.000000e+19     3.1      4      O  112     7  0.230338
+358  1.000000e+19     3.1     16      Q  112    37  0.999102
+359  1.000000e+19     3.1     16      O  112     7  0.670994
+362  1.000000e+19     3.1     48      Q  112    37  1.000000
+363  1.000000e+19     3.1     48      O  112     7  0.982853
+largest MAD sign error floor 4.194328676469109
+sensitivity values
+    paper      A           B   K  log_gain
+383   TTT     TF  TTT-Linear  16 -3.723133
+392   TTT     TF     TTT-MLP  16 -3.527738
+410   TTT  Mamba          TF  32  4.373643
+446   TTT     TF     TTT-MLP  32 -4.242857
+          min  median    max
+rule                        
+K2      1.236   1.302  1.347
+K4      1.245   1.292  1.334
+K8      1.245   1.280  1.325
+best    1.236   1.278  1.324
+mean    1.238   1.313  1.357
+median  1.200   1.312  1.367
+paper   1.236   1.278  1.324
+  domain        budget       TF    Hyena  TF_gain_bits
+0    DNA  8.000000e+18   3.4574   3.3169       -0.0598
+1    DNA  2.000000e+19   3.4225   3.2548       -0.0724
+2    DNA  4.000000e+19   3.3441   3.2046       -0.0615
+3    DNA  8.000000e+19   3.3014   3.1393       -0.0726
+4   Pile  8.000000e+18  11.2688  13.6670        0.2784
+5   Pile  2.000000e+19   9.7776  11.0470        0.1761
+6   Pile  4.000000e+19   8.8061   9.9496        0.1761
+7   Pile  8.000000e+19   7.8550   8.8712        0.1755
+mode  quant              score      test  n  raw_sign  fitted_sign  MAE_log2  typical_factor  skill
+ log    0.5            density ArchSpace  6     1.000        1.000     0.192           1.142  0.790
+ log    0.5            density   Griffin  3     0.667        0.667     0.943           1.923  0.046
+ log    0.5            density       MAD  6     0.667        0.667     1.322           2.500  0.069
+ log    0.5            density       TTT 48     0.708        0.708     0.552           1.466  0.287
+ log    0.5            density     macro 63     0.760        0.760     0.752           1.685  0.133
+ log    0.5               rank     macro 63     0.589        0.505     0.967           1.955 -0.364
+ log    0.5              slots     macro 63     0.323        0.490     1.010           2.013 -0.322
+ log    0.5             pooled     macro 63     0.844        0.844     0.800           1.741  0.103
+ log    0.5        log_density     macro 63     0.760        0.760     0.812           1.756  0.075
+ log    0.5       density+rank     macro 63     0.760        0.677     0.878           1.838 -0.293
+ log    0.5 density+rank+slots     macro 63     0.760        0.641     1.353           2.554 -1.833
+  mode  quant   score  test  n  raw_sign  fitted_sign  MAE_log2  typical_factor  skill
+linear   0.25 density macro 63     0.786        0.786     0.875           1.834  0.078
+linear   0.50 density macro 63     0.745        0.745     0.669           1.590  0.143
+linear   0.75 density macro 63     0.797        0.797     0.700           1.624  0.152
+   log   0.25 density macro 63     0.771        0.771     0.842           1.792  0.104
+   log   0.50 density macro 63     0.760        0.760     0.752           1.685  0.133
+   log   0.75 density macro 63     0.786        0.786     0.720           1.647  0.140
+                                   min  median    max
+paper     A          B                               
+ArchSpace O          Q          -0.859  -0.416 -0.198
+Griffin   Griffin    Hawk        1.440   1.440  1.440
+                     MQA         0.164   0.164  0.164
+          Hawk       MQA        -1.280  -1.280 -1.280
+MAD       Hyena      Mamba      -1.716  -0.186  1.343
+                     TF         -1.161   0.907  2.976
+          Mamba      TF          0.557   0.925  1.294
+TTT       Mamba      TF          0.175   0.722  2.595
+                     TTT-Linear -0.290  -0.023  0.108
+                     TTT-MLP    -0.359  -0.026  0.303
+          TF         TTT-Linear -2.736  -0.833 -0.138
+                     TTT-MLP    -2.817  -0.840  0.058
+          TTT-Linear TTT-MLP    -0.147  -0.025  0.195
+mode  quant            score  test  n  raw_sign  fitted_sign  MAE_log2  typical_factor  skill
+ log    0.5          density macro 63     0.760        0.760     0.752           1.685  0.133
+ log    0.5         neg_attn macro 63     0.682        0.682     0.884           1.845 -0.140
+ log    0.5             work macro 63     0.682        0.682     0.694           1.618  0.227
+ log    0.5     work+density macro 63     0.682        0.677     0.717           1.644  0.212
+ log    0.5 neg_attn+density macro 63     0.682        0.677     0.880           1.840 -0.221
+ log    0.5    work+neg_attn macro 63     0.682        0.396     0.853           1.806  0.083
+       mamba_state        head   fraction       sign      skill     factor
+count    24.000000   24.000000  24.000000  24.000000  24.000000  24.000000
+mean     30.000000   96.000000   0.750000   0.760851   0.133076   1.684775
+std      21.908902   26.689845   0.255377   0.000991   0.000275   0.000363
+min       8.000000   64.000000   0.500000   0.760417   0.132324   1.684254
+25%      14.000000   64.000000   0.500000   0.760417   0.132874   1.684509
+50%      24.000000   96.000000   0.750000   0.760417   0.133194   1.684703
+75%      40.000000  128.000000   1.000000   0.760417   0.133281   1.685034
+max      64.000000  128.000000   1.000000   0.763021   0.133339   1.685541

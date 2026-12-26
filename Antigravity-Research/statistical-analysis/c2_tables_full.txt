@@ -1,0 +1,1030 @@
+=== Mamba_T3 ===
+4.2.2
+Downstream Evaluations
+Table 3 shows the performance of Mamba on a range of popular downstream zero-shot evaluation tasks. We compare
+against the most well-known open source models at these sizes, most importantly Pythia (Biderman et al. 2023) and
+RWKV (B. Peng et al. 2023) which were trained with the same tokenizer, dataset, and training length (300B tokens) as our
+models. (Note that Mamba and Pythia are trained with context length 2048, while RWKV was trained with context length
+1024.)
+Table 3: (Zero-shot Evaluations.) Best results for each size in bold. We compare against open source LMs with various tokenizers,
+trained for up to 300B tokens. Pile refers to the validation split, comparing only against models trained on the same dataset and tokenizer
+(GPT-NeoX-20B). For each model size, Mamba is best-in-class on every single evaluation result, and generally matches baselines at twice
+the model size.
+Model
+Token.
+Pile
+LAMBADA
+LAMBADA
+HellaSwag
+PIQA
+Arc-E
+Arc-C
+WinoGrande
+Average
+ppl ↓
+ppl ↓
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+Hybrid H3-130M
+GPT2
+—
+89.48
+25.77
+31.7
+64.2
+44.4
+24.2
+50.6
+40.1
+Pythia-160M
+NeoX
+29.64
+38.10
+33.0
+30.2
+61.4
+43.2
+24.1
+51.9
+40.6
+Mamba-130M
+NeoX
+10.56
+16.07
+44.3
+35.3
+64.5
+48.0
+24.3
+51.9
+44.7
+Hybrid H3-360M
+GPT2
+—
+12.58
+48.0
+41.5
+68.1
+51.4
+24.7
+54.1
+48.0
+Pythia-410M
+NeoX
+9.95
+10.84
+51.4
+40.6
+66.9
+52.1
+24.6
+53.8
+48.2
+Mamba-370M
+NeoX
+8.28
+8.14
+55.6
+46.5
+69.5
+55.1
+28.0
+55.3
+50.0
+Pythia-1B
+NeoX
+7.82
+7.92
+56.1
+47.2
+70.7
+57.0
+27.1
+53.5
+51.9
+Mamba-790M
+NeoX
+7.33
+6.02
+62.7
+55.1
+72.1
+61.2
+29.5
+56.1
+57.1
+GPT-Neo 1.3B
+GPT2
+—
+7.50
+57.2
+48.9
+71.1
+56.2
+25.9
+54.9
+52.4
+Hybrid H3-1.3B
+GPT2
+—
+11.25
+49.6
+52.6
+71.3
+59.2
+28.1
+56.9
+53.0
+OPT-1.3B
+OPT
+—
+6.64
+58.0
+53.7
+72.4
+56.7
+29.6
+59.5
+55.0
+Pythia-1.4B
+NeoX
+7.51
+6.08
+61.7
+52.1
+71.0
+60.5
+28.5
+57.2
+55.2
+RWKV-1.5B
+NeoX
+7.70
+7.04
+56.4
+52.5
+72.4
+60.5
+29.4
+54.6
+54.3
+Mamba-1.4B
+NeoX
+6.80
+5.04
+64.9
+59.1
+74.2
+65.5
+32.8
+61.5
+59.7
+GPT-Neo 2.7B
+GPT2
+—
+5.63
+62.2
+55.8
+72.1
+61.1
+30.2
+57.6
+56.5
+Hybrid H3-2.7B
+GPT2
+—
+7.92
+55.7
+59.7
+73.3
+65.6
+32.3
+61.4
+58.0
+OPT-2.7B
+OPT
+—
+5.12
+63.6
+60.6
+74.8
+60.8
+31.3
+61.0
+58.7
+Pythia-2.8B
+NeoX
+6.73
+5.04
+64.7
+59.3
+74.0
+64.1
+32.9
+59.7
+59.1
+RWKV-3B
+NeoX
+7.00
+5.24
+63.9
+59.6
+73.7
+67.8
+33.1
+59.6
+59.6
+Mamba-2.8B
+NeoX
+6.22
+4.23
+69.2
+66.1
+75.2
+69.7
+36.3
+63.5
+63.3
+GPT-J-6B
+GPT2
+–
+4.10
+68.3
+66.3
+75.4
+67.0
+36.6
+64.1
+63.0
+OPT-6.7B
+OPT
+–
+4.25
+67.7
+67.2
+76.3
+65.6
+34.9
+65.5
+62.9
+Pythia-6.9B
+NeoX
+6.51
+4.45
+67.1
+64.0
+75.2
+67.3
+35.5
+61.3
+61.7
+RWKV-7.4B
+NeoX
+6.31
+4.38
+67.2
+65.5
+76.1
+67.8
+37.5
+61.0
+62.5
+4.3
+DNA Modeling
+Motivated by the success of large language models, there has been recent exploration into using the foundation model
+paradigm for genomics. DNA has been likened to language in that it consists of sequences of discrete tokens with a finite
+vocabulary. It is also known for requiring long-range dependencies to model (Avsec et al. 2021). We investigate Mamba as
+a FM backbone for pretraining and fine-tuning in the same setting as recent works on long-sequence models for DNA
+(Nguyen, Poli, et al. 2023). In particular, we focus on two explorations of scaling laws across model size and sequence
+length (Figure 5), and a difficult downstream synthetic classification task requiring long context (Figure 6).
+For pretraining, we largely follow a standard causal language modeling (next token prediction) setup for the training and
+model details (see also Appendix E.2). For the dataset, we largely follow the setup of HyenaDNA (Nguyen, Poli, et al. 2023),
+which uses the HG38 dataset for pretraining consisting of a single human genome with about 4.5 billion tokens (DNA base
+pairs) in the training split.
+12
+
+=== Mamba2_T1 ===
+1019
+1020
+FLOPs (log scale)
+101
+6 × 100
+7 × 100
+8 × 100
+9 × 100
+Perplexity (log scale)
+Scaling Laws on The Pile (Sequence Length 8192)
+Transformer++
+Mamba
+Mamba-2
+Figure 9: (Scaling Laws.) Models of size ≈125𝑀to ≈1.3𝐵parameters, trained on the Pile. Mamba-2 matches or exceeds
+the performance of Mamba as well as a strong “Transformer++” recipe. Compared to our Transformer baseline, Mamba-2
+is Pareto dominant on performance (perplexity), theoretical FLOPs, and actual wall-clock time.
+Table 1: (Zero-shot Evaluations.) Best results for each size in bold, second best unlined. We compare against open source LMs with
+various tokenizers, trained for up to 300B tokens. Pile refers to the validation split, comparing only against models trained on the same
+dataset and tokenizer (GPT-NeoX-20B). For each model size, Mamba-2 outperforms Mamba, and generally matches Pythia at twice the
+model size. Full results in Table 10.
+Model
+Token.
+Pile
+LAMBADA
+LAMBADA
+HellaSwag
+PIQA
+Arc-E
+Arc-C
+WinoGrande
+OpenbookQA
+Average
+ppl ↓
+ppl ↓
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+acc ↑
+Pythia-1B
+NeoX
+7.82
+7.92
+56.1
+47.2
+70.7
+57.0
+27.1
+53.5
+31.4
+49.0
+Mamba-790M
+NeoX
+7.33
+6.02
+62.7
+55.1
+72.1
+61.2
+29.5
+56.1
+34.2
+53.0
+Mamba-2-780M
+NeoX
+7.26
+5.86
+61.7
+54.9
+72.0
+61.0
+28.5
+60.2
+36.2
+53.5
+Hybrid H3-1.3B
+GPT2
+—
+11.25
+49.6
+52.6
+71.3
+59.2
+28.1
+56.9
+34.4
+50.3
+Pythia-1.4B
+NeoX
+7.51
+6.08
+61.7
+52.1
+71.0
+60.5
+28.5
+57.2
+30.8
+51.7
+RWKV4-1.5B
+NeoX
+7.70
+7.04
+56.4
+52.5
+72.4
+60.5
+29.4
+54.6
+34.0
+51.4
+Mamba-1.4B
+NeoX
+6.80
+5.04
+65.0
+59.1
+74.2
+65.5
+32.8
+61.5
+36.4
+56.4
+Mamba-2-1.3B
+NeoX
+6.66
+5.02
+65.7
+59.9
+73.2
+64.3
+33.3
+60.9
+37.8
+56.4
+Hybrid H3-2.7B
+GPT2
+—
+7.92
+55.7
+59.7
+73.3
+65.6
+32.3
+61.4
+33.6
+54.5
+Pythia-2.8B
+NeoX
+6.73
+5.04
+64.7
+59.3
+74.0
+64.1
+32.9
+59.7
+35.2
+55.7
+RWKV4-3B
+NeoX
+7.00
+5.24
+63.9
+59.6
+73.7
+67.8
+33.1
+59.6
+37.0
+56.4
+Mamba-2.8B
+NeoX
+6.22
+4.23
+69.2
+66.1
+75.2
+69.7
+36.3
+63.5
+39.6
+59.9
+Mamba-2-2.7B
+NeoX
+6.09
+4.10
+69.7
+66.6
+76.4
+69.6
+36.4
+64.0
+38.8
+60.2
+512
+1k
+2k
+4k
+8k
+16k
+32k
+64k
+128k
+256k
+512k
+Sequence length
+0.1
+1
+10
+100
+1000
+Time (ms)
+SSD, Scan, Convolution vs Attention time (A100 80GB PCIe)
+FlashAttention-2
+Convolution
+Scan (PyTorch), state dim 64
+Scan (Mamba), state dim 64
+SSD (ours), state dim 64
+48 16
+32
+64
+128
+256
+State dim
+0
+1
+2
+3
+4
+5
+6
+7
+Time (ms)
+SSD vs Scan time (A100 80GB PCIe)
+FlashAttention-2
+Scan (Mamba)
+SSD (ours)
+Figure 10: (Efficiency Benchmarks.) (Left) Our SSD is 2 −8× faster than a Mamba fused scan for large state expansion
+(𝑁= 64) and faster than FlashAttention-2 for sequence length 2k and above. (Right) Sequence length 4K: Increasing state
+expansion slows down the Mamba optimized scan implementation linearly. SSD can handle much larger state expansion
+factors without much slowdown.
+29
+
+=== Switch_p10 ===
+Fedus, Zoph and Shazeer
+Model
+Quality
+Speed
+(precision)
+(Neg. Log Perp.) (↑)
+(Examples/sec) (↑)
+Switch-Base (ﬂoat32)
+-1.718
+1160
+Switch-Base (bﬂoat16)
+-3.780 [diverged]
+1390
+Switch-Base (Selective precision)
+-1.716
+1390
+Table 2: Selective precision. We cast the local routing operations to ﬂoat32 while preserving
+bﬂoat16 precision elsewhere to stabilize our model while achieving nearly equal
+speed to (unstable) bﬂoat16-precision training. We measure the quality of a 32
+expert model after a ﬁxed step count early in training its speed performance. For
+both Switch-Base in ﬂoat32 and with Selective prevision we notice similar learning
+dynamics.
+are broadcast through all-to-all communication operations, but we still beneﬁt from the
+increased stability of ﬂoat32.
+Smaller parameter initialization for stability. Appropriate initialization is critical
+to successful training in deep learning and we especially observe this to be true for Switch
+Transformer.
+We initialize our weight matrices by drawing elements from a truncated
+normal distribution with mean µ = 0 and standard deviation σ =
+p
+s/n where s is a scale
+hyper-parameter and n is the number of input units in the weight tensor (e.g. fan-in).6
+As an additional remedy to the instability, we recommend reducing the default Trans-
+former initialization scale s = 1.0 by a factor of 10. This both improves quality and reduces
+the likelihood of destabilized training in our experiments. Table 3 measures the improve-
+ment of the model quality and reduction of the variance early in training. We ﬁnd that
+Model (Initialization scale)
+Average Quality
+Std. Dev. of Quality
+(Neg. Log Perp.)
+(Neg. Log Perp.)
+Switch-Base (0.1x-init)
+-2.72
+0.01
+Switch-Base (1.0x-init)
+-3.60
+0.68
+Table 3: Reduced initialization scale improves stability. Reducing the initialization scale
+results in better model quality and more stable training of Switch Transformer.
+Here we record the average and standard deviation of model quality, measured by
+the negative log perplexity, of a 32 expert model after 3.5k steps (3 random seeds
+each).
+the average model quality, as measured by the Neg. Log Perp., is dramatically improved
+and there is a far reduced variance across runs. Further, this same initialization scheme is
+broadly eﬀective for models spanning several orders of magnitude. We use the same ap-
+proach to stably train models as small as our 223M parameter baseline to enormous models
+in excess of one trillion parameters.
+6. Values greater than two standard deviations from the mean are resampled.
+10
+
+=== RetNet_T2 ===
+Size
+Hidden Dim.
+#Layers
+Batch Size
+# Tokens
+Learning Rate
+1.3B
+2048
+24
+4M
+100B
+6 × 10−4
+2.7B
+2560
+32
+4M
+100B
+3 × 10−4
+6.7B
+4096
+32
+4M
+100B
+3 × 10−4
+Table 2: Sizes, and learning hyper-parameters of the models in language modeling experiments.
+1.3B
+2.7B
+6.7B
+Model Size
+12.5
+13.0
+13.5
+14.0
+14.5
+15.0
+Validation PPL
+RetNet
+Transformer
+Figure 5: Perplexity decreases along with scaling up the model size. We empirically observe that
+RetNet tends to outperform Transformer when the model size is larger than 2B.
+3.1
+Setup
+Parameter Allocation
+We re-allocate the parameters in MSR and FFN for fair comparisons. Let d
+denote dmodel for simplicity here. In Transformers, there are about 4d2 parameters in self-attention
+where WQ, WK, WV , WO ∈Rd×d, and 8d2 parameters in FFN where the intermediate dimension is
+4d. In comparison, RetNet has 8d2 parameters in retention, where WQ, WK ∈Rd×d, WG, WV ∈
+Rd×2d, WO ∈R2d×d. Notice that the head dimension of V is twice Q, K. The widened dimension
+is projected back to d by WO. In order to keep the parameter number the same as Transformer, the
+FFN intermediate dimension in RetNet is 2d. Meanwhile, we set the head dimension to 256 in our
+experiments, i.e., 256 for queries and keys, and 512 for values. For fair comparison, we keep γ
+identical among different model sizes, where γ = 1 −elinspace(log 1/32,log 1/512,h) ∈Rh instead of the
+default value in Equation (8).
+Language Model Training
+As shown in Table 2, we train language models with various sizes
+(i.e., 1.3B, 2.7B, and 6.7B) from scratch. The training corpus is a curated compilation of The
+Pile [GBB+20], C4 [DMI+21], and The Stack [KLBA+22]. We append the <bos> token to indicate
+the start of a sequence2. The training batch size is 4M tokens with 2048 maximal length. We
+train the models with 100B tokens, i.e., 25k steps. We use the AdamW [LH19] optimizer with
+β1 = 0.9, β2 = 0.98, and weight decay is set to 0.05. The number of warmup steps is 375 with linear
+learning rate decay. The parameters are initialized following DeepNet [WMD+22] to guarantee
+training stability. The implementation is based on TorchScale [MWH+22]. We train the models with
+512 AMD MI200 GPUs.
+3.2
+Comparisons with Transformer
+Language Modeling
+As shown in Figure 5, we report perplexity on the validation set for the
+language models based on Transformer and RetNet. We present the scaling curves with three model
+sizes, i.e., 1.3B, 2.7B, and 6.7B. RetNet achieves comparable results with Transformers. More
+importantly, the results indicate that RetNet is favorable regarding size scaling. Besides performance,
+the RetNet training is quite stable in our experiments. Experimental results show that RetNet is a
+strong competitor to Transformer for large language models. Empirically, we find that RetNet starts
+to outperform Transformer when the model size is larger than 2B. We also summarize the language
+modeling results with different context lengths in Appendix B.
+2We find that appending the <bos> token at the beginning benefits training stability and performance.
+7
+
+=== GLA_T2 ===
+Gated Linear Attention Transformers with Hardware-Efficient Training
+Wiki. LMB. LMB. PIQA
+Hella.
+Wino. ARC-e
+ARC-c
+Avg.
+Scale
+Model
+ppl ↓
+ppl ↓
+acc ↑
+acc ↑
+acc norm ↑
+acc ↑
+acc ↑
+acc norm ↑
+↑
+340M Params Transformer++
+28.39
+42.69
+31.0
+63.3
+34.0
+50.4
+44.5
+24.2
+41.2
+15B Tokens
+RetNet
+32.33
+49.19
+28.6
+63.5
+33.5
+52.5
+44.5
+23.4
+41.0
+Mamba
+28.39
+39.66
+30.6
+65.0
+35.4
+50.1
+46.3
+23.6
+41.8
+GLA
+28.65
+43.35
+30.3
+64.8
+34.5
+51.4
+45.1
+22.7
+41.5
+1.3B Params
+Transformer++
+16.85
+13.44
+48.9
+70.8
+49.6
+53.6
+56.0
+26.5
+50.9
+100B Tokens
+RetNet
+18.64
+17.27
+43.3
+70.0
+47.3
+52.5
+54.8
+25.6
+48.9
+Mamba
+17.06
+13.89
+46.2
+72.2
+40.1
+54.1
+59.0
+28.2
+50.0
+GLA
+17.22
+14.47
+46.9
+71.8
+49.8
+53.9
+57.2
+26.6
+51.0
+Table 2: GLA Transformer results against Transformer++ (Touvron et al., 2023), RetNet (Sun et al., 2023a), and Mamba (Gu & Dao, 2023).
+All models are trained on the same subset of the SlimPajama dataset with the Mistral tokenizer. The 340M/1.3B models are trained for
+15B/100B tokens respectively. The individual task performance is via zero-shot. We report the main results on the same set of tasks reported
+by Gu & Dao (2023). See Appendix D for results on other benchmarks, including 5-shot results. The last column shows the average over all
+benchmarks that use (normalized) accuracy as the metric.
+5
+Empirical Study
+5.1
+Experimental Setup
+Our main experiments are on language modeling, where
+we study whether GLA can perform competitively against
+a (i) strong Transformer baseline with modern architectural
+recipes and (ii) recent linear-time models.
+We use the
+SlimPajama dataset (Soboleva et al., 2023) and tokenize it
+using the Mistral tokenizer (Jiang et al., 2023). The original
+dataset contains 627B tokens; we use a 100B subset.
+Baselines.
+We evaluate GLA against three baselines:
+Transformer++ (Touvron et al., 2023), RetNet (Sun et al.,
+2023a), and Mamba (Gu & Dao, 2023). Transformer++
+is the LLaMA architecture with Rotary Positional Em-
+beddings (Su et al., 2021), SWiGLU (Shazeer, 2020), and
+RMSNorm (Zhang & Sennrich, 2019); we also use SwiGLU
+in the RetNet to replace its original FFN for fair comparison.
+For Mamba, we use the open source code. All our baselines
+are trained for the exact same number of tokens on the same
+dataset for fair comparison.
+Training details.
+We train all models from scratch at
+two scales: 340M and 1.3B. All models are trained with
+AdamW (Loshchilov & Hutter, 2018) using a maximum
+learning rate of 3e-4. The 340M models are trained on 15B
+tokens with a batch size of 0.5M tokens, while the 1.3B
+models are trained on 100B tokens with a batch size of
+2M tokens. We use a cosine learning rate schedule with
+a warmup of 0.5B/1B tokens for the 340M/1.3B settings,
+respectively. The initial and final learning rates are 3e-5. We
+use a weight decay of 0.01, and gradient clipping of 1.0.
+5.2
+Main Results
+In addition to perplexity (ppl) on Wikitext (Wiki.), we
+consider a wide range of downstream tasks covering
+common-sense reasoning and question-answering as was
+used in Gu & Dao (2023): LAMBADA (LMB.; Paperno
+et al., 2016), PiQA (Bisk et al., 2020), HellaSwag (Hella.;
+Zellers et al., 2019), WinoGrande (Wino.; Sakaguchi et al.,
+64
+128
+256
+512
+25
+50
+75
+100
+Model dimension
+Accuracy
+Sequence Length: 256
+Key-Value Pairs: 16
+64
+128
+256
+512
+Model dimension
+Sequence Length: 512
+Key-Value Pairs: 64
+Mamba
+GLA
+RetNet
+RWKV-4
+Hyena
+Figure 4: Accuracy (%) on the synthetic MQAR task.
+2021), ARC-easy (ARC-e) and ARC-challenge (Arc-c)
+(Clark et al., 2018).
+In Appendix D, we also include
+results on additional tasks: Copa (Roemmele et al., 2011),
+SciQA (Auer et al., 2023), OpenbookQA (Mihaylov et al.,
+2018), BoolQA (Clark et al., 2019). We report perplexity
+(ppl) on WikiText and LAMBADA, accuracy normalized
+by length on HellaSwag, ARC-challenge and OpenbookQA,
+and accuracy on the other tasks. All evaluations are per-
+formed using the LM evaluation harness (Gao et al., 2021).
+Our main results are shown in Table 2.
+Compared to
+RetNet which uses a data-independent decay rate, the GLA
+Transformer with data-dependent gates shows improved
+results on all tasks. Both GLA Transformer and Mamba
+show comparable performance to Transformer++.
+Recall-intensive tasks.
+While subquadratic models can
+achieve competitive language modeling performance to
+Transformers, Arora et al. (2024) show that they lag behind
+softmax attention in recall-intensive tasks. We next evaluate
+GLA on real and synthetic tasks that focus on recall.
+The synthetic MQAR task (Arora et al., 2023a) is a more
+challenging multi-query version of the induction head task
+(Fu et al., 2023b) in which a model has to recall the token
+following a query token multiple times. We follow Arora
+et al. (2023a)’s experimental setting and compare GLA
+against recent subquadractic models, including RetNet (Sun
+et al., 2023a), Mamba (Gu & Dao, 2023), Hyena (Poli et al.,
+2023) and RWKV-4 (Peng et al., 2023). For RetNet and GLA
+the number of heads is set to 2; for other models we follow the
+default settings in Arora et al. (2023a). The results are shown
+7
+
+=== Mixtral_T2 ===
+Model
+Active
+Params MMLU
+HellaS
+WinoG
+PIQA
+Arc-e
+Arc-c
+NQ
+TriQA HumanE MBPP
+Math
+GSM8K
+LLaMA 2 7B
+7B
+44.4%
+77.1%
+69.5%
+77.9%
+68.7%
+43.2%
+17.5%
+56.6%
+11.6%
+26.1%
+3.9%
+16.0%
+LLaMA 2 13B
+13B
+55.6%
+80.7%
+72.9%
+80.8%
+75.2%
+48.8%
+16.7%
+64.0%
+18.9%
+35.4%
+6.0%
+34.3%
+LLaMA 1 33B
+33B
+56.8%
+83.7%
+76.2%
+82.2%
+79.6%
+54.4%
+24.1%
+68.5%
+25.0%
+40.9%
+8.4%
+44.1%
+LLaMA 2 70B
+70B
+69.9%
+85.4%
+80.4%
+82.6%
+79.9%
+56.5%
+25.4%
+73.0%
+29.3%
+49.8%
+13.8%
+69.6%
+Mistral 7B
+7B
+62.5%
+81.0%
+74.2%
+82.2%
+80.5%
+54.9%
+23.2%
+62.5%
+26.2%
+50.2%
+12.7%
+50.0%
+Mixtral 8x7B
+13B
+70.6%
+84.4%
+77.2%
+83.6%
+83.1%
+59.7%
+30.6%
+71.5%
+40.2%
+60.7%
+28.4%
+74.4%
+Table 2: Comparison of Mixtral with Llama. Mixtral outperforms or matches Llama 2 70B performance on
+almost all popular benchmarks while using 5x fewer active parameters during inference.
+Figure 3: Results on MMLU, commonsense reasoning, world knowledge and reading comprehension,
+math and code for Mistral (7B/8x7B) vs Llama 2 (7B/13B/70B). Mixtral largely outperforms Llama 2 70B
+on all benchmarks, except on reading comprehension benchmarks while using 5x lower active parameters. It
+is also vastly superior to Llama 2 70B on code and math.
+Detailed results for Mixtral, Mistral 7B and Llama 2 7B/13B/70B and Llama 1 34B2 are reported
+in Table 2. Figure 2 compares the performance of Mixtral with the Llama models in different
+categories. Mixtral surpasses Llama 2 70B across most metrics. In particular, Mixtral displays a
+superior performance in code and mathematics benchmarks.
+Size and Efficiency. We compare our performance to the Llama 2 family, aiming to understand
+Mixtral models’ efficiency in the cost-performance spectrum (see Figure 3). As a sparse Mixture-
+of-Experts model, Mixtral only uses 13B active parameters for each token. With 5x lower active
+parameters, Mixtral is able to outperform Llama 2 70B across most categories.
+Note that this analysis focuses on the active parameter count (see Section 2.1), which is directly
+proportional to the inference compute cost, but does not consider the memory costs and hardware
+utilization. The memory costs for serving Mixtral are proportional to its sparse parameter count,
+47B, which is still smaller than Llama 2 70B. As for device utilization, we note that the SMoEs layer
+introduces additional overhead due to the routing mechanism and due to the increased memory loads
+when running more than one expert per device. They are more suitable for batched workloads where
+one can reach a good degree of arithmetic intensity.
+Comparison with Llama 2 70B and GPT-3.5. In Table 3, we report the performance of Mixtral 8x7B
+compared to Llama 2 70B and GPT-3.5. We observe that Mixtral performs similarly or above the
+two other models. On MMLU, Mixtral obtains a better performance, despite its significantly smaller
+capacity (47B tokens compared to 70B). For MT Bench, we report the performance of the latest
+GPT-3.5-Turbo model available, gpt-3.5-turbo-1106.
+2Since Llama 2 34B was not open-sourced, we report results for Llama 1 34B.
+4
+

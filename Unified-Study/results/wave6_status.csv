@@ -1,0 +1,13 @@
+shard,status,n
+archive_w6_gpu0a,leased,1
+archive_w6_gpu0a,sealed,22
+archive_w6_gpu0b,leased,1
+archive_w6_gpu0b,sealed,22
+archive_w6_gpu0c,leased,1
+archive_w6_gpu0c,sealed,22
+archive_w6_gpu1a,leased,1
+archive_w6_gpu1a,sealed,21
+archive_w6_gpu1b,leased,1
+archive_w6_gpu1b,sealed,24
+archive_w6_gpu1c,leased,1
+archive_w6_gpu1c,sealed,19

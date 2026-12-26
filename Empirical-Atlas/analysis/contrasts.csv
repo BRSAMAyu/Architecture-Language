@@ -1,0 +1,17 @@
+group,A,B,outcomes,A_wins,ties,B_wins
+Bai,TCN,LSTM,11,10,0,1
+Bai,gatedTCN,TCN,9,3,1,5
+Bai,LSTM,RNN,10,9,0,1
+Atari100k,DreamerV3,PPO,26,25,0,1
+Atari100k,DreamerV3,TWM,26,17,1,8
+Atari100k,DreamerV3,IRIS,26,19,0,7
+Nemotron,Nemotron-H,Nemotron-T,15,8,0,7
+Qwen1,GDN hybrid,Full attention,9,8,0,1
+Qwen5,mHC (dynamic),mHC (static),10,10,0,0
+SSD-hybrid,SSD+Attn,SSD,9,8,0,1
+GDN2,Gated DeltaNet,Mamba2,11,9,0,2
+GDN3,Gated DeltaNet-H1,Gated DeltaNet,10,10,0,0
+Griffin,Griffin3,MQA3,6,6,0,0
+Griffin,Hawk3,MQA3,6,5,0,1
+LRA,BigBird,Transformer,5,2,0,3
+LRA,Linear Trans.,Transformer,5,2,0,3

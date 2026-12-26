@@ -1,0 +1,198 @@
+{
+  "2212.09748": {
+    "n_pages": 25,
+    "table_hits": []
+  },
+  "2209.12152": {
+    "n_pages": 21,
+    "table_hits": []
+  },
+  "2401.08740": {
+    "n_pages": 35,
+    "table_hits": [
+      {
+        "page": 2,
+        "kw": "Table 1:",
+        "snippet": "Table 1: Scalable Interpolant Transformers. We systematically vary the following\naspects of a generative model: time discretization, model prediction, interpolant,\nand sampler. The resulting Scalable Interpolant Transformer (SiT) model, under\nidentical training compute, consistently outperforms the Diffusion Transformer (DiT)\nin generating 256×256 ImageNet images. All models employ a patch size of 2. In this\nwork, we ask the question: What is the source of the performance gain?\nModel\nParams(M) Training Steps FID ↓\nDiT-S\n33\n400K\n68.4\nSiT-S\n33\n400K\n57.6\nDiT-B\n130\n400K\n43.5\nSiT-B\n130\n400K\n33.0\nDiT-L\n458\n400K\n23.3\nSiT-L\n458\n400K\n18.8\nDiT-XL\n675\n400K\n19.5\nSiT-XL\n675\n400K\n17.2\nDiT-XL\n675\n7M\n9.6\nSiT-XL\n675\n7M\n8.3\nDiT-XL (cfg=1.5)\n675\n7M\n2.27\nSiT-XL (cfg=1.5)\n675\n7M\n2.06\nVision Transformer (ViT) [21] can be incorporated into the standard diffusion\nmodel pipeline to improve performance [50].\nOrthogonally, significant research effort has gone into exploring the structure\nof the noising process, which has been shown to lead to performance benefits [33,\n36,37,60]. Yet, many of these efforts do n"
+      },
+      {
+        "page": 10,
+        "kw": "Table 2:",
+        "snippet": "Table 2: Discrete vs. continuous.\nModel Objective FID\nDDPM\nNoise\nLN\ns\n44.2\nSBDM-VP Score\nLs\n43.6\nTable 3: Effect of parameterizations.\nInterpolant\nModel\nObjective FID\nSBDM-VP\nScore\nLs\n43.6\nSBDM-VP\nScore\nLsλ\n39.1\nSBDM-VP Velocity\nLv\n39.8\nChoices of interpolant. Sec. 2 highlights that there are many possible ways to\nbuild a connection between the data distribution and a Gaussian by varying the\nchoice of αt and σt in the definition of the interpolant (1). To understand the role\nof this choice, we now study the benefits of moving away from the commonly-used\nSBDM-VP setup. We consider learning a velocity model v(x, t) with the Linear\nand GVP interpolants presented in (12), which make the interpolation between\nthe Gaussian and the data distribution exact on [0, 1]. We benchmark these\nmodels against the SBDM-VP in Table 4, where we find that both the GVP and\nLinear interpolants obtain significantly improved performance.\nOne possible explanation for this observation is given in Fig. 4, where we see\nthat the path length (transport cost) is reduced when changing from SBDM-VP\nto GVP or Linear. "
+      }
+    ]
+  },
+  "2106.11959": {
+    "n_pages": 25,
+    "table_hits": [
+      {
+        "page": 6,
+        "kw": "Table 1:",
+        "snippet": "Table 1: Dataset properties. Notation: “RMSE” ~ root-mean-square error, “Acc.” ~ accuracy.\nCA\nAD\nHE\nJA\nHI\nAL\nEP\nYE\nCO\nYA\nMI\n#objects\n20640 48842 65196 83733 98050 108000 500000 515345 581012 709877 1200192\n#num. features\n8\n6\n27\n54\n28\n128\n2000\n90\n54\n699\n136\n#cat. features\n0\n8\n0\n0\n0\n0\n0\n0\n0\n0\n0\nmetric\nRMSE\nAcc.\nAcc.\nAcc.\nAcc.\nAcc.\nAcc.\nRMSE\nAcc.\nRMSE\nRMSE\n#classes\n–\n2\n100\n4\n2\n1000\n2\n–\n7\n–\n–\n4.3\nImplementation details\nData preprocessing. Data preprocessing is known to be vital for DL models. For each dataset, the\nsame preprocessing was used for all deep models for a fair comparison. By default, we used the\nquantile transformation from the Scikit-learn library (Pedregosa et al., 2011). We apply standard-\nization (mean subtraction and scaling) to Helena and ALOI. The latter one represents image data,\nand standardization is a common practice in computer vision. On the Epsilon dataset, we observed\npreprocessing to be detrimental to deep models’ performance, so we use the raw features on this\ndataset. We apply standardization to regression targets for all algorithms.\nTuning. For every datase"
+      },
+      {
+        "page": 7,
+        "kw": "Table 2:",
+        "snippet": "Table 2: Results for DL models. The metric values averaged over 15 random seeds are reported. See\nsupplementary for standard deviations. For each dataset, top results are in bold. “Top” means “the\ngap between this result and the result with the best score is not statistically significant”. For each\ndataset, ranks are calculated by sorting the reported scores; the “rank” column reports the average\nrank across all datasets. Notation: FT-T ~ FT-Transformer, ↓~ RMSE, ↑~ accuracy\nCA ↓\nAD ↑\nHE ↑\nJA ↑\nHI ↑\nAL ↑\nEP ↑\nYE ↓\nCO ↑\nYA ↓\nMI ↓\nrank (std)\nTabNet\n0.510\n0.850\n0.378\n0.723\n0.719\n0.954\n0.8896\n8.909\n0.957\n0.823\n0.751 7.5 (2.0)\nSNN\n0.493\n0.854\n0.373\n0.719 0.722\n0.954\n0.8975\n8.895\n0.961\n0.761\n0.751 6.4 (1.4)\nAutoInt\n0.474 0.859 0.372\n0.721 0.725\n0.945\n0.8949\n8.882\n0.934\n0.768\n0.750 5.7 (2.3)\nGrowNet 0.487 0.857\n–\n–\n0.722\n–\n0.8970\n8.827\n–\n0.765\n0.751 5.7 (2.2)\nMLP\n0.499\n0.852\n0.383\n0.719 0.723\n0.954\n0.8977\n8.853\n0.962\n0.757\n0.747 4.8 (1.9)\nDCN2\n0.484\n0.853\n0.385\n0.716 0.723\n0.955\n0.8977\n8.890\n0.965\n0.757\n0.749 4.7 (2.0)\nNODE\n0.464 0.858 0.359\n0.727 0.726\n0.918\n0.8958 8.784 0.958 0.753 0.745 "
+      }
+    ]
+  },
+  "2207.08815": {
+    "n_pages": 33,
+    "table_hits": [
+      {
+        "page": 19,
+        "kw": "Table 1:",
+        "snippet": "Table 1: FT Transformer hyperparameters space\n19\n"
+      },
+      {
+        "page": 20,
+        "kw": "Table 2:",
+        "snippet": "Table 2: Resnet hyperparameters space\nParameter\nDistribution\nDefault\nNum layers\nUniformInt [1, 8]\n4\nLayer size\nUniformInt [16, 1024]\n256\nDropout\n[0, 0.5]\n0.2\nLearning rate\nLogUniform[1e −5, 1e −2]\n1e −3\nCategory embedding size\nUniformInt [64, 512]\n128\nLearning rate scheduler\n[True, False]\nTrue\nBatch size\n[256, 512, 1024]\n512\nTable 3: MLP hyperparameters space\nParameter\nDistribution\nDefault\nNum layers\nUniformInt [1, 2, 3, 6, 12]\n3\nNum heads\n[2, 4, 8]\n4\nLayer size\nUniformInt [32, 64, 128]\n128\nDropout\n[0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]\n0.1\nLearning rate\nLogUniform[1e −5, 1e −3]\n3e −5\nBatch size\n[128, 256]\n512\nTable 4: SAINT hyperparameters space\nParameter\nDistribution\nMax depth\nUniformInt[1,11]\nNum estimators\nUniformInt[100, 6000, 200]\nMin child weight\nLogUniformInt[1, 1e2]\nSubsample\nUniform[0.5,1]\nLearning rate\nLogUniform[1e-5,0.7]\nCol sample by level\nUniform[0.5,1]\nCol sample by tree\nUniform[0.5, 1]\nGamma\nLogUniform[1e-8,7]\nLambda\nLogUniform[1,4]\nAlpha\nLogUniform[1e-8,1e2]\nTable 5: XGBoost hyperparameters space\nParameter\nDistribution\nMax depth\n[None, 2, 3, 4] ([0.7, 0.1, 0.1,"
+      }
+    ]
+  },
+  "2307.08621": {
+    "n_pages": 14,
+    "table_hits": [
+      {
+        "page": 6,
+        "kw": "Table 1:",
+        "snippet": "Table 1: Model comparison from various perspectives. RetNet achieves training parallelization,\nconstant inference cost, linear long-sequence memory complexity, and good performance.\nInference\nThe recurrent representation (Equation (6)) is employed during the inference, which\nnicely fits autoregressive decoding. The O(1) complexity reduces memory and inference latency\nwhile achieving equivalent results.\n2.4\nRelation to and Differences from Previous Methods\nTable 1 compares RetNet with previous methods from various perspectives. The comparison results\necho the “impossible triangle” presented in Figure 2. Moreover, RetNet has linear memory complexity\nfor long sequences due to the chunkwise recurrent representation. We also summarize the comparisons\nwith specific methods as follows.\nTransformer\nThe parallel representation of retention shares similar spirits as Transform-\ners [VSP+17]. The most related Transformer variant is Lex Transformer [SDP+22] which im-\nplements xPos as position embeddings. As described in Equation (3), the derivation of retention\naligns with xPos. In comparison wit"
+      },
+      {
+        "page": 7,
+        "kw": "Table 2:",
+        "snippet": "Table 2: Sizes, and learning hyper-parameters of the models in language modeling experiments.\n1.3B\n2.7B\n6.7B\nModel Size\n12.5\n13.0\n13.5\n14.0\n14.5\n15.0\nValidation PPL\nRetNet\nTransformer\nFigure 5: Perplexity decreases along with scaling up the model size. We empirically observe that\nRetNet tends to outperform Transformer when the model size is larger than 2B.\n3.1\nSetup\nParameter Allocation\nWe re-allocate the parameters in MSR and FFN for fair comparisons. Let d\ndenote dmodel for simplicity here. In Transformers, there are about 4d2 parameters in self-attention\nwhere WQ, WK, WV , WO ∈Rd×d, and 8d2 parameters in FFN where the intermediate dimension is\n4d. In comparison, RetNet has 8d2 parameters in retention, where WQ, WK ∈Rd×d, WG, WV ∈\nRd×2d, WO ∈R2d×d. Notice that the head dimension of V is twice Q, K. The widened dimension\nis projected back to d by WO. In order to keep the parameter number the same as Transformer, the\nFFN intermediate dimension in RetNet is 2d. Meanwhile, we set the head dimension to 256 in our\nexperiments, i.e., 256 for queries and keys, and 512 for values. For fair "
+      }
+    ]
+  },
+  "2312.06635": {
+    "n_pages": 23,
+    "table_hits": [
+      {
+        "page": 5,
+        "kw": "Table 1:",
+        "snippet": "Table 1: Gated linear attention formulation of recent models, which vary in their parameterization of Gt. The bias terms are omitted.\nna¨ıve mapping xt 7→Gt to obtain a data-dependent gating\nmatrix would require a matrix of size d · dk · dv, which\nwould be parameter-inefficient. Mao (2022) propose a more\nefficient outer-product-based low-rank parameterization\n(Gt =α⊤\nt βt), which requires d·dv+d·dk parameters.4\nIn Mamba (Gu & Dao, 2023), Gt is obtained by combining a\ndata-independent learnable matrix A with a data-dependent\nvector αt, which allows the matrix to be full rank. However,\nthis prevents the use of tensor cores because it cannot be\nreformulated into a matrix-multiply format, as discussed in\nDao & Gu (2024). The lack of a compact matrix-multiply\nform necessitates the materialization of each time step’s\nhidden states. To reduce high I/O costs, Gu & Dao (2023)\ndevelop a hardware-aware algorithm that materializes the\nhidden states exclusively in SRAM rather than in HBM.\nDue to limited SRAM capacity, this approach cannot\nscale to larger hidden states, which, as we will show in\no"
+      },
+      {
+        "page": 7,
+        "kw": "Table 2:",
+        "snippet": "Table 2: GLA Transformer results against Transformer++ (Touvron et al., 2023), RetNet (Sun et al., 2023a), and Mamba (Gu & Dao, 2023).\nAll models are trained on the same subset of the SlimPajama dataset with the Mistral tokenizer. The 340M/1.3B models are trained for\n15B/100B tokens respectively. The individual task performance is via zero-shot. We report the main results on the same set of tasks reported\nby Gu & Dao (2023). See Appendix D for results on other benchmarks, including 5-shot results. The last column shows the average over all\nbenchmarks that use (normalized) accuracy as the metric.\n5\nEmpirical Study\n5.1\nExperimental Setup\nOur main experiments are on language modeling, where\nwe study whether GLA can perform competitively against\na (i) strong Transformer baseline with modern architectural\nrecipes and (ii) recent linear-time models.\nWe use the\nSlimPajama dataset (Soboleva et al., 2023) and tokenize it\nusing the Mistral tokenizer (Jiang et al., 2023). The original\ndataset contains 627B tokens; we use a 100B subset.\nBaselines.\nWe evaluate GLA against three baselines:\nTransfo"
+      }
+    ]
+  },
+  "2402.07871": {
+    "n_pages": 20,
+    "table_hits": [
+      {
+        "page": 8,
+        "kw": "Table 1:",
+        "snippet": "Table 1: Values of the fitted coefficients.\nModel\na\nα\nb\nβ\ng\nγ\nc\nMoE\n18.1\n0.115\n30.8\n0.147\n2.1\n0.58\n0.47\nDense\n16.3\n0.126\n26.7\n0.127\n-\n-\n0.47\nWe validate the stability of the fit by excluding the top 20% of models with the lowest perplexity and\nfinding the coefficients based on the remaining experiments. We observe that the formula remains\nalmost unchanged in this scenario (see Table 5 in Appendix B). The validation RMSE is 0.019.\nResults are depicted in Figure 5 (a).\n5.5\nMOE SCALING PROPERTIES\nComparing the part of the formula that approximates underfitting (that is, dependent on training\ntokens) in MoE (30.8D−0.147) and Transformer (26.7D−0.127), we can infer that MoE models need\nlonger training to perform competitively but scale better after reaching that point. Nonetheless, this\nmoment may still precede the compute optimal for both models. On the other hand, we can see that\nthe exponent on dense models α = −0.126 scales better with a total number of parameters than the\nMoE counterpart α = −0.115. This should not be surprising since dense models use all parameters\non each token con"
+      },
+      {
+        "page": 10,
+        "kw": "Table 2:",
+        "snippet": "Table 2: Compute optimal training hyper-parameters for MoE models. Optimal N and D follow\napproximately similar relation to these of Hoffmann et al. (2022) for active parameters around the\nrange of 1B to 10B parameters, requiring comparably longer training for smaller models and shorter\nfor bigger ones. Higher granularity is optimal for larger compute budgets.\nN\nD\nG\nFLOPs\nLoss\n64 x 100M\n4.37B\n8\n2.95e+18\n3.133\n64 x 1B\n28.94B\n16\n1.93e+20\n2.491\n64 x 3B\n72.90B\n16\n1.41e+21\n2.245\n64 x 7B\n137.60B\n32\n6.46e+21\n2.076\n64 x 70B\n941.07B\n32\n4.16e+23\n1.694\n64 x 300B\n2.96T\n64\n5.69e+24\n1.503\n64 x 1T\n7.94T\n64\n4.97e+25\n1.367\n7\nDISCUSSION\nExtreme Granularity.\nIn Section 5, we argue that model performance improves with increasing\ngranularity. This postulate largely aligns with the empirical findings of our study. Nonetheless, at\nexceedingly high granularity levels, such as G = 64 in models characterized by dmodel = 256 and\nE = 64, there is an observable decline in performance. This phenomenon is particularly evident\nin scenarios where the number of parameters in the routing mechanism exceeds active param"
+      }
+    ]
+  },
+  "2403.19887": {
+    "n_pages": 17,
+    "table_hits": [
+      {
+        "page": 4,
+        "kw": "Table 1:",
+        "snippet": "Table 1: Comparison of Jamba and recent open models in terms of total available parameters, active\nparameters, and KV cache memory on long contexts. Jamba provides a substantial reduction in the\nKV cache memory requirements.\nIn terms of throughput, with short sequences, attention operations take up a small fraction of the\ninference and training FLOPS [7]. However, with long sequences, attention hogs most of the compute.\nIn contrast, Mamba layers are more compute-efficient. Thus, increasing the ratio of Mamba layers\nimproves throughput especially for long sequences.\nHere is a description of the main configuration, which provides improved performance and efficiency.\nSection 6 contains results from ablation experiments supporting the design choices.\nThe basic component is a Jamba block, which may be repeated in sequence. Each Jamba block is a\ncombination of Mamba or Attention layers. Each such layer contains either an attention or a Mamba\nmodule, followed by a multi-layer perceptron (MLP). The different possible types of layers are shown\nin Figure 1(b).2 A Jamba block contains l layers,"
+      },
+      {
+        "page": 7,
+        "kw": "Table 2:",
+        "snippet": "Table 2: Comparison of Jamba with other publicly available models. Jamba obtains similar perfor-\nmance with much better throughput.\nTable 2 compares Jamba to several publicly available models on common academic benchmarks for\nevaluating language models. We compare with Llama-2 13B [50], which has about the same number\nof active paramters as our model, Llama-2 70B, which is larger than our model, Gemma [49], which\nhas 7B parameters, and Mixtral [24], which has about the same number of active and total parameters\nas our model.\nIn most tasks, Jamba performs comparably to leading publicly available models of similar or larger\nsize, including Llama-2 70B and Mixtral. At the same time, our model has a smaller number of total\navailable parameters than Llama-2 (52B compared to 70B). Moreover, as a sparse model, Jamba\nhas only 12B active parameters, similar to Mixtral’s 12.9B active parameters. However, as a fully-\nattentional model, Mixtral has a large memory footprint with long sequences, requiring 32GB for the\nKV cache with 256K tokens. In contrast, thanks to its hybrid Attention-Mamba arc"
+      }
+    ]
+  },
+  "2501.00663": {
+    "n_pages": 27,
+    "table_hits": [
+      {
+        "page": 13,
+        "kw": "Table 1:",
+        "snippet": "Table 1: Performance of Titans and recurrent- and Transformer-based baselines on language modeling and common-sense\nreasoning tasks. Hybrid models are marked with ∗. The best results among simple and hybrid models are highlighted.\nModel\nWiki.\nLMB.\nLMB.\nPIQA\nHella.\nWino.\nARC-e\nARC-c\nSIQA\nBoolQ\nAvg.\nppl ↓\nppl ↓\nacc ↑\nacc ↑\nacc_n ↑\nacc ↑\nacc ↑\nacc_n ↑\nacc ↑\nacc ↑\n↑\n340M params / 15B tokens\nTransformer++\n31.52\n41.08\n30.76\n62.98\n34.76\n50.53\n45.21\n24.05\n36.81\n58.24\n42.92\nRetNet\n32.50\n49.73\n28.24\n62.61\n34.15\n50.91\n44.27\n23.62\n36.79\n59.72\n42.54\nGLA\n28.51\n43.02\n28.73\n64.05\n35.96\n50.00\n54.19\n24.29\n37.13\n58.39\n44.09\nMamba\n30.83\n40.21\n29.94\n63.79\n35.88\n49.82\n49.24\n24.56\n35.41\n60.07\n43.59\nDeltaNet\n28.65\n47.30\n28.43\n63.52\n35.95\n49.63\n52.68\n25.37\n37.96\n58.79\n44.04\nTTT\n27.44\n34.19\n30.06\n63.97\n35.71\n50.08\n53.01\n26.11\n37.32\n59.83\n44.51\nGated DeltaNet\n27.01\n30.94\n34.11\n63.08\n38.12\n51.60\n55.28\n26.77\n34.89\n59.54\n45.42\nTitans (LMM)\n26.18\n29.97\n34.98\n64.73\n39.61\n51.85\n55.60\n28.14\n34.52\n59.99\n46.17\nTitans (MAC)∗\n25.43\n28.13\n36.00\n65.32\n40.35\n51.21\n58.17\n29.00\n38.63\n60.18\n47.36\nTitans (MAG)∗\n25.07\n28.72\n36.7"
+      },
+      {
+        "page": 14,
+        "kw": "Table 2:",
+        "snippet": "Table 2: Performance of Titans and baselines on S-NIAH task from RULER benchmark. The best results among simple\nand hybrid models are highlighted.\nModel\nS-NIAH-PK\nS-NIAH-N\nS-NIAH-W\n2K\n4K\n8K\n16K\n2K\n4K\n8K\n16K\n2K\n4K\n8K\n16K\nTTT\n98.4\n98.8\n98.0\n88.4\n60.2\n36.6\n10.2\n4.4\n78.8\n28.0\n4.4\n0.0\nMamba2\n98.6\n61.4\n31.0\n5.4\n98.4\n55.8\n14.2\n0.0\n42.2\n4.2\n0.0\n0.0\nDeltaNet\n96.8\n98.8\n98.6\n71.4\n47.2\n15.4\n12.8\n5.4\n46.2\n20.0\n1.6\n0.0\nTitans (LMM)\n99.8\n98.4\n98.2\n96.2\n100.0\n99.8\n93.4\n80.2\n90.4\n89.4\n85.8\n80.6\nTitans (MAC)\n99.2\n98.8\n99.0\n98.4\n99.6\n98.2\n97.6\n97.4\n98.2\n98.2\n95.6\n95.2\nTitans (MAG)\n99.4\n98.0\n97.4\n97.4\n99.2\n98.8\n97.2\n98.6\n98.0\n98.0\n90.2\n88.2\nTitans (MAL)\n98.8\n98.6\n98.8\n97.8\n99.8\n98.1\n96.8\n96.4\n98.0\n97.4\n92.0\n90.4\n(a) Few-shot Setup\n(b) Fine-Tuning Setup\nFigure 6: Performance of Titans and baselines on BABILong benchmark. Titans (MAC) outperforms all baselines, including\nextremely large models, e.g., GPT4.\nwe can see a significant drop in performance when increasing the sequence length; (3) Compared to DeltaNet, although it\nis capable of removing memory using delta rule, it cannot erase the memory, lackin"
+      }
+    ]
+  },
+  "2203.15556": {
+    "n_pages": 36,
+    "table_hits": [
+      {
+        "page": 9,
+        "kw": "Table A",
+        "snippet": "Table A1) to account for the increased number of training tokens.\n• We use AdamW (Loshchilov and Hutter, 2019) for Chinchilla rather than Adam (Kingma and\nBa, 2014) as this improves the language modelling loss and the downstream task performance\nafter ﬁnetuning.8\n• We train Chinchilla with a slightly modiﬁed SentencePiece (Kudo and Richardson, 2018)\ntokenizer that does not apply NFKC normalisation. The vocabulary is very similar– 94.15% of\ntokens are the same as those used for training Gopher. We ﬁnd that this particularly helps with\nthe representation of mathematics and chemistry, for example.\n• Whilst the forward and backward pass are computed in bfloat16, we store a float32 copy\nof the weights in the distributed optimiser state (Rajbhandari et al., 2020). See Lessons Learned\nfrom Rae et al. (2021) for additional details.\nIn Appendix G we show the impact of the various optimiser related changes between Chinchilla\nand Gopher. All models in this analysis have been trained on TPUv3/TPUv4 (Jouppi et al., 2017) with\nJAX (Bradbury et al., 2018) and Haiku (Hennigan et al., 2020). We inclu"
+      },
+      {
+        "page": 10,
+        "kw": "Table A",
+        "snippet": "Table A5 for a raw\nbits-per-byte comparison. On Wikitext103 (Merity et al., 2017), Chinchilla achieves a perplexity of\n7.16 compared to 7.75 for Gopher. Some caution is needed when comparing Chinchilla with Gopher\non these language modelling benchmarks as Chinchilla is trained on 4× more data than Gopher and\nthus train/test set leakage may artiﬁcially enhance the results. We thus place more emphasis on other\n10\n"
+      },
+      {
+        "page": 11,
+        "kw": "Table A",
+        "snippet": "Table A6). On this benchmark,\nChinchilla signiﬁcantly outperforms Gopher despite being much smaller, with an average accuracy of\n67.6% (improving upon Gopher by 7.6%). Remarkably, Chinchilla even outperforms the expert forecast\nfor June 2023 of 63.4% accuracy (see Table 6) (Steinhardt, 2021). Furthermore, Chinchilla achieves\ngreater than 90% accuracy on 4 diﬀerent individual tasks– high_school_gov_and_politics,\ninternational_law, sociology, and us_foreign_policy. To our knowledge, no other model\nhas achieved greater than 90% accuracy on a subset.\nIn Figure 6, we show a comparison to Gopher broken down by task. Overall, we ﬁnd that Chin-\nchilla improves performance on the vast majority of tasks. On four tasks (college_mathematics,\neconometrics, moral_scenarios, and formal_logic) Chinchilla underperforms Gopher, and\nthere is no change in performance on two tasks.\n4.2.3. Reading comprehension\nOn the ﬁnal word prediction dataset LAMBADA (Paperno et al., 2016), Chinchilla achieves 77.4%\naccuracy, compared to 74.5% accuracy from Gopher and 76.6% from MT-NLG 530B (see Table 7). On\nRACE-h an"
+      },
+      {
+        "page": 12,
+        "kw": "Table A",
+        "snippet": "Table A7.\n4.2.5. Common sense\nWe evaluate Chinchilla on various common sense benchmarks: PIQA (Bisk et al., 2020), SIQA (Sap\net al., 2019), Winogrande (Sakaguchi et al., 2020), HellaSwag (Zellers et al., 2019), and BoolQ\n(Clark et al., 2019). We ﬁnd that Chinchilla outperforms both Gopher and GPT-3 on all tasks and\noutperforms MT-NLG 530B on all but one task—see Table 8.\nOn TruthfulQA (Lin et al., 2021), Chinchilla reaches 43.6%, 58.5%, and 66.7% accuracy with\n0-shot, 5-shot, and 10-shot respectively. In comparison, Gopher achieved only 29.5% 0-shot and 43.7%\n10-shot accuracy. In stark contrast with the ﬁndings of Lin et al. (2021), the large improvements\n(14.1% in 0-shot accuracy) achieved by Chinchilla suggest that better modelling of the pre-training\ndata alone can lead to substantial improvements on this benchmark.\n12\n"
+      },
+      {
+        "page": 13,
+        "kw": "Table A",
+        "snippet": "Table A7.\n4.2.6. Closed-book question answering\nResults on closed-book question answering benchmarks are reported in Table 9. On the Natural\nQuestions dataset (Kwiatkowski et al., 2019), Chinchilla achieves new closed-book SOTA accuracies:\n31.5% 5-shot and 35.5% 64-shot, compared to 21% and 28% respectively, for Gopher. On TriviaQA\n(Joshi et al., 2017) we show results for both the ﬁltered (previously used in retrieval and open-book\nwork) and unﬁltered set (previously used in large language model evaluations). In both cases,\nChinchilla substantially out performs Gopher. On the ﬁltered version, Chinchilla lags behind the open\nbook SOTA (Izacard and Grave, 2020) by only 7.9%. On the unﬁltered set, Chinchilla outperforms\nGPT-3—see Table 9.\n4.2.7. Gender bias and toxicity\nLarge Language Models carry potential risks such as outputting oﬀensive language, propagating\nsocial biases, and leaking private information (Bender et al., 2021; Weidinger et al., 2021). We\nexpect Chinchilla to carry risks similar to Gopher because Chinchilla is trained on the same data,\nChinchilla\nGopher\nGPT-3\nMT-NLG 5"
+      },
+      {
+        "page": 22,
+        "kw": "Table A",
+        "snippet": "Table A1 we show the training dataset makeup used for Chinchilla and all scaling runs. Note that\nboth the MassiveWeb and Wikipedia subsets are both used for more than one epoch.\nDisk Size\nDocuments\nSampling proportion\nEpochs in 1.4T tokens\nMassiveWeb\n1.9 TB\n604M\n45% (48%)\n1.24\nBooks\n2.1 TB\n4M\n30% (27%)\n0.75\nC4\n0.75 TB\n361M\n10% (10%)\n0.77\nNews\n2.7 TB\n1.1B\n10% (10%)\n0.21\nGitHub\n3.1 TB\n142M\n4% (3%)\n0.13\nWikipedia\n0.001 TB\n6M\n1% (2%)\n3.40\nTable A1 | MassiveText data makeup. For each subset of MassiveText, we list its total disk size, the\nnumber of documents and the sampling proportion used during training—we use a slightly diﬀerent\ndistribution than in Rae et al. (2021) (shown in parenthesis). In the rightmost column show the\nnumber of epochs that are used in 1.4 trillion tokens.\nB. Optimal cosine cycle length\nOne key assumption is made on the cosine cycle length and the corresponding learning rate drop\n(we use a 10× learning rate decay in line with Rae et al. (2021)).9 We ﬁnd that setting the cosine\ncycle length too much longer than the target number of training steps results in sub-opt"
+      }
+    ]
+  },
+  "2005.08100": {
+    "n_pages": 5,
+    "table_hits": [
+      {
+        "page": 3,
+        "kw": "Table 1:",
+        "snippet": "Table 1: Model hyper-parameters for Conformer S, M, and L\nmodels, found via sweeping different combinations and choos-\ning the best performing models within the parameter limits.\nModel\nConformer\n(S)\nConformer\n(M)\nConformer\n(L)\nNum Params (M)\n10.3\n30.7\n118.8\nEncoder Layers\n16\n16\n17\nEncoder Dim\n144\n256\n512\nAttention Heads\n4\n4\n8\nConv Kernel Size\n32\n32\n32\nDecoder Layers\n1\n1\n1\nDecoder Dim\n320\n640\n640\nTable 2: Comparison of Conformer with recent published mod-\nels. Our model shows improvements consistently over various\nmodel parameter size constraints. At 10.3M parameters, our\nmodel is 0.7% better on testother when compared to contempo-\nrary work, ContextNet(S) [10]. At 30.7M model parameters our\nmodel already signiﬁcantly outperforms the previous published\nstate of the art results of Transformer Transducer [7] with 139M\nparameters.\nMethod\n#Params (M)\nWER Without LM\nWER With LM\ntestclean\ntestother\ntestclean\ntestother\nHybrid\nTransformer [33]\n-\n-\n-\n2.26\n4.85\nCTC\nQuartzNet [9]\n19\n3.90\n11.28\n2.69\n7.25\nLAS\nTransformer [34]\n270\n2.89\n6.98\n2.33\n5.17\nTransformer [19]\n-\n2.2\n5.6\n2.6\n5.7\nLSTM\n360\n2.6\n"
+      }
+    ]
+  },
+  "2205.12454": {
+    "n_pages": 27,
+    "table_hits": [
+      {
+        "page": 4,
+        "kw": "Table 1:",
+        "snippet": "Table 1: The proposed categorization of positional encodings (PE) and structural encodings (SE).\nSome encodings are assigned to multiple categories in order to show their multiple expected roles.\nEncoding type\nDescription\nExamples\nLocal PE\nnode features\nAllow a node to know its position and role\nwithin a local cluster of nodes.\nWithin a cluster, the closer two nodes are\nto each other, the closer their local PE will\nbe, such as the position of a word in a sen-\ntence (not in the text).\n• Sum each column of non-diagonal elements of the m-steps\nrandom walk matrix.\n• Distance between a node and the centroid of a cluster con-\ntaining the node.\nGlobal PE\nnode features\nAllow a node to know its global position\nwithin the graph.\nWithin a graph, the closer two nodes are,\nthe closer their global PE will be, such as\nthe position of a word in a text.\n• Eigenvectors of the Adjacency, Laplacian [15, 36] or dis-\ntance matrices.\n• SignNet [39] (includes aspects of relative PE and local SE).\n• Distance from the graph’s centroid.\n• Unique identiﬁer for each connected component of the\ngraph.\nRelative PE\n"
+      },
+      {
+        "page": 7,
+        "kw": "Table 2:",
+        "snippet": "Table 2: Summary of the ablation studies. Details of the architectural choices, parameters, standard\ndeviation, and computation times are presented in Appendix B.\n(a) Ablation of the Transformer and MPNN layers. We\nobserve a major drop when using only a Transformer\nwithout an MPNN. Further, most datasets beneﬁt from\nusing a Transformer, without any negative impact.\nAblation\nZINC\nPCQM4Mv2CIFAR10 MalNet\nsubset\n-Tiny\nMAE ↓\nMAE ↓\nAcc. ↑\nAcc. ↑\nGlobal\nAttention\nnone\n0.070\n0.1213\n69.95\n92.23\nTransformer\n0.070\n0.1159\n72.31\n93.50\nPerformer\n0.071\n0.1142\n70.67\n92.64\nBigBird\n0.071\n0.1237\n70.48\n92.34\nMPNN\nnone\n0.217\n0.3294\n68.86\n73.90\nGINE\n0.070\n0.1284\n71.11\n92.27\nGatedGCN\n0.086\n0.1159\n72.31\n92.64\nPNA\n0.070\n0.1409\n73.42\n91.67\n(b) Ablation of the PE and SE types. RWSE provides\nconsistent gains at relatively low computational cost,\nwhile SignNetDeepSets is the single best performing en-\ncoding, albeit at increased computational cost.\nAblation\nZINC\nPCQM4Mv2CIFAR10\nMalNet\nsubset\n-Tiny\nMAE ↓\nMAE ↓\nAcc. ↑\nAcc. ↑\nPE / SE\nnone\n0.113\n0.1355\n71.49\n92.64\nRWSE\n0.070\n0.1159\n71.96\n92.77\nLapPE\n0.116\n0.1201\n72."
+      }
+    ]
+  },
+  "2405.04434": {
+    "n_pages": 52,
+    "table_hits": []
+  },
+  "2412.19437": {
+    "n_pages": 53,
+    "table_hits": []
+  }
+}

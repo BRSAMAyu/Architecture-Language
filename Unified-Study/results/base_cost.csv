@@ -1,0 +1,8 @@
+key,name,total_B,active_B,tokens_T,F6,F_catalog,token_source,extra_capacity,link
+L405,Llama 3.1-405B,405,405,15.6,3.7908e+25,3.8e+25,2407.21783,1.0,https://ai.meta.com/research/publications/the-llama-3-herd-of-models/
+K2,Kimi K2,1043,32,15.5,2.976e+24,2.976e+24,2507.20534,32.59375,https://moonshotai.github.io/Kimi-K2/
+V3,DeepSeek-V3,671,37,14.8,3.2856000000000003e+24,3.3e+24,2412.19437,18.135135135135137,https://arxiv.org/abs/2412.19437
+V2,DeepSeek-V2 (MoE-236B),236,21,8.1,1.0205999999999999e+24,1.02e+24,Epoch,11.238095238095237,"https://arxiv.org/abs/2405.04434 
+https://github.com/deepseek-ai/DeepSeek-V2 "
+Q72,Qwen2.5-72B,72,72,18.0,7.776e+24,7.8e+24,Epoch,1.0,https://qwenlm.github.io/blog/qwen2.5/
+Mav,Llama 4 Maverick,400,17,22.0,2.244e+24,2.244000000001e+24,"Epoch note, excludes teacher",23.529411764705884,https://ai.meta.com/blog/llama-4-multimodal-intelligence/

@@ -1,0 +1,5446 @@
+{
+  "analyzer_version": "v4_full_iso_and_abs_gain",
+  "queue": {
+    "completed_total": 179,
+    "gpu_completed_total": 179,
+    "primary_gpu_target": 179,
+    "failed_total": 0,
+    "running_now": {},
+    "completed_by_phase": {
+      "W5A": 164,
+      "W5B": 15
+    },
+    "failed_by_phase": {},
+    "recent_failures": []
+  },
+  "exposure_audit": {
+    "sealed_gpu_runs": 179,
+    "gpu_runs_missing_end_exposure": 0,
+    "gpu_exposure_sources": {
+      "eval_metrics_exact": 179
+    },
+    "eval_points_missing_after_parquet_backfill": 0
+  },
+  "hardware": {},
+  "recent_job_timings": [
+    {
+      "job": "W5B-W2048-47-1709-lr0p003",
+      "elapsed_s": 81.34,
+      "train_s": 39.57,
+      "eval_s": 35.03,
+      "io_s": 0.65
+    },
+    {
+      "job": "W5B-W2048-49-1709-lr0p003",
+      "elapsed_s": 84.54,
+      "train_s": 34.07,
+      "eval_s": 43.17,
+      "io_s": 1.05
+    },
+    {
+      "job": "W5B-W512-47-1709-lr0p001",
+      "elapsed_s": 81.4,
+      "train_s": 59.22,
+      "eval_s": 17.16,
+      "io_s": 0.4
+    },
+    {
+      "job": "W5B-W512-47-1709-lr0p003",
+      "elapsed_s": 91.02,
+      "train_s": 60.05,
+      "eval_s": 25.22,
+      "io_s": 0.6
+    },
+    {
+      "job": "W5B-W512-47-2713-lr0p003",
+      "elapsed_s": 84.03,
+      "train_s": 59.04,
+      "eval_s": 19.73,
+      "io_s": 0.42
+    },
+    {
+      "job": "W5B-W512-47-3911-lr0p003",
+      "elapsed_s": 76.49,
+      "train_s": 58.65,
+      "eval_s": 16.69,
+      "io_s": 0.37
+    },
+    {
+      "job": "W5B-W512-48-1709-lr0p001",
+      "elapsed_s": 748.63,
+      "train_s": 703.9,
+      "eval_s": 41.0,
+      "io_s": 1.05
+    },
+    {
+      "job": "W5B-W512-48-2713-lr0p003",
+      "elapsed_s": 791.66,
+      "train_s": 742.39,
+      "eval_s": 45.06,
+      "io_s": 1.39
+    },
+    {
+      "job": "W5B-W512-48-1709-lr0p003",
+      "elapsed_s": 852.0,
+      "train_s": 800.27,
+      "eval_s": 47.41,
+      "io_s": 1.45
+    },
+    {
+      "job": "W5B-W512-49-1709-lr0p001",
+      "elapsed_s": 100.74,
+      "train_s": 72.95,
+      "eval_s": 25.72,
+      "io_s": 0.67
+    },
+    {
+      "job": "W5B-W512-49-1709-lr0p003",
+      "elapsed_s": 102.43,
+      "train_s": 75.44,
+      "eval_s": 24.74,
+      "io_s": 0.73
+    },
+    {
+      "job": "W5B-W512-49-2713-lr0p003",
+      "elapsed_s": 101.84,
+      "train_s": 75.05,
+      "eval_s": 24.67,
+      "io_s": 0.75
+    },
+    {
+      "job": "W5B-W512-49-3911-lr0p003",
+      "elapsed_s": 99.26,
+      "train_s": 71.83,
+      "eval_s": 25.11,
+      "io_s": 0.84
+    },
+    {
+      "job": "W5B-W512-48-3911-lr0p003",
+      "elapsed_s": 695.21,
+      "train_s": 647.86,
+      "eval_s": 42.15,
+      "io_s": 1.01
+    },
+    {
+      "job": "W5B-W2048-48-1709-lr0p003",
+      "elapsed_s": 4868.28,
+      "train_s": 4662.12,
+      "eval_s": 190.28,
+      "io_s": 1.26
+    }
+  ],
+  "sealed_gpu_parametric_runs": 179,
+  "sealed_cpu_parametric_runs": 0,
+  "lazy_nonparametric_runs_isolated": 0,
+  "task_model_summary": [
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 11,
+      "model": "LSTM",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 13203525074944,
+      "mean_risk_end": 4.0067,
+      "mean_risk_min": 4.0025
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26519943249920,
+      "mean_risk_end": 4.0044,
+      "mean_risk_min": 4.0032
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25845396406272,
+      "mean_risk_end": 4.002,
+      "mean_risk_min": 4.001
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 10930963873792,
+      "mean_risk_end": 4.0075,
+      "mean_risk_min": 4.0055
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25845799059456,
+      "mean_risk_end": 4.0043,
+      "mean_risk_min": 4.0032
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26182871154688,
+      "mean_risk_end": 4.0038,
+      "mean_risk_min": 4.0023
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 13263229943808,
+      "mean_risk_end": 4.0044,
+      "mean_risk_min": 4.0021
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26519540596736,
+      "mean_risk_end": 4.0025,
+      "mean_risk_min": 4.0011
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25845396406272,
+      "mean_risk_end": 4.0024,
+      "mean_risk_min": 4.001
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 10930963873792,
+      "mean_risk_end": 3.882,
+      "mean_risk_min": 3.8813
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25845799059456,
+      "mean_risk_end": 4.004,
+      "mean_risk_min": 4.0034
+    },
+    {
+      "task": "S_mem_bij16",
+      "scale": "base",
+      "model_id": 50,
+      "model": "Attn-SSM-Rev-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26182871154688,
+      "mean_risk_end": 4.0042,
+      "mean_risk_min": 4.0014
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 11,
+      "model": "LSTM",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 13202278776832,
+      "mean_risk_end": 2.0069,
+      "mean_risk_min": 2.0
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 26518696951808,
+      "mean_risk_end": 2.0072,
+      "mean_risk_min": 2.0012
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26518696951808,
+      "mean_risk_end": 2.0001,
+      "mean_risk_min": 1.9986
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25844150108160,
+      "mean_risk_end": 2.0004,
+      "mean_risk_min": 1.9989
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 10929717575680,
+      "mean_risk_end": 1.9997,
+      "mean_risk_min": 1.9986
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25844552761344,
+      "mean_risk_end": 2.0003,
+      "mean_risk_min": 1.9983
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26181624856576,
+      "mean_risk_end": 1.9996,
+      "mean_risk_min": 1.9982
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 13261983645696,
+      "mean_risk_end": 2.0019,
+      "mean_risk_min": 1.999
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 26518294298624,
+      "mean_risk_end": 1.1854,
+      "mean_risk_min": 1.1794
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26518294298624,
+      "mean_risk_end": 2.0007,
+      "mean_risk_min": 1.9987
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 25844150108160,
+      "mean_risk_end": 0.3416,
+      "mean_risk_min": 0.334
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25844150108160,
+      "mean_risk_end": 0.3365,
+      "mean_risk_min": 0.3343
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 10929717575680,
+      "mean_risk_end": 0.3397,
+      "mean_risk_min": 0.3363
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 10929717575680,
+      "mean_risk_end": 0.3499,
+      "mean_risk_min": 0.3395
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 25844552761344,
+      "mean_risk_end": 0.3413,
+      "mean_risk_min": 0.3364
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25844552761344,
+      "mean_risk_end": 1.1904,
+      "mean_risk_min": 1.1844
+    },
+    {
+      "task": "S_mem_bij4",
+      "scale": "base",
+      "model_id": 50,
+      "model": "Attn-SSM-Rev-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26181624856576,
+      "mean_risk_end": 1.9993,
+      "mean_risk_min": 1.9978
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 11,
+      "model": "LSTM",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 13202694209536,
+      "mean_risk_end": 3.0049,
+      "mean_risk_min": 3.0016
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 26519112384512,
+      "mean_risk_end": 3.0154,
+      "mean_risk_min": 3.0032
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26519112384512,
+      "mean_risk_end": 3.001,
+      "mean_risk_min": 2.9985
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25844565540864,
+      "mean_risk_end": 3.0013,
+      "mean_risk_min": 3.0013
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 10930133008384,
+      "mean_risk_end": 3.0029,
+      "mean_risk_min": 3.0018
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25844968194048,
+      "mean_risk_end": 3.0011,
+      "mean_risk_min": 2.9984
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26182040289280,
+      "mean_risk_end": 3.0001,
+      "mean_risk_min": 3.0
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 13262399078400,
+      "mean_risk_end": 3.0014,
+      "mean_risk_min": 2.9991
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 26518709731328,
+      "mean_risk_end": 3.0117,
+      "mean_risk_min": 3.0006
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26518709731328,
+      "mean_risk_end": 3.0021,
+      "mean_risk_min": 3.0011
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 25844565540864,
+      "mean_risk_end": 0.3698,
+      "mean_risk_min": 0.368
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25844565540864,
+      "mean_risk_end": 3.0009,
+      "mean_risk_min": 3.0009
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 10930133008384,
+      "mean_risk_end": 0.3804,
+      "mean_risk_min": 0.3633
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 10930133008384,
+      "mean_risk_end": 1.1173,
+      "mean_risk_min": 1.1164
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.001",
+      "n_runs": 2,
+      "mean_F_end": 25844968194048,
+      "mean_risk_end": 1.7241,
+      "mean_risk_min": 1.7161
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 25844968194048,
+      "mean_risk_end": 3.0008,
+      "mean_risk_min": 3.0001
+    },
+    {
+      "task": "S_mem_bij8",
+      "scale": "base",
+      "model_id": 50,
+      "model": "Attn-SSM-Rev-SD",
+      "lr": "0.003",
+      "n_runs": 4,
+      "mean_F_end": 26182040289280,
+      "mean_risk_end": 3.0006,
+      "mean_risk_min": 3.0004
+    },
+    {
+      "task": "W2048",
+      "scale": "base",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "n_runs": 1,
+      "mean_F_end": 400185466845696,
+      "mean_risk_end": 2.1126,
+      "mean_risk_min": 2.1126
+    },
+    {
+      "task": "W2048",
+      "scale": "base",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "n_runs": 1,
+      "mean_F_end": 338937227247616,
+      "mean_risk_end": 2.0526,
+      "mean_risk_min": 2.0526
+    },
+    {
+      "task": "W2048",
+      "scale": "base",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "n_runs": 1,
+      "mean_F_end": 400242534175232,
+      "mean_risk_end": 2.2185,
+      "mean_risk_min": 2.2185
+    },
+    {
+      "task": "W512",
+      "scale": "base",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.001",
+      "n_runs": 1,
+      "mean_F_end": 400186520985600,
+      "mean_risk_end": 2.0144,
+      "mean_risk_min": 2.0144
+    },
+    {
+      "task": "W512",
+      "scale": "base",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "n_runs": 3,
+      "mean_F_end": 400186520985600,
+      "mean_risk_end": 1.9478,
+      "mean_risk_min": 1.9478
+    },
+    {
+      "task": "W512",
+      "scale": "base",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.001",
+      "n_runs": 1,
+      "mean_F_end": 169468613623808,
+      "mean_risk_end": 2.1043,
+      "mean_risk_min": 2.1043
+    },
+    {
+      "task": "W512",
+      "scale": "base",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "n_runs": 3,
+      "mean_F_end": 169468613623808,
+      "mean_risk_end": 2.0728,
+      "mean_risk_min": 2.0728
+    },
+    {
+      "task": "W512",
+      "scale": "base",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.001",
+      "n_runs": 1,
+      "mean_F_end": 400233251092480,
+      "mean_risk_end": 2.079,
+      "mean_risk_min": 2.079
+    },
+    {
+      "task": "W512",
+      "scale": "base",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "n_runs": 3,
+      "mean_F_end": 400233251092480,
+      "mean_risk_end": 1.9755,
+      "mean_risk_min": 1.9755
+    }
+  ],
+  "delta_experience": [
+    {
+      "task": "S_mem_bij16",
+      "model_id": 11,
+      "model": "LSTM",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 3.99878,
+      "L_BB": 4.00865,
+      "L_AB": 4.00403,
+      "L_BA": 4.00062,
+      "delta_experience_end": -0.00139,
+      "abs_gain_vs_L0_end": -0.00371,
+      "abs_gain_vs_L0_best": -0.00197,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46592,
+            46592
+          ],
+          "actual_step_pair": [
+            728,
+            728
+          ],
+          "actual_f_pair": [
+            2346720276992,
+            2346720276992
+          ],
+          "max_exposure_rel_gap_pct": 28.906,
+          "delta_exp": -0.00875,
+          "abs_gain_vs_L0": -0.02873
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93120,
+            93120
+          ],
+          "actual_step_pair": [
+            1455,
+            1455
+          ],
+          "actual_f_pair": [
+            4690217037120,
+            4690217037120
+          ],
+          "max_exposure_rel_gap_pct": 28.955,
+          "delta_exp": 0.01033,
+          "abs_gain_vs_L0": -0.01232
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 11,
+      "model": "LSTM",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00867,
+      "L_BB": 4.01055,
+      "L_AB": 3.99938,
+      "L_BA": 4.00045,
+      "delta_experience_end": -0.0097,
+      "abs_gain_vs_L0_end": -0.00961,
+      "abs_gain_vs_L0_best": -0.00299,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46592,
+            46592
+          ],
+          "actual_step_pair": [
+            728,
+            728
+          ],
+          "actual_f_pair": [
+            2346720276992,
+            2346720276992
+          ],
+          "max_exposure_rel_gap_pct": 28.906,
+          "delta_exp": 0.00251,
+          "abs_gain_vs_L0": -0.00518
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93120,
+            93120
+          ],
+          "actual_step_pair": [
+            1455,
+            1455
+          ],
+          "actual_f_pair": [
+            4690217037120,
+            4690217037120
+          ],
+          "max_exposure_rel_gap_pct": 28.955,
+          "delta_exp": 0.00479,
+          "abs_gain_vs_L0": -0.00889
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 4.00025,
+      "L_BB": 4.00572,
+      "L_AB": 4.00347,
+      "L_BA": 3.99797,
+      "delta_experience_end": -0.00227,
+      "abs_gain_vs_L0_end": -0.00299,
+      "abs_gain_vs_L0_best": -0.00113,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629985812480,
+            6629985812480
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00157,
+          "abs_gain_vs_L0": -0.02515
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259971624960,
+            13259971624960
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -9e-05,
+          "abs_gain_vs_L0": -0.00668
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00591,
+      "L_BB": 4.00565,
+      "L_AB": 3.99752,
+      "L_BA": 3.99943,
+      "delta_experience_end": -0.0073,
+      "abs_gain_vs_L0_end": -0.00578,
+      "abs_gain_vs_L0_best": -0.00526,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629985812480,
+            6629985812480
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.0064,
+          "abs_gain_vs_L0": -0.01248
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259971624960,
+            13259971624960
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00982,
+          "abs_gain_vs_L0": -0.01462
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 3.9988,
+      "L_BB": 4.00437,
+      "L_AB": 4.00223,
+      "L_BA": 3.99883,
+      "delta_experience_end": -0.00106,
+      "abs_gain_vs_L0_end": -0.00159,
+      "abs_gain_vs_L0_best": -0.00111,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688264045376,
+            4688264045376
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00127,
+          "abs_gain_vs_L0": -0.02818
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376528090752,
+            9376528090752
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00022,
+          "abs_gain_vs_L0": -0.01074
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00427,
+      "L_BB": 4.00068,
+      "L_AB": 4.00082,
+      "L_BA": 4.00076,
+      "delta_experience_end": -0.00169,
+      "abs_gain_vs_L0_end": -0.00248,
+      "abs_gain_vs_L0_best": -0.00085,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688264045376,
+            4688264045376
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00858,
+          "abs_gain_vs_L0": -0.021
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376528090752,
+            9376528090752
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00362,
+          "abs_gain_vs_L0": -0.01437
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 4.00277,
+      "L_BB": 4.01058,
+      "L_AB": 4.00645,
+      "L_BA": 4.0073,
+      "delta_experience_end": 0.0002,
+      "abs_gain_vs_L0_end": -0.00667,
+      "abs_gain_vs_L0_best": -0.00663,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345780577408,
+            2345780577408
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": -0.00089,
+          "abs_gain_vs_L0": -0.01524
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688892462464,
+            4688892462464
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 6e-05,
+          "abs_gain_vs_L0": -0.01477
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00853,
+      "L_BB": 4.00808,
+      "L_AB": 4.00188,
+      "L_BA": 4.00326,
+      "delta_experience_end": -0.00573,
+      "abs_gain_vs_L0_end": -0.00831,
+      "abs_gain_vs_L0_best": -0.00436,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345780577408,
+            2345780577408
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 0.00211,
+          "abs_gain_vs_L0": -0.02599
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688892462464,
+            4688892462464
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 0.00107,
+          "abs_gain_vs_L0": -0.00926
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 3.99767,
+      "L_BB": 4.00831,
+      "L_AB": 4.00593,
+      "L_BA": 4.00081,
+      "delta_experience_end": 0.00038,
+      "abs_gain_vs_L0_end": -0.00299,
+      "abs_gain_vs_L0_best": -0.0022,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688337085248,
+            4688337085248
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00781,
+          "abs_gain_vs_L0": -0.01795
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376674170496,
+            9376674170496
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00692,
+          "abs_gain_vs_L0": -0.01446
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00584,
+      "L_BB": 4.00535,
+      "L_AB": 3.99985,
+      "L_BA": 4.00017,
+      "delta_experience_end": -0.00558,
+      "abs_gain_vs_L0_end": -0.00559,
+      "abs_gain_vs_L0_best": -0.0042,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688337085248,
+            4688337085248
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00588,
+          "abs_gain_vs_L0": -0.0318
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376674170496,
+            9376674170496
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00087,
+          "abs_gain_vs_L0": -0.01527
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 3.99922,
+      "L_BB": 4.00571,
+      "L_AB": 4.00444,
+      "L_BA": 3.99987,
+      "delta_experience_end": -0.00031,
+      "abs_gain_vs_L0_end": -0.00246,
+      "abs_gain_vs_L0_best": -0.00176,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691950055552,
+            4691950055552
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.00373,
+          "abs_gain_vs_L0": -0.02702
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377507808576,
+            9377507808576
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": 0.00521,
+          "abs_gain_vs_L0": -0.00694
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00493,
+      "L_BB": 4.00517,
+      "L_AB": 3.99907,
+      "L_BA": 3.9996,
+      "delta_experience_end": -0.00571,
+      "abs_gain_vs_L0_end": -0.00505,
+      "abs_gain_vs_L0_best": -0.00274,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691950055552,
+            4691950055552
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.00428,
+          "abs_gain_vs_L0": -0.0308
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377507808576,
+            9377507808576
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": 0.00435,
+          "abs_gain_vs_L0": -0.02018
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 3.99739,
+      "L_BB": 4.00896,
+      "L_AB": 4.00802,
+      "L_BA": 4.00037,
+      "delta_experience_end": 0.00102,
+      "abs_gain_vs_L0_end": -0.00318,
+      "abs_gain_vs_L0_best": -0.00096,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            3315807485952,
+            3315807485952
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.0013,
+          "abs_gain_vs_L0": -0.02208
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            6631614971904,
+            6631614971904
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00092,
+          "abs_gain_vs_L0": -0.00908
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.0061,
+      "L_BB": 4.005,
+      "L_AB": 3.99954,
+      "L_BA": 3.99862,
+      "delta_experience_end": -0.00647,
+      "abs_gain_vs_L0_end": -0.00555,
+      "abs_gain_vs_L0_best": -0.0033,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            3315807485952,
+            3315807485952
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00632,
+          "abs_gain_vs_L0": -0.01012
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            6631614971904,
+            6631614971904
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00787,
+          "abs_gain_vs_L0": -0.01022
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 3.99697,
+      "L_BB": 4.00374,
+      "L_AB": 4.00572,
+      "L_BA": 3.99878,
+      "delta_experience_end": 0.0019,
+      "abs_gain_vs_L0_end": -0.00035,
+      "abs_gain_vs_L0_best": -0.00035,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629885149184,
+            6629885149184
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.01246,
+          "abs_gain_vs_L0": -0.0261
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259770298368,
+            13259770298368
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00233,
+          "abs_gain_vs_L0": -0.00893
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00562,
+      "L_BB": 4.00365,
+      "L_AB": 4.00094,
+      "L_BA": 4.00063,
+      "delta_experience_end": -0.00385,
+      "abs_gain_vs_L0_end": -0.00464,
+      "abs_gain_vs_L0_best": -0.00181,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629885149184,
+            6629885149184
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00086,
+          "abs_gain_vs_L0": -0.00669
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259770298368,
+            13259770298368
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00619,
+          "abs_gain_vs_L0": -0.00758
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 4.00024,
+      "L_BB": 4.00465,
+      "L_AB": 4.00176,
+      "L_BA": 3.99749,
+      "delta_experience_end": -0.00282,
+      "abs_gain_vs_L0_end": -0.00244,
+      "abs_gain_vs_L0_best": -0.00192,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688264045376,
+            4688264045376
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00145,
+          "abs_gain_vs_L0": -0.04024
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376528090752,
+            9376528090752
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00015,
+          "abs_gain_vs_L0": -0.01015
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00346,
+      "L_BB": 4.00114,
+      "L_AB": 3.99868,
+      "L_BA": 3.99993,
+      "delta_experience_end": -0.003,
+      "abs_gain_vs_L0_end": -0.0023,
+      "abs_gain_vs_L0_best": -0.00012,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688264045376,
+            4688264045376
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00689,
+          "abs_gain_vs_L0": -0.02205
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376528090752,
+            9376528090752
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.0016,
+          "abs_gain_vs_L0": -0.01046
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 4.00204,
+      "L_BB": 4.00731,
+      "L_AB": 4.00537,
+      "L_BA": 4.00392,
+      "delta_experience_end": -3e-05,
+      "abs_gain_vs_L0_end": -0.00468,
+      "abs_gain_vs_L0_best": -0.00468,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345780577408,
+            2345780577408
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 0.01461,
+          "abs_gain_vs_L0": -0.01888
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688892462464,
+            4688892462464
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": -0.00014,
+          "abs_gain_vs_L0": -0.01412
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 3.51753,
+      "L_BB": 4.00113,
+      "L_AB": 5.14779,
+      "L_BA": 4.00242,
+      "delta_experience_end": 0.81577,
+      "abs_gain_vs_L0_end": 0.24067,
+      "abs_gain_vs_L0_best": 0.24214,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345780577408,
+            2345780577408
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 0.01264,
+          "abs_gain_vs_L0": -0.00797
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688892462464,
+            4688892462464
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 0.05419,
+          "abs_gain_vs_L0": 0.00863
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 3.99737,
+      "L_BB": 4.00986,
+      "L_AB": 4.00744,
+      "L_BA": 3.99982,
+      "delta_experience_end": 2e-05,
+      "abs_gain_vs_L0_end": -0.00361,
+      "abs_gain_vs_L0_best": -0.00361,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688337085248,
+            4688337085248
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.01663,
+          "abs_gain_vs_L0": -0.01734
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376674170496,
+            9376674170496
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00493,
+          "abs_gain_vs_L0": -0.02096
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00382,
+      "L_BB": 4.00484,
+      "L_AB": 3.99888,
+      "L_BA": 3.99969,
+      "delta_experience_end": -0.00504,
+      "abs_gain_vs_L0_end": -0.00433,
+      "abs_gain_vs_L0_best": -0.00326,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688337085248,
+            4688337085248
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00616,
+          "abs_gain_vs_L0": -0.0391
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376674170496,
+            9376674170496
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00111,
+          "abs_gain_vs_L0": -0.01497
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 50,
+      "model": "Attn-SSM-Rev-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 4.0,
+      "L_AA": 3.99767,
+      "L_BB": 4.00818,
+      "L_AB": 4.006,
+      "L_BA": 3.99885,
+      "delta_experience_end": -0.0005,
+      "abs_gain_vs_L0_end": -0.00293,
+      "abs_gain_vs_L0_best": -0.00075,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691950055552,
+            4691950055552
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.00305,
+          "abs_gain_vs_L0": -0.02744
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377507808576,
+            9377507808576
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": 0.00528,
+          "abs_gain_vs_L0": -0.00711
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij16",
+      "model_id": 50,
+      "model": "Attn-SSM-Rev-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 4.0,
+      "L_AA": 4.00513,
+      "L_BB": 4.00564,
+      "L_AB": 3.99978,
+      "L_BA": 3.99999,
+      "delta_experience_end": -0.0055,
+      "abs_gain_vs_L0_end": -0.00539,
+      "abs_gain_vs_L0_best": -0.00206,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691950055552,
+            4691950055552
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.00329,
+          "abs_gain_vs_L0": -0.02994
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377507808576,
+            9377507808576
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": 0.00621,
+          "abs_gain_vs_L0": -0.01935
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 11,
+      "model": "LSTM",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.01205,
+      "L_BB": 2.00507,
+      "L_AB": 2.0132,
+      "L_BA": 2.00315,
+      "delta_experience_end": -0.00039,
+      "abs_gain_vs_L0_end": -0.00856,
+      "abs_gain_vs_L0_best": -0.00296,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46592,
+            46592
+          ],
+          "actual_step_pair": [
+            728,
+            728
+          ],
+          "actual_f_pair": [
+            2346498766976,
+            2346498766976
+          ],
+          "max_exposure_rel_gap_pct": 28.906,
+          "delta_exp": 0.00043,
+          "abs_gain_vs_L0": -0.01635
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93120,
+            93120
+          ],
+          "actual_step_pair": [
+            1455,
+            1455
+          ],
+          "actual_f_pair": [
+            4689774321360,
+            4689774321360
+          ],
+          "max_exposure_rel_gap_pct": 28.955,
+          "delta_exp": -0.00026,
+          "abs_gain_vs_L0": -0.00592
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 11,
+      "model": "LSTM",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 2.00476,
+      "L_BB": 2.00561,
+      "L_AB": 2.01098,
+      "L_BA": 1.99452,
+      "delta_experience_end": -0.00244,
+      "abs_gain_vs_L0_end": -0.00518,
+      "abs_gain_vs_L0_best": 0.00297,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46592,
+            46592
+          ],
+          "actual_step_pair": [
+            728,
+            728
+          ],
+          "actual_f_pair": [
+            2346498766976,
+            2346498766976
+          ],
+          "max_exposure_rel_gap_pct": 28.906,
+          "delta_exp": 0.04388,
+          "abs_gain_vs_L0": -0.0129
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93120,
+            93120
+          ],
+          "actual_step_pair": [
+            1455,
+            1455
+          ],
+          "actual_f_pair": [
+            4689774321360,
+            4689774321360
+          ],
+          "max_exposure_rel_gap_pct": 28.955,
+          "delta_exp": -0.0043,
+          "abs_gain_vs_L0": -0.01507
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.01097,
+      "L_BB": 2.00346,
+      "L_AB": 2.00554,
+      "L_BA": 2.00249,
+      "delta_experience_end": -0.0032,
+      "abs_gain_vs_L0_end": -0.00721,
+      "abs_gain_vs_L0_best": -0.00119,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629674237952,
+            6629674237952
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00209,
+          "abs_gain_vs_L0": -0.0086
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259348475904,
+            13259348475904
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00111,
+          "abs_gain_vs_L0": -0.00773
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.00268,
+      "L_BB": 2.00085,
+      "L_AB": 2.00156,
+      "L_BA": 2.00029,
+      "delta_experience_end": -0.00084,
+      "abs_gain_vs_L0_end": -0.00176,
+      "abs_gain_vs_L0_best": -0.00087,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629674237952,
+            6629674237952
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00173,
+          "abs_gain_vs_L0": -0.00495
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259348475904,
+            13259348475904
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00045,
+          "abs_gain_vs_L0": -0.00147
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 1.99704,
+      "L_BB": 1.99995,
+      "L_AB": 2.00802,
+      "L_BA": 1.99919,
+      "delta_experience_end": 0.00511,
+      "abs_gain_vs_L0_end": 0.00151,
+      "abs_gain_vs_L0_best": 0.00358,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629674237952,
+            6629674237952
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00089,
+          "abs_gain_vs_L0": -0.01091
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259348475904,
+            13259348475904
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.0047,
+          "abs_gain_vs_L0": 0.00132
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.00204,
+      "L_BB": 2.00413,
+      "L_AB": 1.99869,
+      "L_BA": 2.00014,
+      "delta_experience_end": -0.00367,
+      "abs_gain_vs_L0_end": -0.00309,
+      "abs_gain_vs_L0_best": -7e-05,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688037971280,
+            4688037971280
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.0073,
+          "abs_gain_vs_L0": -0.00784
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376075942560,
+            9376075942560
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00162,
+          "abs_gain_vs_L0": -0.00247
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 1.99602,
+      "L_BB": 1.99952,
+      "L_AB": 2.00389,
+      "L_BA": 2.00103,
+      "delta_experience_end": 0.00469,
+      "abs_gain_vs_L0_end": 0.00223,
+      "abs_gain_vs_L0_best": 0.00223,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688037971280,
+            4688037971280
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.01336,
+          "abs_gain_vs_L0": -0.00766
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376075942560,
+            9376075942560
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00128,
+          "abs_gain_vs_L0": -0.00651
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.00031,
+      "L_BB": 2.00113,
+      "L_AB": 1.99959,
+      "L_BA": 1.99952,
+      "delta_experience_end": -0.00116,
+      "abs_gain_vs_L0_end": -0.00072,
+      "abs_gain_vs_L0_best": 0.00101,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345513122320,
+            2345513122320
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 0.00162,
+          "abs_gain_vs_L0": -0.00235
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688357856560,
+            4688357856560
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": -0.00518,
+          "abs_gain_vs_L0": -0.00514
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 1.9973,
+      "L_BB": 2.00024,
+      "L_AB": 2.00081,
+      "L_BA": 2.00162,
+      "delta_experience_end": 0.00245,
+      "abs_gain_vs_L0_end": 0.00123,
+      "abs_gain_vs_L0_best": 0.00187,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345513122320,
+            2345513122320
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 0.00116,
+          "abs_gain_vs_L0": -0.00768
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688357856560,
+            4688357856560
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 0.00278,
+          "abs_gain_vs_L0": -0.00276
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.002,
+      "L_BB": 2.00231,
+      "L_AB": 1.99974,
+      "L_BA": 1.99936,
+      "delta_experience_end": -0.0026,
+      "abs_gain_vs_L0_end": -0.00216,
+      "abs_gain_vs_L0_best": -0.00012,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688111011152,
+            4688111011152
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00189,
+          "abs_gain_vs_L0": -0.00483
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376222022304,
+            9376222022304
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00035,
+          "abs_gain_vs_L0": -0.00079
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 1.99683,
+      "L_BB": 1.99995,
+      "L_AB": 2.00315,
+      "L_BA": 2.00053,
+      "delta_experience_end": 0.00345,
+      "abs_gain_vs_L0_end": 0.00161,
+      "abs_gain_vs_L0_best": 0.00343,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688111011152,
+            4688111011152
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00537,
+          "abs_gain_vs_L0": -0.004
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376222022304,
+            9376222022304
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.0016,
+          "abs_gain_vs_L0": -0.00359
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.00197,
+      "L_BB": 2.00084,
+      "L_AB": 2.00058,
+      "L_BA": 2.00031,
+      "delta_experience_end": -0.00096,
+      "abs_gain_vs_L0_end": -0.00141,
+      "abs_gain_vs_L0_best": -0.00049,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691726719904,
+            4691726719904
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.00023,
+          "abs_gain_vs_L0": -0.00794
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377061441552,
+            9377061441552
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": 0.00175,
+          "abs_gain_vs_L0": -0.00677
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 1.99594,
+      "L_BB": 1.99958,
+      "L_AB": 2.00576,
+      "L_BA": 1.99998,
+      "delta_experience_end": 0.00511,
+      "abs_gain_vs_L0_end": 0.00224,
+      "abs_gain_vs_L0_best": 0.00408,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691726719904,
+            4691726719904
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": 0.01494,
+          "abs_gain_vs_L0": -0.00012
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377061441552,
+            9377061441552
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": -0.0058,
+          "abs_gain_vs_L0": -0.01081
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.0052,
+      "L_BB": 2.00118,
+      "L_AB": 2.00494,
+      "L_BA": 2.00046,
+      "delta_experience_end": -0.00049,
+      "abs_gain_vs_L0_end": -0.00319,
+      "abs_gain_vs_L0_best": -0.00077,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            3315495911424,
+            3315495911424
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00303,
+          "abs_gain_vs_L0": -0.00893
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            6630991822848,
+            6630991822848
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 4e-05,
+          "abs_gain_vs_L0": -0.00078
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 2.0008,
+      "L_BB": 2.00022,
+      "L_AB": 2.00516,
+      "L_BA": 1.99928,
+      "delta_experience_end": 0.00171,
+      "abs_gain_vs_L0_end": -0.00051,
+      "abs_gain_vs_L0_best": 0.00284,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            3315495911424,
+            3315495911424
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00282,
+          "abs_gain_vs_L0": -0.00284
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            6630991822848,
+            6630991822848
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00316,
+          "abs_gain_vs_L0": 0.0003
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 0.36788,
+      "L_BB": 2.00294,
+      "L_AB": 5.74963,
+      "L_BA": 2.00242,
+      "delta_experience_end": 2.69061,
+      "abs_gain_vs_L0_end": 0.81459,
+      "abs_gain_vs_L0_best": 0.82061,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629573574656,
+            6629573574656
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00111,
+          "abs_gain_vs_L0": -0.00016
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259147149312,
+            13259147149312
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 2.90705,
+          "abs_gain_vs_L0": 0.8206
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.00575,
+      "L_BB": 2.00088,
+      "L_AB": 2.00621,
+      "L_BA": 2.0001,
+      "delta_experience_end": -0.00016,
+      "abs_gain_vs_L0_end": -0.00331,
+      "abs_gain_vs_L0_best": -0.00085,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629573574656,
+            6629573574656
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00318,
+          "abs_gain_vs_L0": -0.0141
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259147149312,
+            13259147149312
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00056,
+          "abs_gain_vs_L0": -0.00085
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 1.99605,
+      "L_BB": 1.99998,
+      "L_AB": 2.00531,
+      "L_BA": 2.00021,
+      "delta_experience_end": 0.00475,
+      "abs_gain_vs_L0_end": 0.00198,
+      "abs_gain_vs_L0_best": 0.0034,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629573574656,
+            6629573574656
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00921,
+          "abs_gain_vs_L0": 8e-05
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259147149312,
+            13259147149312
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00325,
+          "abs_gain_vs_L0": 0.00034
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 0.37202,
+      "L_BB": 0.31119,
+      "L_AB": 5.7504,
+      "L_BA": 6.19254,
+      "delta_experience_end": 5.62986,
+      "abs_gain_vs_L0_end": 1.6584,
+      "abs_gain_vs_L0_best": 1.66604,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688037971280,
+            4688037971280
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 5.64548,
+          "abs_gain_vs_L0": 1.65231
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376075942560,
+            9376075942560
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 5.66595,
+          "abs_gain_vs_L0": 1.64699
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 0.35831,
+      "L_BB": 0.30752,
+      "L_AB": 6.10795,
+      "L_BA": 6.16403,
+      "delta_experience_end": 5.80307,
+      "abs_gain_vs_L0_end": 1.66708,
+      "abs_gain_vs_L0_best": 1.66755,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688037971280,
+            4688037971280
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 5.96121,
+          "abs_gain_vs_L0": 1.66214
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376075942560,
+            9376075942560
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 5.62193,
+          "abs_gain_vs_L0": 1.6598
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 0.31337,
+      "L_BB": 0.36679,
+      "L_AB": 5.94101,
+      "L_BA": 6.07412,
+      "delta_experience_end": 5.66748,
+      "abs_gain_vs_L0_end": 1.65992,
+      "abs_gain_vs_L0_best": 1.66385,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688037971280,
+            4688037971280
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 6.10997,
+          "abs_gain_vs_L0": 1.64577
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376075942560,
+            9376075942560
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 5.60692,
+          "abs_gain_vs_L0": 1.64634
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 0.36973,
+      "L_BB": 0.30972,
+      "L_AB": 5.8017,
+      "L_BA": 6.23257,
+      "delta_experience_end": 5.67741,
+      "abs_gain_vs_L0_end": 1.66027,
+      "abs_gain_vs_L0_best": 1.66366,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345513122320,
+            2345513122320
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 5.83178,
+          "abs_gain_vs_L0": 1.65372
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688357856560,
+            4688357856560
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 5.52454,
+          "abs_gain_vs_L0": 1.64682
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 0.37419,
+      "L_BB": 0.31236,
+      "L_AB": 6.28403,
+      "L_BA": 6.2254,
+      "delta_experience_end": 5.91144,
+      "abs_gain_vs_L0_end": 1.65673,
+      "abs_gain_vs_L0_best": 1.66314,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345513122320,
+            2345513122320
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 5.48953,
+          "abs_gain_vs_L0": 1.65041
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688357856560,
+            4688357856560
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 5.54925,
+          "abs_gain_vs_L0": 1.6615
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 0.34056,
+      "L_BB": 0.37248,
+      "L_AB": 6.10499,
+      "L_BA": 6.29436,
+      "delta_experience_end": 5.84316,
+      "abs_gain_vs_L0_end": 1.64348,
+      "abs_gain_vs_L0_best": 1.65786,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345513122320,
+            2345513122320
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 5.93984,
+          "abs_gain_vs_L0": 1.65013
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688357856560,
+            4688357856560
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 5.84102,
+          "abs_gain_vs_L0": 1.64666
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 0.37288,
+      "L_BB": 0.30978,
+      "L_AB": 5.73566,
+      "L_BA": 6.11079,
+      "delta_experience_end": 5.5819,
+      "abs_gain_vs_L0_end": 1.65867,
+      "abs_gain_vs_L0_best": 1.66358,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688111011152,
+            4688111011152
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 5.60314,
+          "abs_gain_vs_L0": 1.65078
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376222022304,
+            9376222022304
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 5.60514,
+          "abs_gain_vs_L0": 1.65453
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.00156,
+      "L_BB": 2.00201,
+      "L_AB": 1.99978,
+      "L_BA": 1.9992,
+      "delta_experience_end": -0.00229,
+      "abs_gain_vs_L0_end": -0.00178,
+      "abs_gain_vs_L0_best": 0.00014,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688111011152,
+            4688111011152
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00184,
+          "abs_gain_vs_L0": -0.00604
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376222022304,
+            9376222022304
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00039,
+          "abs_gain_vs_L0": -0.00065
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 0.38899,
+      "L_BB": 0.36923,
+      "L_AB": 6.55688,
+      "L_BA": 6.01483,
+      "delta_experience_end": 5.90674,
+      "abs_gain_vs_L0_end": 1.62089,
+      "abs_gain_vs_L0_best": 1.63115,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688111011152,
+            4688111011152
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00416,
+          "abs_gain_vs_L0": -0.01176
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376222022304,
+            9376222022304
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 6.0017,
+          "abs_gain_vs_L0": 1.5605
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 50,
+      "model": "Attn-SSM-Rev-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 2.0,
+      "L_AA": 2.00083,
+      "L_BB": 2.001,
+      "L_AB": 2.00102,
+      "L_BA": 2.00044,
+      "delta_experience_end": -0.00019,
+      "abs_gain_vs_L0_end": -0.00091,
+      "abs_gain_vs_L0_best": -0.0005,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691726719904,
+            4691726719904
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.00015,
+          "abs_gain_vs_L0": -0.00794
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377061441552,
+            9377061441552
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": 0.00177,
+          "abs_gain_vs_L0": -0.00697
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij4",
+      "model_id": 50,
+      "model": "Attn-SSM-Rev-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 2.0,
+      "L_AA": 1.99577,
+      "L_BB": 1.99962,
+      "L_AB": 2.00605,
+      "L_BA": 1.99983,
+      "delta_experience_end": 0.00525,
+      "abs_gain_vs_L0_end": 0.00231,
+      "abs_gain_vs_L0_best": 0.00493,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691726719904,
+            4691726719904
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": 0.01621,
+          "abs_gain_vs_L0": 0.00078
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377061441552,
+            9377061441552
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": -0.0064,
+          "abs_gain_vs_L0": -0.01089
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 11,
+      "model": "LSTM",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 2.99998,
+      "L_BB": 3.00266,
+      "L_AB": 2.99974,
+      "L_BA": 3.00422,
+      "delta_experience_end": 0.00066,
+      "abs_gain_vs_L0_end": -0.00132,
+      "abs_gain_vs_L0_best": -0.00027,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46592,
+            46592
+          ],
+          "actual_step_pair": [
+            728,
+            728
+          ],
+          "actual_f_pair": [
+            2346572603648,
+            2346572603648
+          ],
+          "max_exposure_rel_gap_pct": 28.906,
+          "delta_exp": 0.00276,
+          "abs_gain_vs_L0": -0.00772
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93120,
+            93120
+          ],
+          "actual_step_pair": [
+            1455,
+            1455
+          ],
+          "actual_f_pair": [
+            4689921893280,
+            4689921893280
+          ],
+          "max_exposure_rel_gap_pct": 28.955,
+          "delta_exp": 0.01427,
+          "abs_gain_vs_L0": -0.01376
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 11,
+      "model": "LSTM",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 3.01078,
+      "L_BB": 3.00598,
+      "L_AB": 3.00924,
+      "L_BA": 3.01398,
+      "delta_experience_end": 0.00323,
+      "abs_gain_vs_L0_end": -0.00838,
+      "abs_gain_vs_L0_best": -0.00284,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46592,
+            46592
+          ],
+          "actual_step_pair": [
+            728,
+            728
+          ],
+          "actual_f_pair": [
+            2346572603648,
+            2346572603648
+          ],
+          "max_exposure_rel_gap_pct": 28.906,
+          "delta_exp": 0.00695,
+          "abs_gain_vs_L0": -0.01751
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93120,
+            93120
+          ],
+          "actual_step_pair": [
+            1455,
+            1455
+          ],
+          "actual_f_pair": [
+            4689921893280,
+            4689921893280
+          ],
+          "max_exposure_rel_gap_pct": 28.955,
+          "delta_exp": 0.01047,
+          "abs_gain_vs_L0": -0.00842
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.01312,
+      "L_BB": 3.01771,
+      "L_AB": 3.00766,
+      "L_BA": 3.00122,
+      "delta_experience_end": -0.01098,
+      "abs_gain_vs_L0_end": -0.01541,
+      "abs_gain_vs_L0_best": -0.00325,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629778096128,
+            6629778096128
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.01722,
+          "abs_gain_vs_L0": -0.02021
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259556192256,
+            13259556192256
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.0039,
+          "abs_gain_vs_L0": -0.01064
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.00242,
+      "L_BB": 3.00217,
+      "L_AB": 2.99744,
+      "L_BA": 3.00237,
+      "delta_experience_end": -0.00239,
+      "abs_gain_vs_L0_end": -0.0023,
+      "abs_gain_vs_L0_best": 0.00271,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629778096128,
+            6629778096128
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00496,
+          "abs_gain_vs_L0": -0.00335
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259556192256,
+            13259556192256
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.01079,
+          "abs_gain_vs_L0": -0.0191
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 13,
+      "model": "Transformer-4H",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 2.99985,
+      "L_BB": 2.99975,
+      "L_AB": 3.00185,
+      "L_BA": 3.00164,
+      "delta_experience_end": 0.00195,
+      "abs_gain_vs_L0_end": 0.0002,
+      "abs_gain_vs_L0_best": 0.0002,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629778096128,
+            6629778096128
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00019,
+          "abs_gain_vs_L0": -0.02147
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259556192256,
+            13259556192256
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00169,
+          "abs_gain_vs_L0": -0.01125
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.00133,
+      "L_BB": 3.00274,
+      "L_AB": 3.00028,
+      "L_BA": 3.00062,
+      "delta_experience_end": -0.00159,
+      "abs_gain_vs_L0_end": -0.00204,
+      "abs_gain_vs_L0_best": -0.00195,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688113329312,
+            4688113329312
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00091,
+          "abs_gain_vs_L0": -0.02314
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376226658624,
+            9376226658624
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00668,
+          "abs_gain_vs_L0": -0.01041
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 16,
+      "model": "Mamba-2",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 3.0001,
+      "L_BB": 3.00123,
+      "L_AB": 3.00377,
+      "L_BA": 2.99938,
+      "delta_experience_end": 0.00091,
+      "abs_gain_vs_L0_end": -0.00067,
+      "abs_gain_vs_L0_best": -0.00067,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688113329312,
+            4688113329312
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.0014,
+          "abs_gain_vs_L0": -0.01286
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376226658624,
+            9376226658624
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00101,
+          "abs_gain_vs_L0": -0.00534
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.00004,
+      "L_BB": 3.00535,
+      "L_AB": 2.99967,
+      "L_BA": 3.00224,
+      "delta_experience_end": -0.00174,
+      "abs_gain_vs_L0_end": -0.0027,
+      "abs_gain_vs_L0_best": -0.00184,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345602274016,
+            2345602274016
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 0.00734,
+          "abs_gain_vs_L0": -0.01433
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688536058528,
+            4688536058528
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 0.00259,
+          "abs_gain_vs_L0": -0.00793
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 27,
+      "model": "Gated-DeltaNet",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 2.99848,
+      "L_BB": 3.00776,
+      "L_AB": 3.00089,
+      "L_BA": 3.0137,
+      "delta_experience_end": 0.00418,
+      "abs_gain_vs_L0_end": -0.00312,
+      "abs_gain_vs_L0_best": -0.00182,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345602274016,
+            2345602274016
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": -0.00187,
+          "abs_gain_vs_L0": -0.00843
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688536058528,
+            4688536058528
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": -0.00907,
+          "abs_gain_vs_L0": -0.01233
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.00143,
+      "L_BB": 3.003,
+      "L_AB": 2.99977,
+      "L_BA": 2.99943,
+      "delta_experience_end": -0.00262,
+      "abs_gain_vs_L0_end": -0.00222,
+      "abs_gain_vs_L0_best": 0.00315,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688186369184,
+            4688186369184
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00752,
+          "abs_gain_vs_L0": -0.00556
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376372738368,
+            9376372738368
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.0055,
+          "abs_gain_vs_L0": -0.00879
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 29,
+      "model": "SSM-Attention",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 2.99993,
+      "L_BB": 2.99985,
+      "L_AB": 3.00159,
+      "L_BA": 3.00094,
+      "delta_experience_end": 0.00138,
+      "abs_gain_vs_L0_end": 0.00011,
+      "abs_gain_vs_L0_best": 0.00011,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688186369184,
+            4688186369184
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00135,
+          "abs_gain_vs_L0": -0.02759
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376372738368,
+            9376372738368
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00609,
+          "abs_gain_vs_L0": -0.00843
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 2.99881,
+      "L_BB": 3.00205,
+      "L_AB": 3.00154,
+      "L_BA": 3.00161,
+      "delta_experience_end": 0.00114,
+      "abs_gain_vs_L0_end": -0.00043,
+      "abs_gain_vs_L0_best": -0.00016,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691801165120,
+            4691801165120
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.01903,
+          "abs_gain_vs_L0": -0.03204
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377210230560,
+            9377210230560
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": 0.00125,
+          "abs_gain_vs_L0": -0.01711
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 42,
+      "model": "Attn-SSM-Rev",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 2.99947,
+      "L_BB": 3.00013,
+      "L_AB": 3.00242,
+      "L_BA": 3.00452,
+      "delta_experience_end": 0.00367,
+      "abs_gain_vs_L0_end": 0.0002,
+      "abs_gain_vs_L0_best": 0.0002,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691801165120,
+            4691801165120
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.00537,
+          "abs_gain_vs_L0": -0.02334
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377210230560,
+            9377210230560
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": -0.00522,
+          "abs_gain_vs_L0": -0.00999
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.00181,
+      "L_BB": 3.00314,
+      "L_AB": 2.99912,
+      "L_BA": 3.00088,
+      "delta_experience_end": -0.00248,
+      "abs_gain_vs_L0_end": -0.00248,
+      "abs_gain_vs_L0_best": 0.00184,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            3315599769600,
+            3315599769600
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00708,
+          "abs_gain_vs_L0": -0.00459
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            6631199539200,
+            6631199539200
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.0121,
+          "abs_gain_vs_L0": -0.01905
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 43,
+      "model": "TF-1L-4H",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 3.00054,
+      "L_BB": 3.00005,
+      "L_AB": 3.00187,
+      "L_BA": 3.00397,
+      "delta_experience_end": 0.00262,
+      "abs_gain_vs_L0_end": -0.00029,
+      "abs_gain_vs_L0_best": -2e-05,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            3315599769600,
+            3315599769600
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00174,
+          "abs_gain_vs_L0": -0.01116
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            6631199539200,
+            6631199539200
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00093,
+          "abs_gain_vs_L0": -0.01087
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.00831,
+      "L_BB": 3.01512,
+      "L_AB": 3.02576,
+      "L_BA": 3.00037,
+      "delta_experience_end": 0.00135,
+      "abs_gain_vs_L0_end": -0.01171,
+      "abs_gain_vs_L0_best": -0.00061,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629677432832,
+            6629677432832
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.01444,
+          "abs_gain_vs_L0": -0.01832
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259354865664,
+            13259354865664
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.0044,
+          "abs_gain_vs_L0": -0.00812
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.00114,
+      "L_BB": 3.00218,
+      "L_AB": 2.99997,
+      "L_BA": 3.00021,
+      "delta_experience_end": -0.00157,
+      "abs_gain_vs_L0_end": -0.00166,
+      "abs_gain_vs_L0_best": 0.00035,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629677432832,
+            6629677432832
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.00565,
+          "abs_gain_vs_L0": -0.00709
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259354865664,
+            13259354865664
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.01296,
+          "abs_gain_vs_L0": -0.02248
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 44,
+      "model": "TF-2L-RoPE",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 3.00316,
+      "L_BB": 3.0018,
+      "L_AB": 3.00368,
+      "L_BA": 3.0015,
+      "delta_experience_end": 0.00011,
+      "abs_gain_vs_L0_end": -0.00248,
+      "abs_gain_vs_L0_best": -0.00248,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "exact",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            65536,
+            65536
+          ],
+          "actual_step_pair": [
+            1024,
+            1024
+          ],
+          "actual_f_pair": [
+            6629677432832,
+            6629677432832
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": -0.0061,
+          "abs_gain_vs_L0": -0.02593
+        },
+        "frac_50": {
+          "match_type": "exact",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            131072,
+            131072
+          ],
+          "actual_step_pair": [
+            2048,
+            2048
+          ],
+          "actual_f_pair": [
+            13259354865664,
+            13259354865664
+          ],
+          "max_exposure_rel_gap_pct": 0.0,
+          "delta_exp": 0.00646,
+          "abs_gain_vs_L0": -0.01811
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 0.35546,
+      "L_BB": 0.38422,
+      "L_AB": 7.03928,
+      "L_BA": 7.4427,
+      "delta_experience_end": 6.87115,
+      "abs_gain_vs_L0_end": 2.63016,
+      "abs_gain_vs_L0_best": 2.63204,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688113329312,
+            4688113329312
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 7.74108,
+          "abs_gain_vs_L0": 2.61345
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376226658624,
+            9376226658624
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 7.50272,
+          "abs_gain_vs_L0": 2.61506
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.00134,
+      "L_BB": 3.00301,
+      "L_AB": 3.00016,
+      "L_BA": 2.99919,
+      "delta_experience_end": -0.0025,
+      "abs_gain_vs_L0_end": -0.00218,
+      "abs_gain_vs_L0_best": -0.00218,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688113329312,
+            4688113329312
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00523,
+          "abs_gain_vs_L0": -0.03269
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376226658624,
+            9376226658624
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00208,
+          "abs_gain_vs_L0": -0.01212
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 3.00008,
+      "L_BB": 2.99907,
+      "L_AB": 3.00167,
+      "L_BA": 2.99846,
+      "delta_experience_end": 0.00049,
+      "abs_gain_vs_L0_end": 0.00042,
+      "abs_gain_vs_L0_best": 0.00042,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688113329312,
+            4688113329312
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00356,
+          "abs_gain_vs_L0": -0.0134
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376226658624,
+            9376226658624
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00043,
+          "abs_gain_vs_L0": -0.00545
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 0.37315,
+      "L_BB": 0.38761,
+      "L_AB": 7.02446,
+      "L_BA": 7.44036,
+      "delta_experience_end": 6.85203,
+      "abs_gain_vs_L0_end": 2.61962,
+      "abs_gain_vs_L0_best": 2.63666,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345602274016,
+            2345602274016
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 7.14881,
+          "abs_gain_vs_L0": 2.5657
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688536058528,
+            4688536058528
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 7.02805,
+          "abs_gain_vs_L0": 2.61415
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 2.25191,
+      "L_BB": 1.30923,
+      "L_AB": 4.30873,
+      "L_BA": 6.41085,
+      "delta_experience_end": 3.57922,
+      "abs_gain_vs_L0_end": 1.21943,
+      "abs_gain_vs_L0_best": 1.22106,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345602274016,
+            2345602274016
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 0.98735,
+          "abs_gain_vs_L0": 0.33853
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688536058528,
+            4688536058528
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 3.55274,
+          "abs_gain_vs_L0": 1.03404
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 0.48028,
+      "L_BB": 0.4276,
+      "L_AB": 6.6486,
+      "L_BA": 6.53611,
+      "delta_experience_end": 6.13841,
+      "abs_gain_vs_L0_end": 2.54606,
+      "abs_gain_vs_L0_best": 2.54606,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            56256,
+            56256
+          ],
+          "actual_step_pair": [
+            879,
+            879
+          ],
+          "actual_f_pair": [
+            2345602274016,
+            2345602274016
+          ],
+          "max_exposure_rel_gap_pct": 14.16,
+          "delta_exp": 3.66171,
+          "abs_gain_vs_L0": 1.35824
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            112448,
+            112448
+          ],
+          "actual_step_pair": [
+            1757,
+            1757
+          ],
+          "actual_f_pair": [
+            4688536058528,
+            4688536058528
+          ],
+          "max_exposure_rel_gap_pct": 14.209,
+          "delta_exp": 6.4742,
+          "abs_gain_vs_L0": 2.38155
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.001",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 0.4297,
+      "L_BB": 3.01858,
+      "L_AB": 9.17261,
+      "L_BA": 3.0018,
+      "delta_experience_end": 4.36306,
+      "abs_gain_vs_L0_end": 1.27586,
+      "abs_gain_vs_L0_best": 1.28395,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688186369184,
+            4688186369184
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00018,
+          "abs_gain_vs_L0": -0.00985
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376372738368,
+            9376372738368
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.00587,
+          "abs_gain_vs_L0": -0.0093
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 3.0024,
+      "L_BB": 3.00288,
+      "L_AB": 2.99902,
+      "L_BA": 2.99971,
+      "delta_experience_end": -0.00328,
+      "abs_gain_vs_L0_end": -0.00264,
+      "abs_gain_vs_L0_best": -0.00131,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688186369184,
+            4688186369184
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": 0.01827,
+          "abs_gain_vs_L0": -0.00586
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376372738368,
+            9376372738368
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00739,
+          "abs_gain_vs_L0": -0.00821
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 2.99803,
+      "L_BB": 2.99988,
+      "L_AB": 3.00294,
+      "L_BA": 3.00237,
+      "delta_experience_end": 0.0037,
+      "abs_gain_vs_L0_end": 0.00104,
+      "abs_gain_vs_L0_best": 0.00104,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            47552,
+            47552
+          ],
+          "actual_step_pair": [
+            743,
+            743
+          ],
+          "actual_f_pair": [
+            4688186369184,
+            4688186369184
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00011,
+          "abs_gain_vs_L0": -0.027
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            95104,
+            95104
+          ],
+          "actual_step_pair": [
+            1486,
+            1486
+          ],
+          "actual_f_pair": [
+            9376372738368,
+            9376372738368
+          ],
+          "max_exposure_rel_gap_pct": 27.441,
+          "delta_exp": -0.00256,
+          "abs_gain_vs_L0": -0.01496
+        }
+      },
+      "overfit_above_L0_end": false
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 50,
+      "model": "Attn-SSM-Rev-SD",
+      "lr": "0.003",
+      "pair_id": 0,
+      "L0_bits": 3.0,
+      "L_AA": 2.99871,
+      "L_BB": 3.00245,
+      "L_AB": 3.00132,
+      "L_BA": 3.00222,
+      "delta_experience_end": 0.00119,
+      "abs_gain_vs_L0_end": -0.00058,
+      "abs_gain_vs_L0_best": -0.00016,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691801165120,
+            4691801165120
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.01906,
+          "abs_gain_vs_L0": -0.03162
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377210230560,
+            9377210230560
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": 0.00032,
+          "abs_gain_vs_L0": -0.01662
+        }
+      },
+      "overfit_above_L0_end": true
+    },
+    {
+      "task": "S_mem_bij8",
+      "model_id": 50,
+      "model": "Attn-SSM-Rev-SD",
+      "lr": "0.003",
+      "pair_id": 1,
+      "L0_bits": 3.0,
+      "L_AA": 3.00042,
+      "L_BB": 3.00079,
+      "L_AB": 3.00183,
+      "L_BA": 3.00613,
+      "delta_experience_end": 0.00338,
+      "abs_gain_vs_L0_end": -0.00061,
+      "abs_gain_vs_L0_best": -0.00061,
+      "fixed_budget_mid": {
+        "frac_25": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 65536,
+          "actual_exposure_pair": [
+            46976,
+            46976
+          ],
+          "actual_step_pair": [
+            734,
+            734
+          ],
+          "actual_f_pair": [
+            4691801165120,
+            4691801165120
+          ],
+          "max_exposure_rel_gap_pct": 28.32,
+          "delta_exp": -0.00553,
+          "abs_gain_vs_L0": -0.02268
+        },
+        "frac_50": {
+          "match_type": "nearest_prior_obs",
+          "target_exposure": 131072,
+          "actual_exposure_pair": [
+            93888,
+            93888
+          ],
+          "actual_step_pair": [
+            1467,
+            1467
+          ],
+          "actual_f_pair": [
+            9377210230560,
+            9377210230560
+          ],
+          "max_exposure_rel_gap_pct": 28.369,
+          "delta_exp": -0.00446,
+          "abs_gain_vs_L0": -0.00934
+        }
+      },
+      "overfit_above_L0_end": true
+    }
+  ],
+  "a0_lr_sensitivity": [
+    {
+      "task": "W512",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "by_lr": {
+        "0.001": {
+          "risk_end": 2.01437,
+          "risk_min": 2.01437,
+          "actual_f_end": 400186520985600
+        },
+        "0.003": {
+          "risk_end": 1.94939,
+          "risk_min": 1.94939,
+          "actual_f_end": 400186520985600
+        }
+      }
+    },
+    {
+      "task": "W512",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "by_lr": {
+        "0.001": {
+          "risk_end": 2.10431,
+          "risk_min": 2.10431,
+          "actual_f_end": 169468613623808
+        },
+        "0.003": {
+          "risk_end": 2.0742,
+          "risk_min": 2.0742,
+          "actual_f_end": 169468613623808
+        }
+      }
+    },
+    {
+      "task": "W512",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "by_lr": {
+        "0.001": {
+          "risk_end": 2.07903,
+          "risk_min": 2.07903,
+          "actual_f_end": 400233251092480
+        },
+        "0.003": {
+          "risk_end": 1.97991,
+          "risk_min": 1.97991,
+          "actual_f_end": 400233251092480
+        }
+      }
+    }
+  ],
+  "lr_sensitivity_by_seed": [
+    {
+      "task": "W512",
+      "model_id": 47,
+      "model": "Mamba-2-SD",
+      "seed": 1709,
+      "by_lr": {
+        "0.001": {
+          "risk_end": 2.01437,
+          "risk_min": 2.01437,
+          "actual_f_end": 400186520985600
+        },
+        "0.003": {
+          "risk_end": 1.94939,
+          "risk_min": 1.94939,
+          "actual_f_end": 400186520985600
+        }
+      }
+    },
+    {
+      "task": "W512",
+      "model_id": 48,
+      "model": "GDN-SD",
+      "seed": 1709,
+      "by_lr": {
+        "0.001": {
+          "risk_end": 2.10431,
+          "risk_min": 2.10431,
+          "actual_f_end": 169468613623808
+        },
+        "0.003": {
+          "risk_end": 2.0742,
+          "risk_min": 2.0742,
+          "actual_f_end": 169468613623808
+        }
+      }
+    },
+    {
+      "task": "W512",
+      "model_id": 49,
+      "model": "SSM-Attn-SD",
+      "seed": 1709,
+      "by_lr": {
+        "0.001": {
+          "risk_end": 2.07903,
+          "risk_min": 2.07903,
+          "actual_f_end": 400233251092480
+        },
+        "0.003": {
+          "risk_end": 1.97991,
+          "risk_min": 1.97991,
+          "actual_f_end": 400233251092480
+        }
+      }
+    }
+  ],
+  "live_11_vs_13_strict_matched": {}
+}

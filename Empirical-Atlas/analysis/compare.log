@@ -1,0 +1,95 @@
+     group                 A              B  outcomes  A_wins  ties  B_wins
+       Bai               TCN           LSTM        11      10     0       1
+       Bai          gatedTCN            TCN         9       3     1       5
+       Bai              LSTM            RNN        10       9     0       1
+ Atari100k         DreamerV3            PPO        26      25     0       1
+ Atari100k         DreamerV3            TWM        26      17     1       8
+ Atari100k         DreamerV3           IRIS        26      19     0       7
+  Nemotron        Nemotron-H     Nemotron-T        15       8     0       7
+     Qwen1        GDN hybrid Full attention         9       8     0       1
+     Qwen5     mHC (dynamic)   mHC (static)        10      10     0       0
+SSD-hybrid          SSD+Attn            SSD         9       8     0       1
+      GDN2    Gated DeltaNet         Mamba2        11       9     0       2
+      GDN3 Gated DeltaNet-H1 Gated DeltaNet        10      10     0       0
+   Griffin          Griffin3           MQA3         6       6     0       0
+   Griffin             Hawk3           MQA3         6       5     0       1
+       LRA           BigBird    Transformer         5       2     0       3
+       LRA     Linear Trans.    Transformer         5       2     0       3
+family  Hybrid  ResNet     ViT
+target                        
+80.0     106.0    96.0    55.0
+82.0     106.0   199.0   196.0
+84.0     106.0   563.0   196.0
+85.0     246.0  1126.0   783.0
+86.0     859.0  3306.0   783.0
+87.0    1668.0  3306.0  1567.0
+   corpus  ctx_K  ...  highest_observed_miss    pchip_cost
+69  Books     32  ...           6.560000e+19  8.596319e+19
+70  Books     32  ...           8.179990e+19  2.824331e+20
+71  Books     32  ...           3.136000e+19  8.113093e+19
+72  Books     32  ...           6.320000e+19  6.617477e+19
+73  Books     32  ...           1.500000e+19  6.687136e+19
+
+[5 rows x 7 columns]
+method  target_ppl  interp  TTT-Linear_gain  TTT-MLP_gain
+30              10  linear         1.464420      1.457954
+31              10     log         1.245734      1.230659
+32              11  linear         1.147739      1.146127
+33              11     log         1.194957      1.241723
+34              12  linear         1.060938      1.333742
+35              12     log         1.176691      1.292201
+model            ResNet     Vanilla
+bin           56.500000   56.500000
+n            591.500000  566.500000
+shallow_err    7.035000    8.210000
+deep_err       6.865000   11.320000
+penalty       -0.160000    2.992500
+depth_diff    13.000000   12.000000
+width_ratio    0.705331    0.706817
+cost_ratio     1.000609    1.001027          size  <lambda_0>
+model                    
+ResNet     40          14
+Vanilla    40          40
+              task subset      model    n    MAE    rho
+8   ImageNet16-120  top10       size  407  2.769  0.185
+9   ImageNet16-120  top10     counts  407  2.044  0.297
+10  ImageNet16-120  top10      paths  407  0.979  0.458
+11  ImageNet16-120  top10  positions  407  0.866  0.538
+20         cifar10  top10       size  414  0.943 -0.075
+21         cifar10  top10     counts  414  0.665  0.077
+22         cifar10  top10      paths  414  0.299  0.614
+23         cifar10  top10  positions  414  0.307  0.593
+32        cifar100  top10       size  406  1.783  0.136
+33        cifar100  top10     counts  406  1.370  0.269
+34        cifar100  top10      paths  406  0.659  0.666
+35        cifar100  top10  positions  406  0.675  0.658
+              task  position direct other   n  median_pp       win
+1   ImageNet16-120         0      s     b  81       2.30  0.925926
+11         cifar10         0      s     b  81       1.00  0.938272
+21        cifar100         0      s     b  81       2.06  0.950617
+              task      model  gap_gt_pp  ...  correct    ties   micro
+0   ImageNet16-120     counts        0.0  ...        0  190766  0.5000
+1   ImageNet16-120     counts        1.0  ...        0  143368  0.5000
+2   ImageNet16-120      paths        0.0  ...   144583   14605  0.7962
+3   ImageNet16-120      paths        1.0  ...   120575    7767  0.8681
+4   ImageNet16-120  positions        0.0  ...   160268       4  0.8401
+5   ImageNet16-120  positions        1.0  ...   131645       0  0.9182
+6          cifar10     counts        0.0  ...        0  190400  0.5000
+7          cifar10     counts        1.0  ...        0   84462  0.5000
+8          cifar10      paths        0.0  ...   143640   14542  0.7926
+9          cifar10      paths        1.0  ...    77082    3033  0.9306
+10         cifar10  positions        0.0  ...   156740       0  0.8232
+11         cifar10  positions        1.0  ...    80365       0  0.9515
+12        cifar100     counts        0.0  ...        0  190753  0.5000
+13        cifar100     counts        1.0  ...        0  130081  0.5000
+14        cifar100      paths        0.0  ...   145054   14639  0.7988
+15        cifar100      paths        1.0  ...   111898    6865  0.8866
+16        cifar100  positions        0.0  ...   158588       0  0.8314
+17        cifar100  positions        1.0  ...   120099       0  0.9233
+
+[18 rows x 9 columns]
+task            ImageNet16-120   cifar10  cifar100
+task                                              
+ImageNet16-120        1.000000  0.828301  0.822193
+cifar10               0.828301  1.000000  0.903840
+cifar100              0.822193  0.903840  1.000000

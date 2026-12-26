@@ -1,0 +1,856 @@
+=== FT-T p.6 (Table 1) ===
+Jannis (JA, anonymized dataset, Guyon et al. (2019)), Higgs (HI, simulated physical particles, Baldi
+et al. (2014); we use the version with 98K samples available at the OpenML repository (Vanschoren
+et al., 2014)), ALOI (AL, images, Geusebroek et al. (2005)), Epsilon (EP, simulated physics experi-
+ments), Year (YE, audio features, Bertin-Mahieux et al. (2011)), Covertype (CO, forest characteristics,
+Blackard and Dean. (2000)), Yahoo (YA, search queries, Chapelle and Chang (2011)), Microsoft (MI,
+search queries, Qin and Liu (2013)). We follow the pointwise approach to learning-to-rank and treat
+ranking problems (Microsoft, Yahoo) as regression problems. The dataset properties are summarized
+in Table 1.
+Table 1: Dataset properties. Notation: “RMSE” ~ root-mean-square error, “Acc.” ~ accuracy.
+CA
+AD
+HE
+JA
+HI
+AL
+EP
+YE
+CO
+YA
+MI
+#objects
+20640 48842 65196 83733 98050 108000 500000 515345 581012 709877 1200192
+#num. features
+8
+6
+27
+54
+28
+128
+2000
+90
+54
+699
+136
+#cat. features
+0
+8
+0
+0
+0
+0
+0
+0
+0
+0
+0
+metric
+RMSE
+Acc.
+Acc.
+Acc.
+Acc.
+Acc.
+Acc.
+RMSE
+Acc.
+RMSE
+RMSE
+#classes
+–
+2
+100
+4
+2
+1000
+2
+–
+7
+–
+–
+4.3
+Implementation details
+Data preprocessing. Data preprocessing is known to be vital for DL mod
+=== FT-T p.8 (Table 3/4) ===
+GBDT is essentially an ensembling technique and we expect that deep architectures will benefit more
+from ensembling (Fort et al., 2020). We report the results in Table 4.
+Table 4: Results for ensembles of GBDT and the main DL models. For each model-dataset pair, the
+metric value averaged over three ensembles is reported. See supplementary for standard deviations.
+Notation follows Table 3.
+CA ↓
+AD ↑
+HE ↑
+JA ↑
+HI ↑
+AL ↑
+EP ↑
+YE ↓
+CO ↑
+YA ↓
+MI ↓
+Default hyperparameters
+XGBoost
+0.462 0.874 0.348
+0.711
+0.717
+0.924
+0.8799
+9.192
+0.964
+0.761
+0.751
+CatBoost
+0.428 0.873
+0.386
+0.724
+0.728
+0.948
+0.8893
+8.885
+0.910
+0.749
+0.744
+FT-Transformer 0.454
+0.860 0.395 0.734 0.731 0.966 0.8969 8.727 0.973 0.747 0.742
+Tuned hyperparameters
+XGBoost
+0.431
+0.872
+0.377
+0.724
+0.728
+–
+0.8861
+8.819
+0.969 0.732 0.742
+CatBoost
+0.423 0.874 0.388
+0.727
+0.729
+–
+0.8898
+8.837
+0.968
+0.740 0.741
+ResNet
+0.478
+0.857
+0.398
+0.734
+0.731
+0.966
+0.8976
+8.770
+0.967
+0.751
+0.745
+FT-Transformer 0.448
+0.860 0.398 0.739 0.731 0.967 0.8984 8.751 0.973 0.747
+0.743
+Default hyperparameters. We start with the default configurations to check the “out-of-the-box”
+performance, which is an important practical scenario. The default FT-Transformer implies a configu-
+ration with all hyperparameters set to some specific values that we provide in supplementary. Table 4
+demonstrates that the ensemble of FT-Transformers mostly outperforms the ens
+=== DiT p.5 bottom ===
+ explore, adaLN adds
+the least Gﬂops and is thus the most compute-efﬁcient.
+It is also the only conditioning mechanism that is re-
+stricted to apply the same function to all tokens.
+– adaLN-Zero block. Prior work on ResNets has found
+that initializing each residual block as the identity
+function is beneﬁcial. For example, Goyal et al. found
+that zero-initializing the ﬁnal batch norm scale factor γ
+in each block accelerates large-scale training in the su-
+pervised learning setting [13]. Diffusion U-Net mod-
+els use a similar initialization strategy, zero-initializing
+the ﬁnal convolutional layer in each block prior to any
+residual connections.
+We explore a modiﬁcation of
+the adaLN DiT block which does the same. In addi-
+tion to regressing γ and β, we also regress dimension-
+wise scaling parameters α that are applied immediately
+prior to any residual connections within the DiT block.
+Model
+Layers N
+Hidden size d
+Heads
+Gﬂops (I=32, p=4)
+DiT-S
+12
+384
+6
+1.4
+DiT-B
+12
+768
+12
+5.6
+DiT-L
+24
+1024
+16
+19.7
+DiT-XL
+28
+1152
+16
+29.1
+Table 1. Details of DiT models. We follow ViT [10] model con-
+ﬁgurations for the Small (S), Base (B) and Large (L) variants; we
+also introduce an XLarge (XL) conﬁg as our largest model.
+We initialize the MLP to output the zero-vector for all
+α; this initializes the full DiT block as the identity
+function. As with the vanilla adaLN block, adaLN-
+Zero adds negligible 
+=== DiT p.5 Gflops ===
+100K
+200K
+300K
+400K
+Training Steps
+20
+40
+60
+80
+100
+FID-50K
+XL/2 In-Context
+XL/2 Cross-Attention
+XL/2 adaLN
+XL/2 adaLN-Zero
+Figure 5. Comparing different conditioning strategies. adaLN-
+Zero outperforms cross-attention and in-context conditioning at all
+stages of training.
+– Cross-attention block. We concatenate the embeddings
+of t and c into a length-two sequence, separate from
+the image token sequence. The transformer block is
+modiﬁed to include an additional multi-head cross-
+attention layer following the multi-head self-attention
+block, similar to the original design from Vaswani et
+al. [60], and also similar to the one used by LDM for
+conditioning on class labels. Cross-attention adds the
+most Gﬂops to the model, roughly a 15% overhead.
+– Adaptive layer norm (adaLN) block.
+Following
+the widespread usage of adaptive normalization lay-
+ers [40] in GANs [2,28] and diffusion models with U-
+Net backbones [9], we explore replacing standard layer
+norm layers in transformer blocks with adaptive layer
+norm (adaLN). Rather than directly learn dimension-
+wise scale and shift parameters γ and β, we regress
+them from the sum of the embedding vectors of t and
+c. Of the three block designs we explore, adaLN adds
+the least Gﬂops and is thus the most compute-efﬁcient.
+It is also the only conditioning mechanism that is re-
+stricted to apply the same function to all tokens.
+– adaLN-Zero block
+=== DiT p.13 Gflops ===
+Model
+Image Resolution
+Flops (G)
+Params (M)
+Training Steps (K)
+Batch Size
+Learning Rate
+DiT Block
+FID-50K (no guidance)
+DiT-S/8
+256 × 256
+0.36
+33
+400
+256
+1 × 10−4
+adaLN-Zero
+153.60
+DiT-S/4
+256 × 256
+1.41
+33
+400
+256
+1 × 10−4
+adaLN-Zero
+100.41
+DiT-S/2
+256 × 256
+6.06
+33
+400
+256
+1 × 10−4
+adaLN-Zero
+68.40
+DiT-B/8
+256 × 256
+1.42
+131
+400
+256
+1 × 10−4
+adaLN-Zero
+122.74
+DiT-B/4
+256 × 256
+5.56
+130
+400
+256
+1 × 10−4
+adaLN-Zero
+68.38
+DiT-B/2
+256 × 256
+23.01
+130
+400
+256
+1 × 10−4
+adaLN-Zero
+43.47
+DiT-L/8
+256 × 256
+5.01
+459
+400
+256
+1 × 10−4
+adaLN-Zero
+118.87
+DiT-L/4
+256 × 256
+19.70
+458
+400
+256
+1 × 10−4
+adaLN-Zero
+45.64
+DiT-L/2
+256 × 256
+80.71
+458
+400
+256
+1 × 10−4
+adaLN-Zero
+23.33
+DiT-XL/8
+256 × 256
+7.39
+676
+400
+256
+1 × 10−4
+adaLN-Zero
+106.41
+DiT-XL/4
+256 × 256
+29.05
+675
+400
+256
+1 × 10−4
+adaLN-Zero
+43.01
+DiT-XL/2
+256 × 256
+118.64
+675
+400
+256
+1 × 10−4
+adaLN-Zero
+19.47
+DiT-XL/2
+256 × 256
+119.37
+449
+400
+256
+1 × 10−4
+in-context
+35.24
+DiT-XL/2
+256 × 256
+137.62
+598
+400
+256
+1 × 10−4
+cross-attention
+26.14
+DiT-XL/2
+256 × 256
+118.56
+600
+400
+256
+1 × 10−4
+adaLN
+25.21
+DiT-XL/2
+256 × 256
+118.64
+675
+2352
+256
+1 × 10−4
+adaLN-Zero
+10.67
+DiT-XL/2
+256 × 256
+118.64
+675
+7000
+256
+1 × 10−4
+adaLN-Zero
+9.62
+DiT-XL/2
+512 × 512
+524.60
+675
+1301
+256
+1 × 10−4
+adaLN-Zero
+13.78
+DiT-XL/2
+512 × 512
+524.60
+675
+3000
+256
+1 × 10−4
+adaLN-Zero
+11.93
+Table 4. Details of all DiT models. We report detailed information about every DiT mod
+=== RetNet p.7 ===
+Size
+Hidden Dim.
+#Layers
+Batch Size
+# Tokens
+Learning Rate
+1.3B
+2048
+24
+4M
+100B
+6 × 10−4
+2.7B
+2560
+32
+4M
+100B
+3 × 10−4
+6.7B
+4096
+32
+4M
+100B
+3 × 10−4
+Table 2: Sizes, and learning hyper-parameters of the models in language modeling experiments.
+1.3B
+2.7B
+6.7B
+Model Size
+12.5
+13.0
+13.5
+14.0
+14.5
+15.0
+Validation PPL
+RetNet
+Transformer
+Figure 5: Perplexity decreases along with scaling up the model size. We empirically observe that
+RetNet tends to outperform Transformer when the model size is larger than 2B.
+3.1
+Setup
+Parameter Allocation
+We re-allocate the parameters in MSR and FFN for fair comparisons. Let d
+denote dmodel for simplicity here. In Transformers, there are about 4d2 parameters in self-attention
+where WQ, WK, WV , WO ∈Rd×d, and 8d2 parameters in FFN where the intermediate dimension is
+4d. In comparison, RetNet has 8d2 parameters in retention, where WQ, WK ∈Rd×d, WG, WV ∈
+Rd×2d, WO ∈R2d×d. Notice that the head dimension of V is twice Q, K. The widened dimension
+is projected back
+=== RetNet p.8 ===
+HS
+BoolQ
+COPA
+PIQA
+Winograd
+Winogrande
+SC
+Avg
+Zero-Shot
+Transformer
+55.9
+62.0
+69.0
+74.6
+69.5
+56.5
+75.0
+66.07
+RetNet
+60.7
+62.2
+77.0
+75.4
+77.2
+58.1
+76.0
+69.51
+4-Shot
+Transformer
+55.8
+58.7
+71.0
+75.0
+71.9
+57.3
+75.4
+66.44
+RetNet
+60.5
+60.1
+78.0
+76.0
+77.9
+59.9
+75.9
+69.76
+Table 3: Zero-shot and few-shot learning with Transformer and RetNet. The model size is 6.7B.
+Model Size
+Memory (GB) ↓
+Throughput (wps) ↑
+Trm
+Trm+FlashAttn
+RetNet
+Trm
+Trm+FlashAttn
+RetNet
+1.3B
+74.8
+38.8
+34.5
+10832.4
+63965.2
+73344.8
+2.7B
+69.6
+42.1
+42.0
+5186.0
+34990.2
+38921.2
+6.7B
+69.0
+51.4
+48.0
+2754.4
+16230.1
+17458.6
+13B
+61.4
+46.3
+45.9
+1208.9
+7945.1
+8642.2
+Table 4: Training cost of Transformer (Trm), Transformer with FlashAttention (Trm+FlashAttn), and
+RetNet. We report memory consumption and training throughput (word per second; wps).
+Zero-Shot and Few-Shot Evaluation on Downstream Tasks
+We also compare the language
+models on a wide range of downstream tasks.
+We evaluate zero-shot and 4-shot learning
+with the 6.7B models. As 
+=== RetNet p.9 ===
+2048
+3072
+4096
+5120
+6144
+7168
+8192
+Sequence Length
+15
+20
+25
+30
+35
+40
+45
+GPU Memory (GB)
+Model Weights
+RetNet
+Transformer
+(a) GPU memory cost of Transformer and RetNet.
+2048
+3072
+4096
+5120
+6144
+7168
+8192
+Sequence Length
+50
+100
+150
+200
+250
+300
+Throughput (wps)
+RetNet
+Transformer
+(b) Throughput of Transformer and RetNet.
+1
+2
+3
+4
+5
+6
+7
+8
+Batch Size
+50
+100
+150
+200
+250
+300
+350
+Latency (ms)
+Transformer (1024)
+Transformer (2048)
+Transformer (4096)
+Transformer (8192)
+RetNet (8192)
+(c) Inference latency with different batch sizes.
+Figure 6: Inference cost of Transformer and RetNet with a model size of 6.7B. RetNet outperforms
+Transformers in terms of memory consumption, throughput, and latency.
+requiring much less GPU memory to host RetNet. The additional memory consumption of RetNet is
+almost negligible (i.e., about 3%) while the model weights occupy 97%.
+Throughput
+As presented in Figure 6b, the throughput of Transformer drops along with the
+decoding length increases. In comparison, RetNet has
+=== GLA p.7 ===
+Gated Linear Attention Transformers with Hardware-Efficient Training
+Wiki. LMB. LMB. PIQA
+Hella.
+Wino. ARC-e
+ARC-c
+Avg.
+Scale
+Model
+ppl ↓
+ppl ↓
+acc ↑
+acc ↑
+acc norm ↑
+acc ↑
+acc ↑
+acc norm ↑
+↑
+340M Params Transformer++
+28.39
+42.69
+31.0
+63.3
+34.0
+50.4
+44.5
+24.2
+41.2
+15B Tokens
+RetNet
+32.33
+49.19
+28.6
+63.5
+33.5
+52.5
+44.5
+23.4
+41.0
+Mamba
+28.39
+39.66
+30.6
+65.0
+35.4
+50.1
+46.3
+23.6
+41.8
+GLA
+28.65
+43.35
+30.3
+64.8
+34.5
+51.4
+45.1
+22.7
+41.5
+1.3B Params
+Transformer++
+16.85
+13.44
+48.9
+70.8
+49.6
+53.6
+56.0
+26.5
+50.9
+100B Tokens
+RetNet
+18.64
+17.27
+43.3
+70.0
+47.3
+52.5
+54.8
+25.6
+48.9
+Mamba
+17.06
+13.89
+46.2
+72.2
+40.1
+54.1
+59.0
+28.2
+50.0
+GLA
+17.22
+14.47
+46.9
+71.8
+49.8
+53.9
+57.2
+26.6
+51.0
+Table 2: GLA Transformer results against Transformer++ (Touvron et al., 2023), RetNet (Sun et al., 2023a), and Mamba (Gu & Dao, 2023).
+All models are trained on the same subset of the SlimPajama dataset with the Mistral tokenizer. The 340M/1.3B models are trained for
+15B/100B tokens respectively. The individual task perfo
+=== GLA p.8 ===
+Gated Linear Attention Transformers with Hardware-Efficient Training
+0
+5
+10
+15
+20
+25
+30
+10
+15
+20
+25
+Position bucket (K)
+Perplexity
+PG19
+5
+10
+15
+20
+6
+7
+8
+9
+10
+Position bucket (K)
+SlimPajama
+Transformer++ (2K)
+RetNet (2K)
+RetNet∗(12x2K)
+Mamba (2K)
+Mamba (8K)
+GLA (2K)
+GLA∗(12x2K)
+GLA (8K)
+Figure 5: Length extrapolation on the test set of SlimPajama and PG19. We pretrain 1.3B models from scratch on SlimPajama for 100B
+tokens with different training length. ∗indicates models using truncated BPTT with over 12 segments that are each of 2K-length.
+Scale
+Model
+FDA
+SWDE
+SQUAD
+340M Params
+Transformer++
+21.4
+42.2
+22.1
+15B Tokens
+RetNet
+2.9
+13.3
+27.6
+Mamba
+2.1
+12.4
+23.0
+GLA
+8.1
+18.6
+27.2
+1.3B Params
+Transformer++
+27.4
+66.6
+31.5
+100B Tokens
+RetNet
+14.3
+42.8
+34.7
+Mamba
+6.2
+41.4
+35.2
+GLA
+19.9
+50.6
+42.6
+Table 3: Comparison of different models in three recall-intensive
+tasks tested in Arora et al. (2024). Higher is better for all tasks.
+in Figure 4. Standard quadratic attention achieves perfect
+scores i
+=== GLA p.9 ===
+Gated Linear Attention Transformers with Hardware-Efficient Training
+Model variants
+Training ppl.
+GLA Transformer (4 heads)
+14.77
+No gate (i.e., Linear Attention)
+23.21
+Data independent scalar decay (i.e., RetNet)
+16.55
+Data dependent scalar gate
+15.56
+Small head dimension (8 heads)
+15.29
+Large head dimension (1 head)
+14.61
+Table 4: Ablation study results on the 340M model trained for 7B
+tokens. We evaluate the model variants via the average perplexity
+of the last 200 training steps.
+materialization version of FLASHLINEARATTENTION with
+recomputation of hidden state (§3.3). All models have linear
+space complexity, and the total GPU footprint difference
+among them is minimal. In terms of training throughput,
+Mamba lags behind Transformer++ and GLA, with GLA
+shows greater advantages in training lengths beyond 4096.
+5.4
+Limitations & Future Work
+While our experiments with the GLA Transformer were on
+a respectable scale, we were unable to perform larger-scale
+experiments due to limited comp

@@ -1,0 +1,53 @@
+# Collaboration Handoff (Cycle 5 — Server-8h v0.2 Dual-4090 Synthesis Complete)
+
+**Current status**: **Cycle 5 / Server-8h v0.2 100.0% COMPLETE** (**`817/817` sealed GPU [`810` unique after deduplicating `7` overlaps] + `252/252` CPU classic = `1,069/1,069`**, `0` queue failures, **`0` active GPU processes** — GPUs idle at `0%/0%`, `1 MiB/1 MiB`, `11.41 GiB` free disk; safe to pause/release SeetaCloud instance). Final job `W5B-W2048-48-1709-lr0p003` (`GDN-SD`) sealed at `2.0526 bit/B` (`exposure_cap=67.1M B`, `3.39e14 F`). Delivered **Report 14**, `fig16–fig20` (`220 DPI`, visually verified), `0/248` `W2B/W3A/W4A` shortcut retraction, `27/164` genuine zero-shortcut bijective KV passes (`W5A`: `48 GDN-SD 13/16` incl. `bij16 1/4`, zero `W512` natural-language tax on `W5B`), and `57`-topology zero-lookup structural law audit (`rename_diff = 0.0`, `phi_depth` `ρ = -0.732` all / `-0.699` within-TF / `-0.693` Vision; Goal E `1%` not met: `C(2.20b)` LOFO `33.87%`). Codex 6.3 Astra completed `13` read-only audits before workspace out-of-credits at Iteration 14. Both Cycle 1/2 SHA-256 freezes remain 100% intact and **zero Codex files were modified**.
+
+## -1. Cycle 5 Flagship Deliverables (Server-8h v0.2 Live Dual-4090 Campaign)
+- **Report 14 (ZH)**: [14-dual-4090-8h-campaign-v02-synthesis-zh.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/14-dual-4090-8h-campaign-v02-synthesis-zh.md)
+- **Figures (`220 DPI`, visually audited, 0 warnings)**: [fig16](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig16_w512_isoflop_vs_exposure_and_ablation_synergy.png), [fig17](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig17_chinchilla_3seed_envelopes_and_w2048_context.png), [fig18](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig18_working_memory_shortcut_retraction_and_bijective_kv.png), [fig19](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig19_cross_domain_paradigm_ladders_and_cpu_refops.png), [fig20](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig20_zero_lookup_law_lofo_loto_and_error_budget.png)
+- **Core Analysis & Audit Files**: `unified_isoflop_report.{json,md}`, `unified_efficiency_law_audit.{json,md}`, `w4a_shortcut_counterfactual_audit.{json,md}`, `w5a_bijective_counterfactual_audit.{json,md}`, `chinchilla_lr_manifest_audit.json`, plus 5 wave snapshots under `experiments/server_8h_v02/archives/`.
+
+## 0. Cycle 4 Flagship Deliverables (v0.2 Non-GPU Complete, Preserved)
+- **Server-8h v0.2 Executable Pre-Launch Package (ZH)**: [experiments/server_8h_v02/README.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/README.md) — 6 revisions over Codex's `Server-8h` (`41` models incl. `AttnRes-TF`, `176` primary GPU runs + `12` CPU, `A0_LR`, `W512`/`WT103`, `W_Med`, 3 exact Bayes worlds `S_loc/S_het/S_mem`, bimodal micro/macro scheduler, chunked Parquet `archive_v02.sql`, `33/33` FLOP gates passed, `10/10` pre-launch gates OK, `39.84 GB` incl. +25% headroom). Server remains paused.
+- **Metric Spec v0.2 Proposal (ZH)**: [metric-spec-v0.2-proposal-zh.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/methodology/metric-spec-v0.2-proposal-zh.md)
+- **Report 13 — Frontier PDF Audit & v0.2 Alignment (ZH)**: [13-2017-2026-frontier-pdf-audit-and-v02-alignment-zh.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/13-2017-2026-frontier-pdf-audit-and-v02-alignment-zh.md)
+- **v4 Figures (`220 DPI`, 0 warnings)**: [fig09_v4](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig09_v4_split_axis_1950_2026_evolution.png), [fig13](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig13_2017_2026_transformer_to_frontier_zoom.png), [fig14](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig14_cross_domain_interaction_and_refops_audit.png), [fig15](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig15_graph_primitives_and_leakfree_temporal.png)
+- **New Datasets**: `pdf_corpus_catalog.{parquet,csv}` (`93` unique SHA-256), `frontier_2017_2026_pdf_tables.parquet` (`372` verbatim-verified rows), upgraded `unified_1950_2026_obs.parquet` (`72,016` rows, `Ref-Ops v0.2`)
+- **Graph Extractor & Audits**: `graph_primitive_extractor.py`, `graph_primitives_verified.{json,csv}`, `v02_alignment_audit.json`, `v02_cross_domain_interactions.csv`, `v02_mechanism_audit.{csv,json}`, `test_v02_database_and_graph.py`
+
+## 0.5 Cycle 3 Deliverables (Preserved)
+- **11 Aligned Evolution & Calibration (ZH)**: [11-1950-2026-aligned-training-efficiency-evolution-zh.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/11-1950-2026-aligned-training-efficiency-evolution-zh.md)
+- **12 Primitives Law & Mechanism Audit (ZH)**: [12-computational-primitives-and-mechanism-audit-zh.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/12-computational-primitives-and-mechanism-audit-zh.md)
+- **Figures**: `fig09`–`fig12` under `Antigravity-Research/figures/`
+- **New Datasets**: `unified_1950_2026_obs.parquet`, `classic_mechanism_tables.parquet`, `ho2024_lm_algorithmic_progress.csv`
+- **Results**: `cycle3_bridge_alignment.json`, `cycle3_primitives_law.json`, `cycle3_mechanism_audit.{csv,json}`, `cycle3_gpu_calibration_plan.json`
+
+## 1. Key Deliverables (01–10)
+- **01 Database**: [01-database-summary.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/01-database-summary.md) + `Shared-Data/normalized/antigravity/` + `data/universal_ice.sqlite` (`130.2 MB`) + `Shared-Data/manifests/antigravity/manifest.csv` (`252` entries, `350.1 MB`)
+- **02 Audit**: [02-data-quality-audit.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/02-data-quality-audit.md)
+- **03 Evaluation Methodology**: [03-evaluation-methodology-v1.0.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/methodology/03-evaluation-methodology-v1.0.md) (frozen v0.1 preserved)
+- **04 Architecture Representation**: [04-architecture-representation-v1.0.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/mathematical-theory/04-architecture-representation-v1.0.md) (frozen v0.1 preserved)
+- **05 Mathematical Theory**: [05-mathematical-theory-v1.0.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/05-mathematical-theory-v1.0.md) (frozen v0.1 preserved)
+- **06 Intelligence Efficiency Scale**: [06-intelligence-efficiency-scale.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/06-intelligence-efficiency-scale.md)
+- **07 Prediction Calculator**: [ice_calculator_v1.py](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/calculator/ice_calculator_v1.py) + `results/calculator_model_v1.0.json` + unit tests (`test_calculator_v1.py`)
+- **08 Independent Validation**: [08-independent-validation-v1.0.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/08-independent-validation-v1.0.md) (frozen v0.1 preserved)
+- **09 Failure & Counterexample Atlas**: [09-failure-counterexample-atlas-v1.0.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/rejected-hypotheses/09-failure-counterexample-atlas-v1.0.md) (frozen v0.1 preserved)
+- **10 Practical Chinese Manual**: [10-practical-research-manual-zh.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/10-practical-research-manual-zh.md)
+
+## 2. Cryptographic Freeze Manifests & Blind Lock
+- [cycle1_independent_freeze.json](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/results/cycle1_independent_freeze.json) (15 SHA-256 locked v0.1 files)
+- [cycle2_v1_independent_freeze.json](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/results/cycle2_v1_independent_freeze.json) (6 SHA-256 locked v1.0 files incl. `blind_predictions_locked.json` SHA-256 `d0623ceb0b780b27...`)
+
+## 3. Cross-Validation with Codex (Read-Only)
+- [CROSS-VALIDATION.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/collaboration/CROSS-VALIDATION.md) — 9-dimension comparison + shared-source vs truly independent evidence audit.
+- [DISAGREEMENTS.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/collaboration/DISAGREEMENTS.md) — 5 substantive disagreements + discriminating experiments.
+- [DATA-CONTRIBUTIONS.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/collaboration/DATA-CONTRIBUTIONS.md) — Full Shared-Data inventory contributed for Codex use.
+- [DATA-GAPS.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/collaboration/DATA-GAPS.md) — Access constraints, dataset gaps, and structural blind spots.
+- [DATA-CORRECTIONS.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/collaboration/DATA-CORRECTIONS.md) — 11 archive/accounting anomalies & confounding logs.
+- [INDEPENDENT-FINDINGS.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/collaboration/INDEPENDENT-FINDINGS.md) — Pre-Codex frozen findings.
+
+## 4. Recommended Next Joint Agenda (After User Approves v0.2 Freeze)
+1. **Launch 2× RTX 4090 Grade-A Benchmark & 4-Cell Calibration**: 18–20 landmark mechanisms (1958–2026) under identical from-scratch protocols across 5 controllable synthetic worlds + 3 real anchors (`CIFAR-10/100`, `WikiText-103/FineWeb-Edu`, `OpenML-CC18`), measuring dense checkpoints ($u/l \le 1.0202$ near thresholds) and exact cross-domain $\delta$.
+2. **Resolve Disagreement #2 & Extend Graph Extractor to v0.3**: add an explicit elementwise selective-scan gating axis alongside bilinear `phi_route_graph` and run controlled ablations discriminating Codex `S` vs Antigravity `κ_adapt + γ_mem`.
+3. **Eliminate Unbounded EBW Extrapolation Tails** in `ice_calculator_v1.1` and enforce mandatory **ABSTAIN** on spiking/binary/neuromorphic operators.
+4. **Track Next-Wave Prospective Blind Predictions** on newly posted arXiv architecture papers (comparing both teams' predictions side-by-side on identical locked pairs).

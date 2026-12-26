@@ -1,0 +1,11 @@
+stage,rows,tables,versions,models
+all,8028,88,1135,403
+unique_identity,6944,88,956,403
+30B_2024,1501,79,261,123
+matched_cost,834,76,151,63
+and_metadata_score,627,52,141,61
+first_party_mean,228,19,60,45
+GPQA,92,1,92,77
+GPQA_F,51,1,51,44
+GPQA_ops,17,1,17,15
+GPQA_ops_both_stages_disclosed,0,0,0,0

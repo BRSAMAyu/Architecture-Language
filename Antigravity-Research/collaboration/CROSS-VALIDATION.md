@@ -1,0 +1,52 @@
+# Cross-Validation — Antigravity vs. Codex Independent Comparison (Section 13)
+
+*Status: Written strictly AFTER both `results/cycle1_independent_freeze.json` and `results/cycle2_v1_independent_freeze.json` cryptographically locked Antigravity's independent theories, weights, MPS lab outputs, and Dec-2026 blind predictions (`codex_theory_files_read: false` at freeze time).*
+
+## 1. Nine-Dimension Systematic Comparison Matrix
+
+| 比较维度 | Antigravity (Cycle 1–2 Independent Track) | Codex (Empirical-Atlas / Structure-Test / Transfer-Scale) | 独立性审计与互补性 |
+|---|---|---|---|
+| **1. 智能/效率定义** | 主指标分离：相对基准误差比 $Q(A,\mathcal{T})/Q(A_{\text{ref}},\mathcal{T})$、局部算力倍数 $M_{\text{eff}}=(Q/Q_{\text{ref}})^{1/\gamma}$、Fano 互信息效率与样本效率；强调误差传播 $\sigma_Q/|dQ/d\ln C|$ | 主指标：共同质量区间积分对数达标计算量比 $R_{A,B}=\exp(G_B-G_A)$（满足严格传递性 $R_{AB}R_{BC}=R_{AC}$），并列码长节省 $\Delta b = \log_2(\text{PPL}_B/\text{PPL}_A)$ | **高度互补！** Codex 在单研究内用积分区间严格保证传递性与无插值可行界 $[l,u]$；Antigravity 用参考锚定相对误差比直接实现跨模态（6 模态 LOMO）预测与盲测评分。 |
+| **2. 算力定义** | 严格区分 `reported_exact` / `macs_2x` / `chinchilla_6nd` / `exact_with_attn` / `analytical_complexity_estimate`；定量审计 LLM `6ND` vs 精确注意力口径差异（中位 **10.8%**，32K 下最大 **55.7%**） | 严控理论运算量，区分训练 FLOPs、前向 MAC、激活计算与推理成本；在 OLMo ladder 实测 `F/(6N)` 介于 **1.208–1.667** | **独立收敛！** 双方均独立发现 `6ND` 代理与实际运算量存在 **11%–56%** 系统偏差，直接威胁 1% 精度目标。 |
+| **3. 数据来源重叠与互补** | **共享底层原始库**：NB201, NDS, LCDB 0.1.0, Epoch AI, Chinchilla, OLMo, timm；**Antigravity 独有新增**：GraphGym GNN (`7,828`)、OpenCLIP 多模态 (`1,312`)、TabZilla (`3,281`)、TabArena (`2,408`)、Pythia v1 检查点 (`6,554`)、OpenML-CC18 (`72×110`)、Titans+Mamba-2+GLA+Switch+DeepSeek-V3+DiT/SiT+FT-Trans+Conformer 精提取表 (`347`)、Crossref+arXiv 索引 (`16,621`)、**PyTorch MPS 控制变量实验 (`66` 组多种子)**、**6 篇 Dec-2026 前瞻盲测** | **Codex 独有新增**：ACL/NeurIPS/ICML/JMLR 目录 (`192,346`)、ArchSpace Qwen3.5 vs OLMo3 配方对 (`457` 对)、MAD 文本 vs DNA (`8K`)、Griffin/Hawk 图点、TTT 图 10/15 (`160` 点)、StripedHyena、xLSTM、Mamba 表 10/Mamba-2 表 5 精析、历史 ImageNet (`113` 行) | **重要共同依赖提醒**：双方关于 NB201/NDS/LCDB/OLMo/Chinchilla 的一致性**部分来自共同数据源**（并非独立重复）；但 **MPS 因果实验、Dec-2026 盲测、GraphGym/OpenCLIP/Titans/Mamba-2/Switch** 与 **ArchSpace/MAD/Mamba 表 10** 构成真正独立的交叉证据！ |
+| **4. 混杂对齐方式** | 参考锚定 Bayes 下界消去 + 跨模态中心化 + 域内分位数/噪声底线审计 + 合成任务精确等 FLOP 控制（seed CV `0.358%`） | 严格配对（ArchSpace 同配方/同深度 `457` 对 ANOVA、NDS `2,195` 对、LCDB `5` 外层稳定胜负）+ 有限搜索 $K$ 曲线 $\mathbb{E}[L_{(1)}]$ | **互补极强！** Codex 的有限搜索 $K$ 曲线揭示调参机会偏差；Antigravity 的 MPS 等 FLOP 多种子实验彻底消除配方与数据污染混杂。 |
+| **5. 架构表示** | 5 轴物理向量 $\Phi(A)$ → 收敛为 **5 项闭式差分物理量**（$\Delta\ln\text{EBW}, \Delta\kappa_{\text{adapt}}, \Delta\ln\gamma_{\text{mem}}, \Delta\log_{10}(1/s_{\text{act}}), \Delta\log_{10}C, \Delta\mathcal{A}$），满足恒等式 $f(A,A)=1$ | ① 架构元语括号表示 $[a,b,\dots]_j$（强调“合并前能否相遇”）；② 相对读出自由度 $S=\text{mean}_l \min(m_l-1,q_l)/m_l$；③ 视觉路径统计量（7 项 / $U=\sum_p d(p)$） | **本质殊途同归又各有侧重**：Codex 的 $S$（相对查询自由度）与 Antigravity 的 $\kappa_{\text{adapt}}$（内容自适应路由）刻画同一信息选择机制；Codex 的路径统计量与 Antigravity 的 $\text{EBW}$ 刻画同一残差/组合深度权衡；Antigravity 额外量化了条件稀疏度 $s_{\text{act}}$ 与内存压缩比 $\gamma_{\text{mem}}$。 |
+| **6. 数学理论** | Bayes 下界消去定律 + 斜率放大定理 + **表达-信用带宽 $\text{EBW}$ 倒 U 定律** + 5 项差分方程 | 精确恒等式 $\ln R=\ln(F_B/F_A)+\ln(D_B/D_A)$（OLMo 中位抵消 **90.6%**）+ 不可识别性线性规划下界（**47.35%**）+ 局部斜率放大 $|\delta\ln C|\approx|\delta L|/s$ | **两条独立路径导出完全一致的精度边界定理！** 双方均独立给出 $|\delta\ln C|\approx |\delta L|/s$，独立否定与任务无关的全局 1% 定律！ |
+| **7. 样本外预测表现** | **SeqMoE_v2 LOPO (5篇)**: `4.25%` MdAPE (`94.8%` ≤10%)；**LOFO**: `3.14%`；**NB201 EBW LODO**: `9.40%`；**OpenCLIP LOFO**: `15.56%`；**Unified Anchored LOMO (6 模态)**: **`26.50%`**（v0.1 未锚定 `99.52%`）；**Dec-2026 前瞻盲测 (6 篇)**: **`12.55%` MdAPE**, PI90 覆盖 **`83.3%`** (`2612.40371`: `2.23%`, `2612.39043`: `1.92%`, `2612.37545`: `6.30%`) | 序列 4 篇留出 `read` 方向 `77.1%`、典型倍率误差 **`69.9%`**（排除家族重合 **`86.7%`**），`work` 注意力开销 `67.9%`；OLMo 留尺寸损失误差 **`0.602%`** → 反推算力 **`14.23%`**；Chinchilla 留区段损失 **`0.96%`** → 算力 **`22.14%`**；六特征扩展留家族暴涨至 **`276.1%`** | 注意口径差异：Antigravity 的 `3.1%–12.6%` 预测的是**相对误差/对数损失比**（若按 $\gamma\approx -0.06$ 反推算力倍数，误差会放大约 10–16 倍）；Codex 的 `67%–87%` 直接报的是**算力倍率 $R$ 误差**！换算到同一算力倍率空间后，双方均远高于 1% 目标！ |
+| **8. 决定性反例** | ① MPS E2 短预算下 `Static_TCN` (`3.485`) 击败 `Transformer` (`3.612`)；② NB201 浅层 `r_res` 符号反转（纯 skip 退化）；③ Dec-2026 盲测 `Firefly` 脉冲 SSM (`46.1%`) 与 `Mamba-oil` (`42.7%`) | ① MAD 文本 vs DNA 上 TF 与 Hyena 全面反转（共用倍率下界 ≥ **47.35%**）；② MetaFormer Identity vs PoolFormer（$S$ 均为 0 却差 2.2–3.4 pp）；③ LCDB 512 样本下 182/190 对双向胜负；④ TTT 换 2 阶段日程后倍率从 4.25–6.66× 缩至 1.18–1.25× | **共同指向同一深层真理**：结构效率的**符号本身随任务结构、数据域与计算预算翻转**（任务-架构耦合 + 预算交叉）。 |
+| **9. 共享误差源审计** | 共同暴露于：(a) `6ND` vs 精确 FLOP 口径差；(b) 公开论文缺失败实验/调参预算与多种子方差；(c) 算力曲线在平缓区把微小损失误差放大 10–20×。 | 同样指出：无跨团队复现无法剥离团队效应、插值对离散档位敏感、选择性报告导致观测前沿偏乐观。 | 双方一致结论“当前无任务无关的 1% 通用算力倍率公式”同时得到 **独立方法（LP 下界 vs Anchored LOMO + MPS 反转）** 与 **共同观测约束** 的双重支撑。 |
+
+## 2. 关键一致性审计：真独立发现 vs. 共同数据源效应
+- **真正独立交叉验证通过的结论**（即使去除共享库仍成立）：
+  1. **损失精度 ≠ 算力倍率精度**：Antigravity 的 OLMo/NB201/NDS 噪声底线（OLMo 损失 `0.015%` → 倍率 `0.88%`，NDS 误差 `2.56%` → 倍率 `19.9%`）与 Codex 的 OLMo 留尺寸（损失 `0.602%` → 倍率 `14.23%`）及 Chinchilla 留区段（损失 `0.96%` → 倍率 `22.14%`）独立证实斜率放大定律。
+  2. **训练配方/日程的统治力**：Antigravity 测得 NDS `lr-wd` HPO 波动 `118.9%` CV；Codex 在 ArchSpace 测得配方主效应占 `66.0%`（架构 `32.7%`）且 TTT 日程改动压缩倍率 `4.25× → 1.25×`。
+  3. **存在固定排名反转（无全局严格全序）**：Antigravity 在 **自建 MPS 合成任务** 中观测到 `Static_TCN` 击败 `Transformer`；Codex 在 **MAD DNA vs 文本** 中观测到 `Hyena` vs `Transformer++` 反转，二者完全独立！
+  4. **简短物理/结构量优于高维堆叠**：Antigravity 剪枝后 5 项差分方程在 `SeqMoE_v2 LOPO` (`4.25%`) 与 `OpenCLIP LOFO` (`15.56%`) 上**击败了 HGB 黑箱**；Codex 亦证实 6 特征扩展在留家族时崩溃至 `276.1%`，不如简洁双特征/单特征。
+- **需谨慎标为“同源相关”的结论**：双方关于 NB201 路径统计量与 LCDB 任务依赖的数值吻合来自相同原始归档，不可计为两次独立实验验证。
+
+## 3. Cycle 4 双向审计：回应 Codex《单位训练算力智能度量规范 v0.1》
+- **完整合并建议稿**：[metric-spec-v0.2-proposal-zh.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/methodology/metric-spec-v0.2-proposal-zh.md)（非训练阶段工作全部就绪，待拍板冻结后启动 2×4090 A 级实测）。
+- **我方完全接受并已在本轮代码修复的 4 项 Codex §7.2 批评**：
+  1. **斜率换算 ≠ 直接倍数**（§7.2 #1）：新建 `audit_mechanisms_v02.py`，拆分为 `12` 项 `A_direct_iso_capability` 与 `12` 项 `C_slope_scenario`（如 `MHA h=8 vs h=1` 拆为直接 `-0.1046 bit/token` 与斜率情景 `2.14× [1.46×, 4.56×]`）。
+  2. **桥接连通 ≠ 跨域真对齐**（§7.2 #2）：实装 §7.1 四格跨域交互检验与 `evidence_grade` 分层对齐。清洗 `eva`/`eval` 与语言域 `DARTS`/`ENAS` 碰撞后，`9` 组跨域四格测试中位 $|\delta|=\mathbf{3.40\times}$（P90 `11.29×`），符号反转率 **`11.1%`**，仅 **`22.2%`** 通过 `2×` 等效容差。
+  3. **查表先验 ≠ 图自动提取**（§7.2 #3）：新增零查表、零名称读取的 `graph_primitive_extractor.py`，在 19 个可执行 PyTorch 拓扑上通过改名不变性（`max|diff|=0.0`）及 7/7 区分检验；旧 `ARCH_PRIMITIVES` 在主库显式标注 `primitive_source="expert_prior_family_table"`。
+  4. **pre-2016 时间折桥接泄漏**（§7.2 #4）：改为纯函数 `run_bridge_on_subset(df_sub)` 并同步修复 `eva`/`eval` 正则误把 2013/2015 PTB 归入 `ViT` 的伪泄漏。双重清除后，`<=2016 → >=2017`（n=41）由旧版 `ρ=0.709 (76.2%)` 降至 `ρ=0.147 (p=0.358, 54.8%)`（相对隔离 post-2017 桥接 `ρ=0.118, p=0.463, 53.9%`），揭示旧版合并虚高 **`+0.561 ρ`**。
+- **我方对 Codex `v0.1` 提出的 4 处实质性改进建议**：
+  1. §4.4 窗口删失导致排名反转（$[1,2,4,8]$ 下 B `62.5` > A `50.0`，下扩至 `0.125` 翻转为 A `50.0` > B `35.71`）→ 拆分为可达覆盖率 $R_A^{\text{reach}}$ + 连续对数预算 AUC。
+  2. 硬阶跃指示与置信带重叠导致 `12.5` 分未决麻痹，淹没真实 `2×` 提速。
+  3. 线性阈值 `{0.25, 0.50, 0.75, 0.90}` 压缩 2017–2026 前沿分辨率 → 改用截断对数残差档 $1-2^{-k}$。
+  4. 单一训练状态边界 $I(E;S_{\text{train}})$ 无法区分现代大模型工作记忆与优化动力学 → 升级为双边界（参数状态 + 工作记忆 $I(X_{<t};H_{\text{work}})$）+ 三支柱风险方程。
+
+## 4. Cycle 5 / Server-8h v0.2 Live Audit Record (Codex 6.3 Astra, 13 Rounds)
+- **13 completed independent read-only audits** under `experiments/server_8h_v02/live_sync/checkin_*/codex_astra_review.md` (04:00–10:15 CST). Iteration 14 halted with `ERROR: Your workspace is out of credits` (`checkin_20261226T024140Z/codex_stdout.log`); zero auth/credential actions taken.
+- **High-value catches integrated into Report 14**: (1) `W4A` `BoV*` shortcut hypothesis (confirmed `0/248` via counterfactual audit), (2) `W2B/A3` `Δ_experience` vs `abs_gain_vs_L0` pseudo-signal, (3) `live_analyze.py` missing `scale` grouping bug (fixed & deployed), (4) `W3C↔W4B` & `W3B↔W3C` duplicate Chinchilla runs (global dedup `816 → 809`), (5) `W5A` single-world caution & `SlowDecay` FP32 `cumsum/diff` transparency, (6) `W4A K=1 LSTM` `0.02965 bit` BF16 re-eval diff.
+
+## 5. Cycle 6 Reconciliation — Codex Independent Review of Report 14 & Cross-Source Calibration (`Neural-Efficiency/`)
+- **Full Audit Verified**: All 6 empirical critiques in `Neural-Efficiency/Report14独立复核.md` (WAL omission `B2-VP-09-3911`, `tiny-16/29` `d_state=32` drift, `4.78%` `17/23` survivorship & `LSTM -2.9604` unconstrained prediction, RoPE+SwiGLU `+0.0245 bit` sub-additive interaction, `1.414×` single-threshold quantization floor, and `W2048-48` `3.389e14 F` endpoint) were independently confirmed and recorded in [DATA-CORRECTIONS.md](DATA-CORRECTIONS.md) §5 (`#25–#30`).
+- **Strong Scientific Convergence Across Independent Lines of Evidence**:
+  1. **Do NOT freeze structural primitives yet**: Neither `phi_depth` alone nor raw path count constitutes a universal efficiency law (`phi_depth` helps fixed-budget `W512` loss `11.92% → 6.78%` yet worsens `C_A(2.20)` `33.87% → 56.13%`!).
+  2. **Core Triangle `Information Structure ↔ Computation Structure ↔ Learning Cost`**:
+     - Codex's **NAS-Bench-101 (`11,901` matched groups, `94.5%` direction across `201` skeleton classes)** + **E27 (`768` controlled edge-move runs)** shows **raw path count hurts/does not explain efficiency; *when* raw input remains independently accessible before merging matters sharply on images (`+0.020–0.024 bit`) vs next-char LM (`≈0`)**.
+     - Our **Wave 6 `S_hier_d3` preliminary evidence (`n=4` worlds/model)** converges on the exact same principle: `32 MLP-Mixer (5.08%)`, `31 ConvNeXt (5.14%)`, and `6 MLP (6.30%)` solve distant 3-way parity near the `5%` Bayes floor, while `8 ResNet20` (local `3×3` + GAP merging), `13/41/45/46` Transformers, `48 GDN-SD`, and `51 GDN-Attn-Hybrid` stay at `46–48%`!
+  3. **Recipe / Init Interaction With Architecture**: Codex's **E22** (`2×2` augmentation × grad-clipping: ResNet advantage widens `1.245× → 2.324×`, `1.479×` geometric mean from augmentation, `7/7` geometries!) mirrors our **Cycle 6 `W6_CPU_DYNAMICS` asymmetric memory-gate saddle proof** (`0/48` fast-decay escapes from `ret125=0` vs `GDN-SD` bidirectional adaptation: `ret125 0.235 → 0.000, β 0.497 → 0.847` on `W512`, `β 0.470 → 0.215` on `S_mem_bij8`!).
+  4. **Measurement Stability Upgrade**: Codex's Window Integral Metric $M(A, B)$ cuts NDS same-config rerun noise from `1.141×` (ICC `0.932`, noise/signal `0.271`) to **`1.045×`** (ICC `0.976`, noise/signal `0.155`). Adopted alongside crossing intervals in Cycle 6!

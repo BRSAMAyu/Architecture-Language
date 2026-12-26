@@ -1,0 +1,6 @@
+raw/
+__pycache__/
+logs/
+*.sqlite
+transfer-scale.zip
+.venv/

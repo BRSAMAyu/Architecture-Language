@@ -1,0 +1,6 @@
+wave,jobs,sealed,statuses,unmatched_queued_jobs,checks,exported,missing,more,corrupt
+primary180,432,431,"Counter({'sealed': 431, 'leased': 10})",0,6978,7024,46,0,0
+wave2,134,134,Counter({'sealed': 134}),0,5088,5088,0,0,0
+wave3,157,157,Counter({'sealed': 157}),0,5282,5282,0,0,0
+wave4,167,167,Counter({'sealed': 167}),0,5570,5570,0,0,0
+wave5,179,179,Counter({'sealed': 179}),0,6205,6205,0,0,0

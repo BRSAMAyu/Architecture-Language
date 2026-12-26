@@ -1,0 +1,221 @@
+paper,table_id,line,measurement,task,shot,unit,model,score,F6,source
+2412.19437,3,1331,Pile-test (BPB),PILE-TEST,-,BPB,V2,0.606,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1331,Pile-test (BPB),PILE-TEST,-,BPB,Q72,0.638,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1331,Pile-test (BPB),PILE-TEST,-,BPB,L405,0.542,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1331,Pile-test (BPB),PILE-TEST,-,BPB,V3,0.548,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1332,BBH (EM),BBH,3-shot,percent,V2,78.8,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1332,BBH (EM),BBH,3-shot,percent,Q72,79.8,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1332,BBH (EM),BBH,3-shot,percent,L405,82.9,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1332,BBH (EM),BBH,3-shot,percent,V3,87.5,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1333,MMLU (EM),MMLU,5-shot,percent,V2,78.4,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1333,MMLU (EM),MMLU,5-shot,percent,Q72,85.0,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1333,MMLU (EM),MMLU,5-shot,percent,L405,84.4,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1333,MMLU (EM),MMLU,5-shot,percent,V3,87.1,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1334,MMLU-Redux (EM),MMLU-REDUX,5-shot,percent,V2,75.6,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1334,MMLU-Redux (EM),MMLU-REDUX,5-shot,percent,Q72,83.2,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1334,MMLU-Redux (EM),MMLU-REDUX,5-shot,percent,L405,81.3,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1334,MMLU-Redux (EM),MMLU-REDUX,5-shot,percent,V3,86.2,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1335,MMLU-Pro (EM),MMLU-PRO,5-shot,percent,V2,51.4,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1335,MMLU-Pro (EM),MMLU-PRO,5-shot,percent,Q72,58.3,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1335,MMLU-Pro (EM),MMLU-PRO,5-shot,percent,L405,52.8,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1335,MMLU-Pro (EM),MMLU-PRO,5-shot,percent,V3,64.4,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1336,DROP (F1),DROP,3-shot,percent,V2,80.4,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1336,DROP (F1),DROP,3-shot,percent,Q72,80.6,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1336,DROP (F1),DROP,3-shot,percent,L405,86.0,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1336,DROP (F1),DROP,3-shot,percent,V3,89.0,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1337,ARC-Easy (EM),ARC-EASY,25-shot,percent,V2,97.6,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1337,ARC-Easy (EM),ARC-EASY,25-shot,percent,Q72,98.4,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1337,ARC-Easy (EM),ARC-EASY,25-shot,percent,L405,98.4,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1337,ARC-Easy (EM),ARC-EASY,25-shot,percent,V3,98.9,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1338,ARC-Challenge (EM),ARC-CHALLENGE,25-shot,percent,V2,92.2,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1338,ARC-Challenge (EM),ARC-CHALLENGE,25-shot,percent,Q72,94.5,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1338,ARC-Challenge (EM),ARC-CHALLENGE,25-shot,percent,L405,95.3,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1338,ARC-Challenge (EM),ARC-CHALLENGE,25-shot,percent,V3,95.3,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1340,HellaSwag (EM),HELLASWAG,10-shot,percent,V2,87.1,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1340,HellaSwag (EM),HELLASWAG,10-shot,percent,Q72,84.8,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1340,HellaSwag (EM),HELLASWAG,10-shot,percent,L405,89.2,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1340,HellaSwag (EM),HELLASWAG,10-shot,percent,V3,88.9,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1341,PIQA (EM),PIQA,0-shot,percent,V2,83.9,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1341,PIQA (EM),PIQA,0-shot,percent,Q72,82.6,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1341,PIQA (EM),PIQA,0-shot,percent,L405,85.9,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1341,PIQA (EM),PIQA,0-shot,percent,V3,84.7,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1342,WinoGrande (EM),WINOGRANDE,5-shot,percent,V2,86.3,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1342,WinoGrande (EM),WINOGRANDE,5-shot,percent,Q72,82.3,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1342,WinoGrande (EM),WINOGRANDE,5-shot,percent,L405,85.2,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1342,WinoGrande (EM),WINOGRANDE,5-shot,percent,V3,84.9,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1343,RACE-Middle (EM),RACE-MIDDLE,5-shot,percent,V2,73.1,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1343,RACE-Middle (EM),RACE-MIDDLE,5-shot,percent,Q72,68.1,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1343,RACE-Middle (EM),RACE-MIDDLE,5-shot,percent,L405,74.2,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1343,RACE-Middle (EM),RACE-MIDDLE,5-shot,percent,V3,67.1,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1344,RACE-High (EM),RACE-HIGH,5-shot,percent,V2,52.6,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1344,RACE-High (EM),RACE-HIGH,5-shot,percent,Q72,50.3,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1344,RACE-High (EM),RACE-HIGH,5-shot,percent,L405,56.8,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1344,RACE-High (EM),RACE-HIGH,5-shot,percent,V3,51.3,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1345,TriviaQA (EM),TRIVIAQA,5-shot,percent,V2,80.0,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1345,TriviaQA (EM),TRIVIAQA,5-shot,percent,Q72,71.9,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1345,TriviaQA (EM),TRIVIAQA,5-shot,percent,L405,82.7,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1345,TriviaQA (EM),TRIVIAQA,5-shot,percent,V3,82.9,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1346,NaturalQuestions (EM),NATURALQUESTIONS,5-shot,percent,V2,38.6,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1346,NaturalQuestions (EM),NATURALQUESTIONS,5-shot,percent,Q72,33.2,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1346,NaturalQuestions (EM),NATURALQUESTIONS,5-shot,percent,L405,41.5,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1346,NaturalQuestions (EM),NATURALQUESTIONS,5-shot,percent,V3,40.0,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1347,AGIEval (EM),AGIEVAL,0-shot,percent,V2,57.5,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1347,AGIEval (EM),AGIEVAL,0-shot,percent,Q72,75.8,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1347,AGIEval (EM),AGIEVAL,0-shot,percent,L405,60.6,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1347,AGIEval (EM),AGIEVAL,0-shot,percent,V3,79.6,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1348,HumanEval (Pass@1),HUMANEVAL,0-shot,percent,V2,43.3,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1348,HumanEval (Pass@1),HUMANEVAL,0-shot,percent,Q72,53.0,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1348,HumanEval (Pass@1),HUMANEVAL,0-shot,percent,L405,54.9,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1348,HumanEval (Pass@1),HUMANEVAL,0-shot,percent,V3,65.2,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1349,MBPP (Pass@1),MBPP,3-shot,percent,V2,65.0,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1349,MBPP (Pass@1),MBPP,3-shot,percent,Q72,72.6,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1349,MBPP (Pass@1),MBPP,3-shot,percent,L405,68.4,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1349,MBPP (Pass@1),MBPP,3-shot,percent,V3,75.4,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1351,LiveCodeBench-Base (Pass@1),LIVECODEBENCH-BASE,3-shot,percent,V2,11.6,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1351,LiveCodeBench-Base (Pass@1),LIVECODEBENCH-BASE,3-shot,percent,Q72,12.9,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1351,LiveCodeBench-Base (Pass@1),LIVECODEBENCH-BASE,3-shot,percent,L405,15.5,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1351,LiveCodeBench-Base (Pass@1),LIVECODEBENCH-BASE,3-shot,percent,V3,19.4,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1352,CRUXEval-I (EM),CRUXEVAL-I,2-shot,percent,V2,52.5,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1352,CRUXEval-I (EM),CRUXEVAL-I,2-shot,percent,Q72,59.1,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1352,CRUXEval-I (EM),CRUXEVAL-I,2-shot,percent,L405,58.5,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1352,CRUXEval-I (EM),CRUXEVAL-I,2-shot,percent,V3,67.3,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1353,CRUXEval-O (EM),CRUXEVAL-O,2-shot,percent,V2,49.8,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1353,CRUXEval-O (EM),CRUXEVAL-O,2-shot,percent,Q72,59.9,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1353,CRUXEval-O (EM),CRUXEVAL-O,2-shot,percent,L405,59.9,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1353,CRUXEval-O (EM),CRUXEVAL-O,2-shot,percent,V3,69.8,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1354,GSM8K (EM),GSM8K,8-shot,percent,V2,81.6,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1354,GSM8K (EM),GSM8K,8-shot,percent,Q72,88.3,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1354,GSM8K (EM),GSM8K,8-shot,percent,L405,83.5,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1354,GSM8K (EM),GSM8K,8-shot,percent,V3,89.3,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1355,Math MATH (EM),MATH,4-shot,percent,V2,43.4,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1355,Math MATH (EM),MATH,4-shot,percent,Q72,54.4,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1355,Math MATH (EM),MATH,4-shot,percent,L405,49.0,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1355,Math MATH (EM),MATH,4-shot,percent,V3,61.6,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1356,MGSM (EM),MGSM,8-shot,percent,V2,63.6,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1356,MGSM (EM),MGSM,8-shot,percent,Q72,76.2,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1356,MGSM (EM),MGSM,8-shot,percent,L405,69.9,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1356,MGSM (EM),MGSM,8-shot,percent,V3,79.8,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1357,CMath (EM),CMATH,3-shot,percent,V2,78.7,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1357,CMath (EM),CMATH,3-shot,percent,Q72,84.5,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1357,CMath (EM),CMATH,3-shot,percent,L405,77.3,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1357,CMath (EM),CMATH,3-shot,percent,V3,90.7,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1358,CLUEWSC (EM),CLUEWSC,5-shot,percent,V2,82.0,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1358,CLUEWSC (EM),CLUEWSC,5-shot,percent,Q72,82.5,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1358,CLUEWSC (EM),CLUEWSC,5-shot,percent,L405,83.0,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1358,CLUEWSC (EM),CLUEWSC,5-shot,percent,V3,82.7,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1359,C-Eval (EM),C-EVAL,5-shot,percent,V2,81.4,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1359,C-Eval (EM),C-EVAL,5-shot,percent,Q72,89.2,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1359,C-Eval (EM),C-EVAL,5-shot,percent,L405,72.5,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1359,C-Eval (EM),C-EVAL,5-shot,percent,V3,90.1,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1360,CMMLU (EM),CMMLU,5-shot,percent,V2,84.0,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1360,CMMLU (EM),CMMLU,5-shot,percent,Q72,89.5,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1360,CMMLU (EM),CMMLU,5-shot,percent,L405,73.7,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1360,CMMLU (EM),CMMLU,5-shot,percent,V3,88.8,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1361,Chinese CMRC (EM),CMRC,1-shot,percent,V2,77.4,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1361,Chinese CMRC (EM),CMRC,1-shot,percent,Q72,75.8,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1361,Chinese CMRC (EM),CMRC,1-shot,percent,L405,76.0,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1361,Chinese CMRC (EM),CMRC,1-shot,percent,V3,76.3,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1362,C3 (EM),C3,0-shot,percent,V2,77.4,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1362,C3 (EM),C3,0-shot,percent,Q72,76.7,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1362,C3 (EM),C3,0-shot,percent,L405,79.7,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1362,C3 (EM),C3,0-shot,percent,V3,78.6,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1363,CCPM (EM),CCPM,0-shot,percent,V2,93.0,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1363,CCPM (EM),CCPM,0-shot,percent,Q72,88.5,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1363,CCPM (EM),CCPM,0-shot,percent,L405,78.6,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1363,CCPM (EM),CCPM,0-shot,percent,V3,92.0,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1364,Multilingual MMMLU-non-English (EM),MMMLU-NON-ENGLISH,5-shot,percent,V2,64.0,1.0205999999999999e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1364,Multilingual MMMLU-non-English (EM),MMMLU-NON-ENGLISH,5-shot,percent,Q72,74.8,7.776e+24,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1364,Multilingual MMMLU-non-English (EM),MMMLU-NON-ENGLISH,5-shot,percent,L405,73.8,3.7908e+25,https://arxiv.org/pdf/2412.19437
+2412.19437,3,1364,Multilingual MMMLU-non-English (EM),MMMLU-NON-ENGLISH,5-shot,percent,V3,79.4,3.2856000000000003e+24,https://arxiv.org/pdf/2412.19437
+2507.20534,4,1221,MMLU,MMLU,5-shot,percent,K2,87.79,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1221,MMLU,MMLU,5-shot,percent,V3,87.1,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1221,MMLU,MMLU,5-shot,percent,Mav,84.87,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1221,MMLU,MMLU,5-shot,percent,Q72,86.08,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1222,MMLU-pro,MMLU-PRO,5-shot,percent,K2,69.17,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1222,MMLU-pro,MMLU-PRO,5-shot,percent,V3,60.59,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1222,MMLU-pro,MMLU-PRO,5-shot,percent,Mav,63.47,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1222,MMLU-pro,MMLU-PRO,5-shot,percent,Q72,62.8,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1223,MMLU-redux,MMLU-REDUX,5-shot,percent,K2,90.17,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1223,MMLU-redux,MMLU-REDUX,5-shot,percent,V3,89.53,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1223,MMLU-redux,MMLU-REDUX,5-shot,percent,Mav,88.18,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1223,MMLU-redux,MMLU-REDUX,5-shot,percent,Q72,87.77,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1224,SuperGPQA,SUPERGPQA,5-shot,percent,K2,44.67,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1224,SuperGPQA,SUPERGPQA,5-shot,percent,V3,39.2,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1224,SuperGPQA,SUPERGPQA,5-shot,percent,Mav,38.84,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1224,SuperGPQA,SUPERGPQA,5-shot,percent,Q72,34.23,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1225,GPQA-Diamond(avg@8),GPQA-DIAMOND(AVG@8),5-shot,percent,K2,48.11,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1225,GPQA-Diamond(avg@8),GPQA-DIAMOND(AVG@8),5-shot,percent,V3,50.51,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1225,GPQA-Diamond(avg@8),GPQA-DIAMOND(AVG@8),5-shot,percent,Mav,49.43,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1225,GPQA-Diamond(avg@8),GPQA-DIAMOND(AVG@8),5-shot,percent,Q72,40.78,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1226,SimpleQA,SIMPLEQA,5-shot,percent,K2,35.25,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1226,SimpleQA,SIMPLEQA,5-shot,percent,V3,26.49,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1226,SimpleQA,SIMPLEQA,5-shot,percent,Mav,23.74,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1226,SimpleQA,SIMPLEQA,5-shot,percent,Q72,10.31,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1227,English TriviaQA,TRIVIAQA,5-shot,percent,K2,85.09,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1227,English TriviaQA,TRIVIAQA,5-shot,percent,V3,84.11,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1227,English TriviaQA,TRIVIAQA,5-shot,percent,Mav,79.25,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1227,English TriviaQA,TRIVIAQA,5-shot,percent,Q72,76.03,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1228,BBH,BBH,3-shot,percent,K2,88.71,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1228,BBH,BBH,3-shot,percent,V3,88.37,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1228,BBH,BBH,3-shot,percent,Mav,87.1,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1228,BBH,BBH,3-shot,percent,Q72,84.09,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1229,HellaSwag,HELLASWAG,5-shot,percent,K2,94.6,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1229,HellaSwag,HELLASWAG,5-shot,percent,V3,89.44,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1229,HellaSwag,HELLASWAG,5-shot,percent,Mav,86.02,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1229,HellaSwag,HELLASWAG,5-shot,percent,Q72,95.27,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1230,AGIEval,AGIEVAL,-,percent,K2,84.23,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1230,AGIEval,AGIEVAL,-,percent,V3,81.57,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1230,AGIEval,AGIEVAL,-,percent,Mav,67.55,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1230,AGIEval,AGIEVAL,-,percent,Q72,76.87,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1231,ARC-Challenge,ARC-CHALLENGE,0-shot,percent,K2,95.73,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1231,ARC-Challenge,ARC-CHALLENGE,0-shot,percent,V3,93.77,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1231,ARC-Challenge,ARC-CHALLENGE,0-shot,percent,Mav,94.03,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1231,ARC-Challenge,ARC-CHALLENGE,0-shot,percent,Q72,95.56,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1232,WinoGrande,WINOGRANDE,5-shot,percent,K2,85.32,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1232,WinoGrande,WINOGRANDE,5-shot,percent,V3,84.21,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1232,WinoGrande,WINOGRANDE,5-shot,percent,Mav,77.58,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1232,WinoGrande,WINOGRANDE,5-shot,percent,Q72,84.14,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1233,CRUXEval-I-cot,CRUXEVAL-I-COT,0-shot,percent,K2,74.0,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1233,CRUXEval-I-cot,CRUXEVAL-I-COT,0-shot,percent,V3,62.75,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1233,CRUXEval-I-cot,CRUXEVAL-I-COT,0-shot,percent,Mav,67.13,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1233,CRUXEval-I-cot,CRUXEVAL-I-COT,0-shot,percent,Q72,61.12,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1234,CRUXEval-O-cot,CRUXEVAL-O-COT,0-shot,percent,K2,83.5,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1234,CRUXEval-O-cot,CRUXEVAL-O-COT,0-shot,percent,V3,75.25,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1234,CRUXEval-O-cot,CRUXEVAL-O-COT,0-shot,percent,Mav,75.88,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1234,CRUXEval-O-cot,CRUXEVAL-O-COT,0-shot,percent,Q72,66.13,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1236,LiveCodeBench(v6),LIVECODEBENCH(V6),1-shot,percent,K2,26.29,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1236,LiveCodeBench(v6),LIVECODEBENCH(V6),1-shot,percent,V3,24.57,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1236,LiveCodeBench(v6),LIVECODEBENCH(V6),1-shot,percent,Mav,25.14,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1236,LiveCodeBench(v6),LIVECODEBENCH(V6),1-shot,percent,Q72,22.29,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1237,EvalPlus,EVALPLUS,-,percent,K2,80.33,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1237,EvalPlus,EVALPLUS,-,percent,V3,65.61,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1237,EvalPlus,EVALPLUS,-,percent,Mav,65.48,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1237,EvalPlus,EVALPLUS,-,percent,Q72,66.04,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1238,MATH,MATH,4-shot,percent,K2,70.22,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1238,MATH,MATH,4-shot,percent,V3,61.7,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1238,MATH,MATH,4-shot,percent,Mav,63.02,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1238,MATH,MATH,4-shot,percent,Q72,62.68,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1239,GSM8k,GSM8K,8-shot,percent,K2,92.12,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1239,GSM8k,GSM8K,8-shot,percent,V3,91.66,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1239,GSM8k,GSM8K,8-shot,percent,Mav,86.35,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1239,GSM8k,GSM8K,8-shot,percent,Q72,90.37,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1241,GSM8k-platinum,GSM8K-PLATINUM,8-shot,percent,K2,94.21,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1241,GSM8k-platinum,GSM8K-PLATINUM,8-shot,percent,V3,93.38,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1241,GSM8k-platinum,GSM8K-PLATINUM,8-shot,percent,Mav,88.83,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1241,GSM8k-platinum,GSM8K-PLATINUM,8-shot,percent,Q72,92.47,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1242,CMATH,CMATH,6-shot,percent,K2,90.26,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1242,CMATH,CMATH,6-shot,percent,V3,90.53,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1242,CMATH,CMATH,6-shot,percent,Mav,88.07,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1242,CMATH,CMATH,6-shot,percent,Q72,86.98,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1243,C-Eval,C-EVAL,5-shot,percent,K2,92.5,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1243,C-Eval,C-EVAL,5-shot,percent,V3,90.04,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1243,C-Eval,C-EVAL,5-shot,percent,Mav,80.91,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1243,C-Eval,C-EVAL,5-shot,percent,Q72,90.86,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1244,Chinese CMMLU,CMMLU,5-shot,percent,K2,90.9,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1244,Chinese CMMLU,CMMLU,5-shot,percent,V3,88.84,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1244,Chinese CMMLU,CMMLU,5-shot,percent,Mav,81.24,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1244,Chinese CMMLU,CMMLU,5-shot,percent,Q72,90.55,7.776e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1245,CSimpleQA,CSIMPLEQA,5-shot,percent,K2,77.57,2.976e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1245,CSimpleQA,CSIMPLEQA,5-shot,percent,V3,72.13,3.2856000000000003e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1245,CSimpleQA,CSIMPLEQA,5-shot,percent,Mav,53.47,2.244e+24,https://arxiv.org/pdf/2507.20534
+2507.20534,4,1245,CSimpleQA,CSIMPLEQA,5-shot,percent,Q72,50.53,7.776e+24,https://arxiv.org/pdf/2507.20534

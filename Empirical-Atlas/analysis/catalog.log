@@ -1,0 +1,46 @@
+source
+1312.3005      11
+1512.03385      4
+1602.02410     10
+1706.03762     43
+1707.05589     26
+1803.01271     50
+1905.11946     10
+2002.05202     16
+2006.16236      4
+2010.11929    108
+2011.04006     55
+2101.03961      4
+2105.03824     10
+2105.08050     52
+2201.03545     36
+2301.04104    156
+2301.08243     26
+2305.13048      8
+2312.00752     18
+2402.19427     54
+2403.17844     11
+2405.04517    206
+2405.21060     77
+2407.04620      8
+2412.06464    167
+2504.03624     30
+2608.30320     74
+lecun          27
+zip89           3
+dtype: int64 1304
+{'GDN3': <StringArray>
+[           'RetNet',             'HGRN2',             'Mamba',
+            'Mamba2',          'DeltaNet',    'Gated DeltaNet',
+     'Transformer++',             'Samba', 'Gated DeltaNet-H1',
+ 'Gated DeltaNet-H2']
+Length: 10, dtype: str, 'Griffin': <StringArray>
+[    'MQA1',     'MQA3',     'MQA6',    'Hawk1',    'Hawk3',    'Hawk7',
+ 'Griffin1', 'Griffin3', 'Griffin7']
+Length: 9, dtype: str, 'Qwen1': <StringArray>
+['Full attention', 'SWA hybrid', 'GDN hybrid']
+Length: 3, dtype: str, 'Qwen5': <StringArray>
+['Pre-norm', 'mHC (static)', 'mHC (dynamic)', 'GR']
+Length: 4, dtype: str, 'SSD-hybrid': <StringArray>
+['Transformer++', 'SSD', 'SSD+MLP', 'SSD+Attn', 'SSD+MLP+Attn']
+Length: 5, dtype: str}

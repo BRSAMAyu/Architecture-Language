@@ -1,0 +1,23 @@
+id	use	place	note
+2611.17332	primary	T12/14/15/16 F4/9	Qwen3.5 and OLMo3 matched grid. Loss averaged over 11 domains. Not independent repeats.
+2402.19427	primary	F1a T2	MassiveText training FLOPs and validation loss. Figure points. Assumes periodic two-to-one mixing.
+2403.17844	primary	F4.3/4.4 D.2 C.2	Fitted compute-optimal frontiers. Only pure TF, Mamba, Hyena enter main test. No pooling with other data.
+2407.04620	primary	F10/15 T3	Points from first atlas. TF-ft reserved for robustness. No mixing of different backbones in main comparison.
+2312.00752	mechanism	T10	Static and selective B/C ablation. Nominal 16-state variant used for TTT comparison.
+2405.21060	mechanism	T2/5	Hybrid share and head sharing. Matching parameters does not match work.
+1905.13214	auxiliary	F12 and NDS data	Comparable visual candidates. Single forward MAC only.
+2001.00326	auxiliary	NASLib summary	Equal operations within bag. No per-seed claims.
+2210.13452	auxiliary	T1/3/13	Comparable controls. T14 changes optimizer and is not combined.
+2406.07887	auxiliary	T1/6/7	8B models 3.5T tokens. No matched training costs.
+2609.21605	auxiliary	T4/5	Approximate FLOP groups, unique data changes by about 2x.
+2602.08220	auxiliary	T1	Estimated training work, task scores. No dense quality curves.
+2603.23998	auxiliary	T1	Growing architectures use training-dependent layer choices.
+2410.01201	auxiliary	T6	3 seeds ListOps, forward and training work not controlled.
+2605.26797	auxiliary	T2/4	Feedback sources, no full cost curves.
+2512.20877	excluded	T1	2 times parameter-token proxy omits meaningful operation differences and training setup varies.
+2110.04035	excluded	main	Search-selected architectures with mixed operations and inference costs.
+2402.01771	excluded	main	MoE, no comparable full routing traces and LR sweeps in extraction.
+2405.16712	excluded	main	Shared attention and variable-depth compute. No matching schedule ladder.
+2605.08605	excluded	T6/7	Sudoku has model-dependent solver calls, timeouts and evaluation sizes.
+2609.37379	excluded	T3/4	Relative FLOPs with different loop transitions. No full budget curves for read proxy.
+2610.05538	excluded	main	Loop transitions not covered by this read proxy. No assumed equality of cost.

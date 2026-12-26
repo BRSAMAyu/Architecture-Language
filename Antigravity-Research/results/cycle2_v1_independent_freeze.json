@@ -1,0 +1,32 @@
+{
+  "cycle": 2,
+  "frozen_at_utc": "2026-12-25T17:12:06.518421+00:00",
+  "codex_theory_files_read": false,
+  "blind_results_unsealed": false,
+  "artifacts": {
+    "Antigravity-Research/results/calculator_model_v1.0.json": {
+      "sha256": "09c1aef2450d76300fa9386a2d6c15225bda87c53e9ffda39381e2d309d2b627",
+      "size_bytes": 5835
+    },
+    "Antigravity-Research/results/theory_v1_ood_metrics.json": {
+      "sha256": "e079361c35e73326fecb1a6381796284fd8f7e0aa3bfd54def2d5e3facc3b117",
+      "size_bytes": 16527
+    },
+    "Antigravity-Research/results/theory_v1_summary.json": {
+      "sha256": "33899be68747982049cf8552c2a361c0ecacd37ff0c0a206455d585ba41fc250",
+      "size_bytes": 1473
+    },
+    "Antigravity-Research/calculator/ice_calculator_v1.py": {
+      "sha256": "9caeb631c4fda0f405b16953079eccdf638e473b8ded81c16393210fcbcc2b8e",
+      "size_bytes": 11489
+    },
+    "Antigravity-Research/experiments/blind_holdout/blind_predictions_locked.json": {
+      "sha256": "d0623ceb0b780b27d4b190c2ca7ce3cf820093f630ec84eed8c6aeeb64de6985",
+      "size_bytes": 17398
+    },
+    "Antigravity-Research/results/mps_isoflop_results.json": {
+      "sha256": "bc9ba0dbb65bbb657fe293270d3d47a601a2761e19719fa3fd69a383c20072b9",
+      "size_bytes": 9268
+    }
+  }
+}

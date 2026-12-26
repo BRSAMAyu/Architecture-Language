@@ -1,0 +1,860 @@
+                                            Scaling Laws Across Model Architectures: A Comparative Analysis of
+                                                     Dense and MoE Models in Large Language Models
+                                                                  Siqi Wang1,2 , Zhengyu Chen1 * , Bei Li1 , Keqing He1 ,
+                                                                           Min Zhang2 , Jingang Wang1 *
+                                                                       1
+                                                                  Meituan Inc. 2 The University of Hong Kong
+                                                       {chenzhengyu04,libei17,hekeqing,wangjingang02}@meituan.com
+                                                                       {siqiwang,minzhang12}@hku.hk
+
+                                                               Abstract                          2023; Xiao et al., 2022). However, their increasing
+                                                                                                 complexity and parameter scale posits an urgent
+                                            The scaling of large language models (LLMs)          need for innovative scaling strategies that optimize
+                                            is a critical research area for the efficiency and
+                                                                                                 computational efficiency without compromising
+
+
+
+
+arXiv:2410.05661v1 [cs.LG] 8 Oct 2024
+                                            effectiveness of model training and deployment.
+                                            Our work investigates the transferability and        performance.
+                                            discrepancies of scaling laws between Dense             Historically, Dense Transformer Models have
+                                            Models and Mixture of Experts (MoE) models.          dominated due to their simplicity and scalability.
+                                            Through a combination of theoretical analysis        And the scaling laws (Kaplan et al., 2020; Hoff-
+                                            and extensive experiments, including consistent      mann et al., 2022) for dense models have been thor-
+                                            loss scaling, optimal batch size and learning        oughly investigated across different circumstances,
+                                            rate scaling, and resource allocation strategies     such as over-training (Gadre et al., 2024) and data-
+                                            scaling, our findings reveal that the power-law
+                                                                                                 limiting (Muennighoff et al., 2024; Chen et al.,
+                                            scaling framework also applies to MoE Models,
+                                            indicating that the fundamental principles gov-      2022). Despite their efficacy, the huge computa-
+                                            erning the scaling behavior of these models are      tional demands of these models necessitate explo-
+                                            preserved, even though the architecture differs.     ration of alternative architectures like Mixture of
+                                            Additionally, MoE Models demonstrate supe-           Experts (MoE) (Yuksel et al., 2012; Shazeer et al.,
+                                            rior generalization, resulting in lower testing      2017; Du et al., 2022; Shen et al., 2024; Chen et al.,
+                                            losses with the same training compute budget         2021b; Xiao et al., 2021), which offer a promis-
+                                            compared to Dense Models. These findings
+                                                                                                 ing reduction in computational load through sparse
+                                            indicate the scaling consistency and transfer
+                                            generalization capabilities of MoE Models, pro-      activations and dynamic expert routing.
+                                            viding new insights for optimizing MoE Model            This paper delves into the analysis of scaling
+                                            training and deployment strategies.                  laws for Dense and MoE Models within the con-
+                                                                                                 text of LLMs. We extend foundational research on
+                                        1   Introduction                                         hyperparameters, such as compute budget, batch
+                                                                                                 size, and learning rate (Kaplan et al., 2020; Hoff-
+                                        The advent and scaling of large language models
+                                                                                                 mann et al., 2022; McCandlish et al., 2018; Li et al.,
+                                        (LLMs), such as GPT (Brown et al., 2020; Achiam
+                                                                                                 2024; Chen et al., 2024b), to explore their transfer-
+                                        et al., 2023), Llama (Touvron et al., 2023a,b), Gem-
+                                                                                                 ability and applicability across these architectures.
+                                        ini (Team et al., 2023), Gopher (Rae et al., 2021),
+                                                                                                 Our experiments involve models up to 7 billion
+                                        Chinchilla (Hoffmann et al., 2022), and Mistral
+                                                                                                 parameters and datasets exceeding 100 billion to-
+                                        (Jiang et al., 2023), have marked a transformative
+                                                                                                 kens, aiming to uncover universal scaling behaviors
+                                        era in artificial intelligence and natural language
+                                                                                                 potentially applicable to both model types.
+                                        processing. Characterized by their vast parameter
+                                                                                                    Our results verify the hypothesis that certain
+                                        counts and extensive training datasets, these mod-
+                                                                                                 scaling laws, particularly those related to loss and
+                                        els have significantly advanced capabilities across
+                                                                                                 hyperparameters, may indeed be universal, bridg-
+                                        various domains, including machine translation
+                                                                                                 ing architectural gaps between Dense and MoE
+                                        (Brown et al., 2020; Hendy et al., 2023; Garcia and
+                                                                                                 Models. This universality suggests a simplification
+                                        Firat, 2022), logical reasoning (Huang and Chang,
+                                                                                                 in hyperparameter tuning across different scales
+                                        2022; Wei et al., 2022; Chen et al., 2021a, 2024a),
+                                                                                                 and architectures, which could significantly stream-
+                                        and medical applications (Thirunavukarasu et al.,
+                                                                                                 line the training processes for various LLMs. Fur-
+                                            * Corresponding authors.                             thermore, we provide detailed analyses of the dif-
+ferential impacts of coefficient changes between        Scaling Laws for LLMs Due to the significant
+MoE and Dense Models, offering both empirical           costs associated with training process, understand-
+and theoretical insights into the superior data effi-   ing the scaling laws of large language models
+ciency of MoE Models. Concretely, MoE Models            (LLMs) is crucial. Studies (Bahri et al., 2021; Ka-
+can achieve comparable performance with fewer           plan et al., 2020; Bi et al., 2024) have established
+training tokens than Dense Models, alleviating data     a power-law relationship between model loss and
+constraints in LLM training. Our findings can be        factors like training tokens and compute budget.
+summarized as follows:                                  Recent work Yun et al. (2024) has explored these
+                                                        relationships further in MoE Models, indicating
+    • Consistent Scaling Law Framework: Both            cost-effective scaling benefits but also highlighting
+      MoE and Dense Models demonstrate a consis-        challenges such as expert selection and load balanc-
+      tent and transferable scaling law framework,      ing. However, a systematic investigation into the
+      encompassing loss scaling as well as optimal      scaling laws of MoE Models’ hyperparameters and
+      batch size and learning rate scaling. This        the transferability of scaling laws between Dense
+      alignment implies that the established prac-      Models and MoE Models remains lacking, which
+      tices and insights for optimizing Dense Mod-      is the focus of our work.
+      els can be readily applied to MoE Models,
+                                                        Hyperparameters Estimation As model sizes
+      potentially streamlining the process of identi-
+                                                        increase, precise optimal hyperparameter estima-
+      fying optimal hyperparameters and reducing
+                                                        tion becomes critical (Chen and Wang, 2021). Re-
+      experimental complexity.
+                                                        search McCandlish et al. (2018) has focused on
+                                                        optimizing batch size and learning rates to balance
+    • Enhanced Data Efficiency in MoE Models:
+                                                        training speed and efficiency. Novel approaches
+      MoE Models demonstrate an approximate
+                                                        (Yang et al., 2022, 2023) like Maximal Update
+      16.37% improvement in data utilization over
+                                                        Parametrization suggest that optimal hyperparame-
+      Dense Models under similar computational
+                                                        ters for smaller models might scale to larger mod-
+      budgets. Theoretical and empirical analyses
+                                                        els effectively. Our study extends these insights
+      suggest that during training process, MoE
+                                                        to explore hyperparameter transferability between
+      Models, particularly when utilizing the Adam
+                                                        Dense and MoE Models, focusing on resource allo-
+      Optimizer, experience lower gradient noise
+                                                        cation, learning rate, batch size, and their transfer
+      scales. These results show that MoE Mod-
+                                                        rules for Dense Models and MoE Models.
+      els could achieve stable training with smaller
+      batch sizes and larger learning rates, poten-     3   Preliminary
+      tially speeding up the training process and
+      improving training convergence.                   The scaling law of the training loss for Dense Mod-
+                                                        els with respect to the number of training tokens
+2    Related Work                                       and model size has been extensively studied (Ka-
+                                                        plan et al., 2020; Hoffmann et al., 2022). Previous
+Large Language Models Large language mod-               work (Hoffmann et al., 2022) has proposed the
+els (LLMs) such as GPT (Brown et al., 2020),            following scaling law (shown in Equation 1). To
+Llama (Touvron et al., 2023a,b), Chinchilla (Hoff-      introduce the concept of model scale (the FLOPs
+mann et al., 2022), Gopher (Rae et al., 2021),          divided by the number of training tokens) as N in
+Mixtral 8x7B (Jiang et al., 2024), Switch Trans-        our work, we denote model size (number of param-
+former (Fedus et al., 2022), GLaM (Du et al., 2022),    eters) as P to avoid confusion.
+and DeepSpeed-MoE (Rajbhandari et al., 2022)
+have advanced significantly, categorized into Dense                              A     B
+                                                                    L̂(P, D) =     α
+                                                                                     + β +σ                (1)
+Models and Mixture of Experts (MoE) Models.                                      P    D
+Dense Models activate all parameters per forward
+                                                                     s.t.   FLOPs(P, D) = C
+pass, while MoE Models activate only a subset,
+allowing for larger model scales without propor-        where L̂ is the training loss, D is the number of
+tional increases in computational costs. Despite        training tokens, P is the model size (number of
+their complexity, MoE Models have shown poten-          parameters), and σ represents the minimum achiev-
+tial for superior performance and efficiency.           able training loss due to the dataset’s inherent noise.
+                                   Training Loss vs Tokens (MoE Models)
+                2.8                                         Training Loss                                 4     Estimating Resources Allocation
+                                                            Fitted Curve L(N, D, E) = N AE + DB +
+                2.7                                                                                             Strategy Scaling
+                2.6
+                                                                                                          4.1    Scaling Laws for Training Loss
+
+Training Loss
+                2.5
+                                                                                                          Kaplan et al. (2020) and Hoffmann et al. (2022)
+                2.4
+                                                                                                          originally proposed a scaling law for Dense Mod-
+                2.3                                                                                       els, while Clark et al. (2022) extended this law to
+                2.2                                                                                       scenarios involving multiple experts (MoE Mod-
+                2.1                                                                                       els). Upon closer examination of Equation 3 and
+                       1       2        3      4        5           6          7         8                Equation 4, we observed that when the number
+                                                   Tokens                                      1e10
+                                                                                                          of experts (E) remains fixed, these equations can
+Figure 1: The extrapolated scaling curves for 1.5B                                                        be simplified to the first term in Equation 1. Mo-
+Mixture of Experts (MoE) models. This demonstrates
+                                                                                                          tivated by these insights, we introduce a unified
+that the proposed Loss Scaling Curve L̂(N, D, E) =
+   A       B                                                                                              scaling law for both Dense Models and MoE Mod-
+N α E γ + D β + σ(E < 100), fits well for MoE Models
+(eight experts). Specifically, D is the number of tokens                                                  els, represented by Equation 5. Specifically, since
+and N is the model scale, which is compute budget (C)                                                     the decrease in performance is observed only when
+divided by D, instead of the model size. E is the num-                                                    the number of experts (E) is large, we adopt the
+ber of experts and σ represents the random noise scale                                                    simplified one (Equation 2) for small E value (be-
+of dataset. A, B, γ, α and β are all coefficients.                                                        low 100). Besides, previous work (Bi et al., 2024)
+                                                                                                          suggests replacing the model size P (number of pa-
+C is the compute budget with an approximation                                                             rameters) with model scale N , which is the result
+C = 6P D. α, β, A and B are all coefficients.                                                             of the FLOPs divided by the number of tokens in
+   For MoE (Mixture of Experts) Models, previous                                                          order to fit Equation 1 more accurately. Finally, we
+research (Clark et al., 2022) has proposed a sep-                                                         get Equation 5:
+arable scaling law (Equation 2) for loss between
+model size and the number of experts.                                                                                               A     B
+                                                                                                                  L̂(N, D, E) =         + β +σ            (5)
+                                                                                                                                  N αEγ  D
+                      L̂(P, E) = a log(P ) + b log(E) + d                                           (2)
+                                                                                                                       s.t.   FLOPs(N, D) = C
+where P is the number of model parameters, E is                                                           where L is the training loss, D is the number of
+the number of experts, and a, b, d are coefficients.                                                      training tokens, and N is the model scale, which is
+This equals to Equation 3.                                                                                the non-embedding FLOPs (C) divided by D. E is
+                                                                                                          the number of experts and we suggest E is smaller
+                                                        10d                                               than 100. σ roughly estimates the natural noise of
+                                   L̂(P, E) =                                                       (3)
+                                                       P aEb                                              the dataset, representing the minimum achievable
+                                                                                                          training loss. A, B, α, β and γ are coefficients.
+When using Equation 2 to fit the training loss curve                                                         In order to validate Equation 5, in our experi-
+of MoE Models, Clark et al. (2022) claim that a de-                                                       ment, we fitted the training data for both 200M and
+crease in performance has been observed given by                                                          700M MoE Models (both with Eight Experts) to a
+expert scaling. Specifically, the value of b increases                                                    curve. We then used this curve to predict the train-
+with model size (in Equation 2) when model size                                                           ing loss scaling behavior of a 1.5B MoE model.
+is large. This suggests that as the model size in-                                                        The results, shown in Figure 1, demonstrate that
+creases, the benefit from increasing the number of                                                        the formula we proposed based on previous work
+experts E will finally decrease. To enhance the                                                           is applicable to MoE Models when the number of
+fitting ability of the scaling laws for MoE Models,                                                       experts is not large. It could be observed that the
+a quadratic interaction term is added, resulting in                                                       reduction in benefits from increasing E is minimal
+Equation 4.                                                                                               and the scaling equation stands within our experi-
+                                                                                                          ment scope. Therefore, we adopted the simplified
+         L̂(P, E) = a log(P ) + b log(E)                                                                  version. This formula suggests that the Equation 5
+                               + c log(P ) log(E) + d                                                     could equal to Equation 1, given a fixed number of
+                                        10d                                10d                            experts, for MoE Models. This consistency could
+                           =            b+clog(P )
+                                                   =                                                (4)   help us to compare the computing resource allo-
+                               P aE                             E b P a+clog(E)
+                               Model Size 100M, Learning Rate 4e-3                                                            Model Size 700M, Learning Rate 1e-3
+                                                                             3.6                                                                                               3.0
+                  1010                                                                                                                                                         2.9
+                                                                             3.5
+                                                                                                                 1011
+                                                                                                                                                                               2.8
+                                                                             3.4
+
+
+Token Processed                                                                Training Loss   Token Processed                                                                   Training Loss
+                                                                                                                                                                               2.7
+                                                                             3.3
+                                                                                                                                                                               2.6
+                                                                                                                 1010
+                                                                             3.2
+                                                                                                                                                                               2.5
+                  109
+                                                                             3.1                                                                                               2.4
+
+                                                                             3.0                                                                                               2.3
+                         0    64      128                  256                                                          0   128      256               512
+                                     Batch Size (Sequences)                                                                           Batch Size (Sequences)
+
+                                                (a)                                                                                             (b)
+
+Figure 2: This diagram presents a heatmap of the distribution of training loss in relation to optimal batch size and
+training token quantities, with fitted curves representing different training loss. A vertical red line connects the
+minimum values of each curve. (a) training loss vs. optimal batch size when the MoE model size is 100M and the
+learning rate is 4e-3. (b) training loss vs. optimal batch size when the MoE model size is 700M and the learning rate
+is 1e-3.
+
+cation strategy scaling for Dense Model and MoE                                                          find the scaling exponent of the model scale and to-
+Models (when E is given).                                                                                kens number with reference to the compute budget.
+                                                                                                         Then we use the empirical fitting results obtained
+4.2                      Estimating Optimal Resource Allocation                                          previously to calculate these two exponents.
+                         Strategy Scaling
+After fitting the training loss (L) as a function of                                                     Table 1: Coefficients of optimal model and data scaling
+the number of tokens (D), the model scale (N ), and                                                      allocation for different model architectures.
+the number of experts (E), we proceed to derive
+the optimal computing resource allocation strategy                                                                                Model Architecture           αD      αN
+
+for model scale and the number of training tokens
+                                                                                                                             OpenAI (OpenWebText2)             0.27    0.73
+given a fixed compute budget.
+                                                                                                                             Chinchilla (MassiveText)          0.51    0.49
+   The objective can be defined as follows: given a
+                                                                                                                            DeepSeek (OpenWebText2)            0.422   0.578
+fixed number of compute budget, how to estimate
+the optimal resource allocation strategy for model                                                                                  Dense Model                0.493   0.507
+scale and the number of training tokens to minimize                                                                                  MoE Model                 0.410   0.590
+the training loss.
+
+         Dopt (C), Nopt (C) =                      arg min           L(N, D, E)
+                                              D,N s.t.C=N D
+                                                                                                             From the data shown in Table 1, we observe that
+                                               (6)
+                                                                                                          the exponent for the optimal model scale (N ) in
+We take the differentiation of Equation 5 with re-
+                                                                                                          Mixture of Experts (MoE) models is larger, while
+spect to C = DN , we derive the optimal values of
+                                                                                                          the exponent for the optimal number of training
+D and N for a given compute budget:
+                                                                                                          tokens (D) is smaller, compared to their Dense
+                                   D̂opt (C) = kD · C αD                      (7)                         Model counterparts. This suggests that MoE Mod-
+                                                                                                          els benefit more from increasing model size relative
+                                              1
+              αA                           − α+β                α                                         to the number of training tokens.
+where kD = ( βBE γ)                                   and αD = α+β
+                                                                                                             This finding helps explain why MoE Models
+                                   N̂opt (C) = kN · C αN                      (8)                         can outperform larger Dense Models. The higher
+                                               1
+                                                                                                          utilization of training data by MoE Models allows
+                 αA                      β
+where kN = ( βBE    γ)
+                       α+β and α
+                                  N = α+β . Equa-                                                         them to leverage their diverse sub-networks more
+tion 7 and 8 indicate how the model scale (com-                                                           effectively, capturing a broader range of features
+pute budget per token N ) and the optimal number                                                          and patterns. Moreover, this suggests that it is more
+of training tokens D scale with the overall compute                                                       advantageous to allocate a larger computing budget
+budget C. The most crucial part of this process is to                                                     to MoE Models compared to Dense Models.
+                       Training Loss vs Optimal Batch Size (Dense Models)                                 Training Loss vs Optimal Batch Size (MoE Models)
+       4.0
+                                                                            50M           4.0                                                                 200M
+       3.5                                                                  100M                                                                              700M
+                                                                            500M                                                                              1.5B
+                                                                            1B            3.5                                                                 3B
+       3.0                                                                  7B
+                                                                                          3.0
+       2.5
+Loss                                                                               Loss   2.5
+
+       2.0                                                                                2.0
+
+
+       1.5                                                                                1.5
+             1 × 106              2 × 106    3 × 106 4 × 106      6 × 106                       5 × 105         106                       3 × 106   5 × 106
+                                  Optimal Batch Size (Tokens)                                                         Optimal Batch Size (Tokens)
+
+                                          (a)                                                                                (b)
+
+Figure 3: We plot the optimal batch size values together with the corresponding training loss values across different
+model sizes for both Dense Models and MoE Models. In log scale diagrams, (a) demonstrates the log-log relationship
+of training loss vs. optimal batch size for Dense Models. (b) demonstrates the log-log relationship of training loss
+vs. optimal batch size for MoE Models. This indicates that the power-law relationship remains consistent not only
+across model sizes but also across model architectures. The total overlap of the comparative performance interval is
+about 65.8%.
+
+
+5       Optimal Hyperparameters Scaling                                                   higher noise scale (Bnoise ) implies a larger optimal
+                                                                                          batch size for reducing the variance in the gradient
+5.1          Estimating Optimal Batch Size
+                                                                                          estimate.
+Batch size is a crucial hyperparameter for the train-                                        For training efficiency, the relationship between
+ing process. Previous works (McCandlish et al.,                                           training steps S and training examples E derived
+2018; Kaplan et al., 2020) have investigated the                                          from the SGD optimizer could be expressed as:
+scaling law between optimal batch size and loss for
+Dense Models. In this experiment, we conduct the                                                               S          E
+                                                                                                          (        − 1)(      − 1) = 1                           (11)
+analysis of both models.                                                                                      Smin       Emin
+   To start, according to previous work (McCan-                                       where Smin and Emin are the minimum training
+dlish et al., 2018), let ∆Lopt (B) denote the optimal                                 steps and training examples needed to achieve a
+improvement in the loss function when using a                                         specific performance. Finally, from the empiri-
+batch size B with the optimal step size ϵopt (B). It                                  cal and theoretical verification (McCandlish et al.,
+takes into account the noise introduced by the gra-                                   2018; Kaplan et al., 2020; Hu et al., 2024), the
+dient estimation process. Then ∆Lopt (B) could be                                     optimal batch size at a specific training loss could
+shown in Equation 9.                                                                  be approximated using Bopt ≈ Bnoise , then we get
+                                                                                      Equation 12.
+                                    Bnoise −1
+                                          
+       ∆Lopt (B) = ∆Lmax 1 +                      (9)                                                                                 Emin   λB
+                                      B                                                                   Bnoise ≈ Bopt =                  ≈ α                   (12)
+                                                                                                                                      Smin  L B
+where ∆Lmax is the maximum possible improve-
+ment in the loss function when the true gradient                                      where λB and αB are both coefficients. Bopt is the
+is used without noise. Here, the noise scale Bnoise                                   optimal batch size given a noisy gradient and L is
+measures the scale of the noise in the gradient esti-                                 the loss value.
+mates relative to the true gradient. It helps quantify                                   Equation 12 indicates that Bopt serves as the
+how much the noise affects the gradient estimation                                    balance point between training speed and data effi-
+process. The noise scale could be defined as:                                         ciency. It represents the optimal trade-off between
+                                                                                      training speed and data efficiency. Furthermore, it
+                        tr(HΣ)                                                        indicates that as training progresses and the loss
+                            Bnoise =          (10)
+                        GT HG                                                         decreases, Bopt gradually becomes larger, indicat-
+where G denotes the true gradient and H the true                                      ing that larger batch size is required to maintain the
+Hessian at parameter values θ. Σ represents co-                                       balance between training speed and data efficiency
+variance matrix, and tr(·) represents the trace. A                                    as the model converges.
+                                  Model Size 700M, Batch Size 128                                                   Model Size 1.5B, Batch Size 128
+                    1011                                            3.0                                                                                              2.8
+
+                                                                    2.9                                                                                              2.7
+                                                                    2.8
+                                                                                                                                                                     2.6
+
+
+  Token Processed                                                     Training Loss    Token Processed                                                                 Training Loss
+                                                                    2.7
+                                                                                                                                                                     2.5
+                    1010                                            2.6
+                                                                                                         1010
+                                                                                                                                                                     2.4
+                                                                    2.5
+
+                                                                    2.4                                                                                              2.3
+
+                                                                    2.3                                                                                              2.2
+                           10 4                           10 3                                                    10 4            2 × 10 4     3 × 10 4   4 × 10 4
+                                          Learning Rate                                                                     Learning Rate
+
+                                                    (a)                                                                                  (b)
+Figure 4: This diagram displays a heatmap showing the distribution of training loss in relation to optimal learning
+rates and training token quantities, with fitted curves representing different training loss values. A vertical red line
+connects the minimum points of each curve. (a) Training loss vs. optimal learning rate when the MoE model size is
+700M and the batch size is 128 (the number of sequences of length 8192). (b) Training loss vs. optimal learning
+rate when the MoE model size is 1.5B, with the batch size being 128 (the number of sequences of length 8192).
+
+
+   Then we investigate the Equation 12 for both                                       and optimal batch size when using SGD optimizer
+Dense Models and MoE Models (8 experts). Fol-                                         are illustrated as Equation 13.
+lowing the procedure in (Hu et al., 2024), we first
+                                                                                                                  Bnoise −1
+                                                                                                                       
+generate contour lines representing configurations                                           ϵopt (B) = ϵmax 1 +                 (13)
+                                                                                                                    B
+with an equivalent number of training tokens (Fig-
+ure 2) for both Dense Models and MoE Models.                                          where ϵopt (B) represents the optimal step size that
+From each contour line, we identify the points that                                   minimizes the expected loss from the noisy gradi-
+exhibited the minimum training loss along with                                        ent. And ϵmax represents the optimal step size that
+their corresponding batch size and learning rate.                                     minimizes the loss function when using the noise-
+Subsequently, these optimal points are plotted in                                     less true gradient G to update the parameters. It is
+                                                                                                               2
+Figure 3(a) and Figure 3(b) to illustrate the rela-                                   defined as ϵmax = G|G|T HG . This relationship (Equa-
+tionship between training loss and batch size. We                                     tion 13) shows that when B is relatively small, this
+could observe that Dense Model has a larger opti-                                     Equation could be reduced as a nearly linear scaling
+mal batch size exponent, which means for the same                                     (Granziol et al., 2022; Goyal et al., 2017). When
+task and training loss value, the noise scale for                                     the batch size is fixed, with optimal learning rate
+Dense Model is larger than that of MoE Models.                                        decreases with the increasing of noise scale.
+   Through the theoretical analysis (Equation 10                                                                    
+                                                                                                                        B
+                                                                                                                             
+and 12), the noise scale Bnoise is related to the                                                  ϵopt (B) = ϵmax
+                                                                                                                      Bnoise
+variance of the gradient estimates and Bopt could
+be approximate to the noise scale. The observation                                    Recent research by Li et al. (2024) and Granziol
+that MoE Models have smaller optimal batch sizes                                      et al. (2022) reveals an interesting trend in the op-
+for the same loss suggests that MoE Models can                                        timal learning rate for the Adam Optimizer con-
+achieve the same optimization efficiency with less                                    cerning the optimal batch size Bopt or noise scale
+data, indicating a smaller noise scale. However,                                      Bnoise . It shows a non-monotonic behavior, indicat-
+for Dense Models, larger optimal batch sizes for                                      ing that as the noise scale Bnoise increases, the opti-
+the same loss suggest that dense models need more                                     mal learning rate initially follows a nearly square
+data to achieve the same optimization efficiency,                                     root scaling pattern, dominated by the second term,
+indicating a larger noise scale. This means that the                                  before decreasing as the first term gains dominance.
+gradient estimates are noisier in dense models for                                    The transition point occurs when these two terms
+a given batch size.                                                                   reach a balance, a critical juncture determined by
+                                                                                      the specific values of Bnoise and B.
+5.2                   Estimating Optimal Learning Rate
+                                                                                                                                            2ϵmax
+In previous work (McCandlish et al., 2018), the                                                                 ϵopt (B) = q                   q                                       (14)
+                                                                                                                                     Bnoise        B
+scaling relationship between optimal learning rate                                                                                    B     +     Bnoise
+               Training Loss vs Optimal Learning Rate (Dense Models)                                        Training Loss vs Optimal Learning Rate (MoE Models)
+       4.0                                                                           4.0
+             50M                                                                                          200M
+             100M                                                                                         700M
+       3.5   500M                                                                    3.5                  1.5B
+             1B                                                                                           3B
+             7B                                                                      3.0
+       3.0
+
+       2.5                                                                           2.5
+Loss                                                                          Loss
+
+       2.0                                                                           2.0
+
+
+
+       1.5                                                                           1.5
+                 5 × 10 5    10 4                   5 × 10 4    1 × 10 3                                         5 × 10 5     10 4                 5 × 10 4   10 3
+                              Optimal learning rate                                                                          Optimal learning rate
+
+                                   (a)                                                                                            (b)
+Figure 5: We plot the optimal learning rate values together with the corresponding training loss values across
+different model sizes for both Dense Models and MoE Models. In log scale diagrams, (a) demonstrates the log-log
+relationship of training loss vs. optimal learning rate for Dense Models. (b) demonstrates the log-log relationship
+of training loss vs. optimal learning rate for MoE Models. This indicates that the power-law relationship remains
+consistent not only across model sizes but also across model architectures. The total overlap of the comparative
+performance interval is about 76.2%.
+                                                                                                                            Testing Loss vs Compute Budget
+                                                                                                    4.5
+                                                                                                                                                                     MoE
+In order to verify this, in this experiment (shown                                                                                                                   Dense
+in Figure 4), we plot contour lines that represent                                                  4.0
+configurations with an equivalent number of train-
+
+                                                                                     Testing Loss
+ing tokens. For each contour line, we identify the                                                  3.5
+points that achieved the minimum training loss,
+recording their corresponding learning rate. Then
+                                                                                                    3.0
+Figure 5 illustrates the relationship between train-
+ing loss and optimal learning rate in Equation 15.
+                                                                                                    2.5
+                                                                                                                   1023                     1024                     1025
+                                   λϵ                                                                                              Compute Budget
+                            ϵopt ≈ αϵ                                  (15)
+                                  L
+                                                                                     Figure 6: We explore the generalization ability for both
+where λϵ and αϵ are both coefficients. ϵopt is the                                   Dense Models and MoE Models. We highlight the stable
+                                                                                     power-law relationship interval across different model
+optimal learning rate given a noisy gradient and L
+                                                                                     sizes for testing loss and the compute budget. We ob-
+is the loss value.                                                                   serve that with a comparable compute budget, MoE
+   From the observation, MoE Models are likely                                       Models could achieve better testing loss.
+to have a larger optimal learning rate compared
+to Dense Models when assuming the same loss                                          6                Generalization of Scaling Law
+value. Firstly, MoE Models tend to have smaller
+noise scale for the same loss value compared to                                  We predict that MoE Models could have better gen-
+Dense Models. A smaller noise scale indicates                                    eralization ability compared to their Dense coun-
+that the gradient estimates are less noisy, allowing                             terparts. Firstly, MoE Models consist of multiple
+for more accurate updates with smaller batch sizes.                              expert sub-networks that specialize in different as-
+This efficiency with smaller batches also translates                             pects of the data, which enables the model to cap-
+into requiring larger learning rate for effective op-                            ture a broader range of features and patterns and
+timization. Secondly, the optimal learning rate is                               then leads to better generalization across various
+roughly inversely proportional to the noise scale                                tasks and datasets. Additionally, the ensemble na-
+when the first term dominates for Equation 14. In                                ture of MoE Models, where each expert contributes
+conclusion, MoE Models are generally more effi-                                  to the final prediction, reduces overfitting and im-
+cient with smaller batch sizes and larger learning                               proves robustness by combining predictions from
+rates. It is very likely the model architecture that                             multiple models. Finally, the gating mechanisms
+makes MoE models more efficient and more able                                    in MoE Models control the contribution of each
+to handle complex data.                                                          expert to the final prediction, acting as a form of
+Table 2: Details about the performance of our Dense           ferability of scaling strategies, including resource
+and MoE Models involved in all experiments.                   allocation strategy, optimal batch size / learning
+                                                              rate scaling, and so on. This observation indicates
+    Model Size   TriviaQA   MATH   MMLU    CMMLU    MATH401   that the fundamental principles of training dynam-
+     Dense-7B     54.67     5.26   28.73    25.03    49.13
+                                                              ics and the behavior of scaling rules are similar for
+                                                              both Models. This means existing knowledge and
+     Dense-1B     20.56     1.48   22.42    21.38     5.99
+                                                              practices for optimizing Dense Models can be eas-
+    Dense-500M    17.86     1.18   14.65    20.02     4.99
+                                                              ily adapted to MoE Models, potentially reducing
+    Dense-100M    14.28     0.66   14.68    18.71     3.74    the experimental burden of finding the best hyper-
+    Dense-50M     13.47     0.96   11.17    22.84     1.75    parameters. Besides, we find that MoE Models
+                                                              demonstrate approximately a 16.37% improvement
+     MoE-3B       56.09     6.74   29.18    25.46    40.12
+                                                              in data utilization efficiency compared to Dense
+    MoE-1.5B      26.25     4.24   25.26    19.81     7.02
+                                                              Models with a fixed compute budget. Thus we sug-
+    MoE-700M      18.89     1.80   15.51    18.04     4.68    gest prioritizing increasing model scale over other
+    MoE-200M      14.36     0.96   14.40    14.60     2.77    factors when training MoE Models, highlighting
+                                                              their greater data efficiency. Finally, we use both
+                                                              theoretical and empirical analysis to reveal that dur-
+regularization. This regularization helps prevent             ing the training process, MoE Models exhibit a
+overfitting by focusing on the most relevant experts          lower gradient noise scale when using the Adam
+for each input, resulting in better generalization.           Optimizer. At the same training loss value, MoE
+   To investigate the generalization performance of           Models can achieve stable training with smaller
+the scaling law for both MoE Models (Eight Ex-                batch sizes and larger learning rates, potentially
+perts) and Dense Models, we explore and compare               speeding up the training process and improving
+the relationship of training loss with testing loss           convergence. It shows that MoE Models can make
+and compute budget for both Dense Models and                  more efficient use of training data and computa-
+MoE Models (shown in Figure 6). We highlight                  tional resources, extracting more information per
+the stable power-law relationship interval across             training token, leading to faster training times and
+different model sizes, illustrating the correlation           better utilization of available data. These results
+between testing loss and compute budget. Notably,             offer valuable insights for refining training and de-
+MoE Models consistently exhibit a smaller testing             ployment strategies for MoE Models.
+loss for a given compute budget, indicating their
+superior generalization performance.
+   We also explore the performance of the Dense               Limitation
+and MoE Models on different testing sets in Ta-
+ble 2. It clearly shows that MoE Models could out-
+perform a Dense Model with comparative model                  The experiments were constrained by the available
+size. The consistent trend in performance across              computational resources. Firstly, we have not yet
+different datasets underscores the transferability            explored scenarios with more than 100 experts in
+and reliability of the scaling law observed in our            our experiments. It has been observed that as the
+study. This finding suggests that the performance             model size increases, the marginal benefit from in-
+improvements achieved by MoE Models are not                   creasing the number of experts tends to decrease.
+limited to specific datasets or conditions but hold           Moreover, although we tested our model on several
+true across diverse testing sets, indicating robust-          benchmark datasets, they don’t cover all domains.
+ness and generalizability in real-world applications.         To ensure robust evaluation, we plan to validate
+                                                              the model on more tasks and domains and inves-
+7      Conclusion                                             tigate the scaling relationships between different
+                                                              metrics. Additionally, as the number of training
+In this paper, we investigate the transfer of tradi-          tokens exceeded 100 billion, we observed signs
+tional scaling laws from Dense Models to Mixture              of overtraining for both models, indicating dimin-
+of Experts (MoE) Models. Our investigation con-               ishing returns in performance improvements with
+firms that the power-law relationship extends to              additional training data. These areas remain open
+MoE Models regarding the consistency and trans-               for future research.
+Acknowledgement                                           Aidan Clark, Diego De Las Casas, Aurelia Guy, Arthur
+                                                            Mensch, Michela Paganini, Jordan Hoffmann, Bog-
+Jingang Wang is funded by Beijing Nova Program              dan Damoc, Blake Hechtman, Trevor Cai, Sebastian
+(Grant NO. 20220484098).                                    Borgeaud, George Bm Van Den Driessche, Eliza
+                                                            Rutherford, Tom Hennigan, Matthew J Johnson,
+                                                            Albin Cassirer, Chris Jones, Elena Buchatskaya,
+References                                                  David Budden, Laurent Sifre, Simon Osindero, Oriol
+                                                            Vinyals, Marc’Aurelio Ranzato, Jack Rae, Erich
+Josh Achiam, Steven Adler, Sandhini Agarwal, Lama           Elsen, Koray Kavukcuoglu, and Karen Simonyan.
+  Ahmad, Ilge Akkaya, Florencia Leoni Aleman,               2022. Unified scaling laws for routed language mod-
+  Diogo Almeida, Janko Altenschmidt, Sam Altman,            els. In Proceedings of the 39th International Con-
+  Shyamal Anadkat, et al. 2023. Gpt-4 technical report.     ference on Machine Learning, volume 162 of Pro-
+  arXiv preprint arXiv:2303.08774.                          ceedings of Machine Learning Research, pages 4057–
+                                                            4086. PMLR.
+Yasaman Bahri, Ethan Dyer, Jared Kaplan, Jaehoon
+  Lee, and Utkarsh Sharma. 2021. Explaining neural        Nan Du, Yanping Huang, Andrew M Dai, Simon Tong,
+  scaling laws. arXiv preprint arXiv:2102.06701.            Dmitry Lepikhin, Yuanzhong Xu, Maxim Krikun,
+                                                            Yanqi Zhou, Adams Wei Yu, Orhan Firat, et al. 2022.
+Xiao Bi, Deli Chen, Guanting Chen, Shanhuang Chen,          Glam: Efficient scaling of language models with
+  Damai Dai, Chengqi Deng, Honghui Ding, Kai Dong,          mixture-of-experts. In International Conference on
+  Qiushi Du, Zhe Fu, et al. 2024. Deepseek llm: Scal-       Machine Learning, pages 5547–5569. PMLR.
+  ing open-source language models with longtermism.
+  arXiv preprint arXiv:2401.02954.                        William Fedus, Barret Zoph, and Noam Shazeer. 2022.
+                                                            Switch transformers: Scaling to trillion parameter
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie               models with simple and efficient sparsity. Journal of
+  Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind        Machine Learning Research, 23(120):1–39.
+  Neelakantan, Pranav Shyam, Girish Sastry, Amanda
+  Askell, et al. 2020. Language models are few-shot       Samir Yitzhak Gadre, Georgios Smyrnis, Vaishaal
+  learners. Advances in neural information processing       Shankar, Suchin Gururangan, Mitchell Wortsman,
+  systems, 33:1877–1901.                                    Rulin Shao, Jean Mercat, Alex Fang, Jeffrey Li,
+                                                            Sedrick Keh, et al. 2024. Language models scale
+Zhengyu Chen, Jixie Ge, Heshen Zhan, Siteng Huang,          reliably with over-training and on downstream tasks.
+  and Donglin Wang. 2021a. Pareto self-supervised           arXiv preprint arXiv:2403.08540.
+  training for few-shot learning. In Proceedings of
+  the IEEE/CVF Conference on Computer Vision and          Leo Gao, Stella Biderman, Sid Black, Laurence Gold-
+  Pattern Recognition, pages 13663–13672.                   ing, Travis Hoppe, Charles Foster, Jason Phang,
+                                                            Horace He, Anish Thite, Noa Nabeshima, Shawn
+Zhengyu Chen and Donglin Wang. 2021. Multi-                 Presser, and Connor Leahy. 2020. The Pile: An
+  initialization meta-learning with domain adaptation.      800GB Dataset of Diverse Text for Language Model-
+  In ICASSP 2021-2021 IEEE International Confer-            ing. arXiv e-prints, arXiv:2101.00027.
+  ence on Acoustics, Speech and Signal Processing
+  (ICASSP), pages 1390–1394. IEEE.                        Xavier Garcia and Orhan Firat. 2022. Using natural
+                                                            language prompts for machine translation. arXiv
+Zhengyu Chen, Teng Xiao, and Kun Kuang. 2022. Ba-           preprint arXiv:2202.11822.
+  gnn: On learning bias-aware graph neural network.
+  In 2022 IEEE 38th International Conference on Data      Priya Goyal, Piotr Dollár, Ross Girshick, Pieter No-
+  Engineering (ICDE), pages 3012–3024. IEEE.                 ordhuis, Lukasz Wesolowski, Aapo Kyrola, Andrew
+                                                             Tulloch, Yangqing Jia, and Kaiming He. 2017. Ac-
+Zhengyu Chen, Teng Xiao, Kun Kuang, Zheqi Lv, Min            curate, large minibatch sgd: Training imagenet in 1
+  Zhang, Jinluan Yang, Chengqiang Lu, Hongxia Yang,          hour. arXiv preprint arXiv:1706.02677.
+  and Fei Wu. 2024a. Learning to reweight for gen-
+  eralizable graph neural network. In Proceedings of      Diego Granziol, Stefan Zohren, and Stephen Roberts.
+  the AAAI Conference on Artificial Intelligence, vol-      2022. Learning rates as a function of batch size: A
+  ume 38, pages 8320–8328.                                  random matrix theory approach to neural network
+                                                            training. Journal of Machine Learning Research,
+Zhengyu Chen, Teng Xiao, Donglin Wang, and Min              23(173):1–65.
+  Zhang. 2024b. Pareto graph self-supervised learning.
+  In ICASSP 2024-2024 IEEE International Confer-          Amr Hendy, Mohamed Gomaa Abdelrehim, Amr
+  ence on Acoustics, Speech and Signal Processing          Sharaf, Vikas Raunak, Mohamed Gabr, Hitokazu
+  (ICASSP), pages 6630–6634. IEEE.                         Matsushita, Young Jin Kim, Mohamed Afify, and
+                                                           Hany Hassan Awadalla. 2023. How good are gpt
+Zhengyu Chen, Ziqing Xu, and Donglin Wang. 2021b.          models at machine translation? a comprehensive
+  Deep transfer tensor decomposition with orthogonal       evaluation. ArXiv, abs/2302.09210.
+  constraint for recommender systems. In Proceedings
+  of the AAAI Conference on Artificial Intelligence,      Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch,
+  volume 35, pages 4010–4018.                                Elena Buchatskaya, Trevor Cai, Eliza Rutherford,
+  Diego de Las Casas, Lisa Anne Hendricks, Johannes       Valerio Perrone, Rodolphe Jenatton, Matthias W. Seeger,
+  Welbl, Aidan Clark, Tom Hennigan, Eric Noland,            and C. Archambeau. 2018. Scalable hyperparameter
+  Katie Millican, George van den Driessche, Bogdan          transfer learning. In Neural Information Processing
+  Damoc, Aurelia Guy, Simon Osindero, Karen Si-             Systems.
+  monyan, Erich Elsen, Jack W. Rae, Oriol Vinyals,
+  and Laurent Sifre. 2022. Training compute-optimal       Alec Radford, Jeff Wu, Rewon Child, David Luan,
+  large language models. Preprint, arXiv:2203.15556.        Dario Amodei, and Ilya Sutskever. 2019. Language
+                                                            models are unsupervised multitask learners.
+Samuel Horváth, Aaron Klein, Peter Richtárik, and
+  Cédric Archambeau. 2021. Hyperparameter trans-          Jack W Rae, Sebastian Borgeaud, Trevor Cai, Katie
+  fer learning with adaptive complexity. Preprint,           Millican, Jordan Hoffmann, Francis Song, John
+  arXiv:2102.12810.                                         Aslanides, Sarah Henderson, Roman Ring, Susan-
+                                                             nah Young, et al. 2021. Scaling language models:
+Shengding Hu, Yuge Tu, Xu Han, Chaoqun He, Ganqu             Methods, analysis & insights from training gopher.
+  Cui, Xiang Long, Zhi Zheng, Yewei Fang, Yuxi-              arXiv preprint arXiv:2112.11446.
+  ang Huang, Weilin Zhao, et al. 2024. Minicpm:
+  Unveiling the potential of small language models        Samyam Rajbhandari, Conglong Li, Zhewei Yao, Min-
+  with scalable training strategies. arXiv preprint         jia Zhang, Reza Yazdani Aminabadi, Ammar Ah-
+  arXiv:2404.06395.                                         mad Awan, Jeff Rasley, and Yuxiong He. 2022.
+                                                            Deepspeed-moe: Advancing mixture-of-experts in-
+Jie Huang and Kevin Chen-Chuan Chang. 2022. To-             ference and training to power next-generation ai scale.
+   wards reasoning in large language models: A survey.      In International conference on machine learning,
+   arXiv preprint arXiv:2212.10403.                         pages 18332–18346. PMLR.
+Albert Q Jiang, Alexandre Sablayrolles, Arthur Men-       Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz,
+  sch, Chris Bamford, Devendra Singh Chaplot, Diego         Andy Davis, Quoc Le, Geoffrey Hinton, and Jeff
+  de las Casas, Florian Bressand, Gianna Lengyel, Guil-     Dean. 2017. Outrageously large neural networks:
+  laume Lample, Lucile Saulnier, et al. 2023. Mistral       The sparsely-gated mixture-of-experts layer. arXiv
+  7b. arXiv preprint arXiv:2310.06825.                      preprint arXiv:1701.06538.
+Albert Q Jiang, Alexandre Sablayrolles, Antoine           Yikang Shen, Zhen Guo, Tianle Cai, and Zengyi Qin.
+  Roux, Arthur Mensch, Blanche Savary, Chris Bam-           2024. Jetmoe: Reaching llama2 performance with
+  ford, Devendra Singh Chaplot, Diego de las Casas,         0.1 m dollars. arXiv preprint arXiv:2404.07413.
+  Emma Bou Hanna, Florian Bressand, et al. 2024.
+  Mixtral of experts. arXiv preprint arXiv:2401.04088.    Gemini Team, Rohan Anil, Sebastian Borgeaud,
+                                                            Yonghui Wu, Jean-Baptiste Alayrac, Jiahui Yu,
+Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B.          Radu Soricut, Johan Schalkwyk, Andrew M Dai,
+   Brown, Benjamin Chess, Rewon Child, Scott Gray,          Anja Hauth, et al. 2023. Gemini: a family of
+   Alec Radford, Jeffrey Wu, and Dario Amodei. 2020.        highly capable multimodal models. arXiv preprint
+   Scaling laws for neural language models. Preprint,       arXiv:2312.11805.
+   arXiv:2001.08361.
+                                                          Arun James Thirunavukarasu, Darren Shu Jeng Ting,
+Dmitry Lepikhin, HyoukJoong Lee, Yuanzhong Xu,              Kabilan Elangovan, Laura Gutierrez, Ting Fang Tan,
+ Dehao Chen, Orhan Firat, Yanping Huang, Maxim              and Daniel Shu Wei Ting. 2023. Large language
+ Krikun, Noam Shazeer, and Zhifeng Chen. 2020.              models in medicine. Nature medicine, 29(8):1930–
+ Gshard: Scaling giant models with conditional com-         1940.
+ putation and automatic sharding. arXiv preprint
+ arXiv:2006.16668.                                        Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier
+                                                            Martinet, Marie-Anne Lachaux, Timothée Lacroix,
+Shuaipeng Li, Penghao Zhao, Hailin Zhang, Xingwu            Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal
+  Sun, Hao Wu, Dian Jiao, Weiyan Wang, Chengjun             Azhar, et al. 2023a. Llama: Open and effi-
+  Liu, Zheng Fang, Jinbao Xue, et al. 2024. Surge           cient foundation language models. arXiv preprint
+  phenomenon in optimal learning rate and batch size        arXiv:2302.13971.
+  scaling. arXiv preprint arXiv:2405.14578.
+                                                          Hugo Touvron, Louis Martin, Kevin Stone, Peter Al-
+Sam McCandlish, Jared Kaplan, Dario Amodei,                 bert, Amjad Almahairi, Yasmine Babaei, Nikolay
+  and OpenAI Dota Team. 2018. An empirical                  Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti
+  model of large-batch training. arXiv preprint             Bhosale, et al. 2023b. Llama 2: Open founda-
+  arXiv:1812.06162.                                         tion and fine-tuned chat models. arXiv preprint
+                                                            arXiv:2307.09288.
+Niklas Muennighoff, Alexander Rush, Boaz Barak,
+  Teven Le Scao, Nouamane Tazi, Aleksandra Piktus,        Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten
+  Sampo Pyysalo, Thomas Wolf, and Colin A Raffel.            Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou,
+  2024. Scaling data-constrained language models.            et al. 2022. Chain-of-thought prompting elicits rea-
+  Advances in Neural Information Processing Systems,         soning in large language models. Advances in neural
+  36.                                                        information processing systems, 35:24824–24837.
+                                                                                                   50M
+Teng Xiao, Zhengyu Chen, Zhimeng Guo, Zeyang                                                                                               2.90
+  Zhuang, and Suhang Wang. 2022. Decoupled self-              2816       2.878       2.886         2.912        2.875      2.889
+
+  supervised learning for graphs. Advances in Neural
+  Information Processing Systems, 35:620–634.                 2048       2.822       2.829         2.853        2.825      2.831           2.85
+
+
+                                                           Batch Size
+Teng Xiao, Zhengyu Chen, Donglin Wang, and Suhang                        2.747       2.742         2.714        2.738      2.751
+                                                                                                                                           2.80
+
+                                                          512 1024
+  Wang. 2021. Learning how to propagate messages in
+  graph neural networks. In Proceedings of the 27th                      2.689       2.677         2.684        2.698      2.701
+                                                                                                                                           2.75
+  ACM SIGKDD Conference on Knowledge Discovery
+  & Data Mining, pages 1894–1903.                             256        2.661       2.659         2.669        2.670      2.680
+                                                                                                                                           2.70
+Greg Yang, Edward J Hu, Igor Babuschkin, Szymon               128        2.696       2.688         2.684        2.684      2.690
+  Sidor, Xiaodong Liu, David Farhi, Nick Ryder, Jakub
+                                                                          2e-3       1.5e-3        1e-3      6e-4           5e-4
+  Pachocki, Weizhu Chen, and Jianfeng Gao. 2022.                                               Learning Rate
+  Tensor programs v: Tuning large neural networks
+  via zero-shot hyperparameter transfer. arXiv preprint   Figure 7: We observed that the optimal settings are
+  arXiv:2203.03466.                                       a Learning Rate of 1.5e-3 and a Batch Size of 256.
+                                                          Additionally, in the neighborhood of these settings, the
+Greg Yang, Dingli Yu, Chen Zhu, and Soufiane Hayou.       training loss values have an error within 2%, indicating
+  2023. Tensor programs vi: Feature learning in           that the model will converge to the optimal value around
+  infinite-depth neural networks. arXiv preprint          the best hyperparameter settings.
+  arXiv:2310.02244.
+
+Seniha Esen Yuksel, Joseph N Wilson, and Paul D Gader.      The dataset we used for the training of Dense
+  2012. Twenty years of mixture of experts. IEEE          Models and MoE Models is The Pile (Gao et al.,
+  transactions on neural networks and learning sys-
+                                                          2020), which is a 825 GiB English text corpus
+  tems, 23(8):1177–1193.
+                                                          consisting of 22 high-quality subsets.
+Longfei Yun, Yonghao Zhuang, Yao Fu, Eric P. Xing,
+  and Hao Zhang. 2024. Toward inference-optimal           Table 3: Details about the architecture of our Dense
+  mixture-of-expert large language models. ArXiv,         Models involved in all experiments.
+  abs/2404.02852.
+                                                             Model Size          Params.        Hid. Size      Layers     Head Size     FFN
+A    Experimental Settings
+                                                                  50M            47.71M           512           14           4          1536
+The architecture of all models (including Dense                  100M            113.25M          768           16           6          2048
+Models and MoE Models) are shown in table 3 and                  500M            487.59M          1280          24           10         3584
+table 4, respectively. The number of layers, atten-                 1B           936.31M          1664          28           13         4480
+tion heads, hidden dimensions, and other relevant                   7B            7.03B           4096          32           32         11008
+details are listed in the tables.
+   During training, we employed the AdamW op-
+timizer with parameters β1 = 0.9 and β2 = 0.95
+for all models. Following the Chinchilla law (Hoff-       Table 4: Details about the architecture of our MoE Mod-
+mann et al., 2022), we established a maximum              els involved in all experiments, all of them are top-3.
+learning rate of 1.5 × 10−3 for smaller models
+and 2 × 10−4 for larger ones. A cosine scheduler             Model Size          Act. Params       Hid. Size     Layers     Head Size     Int. Size
+
+with a 10x learning rate decay was implemented                   200M              183M              640             12            8       1792
+throughout the training process. We applied Gaus-                700M              692M              1280            16           16       3456
+sian smoothing with a 10-step window length to                    1.5B             1.45B             1600            24           20       4352
+enhance the training curve.                                         3B              3.0B             2304            28           32       6272
+   Specifically, we identified the best performance
+values within our hyperparameter range. The range
+of hyperparameter settings, including batch size          B             Discussion of related works
+and learning rate, was carefully selected for each
+model size to ensure optimal performance within           Large language models (LLMs) have obtained sig-
+the designated FLOP budget. Our observations              nificant attention and undergone substantial devel-
+indicate that performance tends to converge to op-        opment in recent years. They can be categorized
+timal values around the neighborhood of the best          into two main classes based on their parameter uti-
+settings, as illustrated in Figure 7.                     lization during the forward pass: Dense Models
+and MoE (Model of Experts) Models. Dense Mod-            Yun et al. (2024) incorporate the hyperparameter
+els, such as GPT-2 (Radford et al., 2019), GPT-          E (number of experts) into existing scaling laws,
+3 (Brown et al., 2020), Llama (Touvron et al.,           revealing diminishing returns with increasing ex-
+2023a,b), Chinchilla (Hoffmann et al., 2022), and        pert numbers. However, a systematic investigation
+Gopher (Rae et al., 2021), maintain a total param-       into the scaling laws of MoE Models’ hyperparame-
+eter count equal to the active parameter count per       ters and the transferability of scaling laws between
+forward pass. On the other hand, MoE Models              Dense Models and MoE Models remains lacking,
+(Shazeer et al., 2017) activate only a subset of total   which will be the focus of our work.
+parameters during training, as seen in models such          With the increasing size of models in deep learn-
+as Mixtral 8x7B (Jiang et al., 2024), Switch Trans-      ing, hyperparameter estimation has gained signif-
+former (Fedus et al., 2022), GShard (Lepikhin et al.,    icant attention due to the huge costs associated
+2020), GLaM (Du et al., 2022), and DeepSpeed-            with hyperparameter tuning. In training large lan-
+MoE (Rajbhandari et al., 2022). Dense Models are         guage models, several key hyperparameters require
+known for their simplicity in implementation and         careful consideration and selection. Previous re-
+training. However, MoE Models can scale to signif-       search has offered valuable insights that inspire
+icantly larger total parameter counts without a pro-     our approach. For instance, McCandlish et al.
+portional increase in computational cost. Despite        (2018) highlights the trade-off between training
+challenges like load balancing and expert selection      speed and efficiency, focusing on the critical batch
+faced by MoE Models, prior research indicates that       size, which can be measured by the gradient noise
+they offer superior performance due to increased         scale. Other studies (Goyal et al., 2017; Granziol
+model capacity and enhanced data efficiency.             et al., 2022; Li et al., 2024) propose a linear scaling
+   Due to the significant costs associated with train-   rule for adjusting learning rates as a function of
+ing process, understanding the scaling laws of large     minibatch size for SGD optimizers, while a square
+language models (LLMs) is crucial. Some pre-             root scaling rule is suggested for adaptive optimiz-
+vious studies (Kaplan et al., 2020; Bahri et al.,        ers. Some works focus on optimal hyperparameter
+2021) have proposed a power-law relationship be-         transfer. For instance, unlike traditional Bayesian
+tween loss and various factors like the number of        Optimization (BO)-based methods (Horváth et al.,
+non-embedding parameters, training tokens, and           2021; Perrone et al., 2018), recent studies (Yang
+compute budget across different magnitudes. No-          et al., 2022, 2023) emphasize transferring hyper-
+tably, Kaplan et al. (2020) found that increasing the    parameters across model scales. They introduce a
+model size by 8 times only requires a roughly 5x         novel zero-shot strategy known as Maximal Update
+increase in data to avoid penalties. In contrast to      Parametrization (µP), demonstrating that optimal
+earlier findings, Hoffmann et al. (2022) implements      hyperparameter choices for smaller models remain
+optimized training configurations, which include         effective for larger ones. However, there is a lack
+the use of training tokens and learning rate sched-      of research on hyperparameter transfer across MoE
+ules, and recommends scaling training tokens in          Models and Dense Models. Our work specifically
+proportion to model size. Additionally, research         emphasizes critical hyperparameters transfer such
+by Bi et al. (2024) explores the scaling laws of         as resource allocation, learning rate, and batch size,
+batch size and learning rate in relation to model        and their transfer rules for Dense Models and MoE
+scale (non-embedding FLOPs per token), offering          Models.
+a more precise estimation. They propose an alloca-
+tion strategy for scaling up models and data based       C    Details of Differentiation
+on dataset quality. While some studies (Li et al.,       Given the loss function:
+2024; McCandlish et al., 2018) link the optimal
+batch size to gradient noise scale and optimizer                                    A       B
+                                                               L̂(N, D, E) =            +      +σ          (16)
+type, recent attention has shifted towards Mixture                              N αEγ       Dβ
+of Expert (MoE) models due to their potential cost       and the constraint:
+savings. Fedus et al. (2022) investigates the scaling
+properties of MoE Models and suggest that having                               C = ND                      (17)
+more parameters (experts) with a fixed computa-
+tional budget accelerates training and surpasses         where N , D, C and E are the model scale (non-
+dense Transformer baselines. On the other hand,          embedding FLOPs per token) and the number of
+training tokens, compute budget and the number of
+experts respectively. A, B, α, β, γ are all coeffi-
+cients. σ is the noise of the dataset, which is the
+minimum loss value for model.
+                           C
+   We can substitute D = N    into the loss function.
+Next, we differentiate L̂ with respect to N :
+
+            C        A     BN β
+    L̂(N,     , E) = α γ +      +σ                    (18)
+            N       N E     Cβ
+
+  Next, we differentiate L̂ with respect to N :
+
+                               BN β
+                                                 
+     dL̂    d            A
+         =                   +      +σ                (19)
+     dN    dN          N αEγ    Cβ
+
+   The Nopt and Dopt are the critical point when L
+achieves the minimum loss value. Set the derivative
+to zero to find the critical points:
+
+                   αA       βBN β−1
+            −             +         =0                (20)
+                N α+1 E γ     Cβ
+  Therefore,
+                                    1
+                             αA       α+β         β
+        Nopt (C) =                          C α+β     (21)
+                            βBE γ
+
+  Using the constraint C = N D, we find Dopt :
+
+                                     C
+                   Dopt (C) =                         (22)
+                                    Nopt
+
+                                     C
+         Dopt (C) =                 1               (23)
+                                     α+β      β
+                             αA
+                            βBE γ          C α+β
+
+  Therefore,
+                               − 1
+                         αA          α+β      α
+     Dopt (C) =                            C α+β      (24)
+                        βBE γ
+

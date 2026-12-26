@@ -1,0 +1,91 @@
+Masked Generative Pretraining Improves
+Cross-Dataset Transfer in Pixel-Space Diffusion
+Shu Wei∗
+Jiachen Lei
+Jiahong Wu†
+Xiangxiang Chu
+AMAP, Alibaba Group
+Abstract
+Pixel-space diffusion models have recently seen a revival in image generation,
+yet their training remains less efficient than that of their latent-space counterparts.
+Existing methods reduce this cost by equipping diffusion models with external
+representations from clean images. In contrast, representation consistency training,
+a new generative pretraining paradigm, stands out as it eliminates the need for
+any off-the-shelf semantic encoders. It proposes pretraining the diffusion model
+to simultaneously capture meaningful visual semantics from clean images while
+aligning them with data points across various noise levels. Nevertheless, its training
+depends on contrastive learning with hand-crafted augmentations. These augmenta-
+tions impose predefined invariances during pretraining, potentially limiting model
+performance when transferred to downstream target distributions that substantially
+deviate from the pretraining manifold. To address this, we propose Masked Pixel-
+space Generative Pretraining (MPG), an augmentation-free framework based on
+masked image modeling. MPG trains the encoder to recover masked image regions
+and aligns the resulting predictions across different noise levels. Under the same ar-
+chitectures and fine-tuning settings, MPG produces better generation performance
+across seven downstream datasets, while retaining competitive generation quality
+on ImageNet-256. Further analyses show that MPG exhibits weaker invariance
+to hand-crafted augmentations and better preserves its pretrained representation
+geometry during downstream fine-tuning. These results suggest masked generative
+pretraining as a practical alternative for training pixel diffusion models.
+1
+Introduction
+Driven by substantial improvements in training efficiency, pixel-space diffusion models [Li and
+He, 2025, Chen et al., 2025, Hoogeboom et al., 2025, 2023, Lei et al., 2025] have experienced a
+significant revival. While some recent works focus on exploring novel architectures objectives [Ma
+et al., 2025, Yu et al., 2025b, Wang et al., 2025] or intermediate representation supervision [Yu et al.,
+2025b, Ma et al., 2025, Wang et al., 2025, Lei et al., 2025], others [Lei et al., 2025] demonstrate
+the efficacy of pretraining diffusion models by enforcing representation consistency across noise
+levels before fine-tuning diffusion models under standard denoising training settings. The pretraining
+is termed as Representation Consistency Training. This pretrain-finetune paradigm allows a single
+pretrained encoder to be repeatedly fine-tuned for various downstream generative tasks, significantly
+improving both convergence speed and generation performance.
+However, its contrastive pretraining objective relies heavily on data pairs constructed through hand-
+crafted augmentations, which impose predefined invariances on the learned representations. Unlike
+discriminative representation learning, generative modeling requires not only high-level semantics
+∗Work done during an internship at AMAP.
+†Corresponding author.
+40th Conference on Neural Information Processing Systems (NeurIPS 2026).
+arXiv:2612.36664v1  [cs.CV]  22 Dec 2026
+EPG
+(Baseline)
+MPG
+(ours)
+EPG
+(Baseline)
+MPG
+(ours)
+EPG
+(Baseline)
+MPG
+(ours)
+(a) Representative qualitative comparison
+(b) FID on target datasets
+Figure 1: MPG enables robust cross-dataset transfer for pixel-space diffusion. (a) Representative
+qualitative comparisons between EPG and MPG across diverse target domains. Note: Images are
+scaled down for layout purposes. (b) FID comparison on all seven target datasets.
+but also fine-grained visual appearance, such as texture and color. These augmentation-induced
+invariances may suppress visual details important for downstream generation, particularly when
+target distributions differ substantially from the pretraining distribution [He et al., 2020, Chen et al.,
+2020, Lee et al., 2021].
+To address this limitation, we revisit the pretraining objective itself and propose Masked Pixel-space
+Generative Pretraining (MPG). During pretraining, the model learns to reconstruct masked image
+regions while enforcing consistent clean-image predictions across adjacent noise levels using masked
+noisy samples that share the same underlying image and noise realization. This dual objective
+encourages the model to capture low-level image details, while ensuring representation consistency
+along the PF ODE trajectory. During generative fine-tuning, we discard the lightweight decoder
+for masked image modeling and replace it with a randomly initialized higher-capacity decoder,
+while retaining the pretrained encoder. To validate this design, we pretrain our model on ImageNet-
+256 [Deng et al., 2009] and conduct extensive transferring experiments on seven downstream datasets
+that exhibit significant distribution shifts from the pretraining domain. As summarized in Figure 1,
+these results demonstrate the superior transferability of MPG.
+Meanwhile, to better understand the representations underlying MPG’s improved transferability,
+we conduct complementary analyses of augmentation invariance and representation changes during
+downstream fine-tuning. Using patch-level CKNNA, we find that MPG exhibits weaker invariance
+to hand-crafted augmentations and better preserves its pretrained representation geometry across
+seven downstream datasets compared with augmentation-based pretraining. To further characterize
+the pretraining dynamics, we introduce Noise-Consistency CKNNA (NC-CKNNA) as a diagnostic
+complementary to linear probing, evaluating the consistency of local representation geometry across
+noise levels. Together, these analyses provide further insights into the representation properties
+associated with MPG’s improved transferability.
+Our contributions are summarized as follows:
+• We propose MPG, an augmentation-free fra

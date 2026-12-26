@@ -1,0 +1,72 @@
+[CROSSREF] Early_Cybernetics_Perceptron (1943-1989, target=800)
+  -> fetched=800, unique_total=800
+[CROSSREF] Classical_Linear_Logistic (1960-2005, target=800)
+  -> fetched=800, unique_total=1538
+[CROSSREF] Bayes_HMM_Graphical (1966-2026, target=1000)
+  -> fetched=1000, unique_total=2496
+[CROSSREF] SVM_Kernel (1992-2026, target=1000)
+  -> fetched=1000, unique_total=3395
+[CROSSREF] Trees_RF_GBDT (1984-2026, target=1000)
+  -> fetched=1000, unique_total=4301
+[CROSSREF] Gaussian_Process (1995-2026, target=800)
+  -> fetched=800, unique_total=4616
+[CROSSREF] Evolutionary_Symbolic (1970-2026, target=800)
+  -> fetched=800, unique_total=5343
+[CROSSREF] Hopfield_Boltzmann_RBM (1980-2022, target=800)
+  -> fetched=800, unique_total=5554
+[CROSSREF] Autoencoder_Reservoir (1986-2026, target=800)
+  -> fetched=800, unique_total=6000
+[CROSSREF] MLP_Backprop (1974-2010, target=800)
+  -> fetched=800, unique_total=6322
+[CROSSREF] CNN_Vision (1989-2026, target=1000)
+  -> fetched=1000, unique_total=6633
+[CROSSREF] RNN_LSTM_GRU (1986-2026, target=800)
+  -> fetched=800, unique_total=7233
+[CROSSREF] Transformer_Attention (2017-2026, target=1000)
+  -> fetched=1000, unique_total=8120
+[CROSSREF] GNN (2005-2026, target=800)
+  -> fetched=800, unique_total=8183
+[CROSSREF] MoE_Conditional (1991-2026, target=600)
+  -> fetched=600, unique_total=8302
+[CROSSREF] GAN_VAE_Flow (2013-2026, target=800)
+  -> fetched=800, unique_total=8796
+[CROSSREF] Diffusion_FlowMatch (2019-2026, target=800)
+  -> fetched=800, unique_total=9277
+[CROSSREF] RL_WorldModel (1988-2026, target=1000)
+  -> fetched=1000, unique_total=9431
+[CROSSREF] Meta_Continual_NAS (2000-2026, target=800)
+  -> fetched=800, unique_total=9698
+[CROSSREF] Multimodal_Speech (2019-2026, target=800)
+  -> fetched=800, unique_total=10083
+[CROSSREF] Tabular_DL (2019-2026, target=400)
+  -> fetched=400, unique_total=10135
+[ARXIV] SSM_LinearAttn_RWKV (target=600)
+  -> fetched=600, unique_total=10735
+[ARXIV] Transformer_Scaling (target=600)
+  -> fetched=600, unique_total=11332
+[ARXIV] ViT_Mixer_MetaFormer (target=500)
+  -> fetched=500, unique_total=11821
+[ARXIV] MoE_Sparse (target=500)
+  -> fetched=500, unique_total=12315
+[ARXIV] Diffusion_DiT_Flow (target=500)
+  -> fetched=500, unique_total=12811
+[ARXIV] SSL_JEPA_Contrastive (target=500)
+  -> fetched=500, unique_total=13308
+[ARXIV] TestTime_Memory_ODE (target=400)
+  -> fetched=400, unique_total=13705
+[ARXIV] GNN_GraphTrans (target=500)
+  -> fetched=500, unique_total=14201
+[ARXIV] Tabular_DL_Bench (target=400)
+  -> fetched=400, unique_total=14593
+[ARXIV] NAS_Benchmark (target=400)
+  -> fetched=400, unique_total=14989
+[ARXIV] RL_WorldModel_MuZero (target=400)
+  -> fetched=400, unique_total=15384
+[ARXIV] Multimodal_Audio_Reasoning (target=500)
+  -> fetched=500, unique_total=15882
+[ARXIV] Classical_Kernel_Tree_GP (target=500)
+  -> fetched=500, unique_total=16381
+[ARXIV] NeuroSymbolic_Evol (target=300)
+  -> fetched=300, unique_total=16681
+[DONE] Literature index: 16621 deduplicated papers | Years: 1947-2026
+       Crossref=10096, arXiv=6525, Landmarks=40

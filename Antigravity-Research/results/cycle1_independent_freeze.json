@@ -1,0 +1,68 @@
+{
+  "cycle": 1,
+  "frozen_at_utc": "2026-12-25T17:03:51.295202+00:00",
+  "codex_theory_files_read": false,
+  "independence_statement": "All Cycle 1 theory, representation, hypotheses, validation splits, error budget, and calculator weights were created and locked without reading Codex theoretical/analytical/synthesis files.",
+  "artifacts": {
+    "methodology/03-evaluation-methodology.md": {
+      "sha256": "988fbe85c95c9a83208bba5e7bd72facc6dc02ebadc67535b43bb63c11b3c99b",
+      "size_bytes": 8206
+    },
+    "mathematical-theory/04-architecture-representation.md": {
+      "sha256": "1c69a69cac9d6810c946a6f11653b0b74255d334e8e9acec4d95d8dc87f0390f",
+      "size_bytes": 8399
+    },
+    "hypotheses/H01-H06-initial-hypotheses.md": {
+      "sha256": "8bc7c6a2fed98efc51d53c3de0c2d2c8fe8c1c1dcff273b6159414d19bf2be8c",
+      "size_bytes": 5193
+    },
+    "results/calculator_model_v0.1.json": {
+      "sha256": "e742ef2aa49359494993b3a4ab42fb4c450c1e8b066f5441829ac11b9cd412cd",
+      "size_bytes": 189727
+    },
+    "results/ood_validation_metrics.json": {
+      "sha256": "63d59b20ee1b0692787ac0d6fcf7dc59eb6398673301d91816751d58b88f25eb",
+      "size_bytes": 275463
+    },
+    "results/anchored_ood_metrics.json": {
+      "sha256": "bfe43bfdd49753a3801e9f8995029bb291bc1efd89b8bfaeb738ab10e97dad85",
+      "size_bytes": 97441
+    },
+    "results/error_budget.json": {
+      "sha256": "629e2a679473cd754ce2f187743a2f7925ac6273d1011980bd1c6daa550da57c",
+      "size_bytes": 5694
+    },
+    "results/hypothesis_verdicts.json": {
+      "sha256": "e76492e69c3c3be1f4c5f8027d1703fde498f9bb6db9b1be36ea6403404d3c1e",
+      "size_bytes": 1184
+    },
+    "results/data_audit_summary.json": {
+      "sha256": "4b817149485e303c1e330023b420c9334eef391b7ae5ec503904509712455ae8",
+      "size_bytes": 8916
+    },
+    "results/variable_audit.csv": {
+      "sha256": "648ae691ae37b65ec1a9b34a057be109b1517a70e193e6d55a1e7f97187c9cbd",
+      "size_bytes": 8670
+    },
+    "experiments/blind_holdout/holdout_manifest.json": {
+      "sha256": "3b5ff27ecd7f12060e13ff9e57ab4d26a839ce12c0df9bac6258258e747b7a16",
+      "size_bytes": 9328
+    },
+    "reports/05-mathematical-theory-v0.1.md": {
+      "sha256": "ea998133d96bfe5b181bffd555bf289a178b276023e2462518202d795823b266",
+      "size_bytes": 6895
+    },
+    "reports/08-independent-validation-v0.1.md": {
+      "sha256": "d5776d3008f14c0050cafd2283c3828a9515f7ae196420e4afae1cb7a9ddf6c1",
+      "size_bytes": 6641
+    },
+    "rejected-hypotheses/09-failure-counterexample-atlas.md": {
+      "sha256": "f6b225dc01ce26eb787eb6bd904837bfc7579a5596eb43a5a98eee73cfb45c2e",
+      "size_bytes": 4958
+    },
+    "calculator/ice_calculator.py": {
+      "sha256": "1bd45d76acf22ec805122f8b0f80625714ac413c7e24cb41c27568b686caf92f",
+      "size_bytes": 12318
+    }
+  }
+}

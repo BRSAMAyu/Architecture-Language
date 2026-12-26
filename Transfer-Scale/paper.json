@@ -1,0 +1,5 @@
+{
+ "protocol":"causal_sequence","same_protocol":true,"architecture_only":true,
+ "A":{"context":8192,"layers":[[3,0,128,128,1,0],[1,8192,8192,256,0,0]]},
+ "B":{"context":8192,"layers":[[3,4096,4096,64,0,0],[1,8192,8192,64,0,0]]}
+}

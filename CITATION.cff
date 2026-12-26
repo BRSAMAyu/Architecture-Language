@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "Architecture-Language: First-Principles Laws of Intelligence per Compute (1950-2026)"
+title: "how-architectures-scale: First-Principles Laws of Intelligence per Compute (1950-2026)"
 message: "If you use this research database, controlled experimental archives, zero-lookup graph primitive extractors, or analytical reports, please cite this repository."
 type: dataset
 authors:
   - alias: BRSAMAyu
     name: BRSAMAyu
-repository-code: "https://github.com/BRSAMAyu/Architecture-Language"
-url: "https://github.com/BRSAMAyu/Architecture-Language"
+repository-code: "https://github.com/BRSAMAyu/how-architectures-scale"
+url: "https://github.com/BRSAMAyu/how-architectures-scale"
 license:
   - MIT
   - CC-BY-4.0

@@ -9,8 +9,8 @@ Welcome! Whether you are a lab member, advisor, architecture researcher, or open
 ## 1. Quick Start / 快速上手
 
 ```bash
-git clone https://github.com/BRSAMAyu/Architecture-Language.git
-cd Architecture-Language
+git clone https://github.com/BRSAMAyu/how-architectures-scale.git
+cd how-architectures-scale
 
 # Minimal dependencies for analysis, tests, and zero-lookup graph extraction
 python3 -m pip install numpy scipy pandas pyarrow torch matplotlib scikit-learn
@@ -41,6 +41,7 @@ cd ../External-Reviews/GPT-Scaling-Review && python3 check.py
 ### B. Submit a Falsification or Counterexample (Highest Value!)
 - **Negative results and counterexamples are first-class citizens here.** We actively publish our own retractions (`0/248` `W2B/W3A/W4A` shortcut retraction, `RoPE+SwiGLU` sub-additivity, `4.78%` survivorship fix).
 - Open an issue using the **Falsification / Counterexample** template with: exact model/task/budget, reproduction script or source table/page, and which claim/law it challenges.
+- Before querying large tables locally, try the [Live Interactive Explorer](https://brsamayu.github.io/how-architectures-scale/) or `python3 tools/query_arch.py`.
 
 ### C. Tackle One of Our Open High-Leverage Research Problems (P1–P5)
 | ID | Open Problem | Key Scientific Question |

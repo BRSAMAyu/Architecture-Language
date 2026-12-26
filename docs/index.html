@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>how-architectures-scale — Interactive Model &amp; Scaling Explorer</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0;
+    --ink: #0f172a; --muted: #475569; --subtle: #64748b;
+    --accent: #0f766e; --accent-soft: #f0fdfa; --accent-bd: #99f6e4;
+    --blue: #2563eb; --amber: #d97706; --red: #dc2626;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color: #fff; padding: 24px 20px 18px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  .top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0 0 6px; font-size: 1.65rem; letter-spacing: -.02em; }
+  .subtitle { margin: 0; color: #cbd5e1; font-size: .95rem; max-width: 780px; }
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: #fff; padding: 7px 12px; border-radius: 8px; font-size: .85rem; cursor: pointer; text-decoration: none; font-weight: 500; }
+  .btn:hover { background: rgba(255,255,255,.2); }
+  .btn.active-lang { background: #14b8a6; border-color: #14b8a6; color: #042f2e; font-weight: 700; }
+  .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+  .stat-pill { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 9px 12px; }
+  .stat-val { font-size: 1.15rem; font-weight: 700; color: #5eead4; }
+  .stat-lbl { font-size: .74rem; color: #cbd5e1; }
+  nav.tabs { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+  .tab-list { display: flex; gap: 6px; padding: 10px 20px; overflow-x: auto; max-width: 1240px; margin: 0 auto; }
+  .tab-btn { border: none; background: transparent; padding: 8px 14px; border-radius: 8px; font-size: .9rem; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .tab-btn.active { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-bd); }
+  main { max-width: 1240px; margin: 20px auto 48px; padding: 0 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .controls { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  input[type="search"], select { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: .9rem; background: #fff; color: var(--ink); }
+  input[type="search"] { flex: 1; min-width: 240px; }
+  .count-badge { font-size: .82rem; color: var(--subtle); font-weight: 600; }
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; text-align: left; vertical-align: middle; }
+  th { background: #f8fafc; font-weight: 700; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; position: sticky; top: 0; }
+  th:hover { color: var(--ink); background: #f1f5f9; }
+  tr.row-click:hover { background: var(--accent-soft); cursor: pointer; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .81rem; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+  .b-A { background: #dcfce7; color: #166534; }
+  .b-B { background: #dbeafe; color: #1e40af; }
+  .b-C { background: #fef3c7; color: #92400e; }
+  .b-D { background: #f1f5f9; color: #475569; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .pipeline-step { border-left: 4px solid var(--accent); padding: 10px 14px; background: #f8fafc; border-radius: 0 10px 10px 0; }
+  .bar-row { display: grid; grid-template-columns: 160px 1fr 64px; gap: 8px; align-items: center; margin: 6px 0; font-size: .82rem; }
+  .bar-track { background: #e2e8f0; border-radius: 999px; height: 9px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.52); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.22); }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .close-btn { border: none; background: #f1f5f9; color: #334155; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 1.1rem; }
+  .chip { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: .76rem; margin: 2px 4px 2px 0; }
+  .chip-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .chip-warn { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 11px 14px; font-size: .84rem; color: #78350f; margin-bottom: 14px; }
+  .footer { text-align: center; color: var(--subtle); font-size: .8rem; margin-top: 32px; padding-bottom: 24px; }
+  .footer a { color: var(--accent); text-decoration: none; }
+  .csv-link { display: inline-block; padding: 6px 11px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--ink); font-size: .82rem; font-weight: 600; background: #f8fafc; margin: 4px 6px 4px 0; }
+  .csv-link:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top-row">
+      <div>
+        <h1>how-architectures-scale</h1>
+        <p class="subtitle" data-i18n="subtitle">Interactive Architecture &amp; Scaling Explorer — Search 72,016 aligned historical observations (1950–2026), controlled dual-4090 benchmarks, zero-lookup graph primitives, and 31 frontier mechanisms directly in your browser.</p>
+      </div>
+      <div class="header-actions">
+        <button id="lang-en" class="btn active-lang" onclick="setLang('en')">English</button>
+        <button id="lang-zh" class="btn" onclick="setLang('zh')">中文</button>
+        <a class="btn" href="https://github.com/BRSAMAyu/how-architectures-scale" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </div>
+    <div class="stats-bar" id="stats-bar"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tab-list">
+    <button class="tab-btn active" data-tab="search" onclick="switchTab('search')" data-i18n="tab_search">🔎 Model &amp; Family Search</button>
+    <button class="tab-btn" data-tab="compare" onclick="switchTab('compare')" data-i18n="tab_compare">⚖️ Side-by-Side Comparator</button>
+    <button class="tab-btn" data-tab="pipeline" onclick="switchTab('pipeline')" data-i18n="tab_pipeline">🧪 Collection &amp; Audit Pipeline</button>
+  </div>
+</nav>
+
+<main>
+  <section id="tab-search" class="panel active">
+    <div class="controls">
+      <select id="dataset-sel" onchange="onDatasetChange()">
+        <option value="ctrl" data-i18n="ds_ctrl">Controlled 4090 Models (Wave 1–6)</option>
+        <option value="fams" data-i18n="ds_fams">Architecture Families (59, 1950–2026)</option>
+        <option value="hist" data-i18n="ds_hist">Historical Models (2,859 entries)</option>
+        <option value="front" data-i18n="ds_front">Frontier Mechanisms (31, 2017–2026)</option>
+      </select>
+      <input type="search" id="search-box" oninput="renderTable()" placeholder="Search model, family, mechanism, domain (e.g. GDN-MoE, ResNet, MoE, Transformer)..." />
+      <select id="extra-filter" onchange="renderTable()"></select>
+      <span class="count-badge" id="result-count"></span>
+    </div>
+    <div class="note" data-i18n="search_note">Tip: Click any row to inspect its full metrics, zero-lookup structural signature, compatible patterns, blind spots, and data provenance. No local setup required!</div>
+    <div class="table-wrap"><table id="main-table"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="tab-compare" class="panel">
+    <div class="controls">
+      <span style="font-weight:700;font-size:.88rem;" data-i18n="cmp_lbl">Select up to 3 controlled 4090 models:</span>
+      <select id="cmp-1" onchange="renderCompare()"></select>
+      <select id="cmp-2" onchange="renderCompare()"></select>
+      <select id="cmp-3" onchange="renderCompare()"></select>
+    </div>
+    <div class="note" data-i18n="cmp_note">Lower is better for bit/B, error rate, and repetition tax; higher is better for pass rate and shift equivariance. Controlled dual-4090 runs are 1M–15M param byte-level mechanistic benchmarks.</div>
+    <div class="table-wrap"><table id="cmp-table"><thead></thead><tbody></tbody></table></div>
+    <div class="card" style="margin-top:16px;" id="cmp-bars"></div>
+  </section>
+
+  <section id="tab-pipeline" class="panel">
+    <div class="card">
+      <h2 style="margin-top:0;" data-i18n="pipe_h2">How We Collected, Cleaned &amp; Cross-Audited Everything</h2>
+      <p style="color:var(--muted);" data-i18n="pipe_intro">To avoid leaderboard cherry-picking and hidden confounding, every figure in this repository flows through a strict four-stage, three-agent (Antigravity × Codex × GPT) verification pipeline.</p>
+      <div class="grid-2">
+        <div class="pipeline-step"><strong data-i18n="p1_t">1. Multi-Source Raw Collection (1950–2026)</strong><p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0;" data-i18n="p1_d">Aggregated public corpora (NAS-Bench-101/201, NDS, LCDB, GraphGym, TabZilla, TabArena, OpenCLIP, Epoch AI, OLMo, Chinchilla, FineWeb, C4, Pythia, timm) plus 31 verbatim-verified frontier papers (2017–2026).</p></div>
+        <div class="pipeline-step"><strong data-i18n="p2_t">2. Strict Evidence Grading &amp; FLOP Accounting</strong><p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0;" data-i18n="p2_d">Every row carries Grade A/B/C/D provenance and distinguishes exact matmul+attention FLOPs from 6ND proxies (which diverge 10.8%–55.7%). Lazy non-parametric k-NN is separated from from-scratch parametric FLOPs.</p></div>
+        <div class="pipeline-step"><strong data-i18n="p3_t">3. Controlled Dual-4090 GPU Experiments (Waves 1–6)</strong><p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0;" data-i18n="p3_d">1,070+ deduplicated GPU trajectories (incl. Wave 6 260/260, 0 failed), 104 CUDA counterfactual audits (S_mem_bij &amp; S_hier_d3), atomic WAL-merged SQLite exports, and live _probe_summary_v03 telemetry.</p></div>
+        <div class="pipeline-step"><strong data-i18n="p4_t">4. Adversarial 3-Agent Audit &amp; Public Retractions</strong><p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0;" data-i18n="p4_d">Antigravity, Codex, and GPT independently audited each other — retracting W2B/W3A/W4A shortcuts (0/248), fixing eva/eval leaks, exposing 4.78% survivorship &amp; WAL omissions, and confirming Goal E (1%) is NOT met.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;" data-i18n="dl_h3">Direct Searchable CSV Catalogs &amp; CLI Tool</h3>
+      <p style="font-size:.86rem;color:var(--muted);" data-i18n="dl_d">Browse natively on GitHub (with built-in table search), download clean CSVs, or query offline using zero-dependency Python:</p>
+      <div>
+        <a class="csv-link" href="catalog/controlled_4090_benchmarks.csv">controlled_4090_benchmarks.csv</a>
+        <a class="csv-link" href="catalog/arch_families_1950_2026.csv">arch_families_1950_2026.csv</a>
+        <a class="csv-link" href="catalog/frontier_mechanisms_2017_2026.csv">frontier_mechanisms_2017_2026.csv</a>
+        <a class="csv-link" href="data/explorer_data.json">explorer_data.json (624 KiB)</a>
+      </div>
+      <pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;overflow-x:auto;font-size:.82rem;margin-top:12px;"><code>python3 tools/query_arch.py "GDN-MoE"
+python3 tools/query_arch.py --compare "GDN-MoE-Hybrid" "Modern-MoE" "GDN-SD"</code></pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;" data-i18n="grade_h3">Evidence Grade Distribution (72,016 Historical Observations)</h3>
+      <div id="grade-bars"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modal-title" style="margin:0;font-size:1.25rem;"></h2>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <a href="https://github.com/BRSAMAyu/how-architectures-scale">BRSAMAyu/how-architectures-scale</a> · MIT (Code) / CC-BY-4.0 (Data &amp; Reports) · Honest limit: Goal E (≤1% compute-multiplier law) is NOT achieved.
+</div>
+
+<script>
+const I18N = {
+  en: {
+    subtitle: "Interactive Architecture & Scaling Explorer — Search 72,016 aligned historical observations (1950–2026), controlled dual-4090 benchmarks, zero-lookup graph primitives, and 31 frontier mechanisms directly in your browser.",
+    tab_search: "🔎 Model & Family Search",
+    tab_compare: "⚖️ Side-by-Side Comparator",
+    tab_pipeline: "🧪 Collection & Audit Pipeline",
+    ds_ctrl: "Controlled 4090 Models (Wave 1–6)",
+    ds_fams: "Architecture Families (59, 1950–2026)",
+    ds_hist: "Historical Models (2,859 entries)",
+    ds_front: "Frontier Mechanisms (31, 2017–2026)",
+    search_note: "Tip: Click any row to inspect its full metrics, zero-lookup structural signature, compatible patterns, blind spots, and data provenance. No local setup required!",
+    cmp_lbl: "Select up to 3 controlled 4090 models:",
+    cmp_note: "Lower is better for bit/B, error rate, and repetition tax; higher is better for pass rate and shift equivariance. Controlled dual-4090 runs are 1M–15M param byte-level mechanistic benchmarks.",
+    pipe_h2: "How We Collected, Cleaned & Cross-Audited Everything",
+    pipe_intro: "To avoid leaderboard cherry-picking and hidden confounding, every figure in this repository flows through a strict four-stage, three-agent (Antigravity × Codex × GPT) verification pipeline.",
+    p1_t: "1. Multi-Source Raw Collection (1950–2026)",
+    p1_d: "Aggregated public corpora (NAS-Bench-101/201, NDS, LCDB, GraphGym, TabZilla, TabArena, OpenCLIP, Epoch AI, OLMo, Chinchilla, FineWeb, C4, Pythia, timm) plus 31 verbatim-verified frontier papers (2017–2026).",
+    p2_t: "2. Strict Evidence Grading & FLOP Accounting",
+    p2_d: "Every row carries Grade A/B/C/D provenance and distinguishes exact matmul+attention FLOPs from 6ND proxies (which diverge 10.8%–55.7%). Lazy non-parametric k-NN is separated from from-scratch parametric FLOPs.",
+    p3_t: "3. Controlled Dual-4090 GPU Experiments (Waves 1–6)",
+    p3_d: "1,070+ deduplicated GPU trajectories (incl. Wave 6 260/260, 0 failed), 104 CUDA counterfactual audits (S_mem_bij & S_hier_d3), atomic WAL-merged SQLite exports, and live _probe_summary_v03 telemetry.",
+    p4_t: "4. Adversarial 3-Agent Audit & Public Retractions",
+    p4_d: "Antigravity, Codex, and GPT independently audited each other — retracting W2B/W3A/W4A shortcuts (0/248), fixing eva/eval leaks, exposing 4.78% survivorship & WAL omissions, and confirming Goal E (1%) is NOT met.",
+    dl_h3: "Direct Searchable CSV Catalogs & CLI Tool",
+    dl_d: "Browse natively on GitHub (with built-in table search), download clean CSVs, or query offline using zero-dependency Python:",
+    grade_h3: "Evidence Grade Distribution (72,016 Historical Observations)",
+    placeholder: "Search model, family, mechanism, domain (e.g. GDN-MoE, ResNet, MoE, Transformer)...",
+    all: "All",
+    results: (n, tot) => `Showing ${n} of ${tot}`,
+    st_obs: "Aligned Historical Obs",
+    st_mod: "Historical Models",
+    st_fam: "Arch Families",
+    st_gpu: "Controlled GPU Runs",
+    st_nb: "NAS-Bench-101 Records",
+    st_front: "Frontier Mechanisms (17–26)",
+  },
+  zh: {
+    subtitle: "交互式架构与 Scaling 检索浏览器 —— 无需本地配环境，直接在浏览器检索 72,016 条历史观测（1950–2026）、双 4090 受控实验、零查表图元语与 31 项前沿机制。",
+    tab_search: "🔎 模型与家族检索",
+    tab_compare: "⚖️ 架构横向对比",
+    tab_pipeline: "🧪 数据收集与审计管线",
+    ds_ctrl: "双 4090 受控模型 (Wave 1–6)",
+    ds_fams: "架构家族总表 (59 个, 1950–2026)",
+    ds_hist: "历史模型条目 (2,859 条)",
+    ds_front: "2017–2026 前沿机制 (31 项)",
+    search_note: "提示：点击任意一行即可查看完整指标、零查表结构指纹条形图、适配数据形态、理论盲区与证据来源。",
+    cmp_lbl: "选择最多 3 个双 4090 受控模型横向对比：",
+    cmp_note: "bit/B、错误率与重复税越低越好；通过率与平移等变性越高越好。双 4090 实验为 1M–15M 参数 byte-level 机理对照，不代表百亿级绝对分数。",
+    pipe_h2: "数据是如何收集、清洗与三方互审的？",
+    pipe_intro: "为避免挑榜偏差与隐藏混杂，本仓库每一组数字都经过四阶段、三方独立研究线（Antigravity × Codex × GPT）严格核验。",
+    p1_t: "1. 多源公开数据汇总（1950–2026）",
+    p1_d: "汇总 NAS-Bench-101/201、NDS、LCDB、GraphGym、TabZilla、TabArena、OpenCLIP、Epoch AI、OLMo、Chinchilla、FineWeb、C4、Pythia、timm 及 31 篇逐字核验的前沿论文。",
+    p2_t: "2. 证据分级与 FLOPs 口径审计",
+    p2_d: "每条记录标注 A/B/C/D 证据等级，严格区分精确矩阵+注意力 FLOPs 与 6ND 近似（误差 10.8%–55.7%），将惰性 k-NN 与参数化训练算力隔离。",
+    p3_t: "3. 双 4090 受控 GPU 实验（Waves 1–6）",
+    p3_d: "累计 1,070+ 条去重 GPU 轨迹（Wave 6 260/260 零失败）、104 项 CUDA 反事实审计、WAL 原子导出 SQLite 与实时内部探针。",
+    p4_t: "4. 三方对抗互审与公开撤回",
+    p4_d: "Antigravity、Codex、GPT 交叉复核——公开撤回 W2B/W3A/W4A 捷径（0/248）、修复 eva/eval 正则泄漏、揭露 4.78% 幸存者偏差与 WAL 漏档，诚实标注 1% 目标未达成。",
+    dl_h3: "可直接检索的 GitHub CSV 总表与 CLI 工具",
+    dl_d: "既可在 GitHub 网页直接按表搜索，也可下载轻量 CSV 或用零依赖 Python 本地秒查：",
+    grade_h3: "历史观测证据分级分布（共 72,016 条）",
+    placeholder: "搜索模型名、架构家族、机制或领域（如 GDN-MoE、ResNet、MoE、Transformer）...",
+    all: "全部",
+    results: (n, tot) => `显示 ${n} / ${tot} 条`,
+    st_obs: "对齐历史观测",
+    st_mod: "历史模型",
+    st_fam: "架构家族",
+    st_gpu: "双4090受控轨迹",
+    st_nb: "NAS-Bench-101 记录",
+    st_front: "前沿机制 (17–26)",
+  }
+};
+
+let LANG = "en";
+let DATA = null;
+let sortKey = null, sortDir = 1;
+
+const esc = s => String(s ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtN = (v, d = 4) => (v === null || v === undefined || Number.isNaN(v)) ? "—" : (typeof v === "number" ? (Math.abs(v) >= 1e5 || (Math.abs(v) > 0 && Math.abs(v) < 1e-3) ? v.toExponential(2) : v.toFixed(d)) : String(v));
+
+function setLang(l) {
+  LANG = l;
+  document.getElementById("lang-en").classList.toggle("active-lang", l === "en");
+  document.getElementById("lang-zh").classList.toggle("active-lang", l === "zh");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[l][k] && typeof I18N[l][k] === "string") el.textContent = I18N[l][k];
+  });
+  document.getElementById("search-box").placeholder = I18N[l].placeholder;
+  if (DATA) { renderStats(); onDatasetChange(); renderCompare(); renderGrades(); }
+}
+
+function switchTab(t) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + t));
+}
+
+function renderStats() {
+  const s = DATA.pipeline_stats, t = I18N[LANG];
+  const items = [
+    [s.historical_obs.toLocaleString(), t.st_obs],
+    [s.historical_models.toLocaleString(), t.st_mod],
+    [s.historical_families, t.st_fam],
+    [s.gpu_runs_dedup.toLocaleString() + "+", t.st_gpu],
+    ["5.08M", t.st_nb],
+    [s.frontier_mechanisms, t.st_front],
+  ];
+  document.getElementById("stats-bar").innerHTML = items.map(([v, l]) =>
+    `<div class="stat-pill"><div class="stat-val">${esc(v)}</div><div class="stat-lbl">${esc(l)}</div></div>`
+  ).join("");
+}
+
+function renderGrades() {
+  const gc = DATA.pipeline_stats.grade_counts;
+  const tot = DATA.pipeline_stats.historical_obs || 1;
+  const defs = [
+    ["A", "Grade A — Direct controlled / exact match", "#16a34a"],
+    ["B", "Grade B — Verified public benchmark / raw archive", "#2563eb"],
+    ["C", "Grade C — Digitized / slope-converted / milestone", "#d97706"],
+    ["D", "Grade D — Unaligned / proxy / lazy non-parametric", "#64748b"],
+  ];
+  document.getElementById("grade-bars").innerHTML = defs.map(([g, lbl, col]) => {
+    const n = gc[g] || 0;
+    const pct = (100 * n / tot).toFixed(1);
+    return `<div class="bar-row"><span><strong>${esc(lbl)}</strong></span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div><span class="mono">${n.toLocaleString()} (${pct}%)</span></div>`;
+  }).join("");
+}
+
+function onDatasetChange() {
+  sortKey = null; sortDir = 1;
+  const ds = document.getElementById("dataset-sel").value;
+  const ef = document.getElementById("extra-filter");
+  const allLbl = I18N[LANG].all;
+  if (ds === "hist") {
+    const doms = [...new Set(DATA.historical_models.map(r => r.d))].sort();
+    ef.style.display = "inline-block";
+    ef.innerHTML = `<option value="">${allLbl} Domains</option>` + doms.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+  } else if (ds === "fams") {
+    const pars = [...new Set(DATA.historical_families.map(r => r.paradigm).filter(Boolean))].sort();
+    ef.style.display = "inline-block";
+    ef.innerHTML = `<option value="">${allLbl} Paradigms</option>` + pars.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+  } else {
+    ef.style.display = "none"; ef.innerHTML = "";
+  }
+  renderTable();
+}
+
+function sortBy(k) {
+  if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = 1; }
+  renderTable();
+}
+
+function getFilteredRows() {
+  const ds = document.getElementById("dataset-sel").value;
+  const q = document.getElementById("search-box").value.trim().toLowerCase();
+  const ef = document.getElementById("extra-filter").value;
+  let rows = [], cols = [], total = 0;
+  if (ds === "ctrl") {
+    total = DATA.controlled_4090_models.length;
+    rows = DATA.controlled_4090_models.filter(r => !q || (r.model + " " + r.family + " " + r.merged_family).toLowerCase().includes(q));
+    cols = [
+      ["model", "Model"], ["family", "Family"], ["w512_bits", "W512"], ["w2048_bits", "W2048"],
+      ["med_2e15_bits", "Med 2e15"], ["large_2e15_bits", "Large 2e15"], ["rep_tax_8x_bits", "8× Tax"],
+      ["vp_minus_v", "VP−V"], ["bij_pass", "bij KV"], ["hier_d3_cf_sens", "hier_d3 CF"],
+    ];
+  } else if (ds === "fams") {
+    total = DATA.historical_families.length;
+    rows = DATA.historical_families.filter(r => (!ef || r.paradigm === ef) && (!q || (r.family + " " + r.paradigm + " " + r.domains + " " + r.top_benchmarks).toLowerCase().includes(q)));
+    cols = [
+      ["family", "Family"], ["paradigm", "Paradigm"], ["n_obs", "Obs"], ["n_models", "Models"],
+      ["year_min", "From"], ["year_max", "To"], ["domains", "Domains"], ["grade_A", "Grade A"],
+    ];
+  } else if (ds === "hist") {
+    total = DATA.historical_models.length;
+    rows = DATA.historical_models.filter(r => (!ef || r.d === ef) && (!q || (r.m + " " + r.f + " " + r.d + " " + r.b).toLowerCase().includes(q)));
+    cols = [["m", "Model"], ["f", "Family"], ["d", "Domain"], ["y", "Year"], ["g", "Grade"], ["n", "Obs"], ["p", "Params"], ["c", "Train FLOPs"]];
+  } else {
+    total = DATA.frontier_mechanisms.length;
+    rows = DATA.frontier_mechanisms.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+    cols = [["id", "#"], ["name", "Mechanism"], ["year", "Year"], ["challenged_default", "Challenges"], ["key_mechanism_verified", "Core Insight"], ["source_ref", "Source"]];
+  }
+  if (sortKey) {
+    rows = [...rows].sort((a, b) => {
+      const av = a[sortKey], bv = b[sortKey];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      if (typeof av === "number" && typeof bv === "number") return (av - bv) * sortDir;
+      return String(av).localeCompare(String(bv)) * sortDir;
+    });
+  }
+  return { ds, rows, cols, total };
+}
+
+function renderTable() {
+  const { ds, rows, cols, total } = getFilteredRows();
+  const limit = ds === "hist" ? 150 : 200;
+  const shown = rows.slice(0, limit);
+  document.getElementById("result-count").textContent = I18N[LANG].results(shown.length, rows.length) + (rows.length > limit ? " (refine search)" : "");
+  document.querySelector("#main-table thead").innerHTML = "<tr>" + cols.map(([k, lbl]) =>
+    `<th onclick="sortBy('${k}')">${esc(lbl)}${sortKey === k ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`
+  ).join("") + "</tr>";
+  document.querySelector("#main-table tbody").innerHTML = shown.map((r, idx) => {
+    window.__shownRows = shown;
+    return `<tr class="row-click" onclick="openDetail('${ds}', ${idx})">` + cols.map(([k]) => {
+      let v = r[k];
+      if (k === "g") return `<td><span class="badge b-${esc(v)}">${esc(v)}</span></td>`;
+      if (typeof v === "number") return `<td class="mono">${["year_min","year_max","y","id","n_obs","n_models","grade_A","n"].includes(k) ? v.toLocaleString() : fmtN(v, k === "rep_tax_8x_bits" ? 4 : 3)}</td>`;
+      return `<td>${esc(v ?? "—")}</td>`;
+    }).join("") + "</tr>";
+  }).join("");
+}
+
+function openDetail(ds, idx) {
+  const r = window.__shownRows[idx];
+  const title = document.getElementById("modal-title");
+  const body = document.getElementById("modal-body");
+  if (ds === "ctrl") {
+    title.textContent = `[ID ${r.model_id}] ${r.model}`;
+    const sigBars = [
+      ["phi_shift_equivariance", r.phi_shift_equivariance, 1.0, "#2563eb"],
+      ["phi_spatial_equiv_V", r.phi_spatial_equiv_V, 1.0, "#7c3aed"],
+      ["phi_key_coupling_mag", r.phi_key_coupling_mag, 0.25, "#0f766e"],
+      ["phi_op_depth_causal", r.phi_op_depth_causal, 1.0, "#059669"],
+      ["phi_sparse", r.phi_sparse, 1.0, "#d97706"],
+    ].filter(x => x[1] !== null && x[1] !== undefined);
+    body.innerHTML = `
+      <p style="color:var(--muted);margin-top:0;">Family: <strong>${esc(r.family || "—")}</strong> · Merged: <code>${esc(r.merged_family || "—")}</code> · Axes tested: <strong>${esc(r.n_axes ?? "—")}</strong></p>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="pipeline-step"><strong>Language &amp; Scaling</strong><div class="mono" style="margin-top:4px;">W512: ${fmtN(r.w512_bits)} bit/B<br>W2048: ${fmtN(r.w2048_bits)} bit/B<br>Med (2e15): ${fmtN(r.med_2e15_bits)}<br>Large (2e15): ${fmtN(r.large_2e15_bits)}<br>Tax 2× / 8×: ${fmtN(r.rep_tax_2x_bits)} / ${fmtN(r.rep_tax_8x_bits)}</div></div>
+        <div class="pipeline-step"><strong>Vision &amp; Counterfactuals</strong><div class="mono" style="margin-top:4px;">V err: ${fmtN(r.v_err)}<br>VP err: ${fmtN(r.vp_err)}<br>Δ(VP−V): ${fmtN(r.vp_minus_v)}<br>S_mem_bij: ${esc(r.bij_pass || "—")}<br>S_hier_d3: ${fmtN(r.hier_d3_best_err)} (sens ${esc(r.hier_d3_cf_sens || "—")})</div></div>
+      </div>
+      ${sigBars.length ? `<h4>Zero-Lookup Structural Signature (rename_diff = 0.0)</h4>` + sigBars.map(([k, v, mx, col]) => `<div class="bar-row"><span class="mono">${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, 100 * v / mx))}%;background:${col}"></div></div><span class="mono">${fmtN(v, 4)}</span></div>`).join("") + `<p class="mono" style="color:var(--subtle);font-size:.78rem;">phi_res_dilution = ${fmtN(r.phi_res_dilution, 3)} · phi_grad_horizon = ${fmtN(r.phi_grad_horizon, 3)}</p>` : ""}
+      ${(r.compatible_patterns || []).length ? `<h4>Compatible Data Patterns</h4>` + r.compatible_patterns.map(x => `<span class="chip chip-ok">✓ ${esc(x)}</span>`).join("") : ""}
+      ${(r.blind_spots || []).length ? `<h4>Predicted Blind Spots / Risks</h4>` + r.blind_spots.map(x => `<span class="chip chip-warn">⚠ ${esc(x)}</span>`).join("") : ""}
+    `;
+  } else if (ds === "fams") {
+    title.textContent = r.family;
+    body.innerHTML = `<p><strong>Paradigm:</strong> ${esc(r.paradigm)} · <strong>Span:</strong> ${r.year_min}–${r.year_max}</p>
+      <p><strong>Counts:</strong> ${r.n_obs.toLocaleString()} obs · ${r.n_models.toLocaleString()} models · Grades A/B/C/D = ${r.grade_A}/${r.grade_B}/${r.grade_C}/${r.grade_D}</p>
+      <p><strong>Domains:</strong> ${esc(r.domains)}</p>
+      <p><strong>Top Benchmarks:</strong> ${esc(r.top_benchmarks)}</p>
+      <p class="mono"><strong>Train FLOPs (min / med / max):</strong> ${fmtN(r.c_min_flops)} / ${fmtN(r.c_median_flops)} / ${fmtN(r.c_max_flops)}</p>
+      <p class="mono"><strong>Expert-Prior Table (legacy, NOT graph v2):</strong> share=${fmtN(r.phi_share_prior,2)}, depth=${fmtN(r.phi_depth_prior,2)}, route=${fmtN(r.phi_route_prior,2)}, mem=${fmtN(r.phi_mem_prior,2)}, sparse=${fmtN(r.phi_sparse_prior,2)}</p>`;
+  } else if (ds === "hist") {
+    title.textContent = r.m;
+    body.innerHTML = `<p><span class="badge b-${esc(r.g)}">Grade ${esc(r.g)}</span> · Family: <strong>${esc(r.f)}</strong> · Domain: <strong>${esc(r.d)}</strong> · Year: <strong>${esc(r.y ?? "—")}</strong></p>
+      <p class="mono">Observations: ${r.n} · Params: ${fmtN(r.p, 0)} · Train FLOPs: ${fmtN(r.c)}</p>
+      <p><strong>Benchmarks:</strong> ${esc(r.b || "—")}</p><p><strong>Track:</strong> <code>${esc(r.t)}</code></p>`;
+  } else {
+    title.textContent = `${r.name} (${r.year})`;
+    body.innerHTML = `<p><strong>Source:</strong> <code>${esc(r.source_ref)}</code></p>
+      <p><strong>Challenges Default:</strong> ${esc(r.challenged_default)}</p>
+      <p><strong>Core Mechanism Verified:</strong> ${esc(r.key_mechanism_verified)}</p>
+      <p><strong>Online Memory:</strong> ${esc(r.online_memory_axis)}</p>
+      <p><strong>Slow Memory / Sparsity:</strong> ${esc(r.slow_memory_sparsity)}</p>
+      <p><strong>Depth / Topology:</strong> ${esc(r.depth_topology)}</p>
+      <p><strong>Input Geometry:</strong> ${esc(r.input_geometry)}</p>
+      <p><strong>Opt / Init Coupling:</strong> ${esc(r.opt_init_coupling)}</p>
+      <p style="color:#991b1b;"><strong>Failure Boundary / Cost:</strong> ${esc(r.failure_boundary_or_cost)}</p>`;
+  }
+  document.getElementById("modal-bg").classList.add("open");
+}
+function closeModal() { document.getElementById("modal-bg").classList.remove("open"); }
+
+function initCompareSelectors() {
+  const opts = DATA.controlled_4090_models.map(r => `<option value="${esc(r.model)}">${esc(r.model)} (${esc(r.family || r.model_id)})</option>`).join("");
+  ["cmp-1", "cmp-2", "cmp-3"].forEach(id => document.getElementById(id).innerHTML = opts);
+  const byName = n => DATA.controlled_4090_models.some(r => r.model === n);
+  if (byName("GDN-MoE-Hybrid")) document.getElementById("cmp-1").value = "GDN-MoE-Hybrid";
+  if (byName("Modern-MoE")) document.getElementById("cmp-2").value = "Modern-MoE";
+  if (byName("GDN-SD")) document.getElementById("cmp-3").value = "GDN-SD";
+}
+
+function renderCompare() {
+  const chosen = ["cmp-1", "cmp-2", "cmp-3"].map(id => {
+    const nm = document.getElementById(id).value;
+    return DATA.controlled_4090_models.find(r => r.model === nm);
+  }).filter(Boolean);
+  const metrics = [
+    ["W512 (bit/B ↓)", "w512_bits"], ["W2048 (bit/B ↓)", "w2048_bits"],
+    ["Med 2e15 F (bit/B ↓)", "med_2e15_bits"], ["Large 2e15 F (bit/B ↓)", "large_2e15_bits"],
+    ["Repetition Tax 2× (↓)", "rep_tax_2x_bits"], ["Repetition Tax 8× (↓)", "rep_tax_8x_bits"],
+    ["Vision V err (↓)", "v_err"], ["Permuted VP err (↓)", "vp_err"], ["VP − V drop (↓)", "vp_minus_v"],
+    ["S_mem_bij CF pass (↑)", "bij_pass"], ["S_hier_d3 best err (↓)", "hier_d3_best_err"], ["S_hier_d3 CF sens (↑)", "hier_d3_cf_sens"],
+    ["phi_op_depth_causal", "phi_op_depth_causal"], ["phi_res_dilution", "phi_res_dilution"],
+    ["phi_shift_equivariance", "phi_shift_equivariance"], ["phi_grad_horizon", "phi_grad_horizon"], ["phi_key_coupling_mag", "phi_key_coupling_mag"],
+  ];
+  document.querySelector("#cmp-table thead").innerHTML = "<tr><th>Metric</th>" + chosen.map(c => `<th>${esc(c.model)}</th>`).join("") + "</tr>";
+  document.querySelector("#cmp-table tbody").innerHTML = metrics.map(([lbl, k]) =>
+    `<tr><td><strong>${esc(lbl)}</strong></td>` + chosen.map(c => `<td class="mono">${fmtN(c[k], 4)}</td>`).join("") + "</tr>"
+  ).join("");
+  const colors = ["#0f766e", "#2563eb", "#d97706"];
+  const barMetrics = [["W2048 NLL (lower better)", "w2048_bits", 3.6], ["8× Rep Tax (lower better)", "rep_tax_8x_bits", 0.036], ["phi_shift_equivariance (higher better)", "phi_shift_equivariance", 1.0]];
+  document.getElementById("cmp-bars").innerHTML = `<h3 style="margin-top:0;">Visual Snapshot</h3>` + barMetrics.map(([lbl, k, mx]) =>
+    `<div style="margin-bottom:12px;"><strong>${esc(lbl)}</strong>` + chosen.map((c, i) => {
+      const v = c[k];
+      const pct = v == null ? 0 : Math.min(100, Math.max(2, 100 * Math.max(0, v) / mx));
+      return `<div class="bar-row"><span>${esc(c.model)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${colors[i]}"></div></div><span class="mono">${fmtN(v, 4)}</span></div>`;
+    }).join("") + `</div>`
+  ).join("");
+}
+
+fetch("data/explorer_data.json").then(r => r.json()).then(d => {
+  DATA = d;
+  renderStats();
+  initCompareSelectors();
+  onDatasetChange();
+  renderCompare();
+  renderGrades();
+}).catch(err => {
+  document.querySelector("main").innerHTML = `<div class="card"><h3>Failed to load explorer_data.json</h3><p>${esc(err)}</p></div>`;
+});
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # 报告 17：后 Transformer 时代的第一性原理与下一代模型架构设计蓝图（2017–2026）
 
 - **日期**：2026-12-26（Cycle 6 核心理论综合）
-- **配套前沿解剖数据集**：[post_transformer_frontier_anatomy_2017_2026.csv](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/literature/post_transformer_frontier_anatomy_2017_2026.csv)（`31` 项 2017–2026 核心架构与理论机制，全部核验自本地 PDF 原文或公开权威检索，零虚构指标）
+- **配套前沿解剖数据集**：[post_transformer_frontier_anatomy_2017_2026.csv](../literature/post_transformer_frontier_anatomy_2017_2026.csv)（`31` 项 2017–2026 核心架构与理论机制，全部核验自本地 PDF 原文或公开权威检索，零虚构指标）
 - **写作定位**：回应研究最高目标——**不再纠结于某个小模型榜单数字或单点 trick，而是将 2017–2026 年学术界与我方/Codex 受控实验的全部噪点剥离，回答三个根本问题：**
   1. 过去九年单位算力智能的飞跃，本质上抓住了哪几条**物理定律**？
   2. Transformer 的六个“默认组件”（Tokenizer、位置编码、Softmax Attention、Dense FFN、单流残差、固定均匀深度）各自解决了什么、又在哪个边界上成为瓶颈？

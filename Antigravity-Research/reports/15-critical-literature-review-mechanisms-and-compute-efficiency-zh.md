@@ -1,7 +1,7 @@
 # 报告 15：单位算力智能与模型机制分析文献批判性综述及方法论定位
 
 - **日期**：2026-12-26（Cycle 6 / Phase 2）
-- **配套结构化数据库**：[mechanistic_efficiency_literature_matrix.csv](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/literature/mechanistic_efficiency_literature_matrix.csv)（`32` 篇核验文献：18 篇本地 PDF 原文核查 + 14 篇权威公开文献检索核验，零虚构数据）
+- **配套结构化数据库**：[mechanistic_efficiency_literature_matrix.csv](../literature/mechanistic_efficiency_literature_matrix.csv)（`32` 篇核验文献：18 篇本地 PDF 原文核查 + 14 篇权威公开文献检索核验，零虚构数据）
 - **核心问题**：其他研究者是如何比较模型架构差异、单位算力智能与内部机制的？为什么以“跑 Benchmark”和“事后拟合 Power Law”为主流范式的既有工作，无法直接回答“新架构在训练前如何预测其效率与适用数据模式”？我们这套受控因果实验与零查表计算图元语体系的独特科学价值是什么？
 
 ---
@@ -47,5 +47,5 @@
 
 综合上述 32 篇文献与 Cycle 5 证据，我们在 Wave 6 同时推进三个最具信息价值的检验：
 1. **“输入无关终极架构” vs “No-Free-Lunch 归纳偏置前沿”**：在完全正交的 7 类数据模式（`W512`, `W2048`, `V`, `VP`, `S_mem_bij{4,8,16}`, `S_hier_d3`, `S_loc/S_het/S_mix` + 经典 CPU 基线）下，定量测量 `Modern-TF`、`Modern-MoE`、`GDN-SD`、`GDN-Attn-Hybrid`、`GDN-MoE-Hybrid`、`SSM-Attn-2L-Fix-SD`、`Looped-Modern-TF` 的**几何平均效率与最坏情况后悔值**，以及从 `V` 到 `VP` 破坏空间结构后的性能坍塌幅度。
-2. **“假深度 / 选择性擦除 / 平移等变 / 梯度视界”能否实现真正的零训练跨任务预测**：用通过 `5/5` 单元门控的 [graph_primitive_extractor_v2.py](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/scripts/graph_primitive_extractor_v2.py) 检验四大突破点：`41 AttnRes-TF` 误差修正、`W512 ↔ W2048` LOTO 修复、`V ↔ VP` 预测，以及 `GDN-SD` vs `Mamba-2-SD`（`phi_key_coupling_mag` 相差 **`1,499×`**）与 `SlowDecay` 视界（跨越 **`14.5` 个数量级**）的物理判别。
+2. **“假深度 / 选择性擦除 / 平移等变 / 梯度视界”能否实现真正的零训练跨任务预测**：用通过 `5/5` 单元门控的 [graph_primitive_extractor_v2.py](../scripts/graph_primitive_extractor_v2.py) 检验四大突破点：`41 AttnRes-TF` 误差修正、`W512 ↔ W2048` LOTO 修复、`V ↔ VP` 预测，以及 `GDN-SD` vs `Mamba-2-SD`（`phi_key_coupling_mag` 相差 **`1,499×`**）与 `SlowDecay` 视界（跨越 **`14.5` 个数量级**）的物理判别。
 3. **优化动力学与多轮重复数据税（Muennighoff 2023 跨范式扩展）**：通过 `WN_rep4`（`8×` 重复）和 `WN_rep16`（`2×` 重复）检验稀疏 MoE、权重共享 Looped TF、Dense TF、LSTM、Mamba-2、GDN-SD 与混合架构的数据重复退化率；并用 `W6_CPU_DYNAMICS` 检验快衰减模型是否永久困于梯度消失鞍点。

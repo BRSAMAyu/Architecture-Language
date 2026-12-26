@@ -1,0 +1,2 @@
+panel,ref,arm,mode,lo,hi,ratio,reason
+MAD_Pile_8K,TF,Mamba,schedule,8e+18,2e+19,2.5,<3 decreasing points or no shared cost span

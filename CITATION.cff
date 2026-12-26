@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Architecture-Language: First-Principles Laws of Intelligence per Compute (1950-2026)"
+message: "If you use this research database, controlled experimental archives, zero-lookup graph primitive extractors, or analytical reports, please cite this repository."
+type: dataset
+authors:
+  - alias: BRSAMAyu
+    name: BRSAMAyu
+repository-code: "https://github.com/BRSAMAyu/Architecture-Language"
+url: "https://github.com/BRSAMAyu/Architecture-Language"
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: "2026-12-26"
+abstract: >-
+  An open, multi-agent, adversarially cross-checked scientific research repository
+  investigating Universal Intelligence per Training Compute from 1950 to 2026.
+  Combines 72,016 aligned historical observations, 1,070+ controlled dual-RTX-4090
+  GPU training trajectories (Waves 1-6, including 260/260 frontier hybrid/MoE/scaling/
+  repetition-tax runs), 5.08M NAS-Bench-101 records, 86 zero-lookup PyTorch
+  computation-graph topologies, and independent audits across Antigravity, Codex,
+  and GPT tracks.
+keywords:
+  - machine-learning
+  - neural-architecture
+  - scaling-laws
+  - intelligence-per-compute
+  - post-transformer
+  - state-space-models
+  - mixture-of-experts
+  - mechanistic-interpretability
+  - reproducibility
+  - open-science

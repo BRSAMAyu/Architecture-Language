@@ -3,9 +3,9 @@
 > **实验规模与状态**：双 RTX 4090 **Wave 6 `260 / 260` 全部封存（`0` 失败、`0` 活跃进程、双卡空闲 `0%`）**；叠加 Cycle 5（`810` 去重 GPU + `252` CPU），累计 **`1,070` 条去重 GPU 轨迹 + `252` 条 Cycle 5 CPU + `628` 条 Wave 6 CPU 通用对照 + `280` 条 Wave 6 CPU 动力学取证 + `192` 条 CPU 扩展曲线**。本轮新增 **`104` 项 CUDA 反事实审计**（`48` `S_mem_bij*` + `56` `S_hier_d3`）、`86` 个零查表计算图拓扑（`rename_max_abs_diff = 0.00e+00`）以及全量 **Codex Report 14 独立复核对账**。
 
 > **配套报告导航**：
-> - 文献批判审查：[报告 15](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/15-critical-literature-review-mechanisms-and-compute-efficiency-zh.md)
-> - 后 Transformer 第一性原理与 `A-FSLM` 下一代设计蓝图：[报告 17](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/17-post-transformer-first-principles-and-nextgen-architecture-blueprint-zh.md)
-> - Codex 独立复核：[Report14独立复核.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Neural-Efficiency/Report14独立复核.md) · [跨来源标定.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Neural-Efficiency/跨来源标定.md)
+> - 文献批判审查：[报告 15](15-critical-literature-review-mechanisms-and-compute-efficiency-zh.md)
+> - 后 Transformer 第一性原理与 `A-FSLM` 下一代设计蓝图：[报告 17](17-post-transformer-first-principles-and-nextgen-architecture-blueprint-zh.md)
+> - Codex 独立复核：[Report14独立复核.md](../../Neural-Efficiency/Report14独立复核.md) · [跨来源标定.md](../../Neural-Efficiency/跨来源标定.md)
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### 2.1 七轴遗憾矩阵（`0.00` = 最优，`1.00` = 最差）
 
-完整汇总见 [`wave6_universality_and_dynamics.md`](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/wave6_universality_and_dynamics.md)：
+完整汇总见 [`wave6_universality_and_dynamics.md`](../experiments/server_8h_v02/results/wave6_universality_and_dynamics.md)：
 - 覆盖全部 **7 轴**的前沿模型：`51 GDN-Attn-Hybrid`（平均遗憾 **`0.413`**，最差 `0.983`）、`52 GDN-MoE-Hybrid`（**`0.432`**，最差 `0.982`）、`54 Looped-Modern-TF`（**`0.667`**，最差 `1.000`）。
 - 覆盖 **6 轴**的现代 Attention 基线：`45 Modern-TF`（**`0.358`**，缺 `S_mem_bij`）、`46 Modern-MoE`（**`0.371`**，缺 `S_mem_bij`）。
 - **核心发现**：所有现役架构的 `worst_case_regret` 均在 **`0.726–1.000`**，证实“单范式偏置驱动特定域优势，同时制造正交盲区”。
@@ -84,7 +84,7 @@ Wave 6 总计 **`13 / 48`** 通过严格联合门控。值得注意：在 `bij16
 
 提高曝光上限至 `134.2M B` 后，**`52 GDN-MoE-Hybrid`（`1.9231`, `n=2`, `exp=35.52M B`）** 击败了 `14 TCN (1.9454)`、**`51 GDN-Attn-Hybrid (1.9828)`**、**`48 GDN-SD (2.0225)`**、`27 GDN (2.0286)`、`47 Mamba-2-SD (2.1126)`、`46 Modern-MoE (2.1639)`、`45 Modern-TF (2.2210)`、`53 SSM-Attn-2L-Fix-SD (2.2302)`、`54 Looped-Modern-TF (2.3143)` 以及 `13 TF-4H (3.5610)`；仅 `11 LSTM (1.8070)` 在 byte-level 短周期上更低。
 
-> **设计启示（验证 [报告 17](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/17-post-transformer-first-principles-and-nextgen-architecture-blueprint-zh.md) `A-FSLM` 核心判断）**：`3:1 GDN-SD` 负责廉价高频压缩与大步数更新，`1` 层 RoPE-SwiGLU Attention 负责低频精确随机寻址，条件稀疏 `MoE` 负责低激活 FLOPs 下扩展容量——三者结合在 `W512 base/med/large` 与 `W2048` 全线占优（并同时解决 Cycle 5 `W5B-W2048-48` 截断问题）。
+> **设计启示（验证 [报告 17](17-post-transformer-first-principles-and-nextgen-architecture-blueprint-zh.md) `A-FSLM` 核心判断）**：`3:1 GDN-SD` 负责廉价高频压缩与大步数更新，`1` 层 RoPE-SwiGLU Attention 负责低频精确随机寻址，条件稀疏 `MoE` 负责低激活 FLOPs 下扩展容量——三者结合在 `W512 base/med/large` 与 `W2048` 全线占优（并同时解决 Cycle 5 `W5B-W2048-48` 截断问题）。
 
 ---
 
@@ -151,7 +151,7 @@ Wave 6 总计 **`13 / 48`** 通过严格联合门控。值得注意：在 `bij16
 
 ### 6.2 对 Codex `Report14独立复核.md` 六项批评的闭环对账
 
-全部 6 项已逐条独立复核并登记入 [DATA-CORRECTIONS.md §5](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/collaboration/DATA-CORRECTIONS.md)（`#25–#30`）与 [CROSS-VALIDATION.md §5](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/collaboration/CROSS-VALIDATION.md)：
+全部 6 项已逐条独立复核并登记入 [DATA-CORRECTIONS.md §5](../collaboration/DATA-CORRECTIONS.md)（`#25–#30`）与 [CROSS-VALIDATION.md §5](../collaboration/CROSS-VALIDATION.md)：
 1. **Primary 第一波 WAL 漏档（`B2-VP-09-3911`）**：已确认。Wave 6 导出改用 **`sqlite3.Connection.backup()`** 原子合并 WAL，封存校验 `260/260` 零遗漏（`export_manifest.json` SHA-256 `11/11` 一致）。
 2. **`W3C tiny-16/29` `d_state=32` 架构漂移（`-6.17%` ref-ops）**：已确认，并在 `fit_unified_efficiency_law_v2.py` 中显式维护 `HISTORICAL_DSTATE_OVERRIDES` 表。
 3. **`4.78%` 的 `17/23` 幸存者偏差与 `LSTM -2.9604` 负预测**：已通过 `log(y)` + `clip_z=3.0` + 合并 `Broad_Transformer` 留出 + 全覆盖 `5.94e13 F`（`23/23` 及 `27/27`）全面纠正。
@@ -165,4 +165,4 @@ Wave 6 总计 **`13 / 48`** 通过严格联合门控。值得注意：在 `bij16
 
 - **真实边界**：以上双 4090 实验为受控百万～千万参数 byte-level 机理实验，价值在于**以极高内部效度验证方向性因果机制与缩放/重复反转**，不能直接外推为百亿级 LLM 的绝对得分，也**没有实现 1% Goal E**。
 - **服务器收尾建议**：Wave 6 已 `260/260` 封存且双卡空闲 `0%`，**可随时安全停机释放租用算力**。
-- **下一阶段唯一高价值方向**：不再扩充经典 ML 或小模型扫表，而是基于 [报告 17 `A-FSLM` 蓝图](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/reports/17-post-transformer-first-principles-and-nextgen-architecture-blueprint-zh.md) 的三条可证伪实验 **P1–P3**（延迟信息合并、自适应 Delta 记忆初始化 + 低重复税路由、跨象限全局交互原语），结合 Codex `E27` 路径合并时机发现，开展定向下一代原型验证。
+- **下一阶段唯一高价值方向**：不再扩充经典 ML 或小模型扫表，而是基于 [报告 17 `A-FSLM` 蓝图](17-post-transformer-first-principles-and-nextgen-architecture-blueprint-zh.md) 的三条可证伪实验 **P1–P3**（延迟信息合并、自适应 Delta 记忆初始化 + 低重复税路由、跨象限全局交互原语），结合 Codex `E27` 路径合并时机发现，开展定向下一代原型验证。

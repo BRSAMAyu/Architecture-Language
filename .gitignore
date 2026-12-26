@@ -52,3 +52,6 @@ Structure-Test/sources/
 Transfer-Scale/raw/
 Transfer-Scale/index.sqlite
 Training-History/raw/
+Scaling-Mechanisms/raw/
+Scaling-Mechanisms/cache/
+Scaling-Mechanisms/scaling.duckdb

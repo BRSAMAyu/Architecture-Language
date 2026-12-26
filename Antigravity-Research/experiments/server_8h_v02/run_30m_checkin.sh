@@ -2,16 +2,18 @@
 set -euo pipefail
 
 # Every-30-minute Server-8h v0.2 live pull + Codex 6.3 Astra (high effort) read-only audit.
-BASE_LOCAL="/Users/a/research/CGI asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02"
-SYNC_ROOT="$BASE_LOCAL/live_sync"
+BASE_LOCAL="${BASE_LOCAL:-$(cd "$(dirname "$0")" && pwd)}"
+SYNC_ROOT="${SYNC_ROOT:-$BASE_LOCAL/live_sync}"
 TS="$(date -u +%Y%m%dT%H%M%SZ)"
 OUT_DIR="$SYNC_ROOT/checkin_$TS"
 mkdir -p "$OUT_DIR"
 
-SSH_OPTS="-i $HOME/.ssh/id_ed25519_seeta -p 28045 -o BatchMode=yes -o ConnectTimeout=15"
-SCP_OPTS="-i $HOME/.ssh/id_ed25519_seeta -P 28045 -o BatchMode=yes -o ConnectTimeout=15"
-REMOTE="root@connect.nmb1.seetacloud.com"
-RBASE="/root/autodl-tmp/ice-research"
+SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_ed25519}"
+SSH_PORT="${SSH_PORT:-22}"
+SSH_OPTS="-i $SSH_KEY -p $SSH_PORT -o BatchMode=yes -o ConnectTimeout=15"
+SCP_OPTS="-i $SSH_KEY -P $SSH_PORT -o BatchMode=yes -o ConnectTimeout=15"
+REMOTE="${REMOTE_HOST:-user@gpu-host}"
+RBASE="${REMOTE_BASE:-/workspace/ice-research}"
 
 echo "[CHECKIN $TS] Running live_analyze.py on server (Primary 180 frozen + Wave 2 if present)..."
 ssh $SSH_OPTS "$REMOTE" "

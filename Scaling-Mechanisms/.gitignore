@@ -1,0 +1,4 @@
+raw/*.pdf
+cache/
+*.duckdb
+raw/*.txt

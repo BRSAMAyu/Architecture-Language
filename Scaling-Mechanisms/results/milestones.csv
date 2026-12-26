@@ -1,0 +1,100 @@
+model_name,year,domain,notes,metric_name,metric_value,c_train_flops,c_train_method
+Theseus,1950,Robotics,Maze solving,milestone_indicator,1.0,40.0,epoch_ai_reported_train_flops
+Perceptron Mark I,1957,Other,Binary classification,milestone_indicator,1.0,694894.9377361819,epoch_ai_reported_train_flops
+Pandemonium (morse),1959,Language,Morse translation,milestone_indicator,1.0,600000000.0,epoch_ai_reported_train_flops
+Samuel Neural Checkers,1959,Games,Checkers,milestone_indicator,1.0,428400000.0,epoch_ai_reported_train_flops
+ADALINE,1960,Vision,Pattern recognition,milestone_indicator,1.0,6600.0,epoch_ai_reported_train_flops
+Perceptron (1960),1960,Vision,Image classification,milestone_indicator,1.0,720000000.0,epoch_ai_reported_train_flops
+Linear Decision Functions,1962,Mathematics,Binary classification,milestone_indicator,1.0,1559250.0,epoch_ai_reported_train_flops
+Print Recognition Logic,1963,Vision,Character recognition (OCR),milestone_indicator,1.0,22500000.0,epoch_ai_reported_train_flops
+Heuristic Reinforcement Learning,1965,Robotics,System control,milestone_indicator,1.0,1080000.0,epoch_ai_reported_train_flops
+LTE speaker verification system,1966,Speech,Speech recognition (ASR),milestone_indicator,1.0,105917060.0,epoch_ai_reported_train_flops
+Cognitron,1975,Other,"Miscellaneous image analysis,Image classification",milestone_indicator,1.0,5184000.0,epoch_ai_reported_train_flops
+Neocognitron,1980,Vision,Character recognition (OCR),milestone_indicator,1.0,273738240.0,epoch_ai_reported_train_flops
+ASE+ACE,1983,Robotics,Pole balancing,milestone_indicator,1.0,324000000.0,epoch_ai_reported_train_flops
+Distributed representation NN,1986,Other,Representation learning,milestone_indicator,1.0,388800000.0,epoch_ai_reported_train_flops
+MLP with back-propagation,1986,Mathematics,Triplet completion,milestone_indicator,1.0,673920000.0,epoch_ai_reported_train_flops
+NetTalk (dictionary),1987,Speech,Speech synthesis,milestone_indicator,1.0,27664065000.0,epoch_ai_reported_train_flops
+NetTalk (transcription),1987,Speech,Speech synthesis,milestone_indicator,1.0,28328002560.0,epoch_ai_reported_train_flops
+Translation-invariant MLP,1987,Other,Object recognition,milestone_indicator,1.0,18032947200.0,epoch_ai_reported_train_flops
+MLN-ASR,1988,Speech,Speech recognition (ASR),milestone_indicator,1.0,296425000.0,epoch_ai_reported_train_flops
+ALVINN,1989,Driving,Self-driving car,milestone_indicator,1.0,10548576000.0,epoch_ai_reported_train_flops
+Handwritten digit recognition network,1989,Vision,Digit recognition,milestone_indicator,1.0,181440000000.0,epoch_ai_reported_train_flops
+Innervator,1989,Mathematics,Pattern classification,milestone_indicator,1.0,120000000.0,epoch_ai_reported_train_flops
+Invariant image recognition,1989,Vision,Representation learning,milestone_indicator,1.0,27000000000.0,epoch_ai_reported_train_flops
+Speaker-independent vowel classification,1989,Speech,Speech recognition (ASR),milestone_indicator,1.0,7485696000.0,epoch_ai_reported_train_flops
+Zip CNN,1989,Vision,Character recognition (OCR),milestone_indicator,1.0,1496338054440.0,epoch_ai_reported_train_flops
+Bankruptcy-NN,1990,Other,Binary classification,milestone_indicator,1.0,3059337600.0,epoch_ai_reported_train_flops
+NETtalk reimplementation,1990,Speech,Text-to-speech (TTS),milestone_indicator,1.0,35811936000.0,epoch_ai_reported_train_flops
+SexNet compression,1990,Vision,Image representation,milestone_indicator,1.0,78775200000.0,epoch_ai_reported_train_flops
+Weight Decay,1991,Speech,Speech synthesis,milestone_indicator,1.0,75474000000.0,epoch_ai_reported_train_flops
+Cancer drug mechanism prediction,1992,Medicine,Drug discovery,milestone_indicator,1.0,53460000.0,epoch_ai_reported_train_flops
+Fuzzy NN,1992,Speech,Speech recognition (ASR),milestone_indicator,1.0,1403117760.0,epoch_ai_reported_train_flops
+TD-Gammon,1992,Games,Backgammon,milestone_indicator,1.0,18232157622832.703,epoch_ai_reported_train_flops
+ANN Eye Tracker,1993,Vision,Miscellaneous image analysis,milestone_indicator,1.0,17534400000.0,epoch_ai_reported_train_flops
+Futures trading net,1993,Other,Regression,milestone_indicator,1.0,5292000000.0,epoch_ai_reported_train_flops
+Siamese-TDNN,1993,Vision,Image classification,milestone_indicator,1.0,12869570138112.0,epoch_ai_reported_train_flops
+Ceramic-MLP,1994,Materials science,Pattern classification,milestone_indicator,1.0,4531200000.0,epoch_ai_reported_train_flops
+JPMAX,1994,Vision,Image representation,milestone_indicator,1.0,80828280.0,epoch_ai_reported_train_flops
+Mixture of linear models,1994,Vision,Image classification,milestone_indicator,1.0,453600000000.0,epoch_ai_reported_train_flops
+NeuroChess,1994,Games,Chess,milestone_indicator,1.0,858730812676.0,epoch_ai_reported_train_flops
+Predictive Coding NN,1994,Language,Language modeling,milestone_indicator,1.0,18621900000000.0,epoch_ai_reported_train_flops
+LISSOM,1995,Vision,Digit recognition,milestone_indicator,1.0,195544800000.0,epoch_ai_reported_train_flops
+MUSIC perceptron,1996,Vision,Image completion,milestone_indicator,1.0,881733600000.0,epoch_ai_reported_train_flops
+System 11,1996,Vision,Face detection,milestone_indicator,1.0,25859616000.0,epoch_ai_reported_train_flops
+LSTM,1997,Language,Language modeling,milestone_indicator,1.0,31512000000000.0,epoch_ai_reported_train_flops
+SOM-CNN,1997,Vision,Face recognition,milestone_indicator,1.0,31431600000.0,epoch_ai_reported_train_flops
+LeNet-5,1998,Vision,Character recognition (OCR),milestone_indicator,1.0,2810937600000.0,epoch_ai_reported_train_flops
+RNN for speech,1998,Speech,Speech synthesis,milestone_indicator,1.0,226690156032.0183,epoch_ai_reported_train_flops
+Credibilty Network,1999,Vision,"Character recognition (OCR),Image classification",milestone_indicator,1.0,5443200.0,epoch_ai_reported_train_flops
+RECONTRA-categorized,1999,Language,Translation,milestone_indicator,1.0,8013600000000.0,epoch_ai_reported_train_flops
+RECONTRA-uncategorized,1999,Language,Translation,milestone_indicator,1.0,3864000000000.0,epoch_ai_reported_train_flops
+Neural LM,2000,Language,Language modeling,milestone_indicator,1.0,6339000000000000.0,epoch_ai_reported_train_flops
+PoE MNIST,2000,Vision,Digit recognition,milestone_indicator,1.0,51810000000000.0,epoch_ai_reported_train_flops
+Decision tree (classification),2001,Vision,Face recognition,milestone_indicator,1.0,63000000000000.0,epoch_ai_reported_train_flops
+NPLM (AP News),2003,Language,Text autocompletion,milestone_indicator,1.0,1666869200000000.0,epoch_ai_reported_train_flops
+NPLM (Brown),2003,Language,Text autocompletion,milestone_indicator,1.0,132076260000000.0,epoch_ai_reported_train_flops
+Invariant CNN,2004,Vision,Object recognition,milestone_indicator,1.0,974230000000.0,epoch_ai_reported_train_flops
+LMICA,2004,Vision,Object detection,milestone_indicator,1.0,2782080000000000.0,epoch_ai_reported_train_flops
+Synergistic Face Detector,2004,Vision,Face detection,milestone_indicator,1.0,52603200000000.0,epoch_ai_reported_train_flops
+BiLSTM for Speech,2005,Speech,Speech recognition (ASR),milestone_indicator,1.0,24124575958774.88,epoch_ai_reported_train_flops
+Hierarchical LM,2005,Language,Language modeling,milestone_indicator,1.0,115848000000000.0,epoch_ai_reported_train_flops
+RankNet,2005,Search,Search,milestone_indicator,1.0,3482081588304.0,epoch_ai_reported_train_flops
+Hybrid CNN/SVM Object Categorizer,2006,Vision,"Object recognition,Image classification",milestone_indicator,1.0,97977600000000.0,epoch_ai_reported_train_flops
+SVM-CNN,2006,Vision,Image classification,milestone_indicator,1.0,745200000000000.0,epoch_ai_reported_train_flops
+Sparse Vision Encoding,2006,Vision,Image classification,milestone_indicator,1.0,9604800000000.0,epoch_ai_reported_train_flops
+KN-LM,2007,Language,Language modeling,milestone_indicator,1.0,7.7303808e+17,epoch_ai_reported_train_flops
+SB-LM,2007,Language,Language modeling,milestone_indicator,1.0,1.4494464e+18,epoch_ai_reported_train_flops
+GNN,2008,Other,Binary classification,milestone_indicator,1.0,1614600000.0,epoch_ai_reported_train_flops
+Conditional Maximum Entropy Model (Gigaworld),2009,Language,Language modeling,milestone_indicator,1.0,1.0000000001e+18,epoch_ai_reported_train_flops
+ConvNet Processor,2009,Vision,Face detection,milestone_indicator,1.0,306000000000000.0,epoch_ai_reported_train_flops
+GPU DBNs,2009,Other,Miscellaneous image analysis,milestone_indicator,1.0,1000000000000000.0,epoch_ai_reported_train_flops
+LCNP LabelMe,2009,Vision,Object recognition,milestone_indicator,1.0,3295150080000000.0,epoch_ai_reported_train_flops
+LCNP MNIST,2009,Vision,Object recognition,milestone_indicator,1.0,4181852160000000.0,epoch_ai_reported_train_flops
+LCNP NORB,2009,Vision,Object recognition,milestone_indicator,1.0,2452090060800000.0,epoch_ai_reported_train_flops
+Long-Range Autonomous Off-Road Driving System,2009,Vision,Self-driving car,milestone_indicator,1.0,278721000000000.0,epoch_ai_reported_train_flops
+Two Stage Feature Extraction (MNIST),2009,Vision,Image classification,milestone_indicator,1.0,20754000000000.0,epoch_ai_reported_train_flops
+6-layer MLP (MNIST),2010,Vision,Character recognition (OCR),milestone_indicator,1.0,130788000000000.0,epoch_ai_reported_train_flops
+Feedforward NN,2010,Vision,Digit recognition,milestone_indicator,1.0,350000000000000.0,epoch_ai_reported_train_flops
+KN5 LM + RNN 400/10 (WSJ),2010,Speech,Transcription,milestone_indicator,1.0,1.7e+16,epoch_ai_reported_train_flops
+Pooling CNN (Caltech 101),2010,Vision,Image classification,milestone_indicator,1.0,1221124128768000.0,epoch_ai_reported_train_flops
+Pooling CNN (NORB),2010,Vision,Image classification,milestone_indicator,1.0,1456277227200000.0,epoch_ai_reported_train_flops
+RNN 1000/5 + RT09 LM (NIST RT05),2010,Speech,"Speech recognition (ASR),Transcription",milestone_indicator,1.0,5e+16,epoch_ai_reported_train_flops
+RNN 500/10 + RT09 LM (NIST RT05),2010,Speech,Transcription,milestone_indicator,1.0,1.25e+16,epoch_ai_reported_train_flops
+RNN LM,2010,Language,Language modeling,milestone_indicator,1.0,5.396e+16,epoch_ai_reported_train_flops
+iCCCP,2010,Vision,Object detection,milestone_indicator,1.0,1080000000000000.0,epoch_ai_reported_train_flops
+CNN Committee (MNIST),2011,Vision,Image classification,milestone_indicator,1.0,5.2e+16,epoch_ai_reported_train_flops
+CNN Committee (NIST),2011,Vision,Image classification,milestone_indicator,1.0,2.6e+16,epoch_ai_reported_train_flops
+CNN committee (traffic sign),2011,Vision,Image classification,milestone_indicator,1.0,991981425600000.0,epoch_ai_reported_train_flops
+Deep Autoencoders,2011,Vision,Image representation,milestone_indicator,1.0,3.672864e+16,epoch_ai_reported_train_flops
+High Performance CNN (NORB),2011,Vision,Image classification,milestone_indicator,1.0,2.57985e+16,epoch_ai_reported_train_flops
+AlexNet,2012,Vision,Image classification,milestone_indicator,1.0,4.7e+17,epoch_ai_reported_train_flops
+DNN EM segmentation,2012,Vision,Image segmentation,milestone_indicator,1.0,4.78e+17,epoch_ai_reported_train_flops
+DistBelief Speech,2012,Speech,Speech recognition (ASR),milestone_indicator,1.0,3.114e+17,epoch_ai_reported_train_flops
+Dropout (CIFAR),2012,Vision,Character recognition (OCR),milestone_indicator,1.0,4268700000000000.0,epoch_ai_reported_train_flops
+Dropout (ImageNet),2012,Vision,Image classification,milestone_indicator,1.0,2.731968e+17,epoch_ai_reported_train_flops
+Dropout (MNIST),2012,Vision,Character recognition (OCR),milestone_indicator,1.0,6039370800000000.0,epoch_ai_reported_train_flops
+LBL,2012,Language,Language modeling,milestone_indicator,1.0,501999999999999.94,epoch_ai_reported_train_flops
+LSTM LM,2012,Language,Language modeling,milestone_indicator,1.0,1.66e+16,epoch_ai_reported_train_flops
+MCDNN (MNIST),2012,Vision,"Character recognition (OCR),Image classification",milestone_indicator,1.0,1.57e+16,epoch_ai_reported_train_flops
+Unsupervised High-level Feature Learner,2012,Vision,Image classification,milestone_indicator,1.0,6e+17,epoch_ai_reported_train_flops

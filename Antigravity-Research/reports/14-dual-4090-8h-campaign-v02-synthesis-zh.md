@@ -25,11 +25,11 @@
 
 | 波次 / 协议 | 封存 GPU | 封存 CPU | 目标 | 登记失败 | 本地快照归档 |
 |---|---:|---:|---:|---:|---|
-| Primary (`server_8h_v02`) | `180` | `252` | `180+252` | `0`（历史 4 次 BF16 MoE 异常已重跑） | [primary_180_metadata](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/archives/primary_180_metadata) + `11.258 GB` SHA-256 核验 `sample_outputs` |
-| Wave 2 (`wave2_v02`) | `134` | `0` | `134` | `0` | [wave2_complete_snapshot](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/archives/wave2_complete_snapshot) |
-| Wave 3 (`wave3_v02`) | `157` | `0` | `157` | `0` | [wave3_complete_snapshot](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/archives/wave3_complete_snapshot)（`17 MB`） |
-| Wave 4 (`wave4_v02`) | `167` | `0` | `167` | `0` | [wave4_complete_snapshot](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/archives/wave4_complete_snapshot)（`18 MB`） |
-| Wave 5 (`wave5_v02`) | **`179`** | `0` | `179` | `0` | [wave5_complete_snapshot](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/archives/wave5_complete_snapshot)（`179/179` 全量封存） |
+| Primary (`server_8h_v02`) | `180` | `252` | `180+252` | `0`（历史 4 次 BF16 MoE 异常已重跑） | [primary_180_metadata](../experiments/server_8h_v02/archives/primary_180_metadata) + `11.258 GB` SHA-256 核验 `sample_outputs` |
+| Wave 2 (`wave2_v02`) | `134` | `0` | `134` | `0` | [wave2_complete_snapshot](../experiments/server_8h_v02/archives/wave2_complete_snapshot) |
+| Wave 3 (`wave3_v02`) | `157` | `0` | `157` | `0` | [wave3_complete_snapshot](../experiments/server_8h_v02/archives/wave3_complete_snapshot)（`17 MB`） |
+| Wave 4 (`wave4_v02`) | `167` | `0` | `167` | `0` | [wave4_complete_snapshot](../experiments/server_8h_v02/archives/wave4_complete_snapshot)（`18 MB`） |
+| Wave 5 (`wave5_v02`) | **`179`** | `0` | `179` | `0` | [wave5_complete_snapshot](../experiments/server_8h_v02/archives/wave5_complete_snapshot)（`179/179` 全量封存） |
 | **合计** | **`817`（去重 `810`）** | **`252`** | **`817+252`** | **`0`** | 全量 SQLite + Parquet + manifest + 曲线已备份；双卡 `0%/0%` 空闲 |
 
 - **协议增量说明（`176 → 180`）**：Primary 实际比 README 初版 `176` 条增加了 `V` 任务上 `11 LSTM` 与 `13 TF-4H` 的 `4` 条 LR 校准。
@@ -45,7 +45,7 @@
 
 ### 1.3 全局跨波次去重清单（`817 → 810`，`7` 组重复全部剔除）
 
-在 [unified_isoflop_analysis.py](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/unified_isoflop_analysis.py) v2 中按七元组 `(task_canon, model_id, scale, seed, world, lr, cap_f)` 全局去重（将 `W_Med` 归并至 `W512` 同一字节流），共剔除 **`7` 组**同条件复跑（保留作复现性证据，不计为独立种子）：
+在 [unified_isoflop_analysis.py](../experiments/server_8h_v02/unified_isoflop_analysis.py) v2 中按七元组 `(task_canon, model_id, scale, seed, world, lr, cap_f)` 全局去重（将 `W_Med` 归并至 `W512` 同一字节流），共剔除 **`7` 组**同条件复跑（保留作复现性证据，不计为独立种子）：
 
 | 保留记录 | 剔除重复 | `kept_end` | `dropped_end` | `|diff|` |
 |---|---|---:|---:|---:|
@@ -57,7 +57,7 @@
 | `wave3:W3C-W512-med-45-1709-lr2em3-chinch` | `wave4:W4B-W_Med-med-45-1709-lr0p0015` | `1.842596` | `1.842653` | `0.000057` |
 | `primary180:B3-W_Med-13-3911-lr7em4` | `wave4:W4B-W512-med-13-3911-lr0p0007-chinch` | `1.875663` | `1.882254` | `0.006591` |
 
-> **附带发现**：`med-13` 在高 `lr=1.5e-3` 下同配置 BF16 复跑波动达 `0.060 bit/B`（`~2.8%`），直接印证了高 LR 非确定性是 1% 预测目标的实质性误差源之一；另已通过 [chinchilla_lr_manifest_audit.json](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/chinchilla_lr_manifest_audit.json) 确认 `W3C` 命名中的 `lr2em3` 实际 `manifest.lr == 0.0015`（纯标签格式化四舍五入）。
+> **附带发现**：`med-13` 在高 `lr=1.5e-3` 下同配置 BF16 复跑波动达 `0.060 bit/B`（`~2.8%`），直接印证了高 LR 非确定性是 1% 预测目标的实质性误差源之一；另已通过 [chinchilla_lr_manifest_audit.json](../experiments/server_8h_v02/results/chinchilla_lr_manifest_audit.json) 确认 `W3C` 命名中的 `lr2em3` 实际 `manifest.lr == 0.0015`（纯标签格式化四舍五入）。
 
 ### 1.4 撤回、纠偏与外部审计状态台账
 
@@ -70,19 +70,19 @@
 | `W4A K=1 LSTM` 重评估差异 | `128` 个检查点中 `126` 个差异 `≤ 0.00077 bit`；仅 `2` 条低熵 `K=1 LSTM`（`w0: +0.02965`、`w3: +0.00251`）因 125 步递归放大了已保存 BF16 权重与训练态 FP32 的量化差 |
 | `W4C WN` 语料缩减对照 | `WN`（`128 MiB`）仍大于 `4.00e14 F` 消耗的 `25.5M–33.5M B`（重复率 `≤ 0.25×`），故实为**零重复下的小语料稳定性零对照**，而非多轮重复税实验 |
 | `live_analyze.py` 跨规模合并 Bug | Codex #11 发现 `task_model_summary` 缺 `scale` 合并了 `tiny` 与 `base`；**已修复并部署** |
-| Codex 6.3 Astra 第 14 轮 | 完成 **13 轮**独立审查后，第 14 轮返回 `Your workspace is out of credits`；未触碰任何凭证，保留 [codex_stdout.log](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/live_sync/checkin_20261226T024140Z/codex_stdout.log) 备查 |
+| Codex 6.3 Astra 第 14 轮 | 完成 **13 轮**独立审查后，第 14 轮返回 `Your workspace is out of credits`；未触碰任何凭证，保留 [codex_stdout.log](../experiments/server_8h_v02/live_sync/checkin_20261226T024140Z/codex_stdout.log) 备查 |
 
 ---
 
 ## 二、`W512` 等算力 vs 等暴露分离、消融协同与 `W5B` 权衡反转
 
-![Fig 16 — W512 Equal-FLOP vs Exposure Separation, TF Ablation Synergy & Controls](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig16_w512_isoflop_vs_exposure_and_ablation_synergy.png)
+![Fig 16 — W512 Equal-FLOP vs Exposure Separation, TF Ablation Synergy & Controls](../figures/fig16_w512_isoflop_vs_exposure_and_ablation_synergy.png)
 
-*图 16（[fig16_w512_isoflop_vs_exposure_and_ablation_synergy.png](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig16_w512_isoflop_vs_exposure_and_ablation_synergy.png)）：左，等 FLOP（`@1.98e14 F`）与等暴露（`@25.5M B`）效率分离；中，单变量 TF 消融与现代协同；右，`W5B` 精确同预算 `SlowDecay` 真实语言对照。*
+*图 16（[fig16_w512_isoflop_vs_exposure_and_ablation_synergy.png](../figures/fig16_w512_isoflop_vs_exposure_and_ablation_synergy.png)）：左，等 FLOP（`@1.98e14 F`）与等暴露（`@25.5M B`）效率分离；中，单变量 TF 消融与现代协同；右，`W5B` 精确同预算 `SlowDecay` 真实语言对照。*
 
 ### 2.1 等算力与等暴露效率的实质性分离（`W512 base, lr=1e-3, 3 seeds`）
 
-- 完整数据见 [unified_isoflop_report.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/unified_isoflop_report.md)。
+- 完整数据见 [unified_isoflop_report.md](../experiments/server_8h_v02/results/unified_isoflop_report.md)。
 - 在早期等算力 **`1.14e14 F`**：`12 GRU (2.0787) > 16 Mamba-2 (2.0878) > 14 TCN (2.0901) > 27 GDN (2.1692) > 46 Modern-MoE (2.1936) > 29 SSM-Attn (2.1962) > 11 LSTM (2.2167) > 45 Modern-TF (2.2756) >> 13 TF-4H (3.1080)`。
 - 在 **`4.00e14 F`** 单变量消融（基线 `13 TF-4H = 2.1086`）：**`24 RoPE (2.0277, -0.081)`**、**`23 SwiGLU (2.0383, -0.070)`**、**`17 MoE-2of8 (2.0099, -0.099)`**、`41 AttnRes-TF (2.0794)`、`20 MQA (2.0947)`、`15 TF-1H (2.1136)`、`21 GQA (2.1226)`、`22 Latent-KV (2.1445)`、`25 Post-LN (2.1707)`、`18 Tied-TF (2.2884)`。
 - **叠加协同**：**`45 Modern-TF (RoPE+SwiGLU) = 1.9819`**（超可加协同：`-0.127` vs `-0.081/-0.070`），**`46 Modern-MoE = 1.9197`**（`1e-3` 下几乎追平 `16 Mamba-2` `1.9149`）；在 **`W_Med`（`2.00e15 F`, `lr=1.5e-3`）** 上，`46 Modern-MoE` 更以 **`1.7308 bit/B`** 刷新全场最佳（对比 `16 Mamba-2` `1.7732`、`29 SSM-Attn` `1.8034`、`45 Modern-TF` `1.8302`、`13 TF-4H` `1.8940 @ 7e-4`）。
@@ -106,9 +106,9 @@
 
 ## 三、Chinchilla 3 种子等算力包络线、`W2048` 长上下文崩塌与 `WN` 对照
 
-![Fig 17 — Chinchilla 3-Seed Iso-FLOP Envelopes, W2048 Context Collapse & WN Control](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig17_chinchilla_3seed_envelopes_and_w2048_context.png)
+![Fig 17 — Chinchilla 3-Seed Iso-FLOP Envelopes, W2048 Context Collapse & WN Control](../figures/fig17_chinchilla_3seed_envelopes_and_w2048_context.png)
 
-*图 17（[fig17_chinchilla_3seed_envelopes_and_w2048_context.png](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig17_chinchilla_3seed_envelopes_and_w2048_context.png)）：左，`512 MiB` 流式语料去重后 Chinchilla 包络线；中，`W2048` 长上下文排名；右，`W4C WN` 语料缩减零对照。*
+*图 17（[fig17_chinchilla_3seed_envelopes_and_w2048_context.png](../figures/fig17_chinchilla_3seed_envelopes_and_w2048_context.png)）：左，`512 MiB` 流式语料去重后 Chinchilla 包络线；中，`W2048` 长上下文排名；右，`W4C WN` 语料缩减零对照。*
 
 - **Chinchilla `2.00e15 F` 去重结果**（严格区分 `scale` 与 `lr`）：
   - `11 LSTM` 呈现经典 U 型包络：**`med (1.6669±0.0041, 87.7M B)`** < `base (1.6840±0.0045, 339.0M B)` < `large (1.7766, 39.4M B)`。
@@ -126,17 +126,17 @@
 
 ## 四、工作记忆：`W4A` 捷径彻底撤回 vs `W5A` 零捷径双射 KV 绑定突破
 
-![Fig 18 — Working-Memory Shortcut Retraction vs Zero-Shortcut Bijective KV & SlowDecay](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig18_working_memory_shortcut_retraction_and_bijective_kv.png)
+![Fig 18 — Working-Memory Shortcut Retraction vs Zero-Shortcut Bijective KV & SlowDecay](../figures/fig18_working_memory_shortcut_retraction_and_bijective_kv.png)
 
-*图 18（[fig18_working_memory_shortcut_retraction_and_bijective_kv.png](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig18_working_memory_shortcut_retraction_and_bijective_kv.png)）：左，`W4A` `BoV*` 词袋捷径证伪（`0/248` 通过）；右，`W5A` 零捷径双射 KV 与 `SlowDecay` 联合门控热图（`lr=3e-3`，`27/164` 总通过含 `lr=1e-3`）。*
+*图 18（[fig18_working_memory_shortcut_retraction_and_bijective_kv.png](../figures/fig18_working_memory_shortcut_retraction_and_bijective_kv.png)）：左，`W4A` `BoV*` 词袋捷径证伪（`0/248` 通过）；右，`W5A` 零捷径双射 KV 与 `SlowDecay` 联合门控热图（`lr=3e-3`，`27/164` 总通过含 `lr=1e-3`）。*
 
 ### 4.1 撤回：`W2B / W3A / W4A`（`0 / 248` 通过真键值绑定门控）
 
-详见 [w4a_shortcut_counterfactual_audit.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/w4a_shortcut_counterfactual_audit.md)：在 `S_mem_v2` / `S_mem_k{1,2,4,8}`（有放回采样）上，精确 `BoV*` 词袋参考（完全忽略 `query_key` 与键）即可复现全部注意力模型表现，`W2B (0/24)`、`W3A (0/96)`、`W4A (0/128)` 最大正向 `ΔQSWAP` 仅 `0.0079 bit`、最大 `ΔKSHUF` 仅 `0.0060 bit`、`Q_FLIP ≤ 0.4%`。
+详见 [w4a_shortcut_counterfactual_audit.md](../experiments/server_8h_v02/results/w4a_shortcut_counterfactual_audit.md)：在 `S_mem_v2` / `S_mem_k{1,2,4,8}`（有放回采样）上，精确 `BoV*` 词袋参考（完全忽略 `query_key` 与键）即可复现全部注意力模型表现，`W2B (0/24)`、`W3A (0/96)`、`W4A (0/128)` 最大正向 `ΔQSWAP` 仅 `0.0079 bit`、最大 `ΔKSHUF` 仅 `0.0060 bit`、`Q_FLIP ≤ 0.4%`。
 
 ### 4.2 突破：`W5A` 全量 `164 / 164` 零捷径双射 KV（`27 / 164` 通过）
 
-详见 [w5a_bijective_counterfactual_audit.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/w5a_bijective_counterfactual_audit.md)。每序列无放回排列使 `BoV* == L0` 精确成立（`0.000000` 捷径比特），且 `query` 直置读出位 `127`。实现贝叶斯下界核验（`n=1,024` 留出集，零泄漏）：`bij4 = 0.3332 bit`（理论 `0.3656`），`bij8 = 0.3858 bit`（理论 `0.4268`），`bij16 = 0.5160 bit`（理论 `0.4817`）。
+详见 [w5a_bijective_counterfactual_audit.md](../experiments/server_8h_v02/results/w5a_bijective_counterfactual_audit.md)。每序列无放回排列使 `BoV* == L0` 精确成立（`0.000000` 捷径比特），且 `query` 直置读出位 `127`。实现贝叶斯下界核验（`n=1,024` 留出集，零泄漏）：`bij4 = 0.3332 bit`（理论 `0.3656`），`bij8 = 0.3858 bit`（理论 `0.4268`），`bij16 = 0.5160 bit`（理论 `0.4817`）。
 
 | 模型 | `bij4` (`3e-3` / `1e-3`) | `bij8` (`3e-3` / `1e-3`) | `bij16` (`3e-3`) | 合计真通过 |
 |---|---:|---:|---:|---:|
@@ -154,9 +154,9 @@
 
 ## 五、跨模态范式阶梯（视觉 `V`、合成世界 `S_*` 与经典 CPU `O`）
 
-![Fig 19 — Cross-Domain Paradigm Ladders: Vision, Synthetic Inductive Bias & CPU Classics](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig19_cross_domain_paradigm_ladders_and_cpu_refops.png)
+![Fig 19 — Cross-Domain Paradigm Ladders: Vision, Synthetic Inductive Bias & CPU Classics](../figures/fig19_cross_domain_paradigm_ladders_and_cpu_refops.png)
 
-*图 19（[fig19_cross_domain_paradigm_ladders_and_cpu_refops.png](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig19_cross_domain_paradigm_ladders_and_cpu_refops.png)）：左，CIFAR-10 等 FLOP 阶梯；中，非记忆合成归纳偏置世界；右，任务 `O` 经典 CPU 学习器 `Ref-Ops v0.2` 范围。*
+*图 19（[fig19_cross_domain_paradigm_ladders_and_cpu_refops.png](../figures/fig19_cross_domain_paradigm_ladders_and_cpu_refops.png)）：左，CIFAR-10 等 FLOP 阶梯；中，非记忆合成归纳偏置世界；右，任务 `O` 经典 CPU 学习器 `Ref-Ops v0.2` 范围。*
 
 - **视觉 `V`（CIFAR-10, `lr=1e-3`, 精确等 FLOP `@2.42e13 F`, 3 seeds）**：`34 AlexNet (27.8%) > 31 ConvNeXt (36.3%) > 7 Plain20 (39.4%) > 8 ResNet20 (39.7%) > 32 MLP-Mixer (41.2%) > 33 LeNet (42.7%) > 11 LSTM (44.0%) > 6 MLP (48.9%) > 13 TF-4H (57.0%) > 9 ViT-small (57.5%)`。在更高预算 **`4.97e14 F`** 时，`7 Plain20 (21.3%) > 8 ResNet20 (23.2%) > 13 TF-4H (31.5%) > 11 LSTM (35.3%) > 9 ViT (36.7%)`（`13` 反超 `11`）。
 - **合成归纳偏置世界（`W2B`, `@2.52e9 F`, 4 世界）**：`6 MLP` 在 `S_loc_v2 (+0.445b)`、`S_het_v2 (+0.478b)`、`S_mix_tau05 (+0.108b)` 上均遥遥领先 `13 TF-4H` 与 `8 ResNet20`（注：低 FLOP 下 `ResNet20` 仅得 `640` 样本暴露，`MLP` 为 `16,384`——凸显等 FLOP 与等暴露的巨大差异）。
@@ -166,13 +166,13 @@
 
 ## 六、零查表计算图结构律（`LOFO / LOSO / LOTO`）与 Goal E `1%` 误差预算
 
-![Fig 20 — Zero-Lookup Pre-Training Structural Law (LOFO/LOTO) & Goal E Error Budget](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig20_zero_lookup_law_lofo_loto_and_error_budget.png)
+![Fig 20 — Zero-Lookup Pre-Training Structural Law (LOFO/LOTO) & Goal E Error Budget](../figures/fig20_zero_lookup_law_lofo_loto_and_error_budget.png)
 
-*图 20（[fig20_zero_lookup_law_lofo_loto_and_error_budget.png](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/figures/fig20_zero_lookup_law_lofo_loto_and_error_budget.png)）：左，`W512 @ 1.98e14 F` 严格 `LOFO`；中，线性算力成本 `C(W512, 2.20b)` 的 `LOFO vs Rand5` 乐观偏差；右，对数尺度下的误差预算分解 vs `1%` 目标。*
+*图 20（[fig20_zero_lookup_law_lofo_loto_and_error_budget.png](../figures/fig20_zero_lookup_law_lofo_loto_and_error_budget.png)）：左，`W512 @ 1.98e14 F` 严格 `LOFO`；中，线性算力成本 `C(W512, 2.20b)` 的 `LOFO vs Rand5` 乐观偏差；右，对数尺度下的误差预算分解 vs `1%` 目标。*
 
 ### 6.1 零查表验证与跨模态单原语相关性
 
-完整结果见 [unified_efficiency_law_audit.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/unified_efficiency_law_audit.md)（`57` 个拓扑，**改名不变性 `max_abs_diff = 0.00e+00`**）：
+完整结果见 [unified_efficiency_law_audit.md](../experiments/server_8h_v02/results/unified_efficiency_law_audit.md)（`57` 个拓扑，**改名不变性 `max_abs_diff = 0.00e+00`**）：
 
 | 验证切分 | 最佳零查表特征集 | `n` | RMSE | 中位误差 | P90 | `≤1%` 覆盖 | `ρ` | `PairAcc` | `Rand5` 中位 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -204,11 +204,11 @@
 
 ## 七、可复现交付物与下一步行动
 
-- 核心脚本与结果均位于 [server_8h_v02](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02)：
-  - [unified_isoflop_analysis.py](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/unified_isoflop_analysis.py) → [unified_isoflop_report.json](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/unified_isoflop_report.json) / [.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/unified_isoflop_report.md)
-  - [fit_unified_efficiency_law.py](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/fit_unified_efficiency_law.py) → [unified_efficiency_law_audit.json](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/unified_efficiency_law_audit.json) / [.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/unified_efficiency_law_audit.md)
-  - [audit_mem_counterfactual.py](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/audit_mem_counterfactual.py) → [w4a_shortcut_counterfactual_audit.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/w4a_shortcut_counterfactual_audit.md) / [w5a_bijective_counterfactual_audit.md](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/results/w5a_bijective_counterfactual_audit.md)
-  - [generate_report14_figures.py](file:///Users/a/research/CGI%20asset/Architecture-Language/Antigravity-Research/experiments/server_8h_v02/generate_report14_figures.py) → `fig16–fig20`（全部 `220 DPI`，已逐张目视核验）。
+- 核心脚本与结果均位于 [server_8h_v02](../experiments/server_8h_v02)：
+  - [unified_isoflop_analysis.py](../experiments/server_8h_v02/unified_isoflop_analysis.py) → [unified_isoflop_report.json](../experiments/server_8h_v02/results/unified_isoflop_report.json) / [.md](../experiments/server_8h_v02/results/unified_isoflop_report.md)
+  - [fit_unified_efficiency_law.py](../experiments/server_8h_v02/fit_unified_efficiency_law.py) → [unified_efficiency_law_audit.json](../experiments/server_8h_v02/results/unified_efficiency_law_audit.json) / [.md](../experiments/server_8h_v02/results/unified_efficiency_law_audit.md)
+  - [audit_mem_counterfactual.py](../experiments/server_8h_v02/audit_mem_counterfactual.py) → [w4a_shortcut_counterfactual_audit.md](../experiments/server_8h_v02/results/w4a_shortcut_counterfactual_audit.md) / [w5a_bijective_counterfactual_audit.md](../experiments/server_8h_v02/results/w5a_bijective_counterfactual_audit.md)
+  - [generate_report14_figures.py](../experiments/server_8h_v02/generate_report14_figures.py) → `fig16–fig20`（全部 `220 DPI`，已逐张目视核验）。
 - **下一阶段最有信息价值的 3 个实验方向**：
   1. **补齐结构原语 V2**：在图提取器中直接从张量变换识别 *Delta-rule 覆写 vs 加法累积*、*相对旋转不变性（RoPE）* 及 *剔除聚合权点的串行算子深度*，重测 `W512+W2048 LOTO` 与 `41 AttnRes-TF`。
   2. **扩展 `GDN-SD` 真实语言多尺度 Chinchilla 与 `bij16` 预算扫描**：验证 `GDN-SD` 在 `W_Med / W2048 / 2.00e15 F` 下是否持续维持“长记忆强 + 无自然语言税”双优势。

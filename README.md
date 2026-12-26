@@ -4,6 +4,12 @@
 
 > 本仓库已与上层 `CGI asset` Git 仓库完全隔离。所有 Codex 只读目录均保持原貌、未作修改。
 
+## 训练效率、扩展规律与新架构设计
+
+- [研究结论与可证伪的设计提案](Scaling-Mechanisms/README.md) 比较基础效率、扩展优势与下游能力。
+- [计算方法](Scaling-Mechanisms/方法.md) 与 [逐组对照](Scaling-Mechanisms/对照索引.md) 提供训练成本、下界反转条件和敏感性。
+- [证据索引](Scaling-Mechanisms/证据索引.md) 与 [查询和追加](Scaling-Mechanisms/复用.md) 连接原始资料、复算结果与未处理项。
+
 ## 推荐阅读顺序（4 个核心入口）
 
 1. **后 Transformer 第一性原理与下一代架构蓝图**
@@ -13,10 +19,10 @@
    - `Neural-Efficiency/跨来源标定.md`
    - `Unified-Study/README.md`
    - `Design-Evidence/allinone.md`
-3. **Antigravity 综合实验与文献审查**
+3. **Antigravity 综合实验、Wave 6 收官与文献审查**
+   - `Antigravity-Research/reports/16-cycle6-wave6-empirical-synthesis-and-codex-reconciliation-zh.md`（**Wave 6 `260/260`、5× 缩放、重复税 `1×/2×/8×`、硬化 Law v2 与 Codex 六项复核对账**，配 `fig21–fig25`）
    - `Antigravity-Research/reports/14-dual-4090-8h-campaign-v02-synthesis-zh.md`
    - `Antigravity-Research/reports/15-critical-literature-review-mechanisms-and-compute-efficiency-zh.md`
-   - （Wave 6 `260/260` 完成后将补充 `Report 16` 与 `fig21–fig25`）
 4. **跨研究者对账、纠错与共识边界**
    - `Antigravity-Research/collaboration/CROSS-VALIDATION.md`
    - `Antigravity-Research/collaboration/DATA-CORRECTIONS.md`
@@ -46,7 +52,7 @@
 - **已纳入 Git 追踪（~312 MB）**：
   - 全部代码、测试、计算器、规范、报告、图表、文献矩阵、协作记录与 SHA-256 校验清单；
   - `Shared-Data/normalized/` 与各目录汇总 CSV/Parquet/JSON 结果表；
-  - Antigravity Wave 1–5 封存 SQLite 元数据与学习曲线、Wave 6 CPU 预览结果。
+  - Antigravity Wave 1–6 封存 SQLite 元数据、学习曲线、`val_probe_v03` 实时探针与 Wave 6 CPU 结果。
 - **通过 `.gitignore` 排除的原始/大体积二进制数据（~33.4 GiB）**：
   - Antigravity 原始逐样本输出与中间 BF16 权重离线备份：`primary_180_sample_outputs/`、`primary_intermediate_weights_offload/`、`smoke_out/`、`live_sync/`、`sealed_pdfs/`；
   - 可重建的本地数据库与下载缓存：`Antigravity-Research/data/universal_ice.sqlite`、`Shared-Data/raw/`；
@@ -59,8 +65,9 @@
 # 运行 Antigravity v0.2 数据库与零查表计算图元语测试（含 Cycle 1/2 SHA-256 冻结校验）
 python3 -m unittest Antigravity-Research/scripts/test_v02_database_and_graph.py
 
-# 从 Shared-Data/normalized/ 重建 Antigravity SQLite 数据库
-python3 Antigravity-Research/scripts/build_sqlite_and_manifest.py
+# 从 Shared-Data/normalized/ 同步 Antigravity SQLite 数据库并重建 SHA-256 清单
+python3 Antigravity-Research/scripts/sync_v02_sqlite.py
+python3 Antigravity-Research/scripts/rebuild_manifest.py
 ```
 
 ### 数据溯源说明

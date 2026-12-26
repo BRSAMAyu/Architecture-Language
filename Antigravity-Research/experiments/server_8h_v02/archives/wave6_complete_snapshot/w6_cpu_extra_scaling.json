@@ -1,0 +1,1773 @@
+{
+  "n_fits": 128,
+  "rows": [
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "NB",
+      "n_train": 2048,
+      "seed": 2713,
+      "err": 0.72266,
+      "nll_bits": 16.33921,
+      "ref_ops_v02": 25186304.0,
+      "wall_s": 3.67
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "NB",
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.70996,
+      "nll_bits": 16.14155,
+      "ref_ops_v02": 100745216.0,
+      "wall_s": 3.68
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "NB",
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.729,
+      "nll_bits": 16.45975,
+      "ref_ops_v02": 25186304.0,
+      "wall_s": 3.9
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "NB",
+      "n_train": 8192,
+      "seed": 2713,
+      "err": 0.71387,
+      "nll_bits": 16.2052,
+      "ref_ops_v02": 100745216.0,
+      "wall_s": 3.96
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "RF",
+      "n_train": 2048,
+      "seed": 2713,
+      "err": 0.62451,
+      "nll_bits": 2.69441,
+      "ref_ops_v02": 4086420542.094022,
+      "wall_s": 8.61
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "RF",
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.62354,
+      "nll_bits": 2.67974,
+      "ref_ops_v02": 4086420542.094022,
+      "wall_s": 8.71
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "RF",
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.63525,
+      "nll_bits": 2.68605,
+      "ref_ops_v02": 4086420542.094022,
+      "wall_s": 10.62
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "RF",
+      "n_train": 2048,
+      "seed": 2713,
+      "err": 0.62744,
+      "nll_bits": 2.69021,
+      "ref_ops_v02": 4086420542.094022,
+      "wall_s": 10.78
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "NB",
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.729,
+      "nll_bits": 16.45975,
+      "ref_ops_v02": 25186304.0,
+      "wall_s": 5.66
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "NB",
+      "n_train": 2048,
+      "seed": 2713,
+      "err": 0.72266,
+      "nll_bits": 16.33921,
+      "ref_ops_v02": 25186304.0,
+      "wall_s": 5.84
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "NB",
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.70996,
+      "nll_bits": 16.14155,
+      "ref_ops_v02": 100745216.0,
+      "wall_s": 5.56
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "NB",
+      "n_train": 8192,
+      "seed": 2713,
+      "err": 0.71387,
+      "nll_bits": 16.2052,
+      "ref_ops_v02": 100745216.0,
+      "wall_s": 6.22
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "RF",
+      "n_train": 8192,
+      "seed": 2713,
+      "err": 0.56934,
+      "nll_bits": 2.56096,
+      "ref_ops_v02": 18525106457.492897,
+      "wall_s": 29.38
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.51221,
+      "nll_bits": 1.29549,
+      "wall_s": 0.07
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.5083,
+      "nll_bits": 1.92413,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "RF",
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.58496,
+      "nll_bits": 2.53031,
+      "ref_ops_v02": 18525106457.492897,
+      "wall_s": 29.61
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.51221,
+      "nll_bits": 1.29549,
+      "wall_s": 0.06
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.51221,
+      "nll_bits": 1.29549,
+      "wall_s": 0.06
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.5083,
+      "nll_bits": 1.92413,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.51221,
+      "nll_bits": 1.29549,
+      "wall_s": 0.06
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.5083,
+      "nll_bits": 1.92413,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.5083,
+      "nll_bits": 1.92413,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49561,
+      "nll_bits": 2.55028,
+      "wall_s": 0.02
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49414,
+      "nll_bits": 1.22872,
+      "wall_s": 0.06
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49756,
+      "nll_bits": 1.7361,
+      "wall_s": 0.14
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49854,
+      "nll_bits": 1.01993,
+      "wall_s": 0.36
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49414,
+      "nll_bits": 1.22872,
+      "wall_s": 0.06
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49414,
+      "nll_bits": 1.22872,
+      "wall_s": 0.06
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49756,
+      "nll_bits": 1.7361,
+      "wall_s": 0.17
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49756,
+      "nll_bits": 1.7361,
+      "wall_s": 0.14
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49414,
+      "nll_bits": 1.22872,
+      "wall_s": 0.06
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49756,
+      "nll_bits": 1.7361,
+      "wall_s": 0.14
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.48486,
+      "nll_bits": 2.28422,
+      "wall_s": 0.01
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.49023,
+      "nll_bits": 1.08551,
+      "wall_s": 0.12
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 128,
+      "seed": 1709,
+      "err": 0.49316,
+      "nll_bits": 1.01687,
+      "wall_s": 0.3
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.48291,
+      "nll_bits": 1.20264,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.48438,
+      "nll_bits": 1.22255,
+      "wall_s": 0.27
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.479,
+      "nll_bits": 1.20621,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.46533,
+      "nll_bits": 1.52524,
+      "wall_s": 0.39
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.479,
+      "nll_bits": 1.20621,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.47949,
+      "nll_bits": 1.65874,
+      "wall_s": 0.43
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.47949,
+      "nll_bits": 1.65874,
+      "wall_s": 0.43
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.50391,
+      "nll_bits": 1.12022,
+      "wall_s": 0.01
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.48145,
+      "nll_bits": 1.00895,
+      "wall_s": 0.39
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.49512,
+      "nll_bits": 1.10373,
+      "wall_s": 0.1
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.49023,
+      "nll_bits": 1.20038,
+      "wall_s": 0.14
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.49023,
+      "nll_bits": 1.28588,
+      "wall_s": 0.24
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.4873,
+      "nll_bits": 1.18296,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.4917,
+      "nll_bits": 1.6414,
+      "wall_s": 0.39
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.4873,
+      "nll_bits": 1.18296,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.43262,
+      "nll_bits": 1.48259,
+      "wall_s": 0.41
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.43262,
+      "nll_bits": 1.48259,
+      "wall_s": 0.41
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.48486,
+      "nll_bits": 1.13549,
+      "wall_s": 0.01
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 512,
+      "seed": 1709,
+      "err": 0.50439,
+      "nll_bits": 1.01042,
+      "wall_s": 0.4
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.50684,
+      "nll_bits": 1.03655,
+      "wall_s": 0.15
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.5166,
+      "nll_bits": 1.06305,
+      "wall_s": 0.21
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.49072,
+      "nll_bits": 1.05793,
+      "wall_s": 0.39
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.13184,
+      "nll_bits": 0.60477,
+      "wall_s": 0.31
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.46729,
+      "nll_bits": 1.06949,
+      "wall_s": 0.57
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.46631,
+      "nll_bits": 1.09508,
+      "wall_s": 0.51
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.16797,
+      "nll_bits": 0.59831,
+      "wall_s": 0.86
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.46533,
+      "nll_bits": 0.9929,
+      "wall_s": 0.72
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.49609,
+      "nll_bits": 1.03873,
+      "wall_s": 0.01
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.48242,
+      "nll_bits": 1.01533,
+      "wall_s": 0.14
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.09082,
+      "nll_bits": 0.54876,
+      "wall_s": 0.4
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.29639,
+      "nll_bits": 0.89985,
+      "wall_s": 1.47
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.45459,
+      "nll_bits": 1.00662,
+      "wall_s": 0.2
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.35498,
+      "nll_bits": 0.92087,
+      "wall_s": 0.29
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.20605,
+      "nll_bits": 0.68708,
+      "wall_s": 0.57
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.32422,
+      "nll_bits": 0.88908,
+      "wall_s": 0.56
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.35986,
+      "nll_bits": 0.96354,
+      "wall_s": 0.84
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.45703,
+      "nll_bits": 0.99206,
+      "wall_s": 0.72
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.50781,
+      "nll_bits": 1.03472,
+      "wall_s": 0.01
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.4043,
+      "nll_bits": 0.96407,
+      "wall_s": 0.19
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.2915,
+      "nll_bits": 0.88175,
+      "wall_s": 1.48
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.05273,
+      "nll_bits": 0.49206,
+      "wall_s": 0.53
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.05127,
+      "nll_bits": 0.52224,
+      "wall_s": 0.26
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.32129,
+      "nll_bits": 0.87569,
+      "wall_s": 0.38
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.05078,
+      "nll_bits": 0.39357,
+      "wall_s": 0.75
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "RF",
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.57764,
+      "nll_bits": 2.61474,
+      "ref_ops_v02": 18525106457.492897,
+      "wall_s": 31.44
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.10645,
+      "nll_bits": 0.55362,
+      "wall_s": 0.6
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "RF",
+      "n_train": 8192,
+      "seed": 2713,
+      "err": 0.58398,
+      "nll_bits": 2.54531,
+      "ref_ops_v02": 18525106457.492897,
+      "wall_s": 31.57
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.50977,
+      "nll_bits": 1.017,
+      "wall_s": 0.02
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.15527,
+      "nll_bits": 0.63345,
+      "wall_s": 1.05
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.50244,
+      "nll_bits": 1.01062,
+      "wall_s": 0.19
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.48828,
+      "nll_bits": 1.01352,
+      "wall_s": 0.26
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.46826,
+      "nll_bits": 1.00602,
+      "wall_s": 0.53
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.45801,
+      "nll_bits": 1.02012,
+      "wall_s": 0.39
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.42725,
+      "nll_bits": 0.97838,
+      "wall_s": 1.17
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.44189,
+      "nll_bits": 0.99928,
+      "wall_s": 0.77
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.09668,
+      "nll_bits": 0.45197,
+      "wall_s": 1.6
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.45361,
+      "nll_bits": 1.02259,
+      "wall_s": 0.57
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.51074,
+      "nll_bits": 1.01375,
+      "wall_s": 0.01
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.22021,
+      "nll_bits": 0.78369,
+      "wall_s": 0.29
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.30273,
+      "nll_bits": 0.83293,
+      "wall_s": 1.09
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.42725,
+      "nll_bits": 0.96905,
+      "wall_s": 0.38
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.4375,
+      "nll_bits": 0.9824,
+      "wall_s": 1.12
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.04736,
+      "nll_bits": 0.33389,
+      "wall_s": 0.81
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 4096,
+      "seed": 1709,
+      "err": 0.31738,
+      "nll_bits": 0.85613,
+      "wall_s": 1.63
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.0542,
+      "nll_bits": 0.57745,
+      "wall_s": 0.53
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.11328,
+      "nll_bits": 0.68635,
+      "wall_s": 1.12
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.31055,
+      "nll_bits": 0.86875,
+      "wall_s": 0.76
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.51318,
+      "nll_bits": 1.00837,
+      "wall_s": 0.01
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 100
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.46729,
+      "nll_bits": 0.99757,
+      "wall_s": 0.29
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.0498,
+      "nll_bits": 0.39153,
+      "wall_s": 1.53
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 100
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.34619,
+      "nll_bits": 0.93746,
+      "wall_s": 0.41
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 7,
+        "max_iter": 300
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.05273,
+      "nll_bits": 0.32518,
+      "wall_s": 0.82
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 0,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.21484,
+      "nll_bits": 0.72169,
+      "wall_s": 2.09
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 100
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.42578,
+      "nll_bits": 0.97404,
+      "wall_s": 0.54
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 0
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.42285,
+      "nll_bits": 0.98095,
+      "wall_s": 2.07
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 15,
+        "max_iter": 300
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.05322,
+      "nll_bits": 0.45646,
+      "wall_s": 1.11
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 100
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.08887,
+      "nll_bits": 0.62615,
+      "wall_s": 0.8
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "LogReg",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.52197,
+      "nll_bits": 1.00939,
+      "wall_s": 0.01
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 31,
+        "max_iter": 300
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.05469,
+      "nll_bits": 0.43495,
+      "wall_s": 1.43
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "RF",
+      "cfg": {
+        "world": 1
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.40771,
+      "nll_bits": 0.97614,
+      "wall_s": 2.06
+    },
+    {
+      "kind": "hier_scale",
+      "task": "S_hier_d3",
+      "model": "H-GBDT",
+      "cfg": {
+        "world": 1,
+        "leaves": 63,
+        "max_iter": 300
+      },
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.06201,
+      "nll_bits": 0.42244,
+      "wall_s": 2.26
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "Linear-SVM",
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.78223,
+      "nll_bits": null,
+      "ref_ops_v02": 188774400000.0,
+      "wall_s": 105.57
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "Linear-SVM",
+      "n_train": 2048,
+      "seed": 2713,
+      "err": 0.77979,
+      "nll_bits": null,
+      "ref_ops_v02": 188774400000.0,
+      "wall_s": 106.55
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "Linear-SVM",
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.78223,
+      "nll_bits": null,
+      "ref_ops_v02": 188774400000.0,
+      "wall_s": 106.16
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "Linear-SVM",
+      "n_train": 2048,
+      "seed": 2713,
+      "err": 0.77979,
+      "nll_bits": null,
+      "ref_ops_v02": 188774400000.0,
+      "wall_s": 110.77
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "H-GBDT",
+      "n_train": 2048,
+      "seed": 2713,
+      "err": 0.61768,
+      "nll_bits": 2.71595,
+      "ref_ops_v02": 14133248000.0,
+      "wall_s": 151.65
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "H-GBDT",
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.61133,
+      "nll_bits": 2.69847,
+      "ref_ops_v02": 14133248000.0,
+      "wall_s": 156.4
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "H-GBDT",
+      "n_train": 2048,
+      "seed": 1709,
+      "err": 0.62109,
+      "nll_bits": 2.76587,
+      "ref_ops_v02": 14133248000.0,
+      "wall_s": 156.75
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "H-GBDT",
+      "n_train": 2048,
+      "seed": 2713,
+      "err": 0.61133,
+      "nll_bits": 2.68822,
+      "ref_ops_v02": 14133248000.0,
+      "wall_s": 158.47
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "H-GBDT",
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.5459,
+      "nll_bits": 2.235,
+      "ref_ops_v02": 33032192000.0,
+      "wall_s": 201.01
+    },
+    {
+      "kind": "raw_vis",
+      "task": "V",
+      "model": "H-GBDT",
+      "n_train": 8192,
+      "seed": 2713,
+      "err": 0.53564,
+      "nll_bits": 2.18635,
+      "ref_ops_v02": 33032192000.0,
+      "wall_s": 201.48
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "H-GBDT",
+      "n_train": 8192,
+      "seed": 1709,
+      "err": 0.5459,
+      "nll_bits": 2.235,
+      "ref_ops_v02": 33032192000.0,
+      "wall_s": 204.11
+    },
+    {
+      "kind": "raw_vis",
+      "task": "VP",
+      "model": "H-GBDT",
+      "n_train": 8192,
+      "seed": 2713,
+      "err": 0.53711,
+      "nll_bits": 2.2002,
+      "ref_ops_v02": 33032192000.0,
+      "wall_s": 205.61
+    }
+  ]
+}

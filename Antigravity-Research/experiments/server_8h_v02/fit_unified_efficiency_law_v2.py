@@ -193,8 +193,8 @@ def _ridge_loo_hardened(
     return preds
 
 
-def _load_c5_w512_curves() -> dict[int, dict[str, Any]]:
-    """Load exact deduplicated W512 base lr=0.001 curves directly from local Cycle 5 CSVs."""
+def _load_c5_w512_curves(include_wave6: bool = False) -> dict[int, dict[str, Any]]:
+    """Load exact deduplicated W512 base lr=0.001 curves directly from local Cycle 5 (+ optional Wave 6) CSVs."""
     csv_files = [
         ARCH_DIR / "primary_180_metadata/live_curves.csv",
         ARCH_DIR / "wave2_complete_snapshot/wave2_curves.csv",
@@ -202,6 +202,8 @@ def _load_c5_w512_curves() -> dict[int, dict[str, Any]]:
         ARCH_DIR / "wave4_complete_snapshot/wave4_curves.csv",
         ARCH_DIR / "wave5_complete_snapshot/wave5_curves.csv",
     ]
+    if include_wave6:
+        csv_files.append(ARCH_DIR / "wave6_complete_snapshot/wave6_curves.csv")
     by_job: dict[str, list[tuple[int, float, float]]] = {}
     meta: dict[str, tuple[int, str, str]] = {}
     for fp in csv_files:
@@ -209,7 +211,12 @@ def _load_c5_w512_curves() -> dict[int, dict[str, Any]]:
             continue
         with fp.open(encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                if r.get("task") != "W512" or r.get("is_gpu_parametric") != "1":
+                if r.get("task") != "W512":
+                    continue
+                is_w6 = ("wave6_curves.csv" in str(fp))
+                if not is_w6 and r.get("is_gpu_parametric") != "1":
+                    continue
+                if is_w6 and r.get("scale", "base") != "base":
                     continue
                 jid = r["job"]
                 if any(tag in jid for tag in ("-tiny-", "-med-", "-large-", "chinch")):
@@ -392,10 +399,13 @@ def _build_pattern_diagnostic_cards(feat_cache: dict[tuple[str, int, str], dict[
 def main() -> None:
     c5 = json.loads(UNIFIED_C5.read_text(encoding="utf-8"))
     w6 = json.loads(W6_UNI_JSON.read_text(encoding="utf-8")) if W6_UNI_JSON.exists() else None
-    w512_curves = _load_c5_w512_curves()
+    w512_curves = _load_c5_w512_curves(include_wave6=False)
+    w512_curves_plus_w6 = _load_c5_w512_curves(include_wave6=bool(w6)) if w6 else {}
 
     needed: set[tuple[str, int, str]] = set()
     for mid in w512_curves:
+        needed.add(("W512", mid, "base"))
+    for mid in w512_curves_plus_w6:
         needed.add(("W512", mid, "base"))
     for r in c5["w512_base_lr1e3"]:
         needed.add(("W512", int(r["model_id"]), "base"))
@@ -487,6 +497,33 @@ def main() -> None:
         _eval_suite_dual("W512_WindowScore_1.98e14_incl_LSTM", w512_audit_rows, "W_win_198", fsets_w512, log_target=False, n_total=n_w512_all),
         _eval_suite_dual("GoalE_C_W512_2.20bit_first_hit", w512_audit_rows, "log2_c220_first_hit", fsets_w512, is_log2_cost=True, n_total=n_w512_all),
     ]
+
+    # Companion C5+W6 (n=27) W512 common-coverage suites (adds 51..54 without altering exact n=23 C5 suites!)
+    if w512_curves_plus_w6:
+        w512_pw6_rows = []
+        for mid, ent in sorted(w512_curves_plus_w6.items()):
+            runs = ent["runs"]
+            def _agg_p(fn):
+                vs = [fn(r["pts"]) for r in runs]
+                vs = [v for v in vs if v is not None]
+                return float(np.mean(vs)) if vs else None
+            w512_pw6_rows.append({
+                "task": "W512", "model_id": mid, "model": ent["model"],
+                "family": ARCH_FAMILY_V2.get(mid, f"O_{mid}"),
+                "merged_family": _merged_family(mid),
+                "at_594e13_interp": _agg_p(lambda pts: _log_interp_eval(pts, 5.9433e13)),
+                "at_114e14_interp": _agg_p(lambda pts: _log_interp_eval(pts, 1.14e14)),
+                "at_19795e14_interp": _agg_p(lambda pts: _log_interp_eval(pts, 1.9795e14)),
+                "W_win_594": _agg_p(lambda pts: _window_integral_score(pts, 1.0e13, 5.9433e13, 2.0, 4.0)),
+                "feats": feat_cache[("W512", mid, "base")],
+            })
+        n_pw6 = len(w512_pw6_rows)
+        suites.extend([
+            _eval_suite_dual("C5plusW6_W512_5.94e13F_ALL_loglink", w512_pw6_rows, "at_594e13_interp", fsets_w512, log_target=True, n_total=n_pw6),
+            _eval_suite_dual("C5plusW6_W512_1.14e14F_loglink", w512_pw6_rows, "at_114e14_interp", fsets_w512, log_target=True, n_total=n_pw6),
+            _eval_suite_dual("C5plusW6_W512_1.9795e14F_loglink", w512_pw6_rows, "at_19795e14_interp", fsets_w512, log_target=True, n_total=n_pw6),
+            _eval_suite_dual("C5plusW6_W512_WindowScore_5.94e13_ALL", w512_pw6_rows, "W_win_594", fsets_w512, log_target=False, n_total=n_pw6),
+        ])
 
     # Byte W512 + W2048 LOTO & LOFO (using Wave 6 equal-budget W2048 when available!)
     byte_rows = []

@@ -1,0 +1,7022 @@
+{
+  "W6A-S_het_v2-46-w0-43000-lr0p003": {
+    "run_id": "9c73cda1f051ef1171280ff15b95bda47e7264b70827472123a79ea1a07445c8",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_het_v2-51-w1-43000-lr0p003": {
+    "run_id": "4a1012dc6ce4981fa02021ea6852866cd18cc30c5dd9ef2030363f66e975fe06",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_het_v2-54-w1-43000-lr0p003": {
+    "run_id": "54eb5698c370bfe949c4b0bc490ecd0baa36912f5cbf6aec92d1ab53f9b270e6",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-06-w1-42000-lr0p003": {
+    "run_id": "382cac8523363cf8e11f2fc9f08770b9d4da1d8ad5d9b1c427060040eabb1307",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 99328,
+      "dispatch_fwd_matrix": 99328,
+      "dispatch_fwd_scalar": 512,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 6,
+    "model_name": "MLP",
+    "params": {
+      "active": 25090,
+      "total": 25090,
+      "trainable": 25090
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-06-w3-42001-lr0p003": {
+    "run_id": "187dddc721d6f0a0f86c97514eaa3ad9c0f7bd7fd42837a52f6a386b81dc3f74",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 99328,
+      "dispatch_fwd_matrix": 99328,
+      "dispatch_fwd_scalar": 512,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 6,
+    "model_name": "MLP",
+    "params": {
+      "active": 25090,
+      "total": 25090,
+      "trainable": 25090
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-08-w1-42000-lr0p003": {
+    "run_id": "b168306f01d89961fc95a36df8e3a6d2206848437a9fa6e6c947371ccd708abf",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2525440,
+      "dispatch_fwd_matrix": 2525440,
+      "dispatch_fwd_scalar": 23552,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 8,
+    "model_name": "ResNet20",
+    "params": {
+      "active": 67642,
+      "total": 67642,
+      "trainable": 67642
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-11-w3-42001-lr0p003": {
+    "run_id": "f75c6f0bd93d539fdaa10882a7393ba00a66281974b6b0a6ca4397e091ac89ac",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2114048,
+      "dispatch_fwd_matrix": 2114048,
+      "dispatch_fwd_scalar": 1024,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 11,
+    "model_name": "LSTM",
+    "params": {
+      "active": 67906,
+      "total": 67906,
+      "trainable": 67906
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-31-w0-42000-lr0p003": {
+    "run_id": "3fa05d517d9b8cf0df55536e8fe3b1e0264919b8d40da3fe74d0f3497cbcc248",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3463680,
+      "dispatch_fwd_matrix": 3463680,
+      "dispatch_fwd_scalar": 15872,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 31,
+    "model_name": "ConvNeXt",
+    "params": {
+      "active": 219842,
+      "total": 219842,
+      "trainable": 219842
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-32-w3-42001-lr0p003": {
+    "run_id": "9bee5b84b3d76c2393eb569f918926de9b4cbd42fd182b554d35c0771ed9b9a0",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 18908160,
+      "dispatch_fwd_matrix": 18908160,
+      "dispatch_fwd_scalar": 98304,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 32,
+    "model_name": "MLP-Mixer",
+    "params": {
+      "active": 270914,
+      "total": 270914,
+      "trainable": 270914
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-45-w1-42000-lr0p003": {
+    "run_id": "4becdcf13fc8f4662a04360525776d4f030f7a6f3c3d3ff4b6cb37f5dfdb21a1",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-46-w3-42001-lr0p003": {
+    "run_id": "9aaba9cd8fc1874433a20abeff2a844ae0187f8e24e1ed283594d23c6d696b12",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-51-w1-42000-lr0p003": {
+    "run_id": "209b679596a678ad896244b973a72823c0d470dcc883a81dea1847ff1686c020",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-52-w0-42000-lr0p003": {
+    "run_id": "743e9ef74026578a4ac39f358241110da722c8c63bf6ccd48b2ddb87196977f6",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_loc_v2-46-w0-43000-lr0p003": {
+    "run_id": "587955435ec3a076dbdb7db8bde52462f0ca6b246be1e3c80750fe2681f6bc5a",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_loc_v2-54-w0-43000-lr0p003": {
+    "run_id": "483d632447b29cf5d70ad479409e4c183bb83b71daa20095d34d8ebec74f636c",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij16-51-w2-42601-lr0p003": {
+    "run_id": "943efd9e616d2f5bd7f0be351c38ef9744061a55d4c9ad17e2da53e3021698a7",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49532928,
+      "dispatch_fwd_matrix": 49532928,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 74776,
+      "total": 74776,
+      "trainable": 74776
+    },
+    "scale": "base",
+    "seed": 42601,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij16-52-w3-42601-lr0p003": {
+    "run_id": "a60442d6b68b292b2e6e3c3767e0db2ff475887179f2e418fe31bfbd95bfbd1c",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49795072,
+      "dispatch_fwd_matrix": 49795072,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 75288,
+      "total": 185880,
+      "trainable": 185880
+    },
+    "scale": "base",
+    "seed": 42601,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mem_bij4-51-w3-41401-lr0p003": {
+    "run_id": "e1e6346fd622dbf0ab4a1e69ba02f249caaad448ed37a4e22208a89a57169132",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49529856,
+      "dispatch_fwd_matrix": 49529856,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 73996,
+      "total": 73996,
+      "trainable": 73996
+    },
+    "scale": "base",
+    "seed": 41401,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mem_bij4-52-w3-41401-lr0p003": {
+    "run_id": "942755196b6aecfff136eac66a52f0161b8c3c4f572590f02691c16e1000e1df",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49792000,
+      "dispatch_fwd_matrix": 49792000,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 74508,
+      "total": 185100,
+      "trainable": 185100
+    },
+    "scale": "base",
+    "seed": 41401,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mem_bij8-52-w0-41800-lr0p003": {
+    "run_id": "b54e8ad988eaae778976332d9fc61ee61e5c0fbbe2f61495a7d0bd8256da6405",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49793024,
+      "dispatch_fwd_matrix": 49793024,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 74768,
+      "total": 185360,
+      "trainable": 185360
+    },
+    "scale": "base",
+    "seed": 41800,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij8-53-w2-41801-lr0p003": {
+    "run_id": "eb65bce4b153f10f50468bf98f0f01e55108507cb4f1426d20d17ba2a9344737",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66330624,
+      "dispatch_fwd_matrix": 66330624,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99400,
+      "total": 99400,
+      "trainable": 99400
+    },
+    "scale": "base",
+    "seed": 41801,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij8-54-w3-41801-lr0p003": {
+    "run_id": "5e8ab791c142ecb7572aa949e2e411307696c7b6d2d4313ea3483c25f232a870",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35653632,
+      "dispatch_fwd_matrix": 35653632,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 57224,
+      "total": 57224,
+      "trainable": 57224
+    },
+    "scale": "base",
+    "seed": 41801,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mix_tau05-48-w0-43000-lr0p003": {
+    "run_id": "5df1d93421aeba42be3cf2e0f86d1201220892c4a89fdd07587e183f26ddd1fe",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mix_tau05-54-w1-43000-lr0p003": {
+    "run_id": "d821de9f8dfef170d591e150f4cc6a53513f363ef2af88fd10a265f3c6b25cca",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-V-46-1709-lr0p001": {
+    "run_id": "bb97a281eb4dce355e9bdd54c056b5138d6b92ed239f205fc3ffefaef33f22ee",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 481304064,
+      "dispatch_fwd_matrix": 481304064,
+      "dispatch_fwd_scalar": 616448,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1787338,
+      "total": 3556810,
+      "trainable": 3556810
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-51-2713-lr0p001": {
+    "run_id": "a7524868401f5f6a427c52e1d1ece224bff357fab4cce4f39f40f51077d912b9",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 274005504,
+      "dispatch_fwd_matrix": 274005504,
+      "dispatch_fwd_scalar": 248832,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 903010,
+      "total": 903010,
+      "trainable": 903010
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-54-1709-lr0p001": {
+    "run_id": "95b21a6079bfebe7106f625ef0c1f23d61fd859c0bd1058c32f58811a054dbf8",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 121904640,
+      "dispatch_fwd_matrix": 121904640,
+      "dispatch_fwd_scalar": 172032,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 454858,
+      "total": 454858,
+      "trainable": 454858
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-31-1709-lr0p001": {
+    "run_id": "aa171494bcfd7a795c599c91cffc6eff577ddc6b6c771b24279843af75a3a626",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 55937536,
+      "dispatch_fwd_matrix": 55937536,
+      "dispatch_fwd_scalar": 253952,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 31,
+    "model_name": "ConvNeXt",
+    "params": {
+      "active": 222410,
+      "total": 222410,
+      "trainable": 222410
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-48-2713-lr0p001": {
+    "run_id": "da1ba5a88d37f5293d709176b129b150a59e1268652ce00b9983303224451e39",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 205168128,
+      "dispatch_fwd_matrix": 205168128,
+      "dispatch_fwd_scalar": 126976,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 609258,
+      "total": 609258,
+      "trainable": 609258
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-46-1709-lr0p003": {
+    "run_id": "193a29fd2530c61a93b86d89d5fdfc88f6691850da1fc555fe5306660f6e4ab2",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 40693137408,
+      "dispatch_fwd_matrix": 40693137408,
+      "dispatch_fwd_scalar": 149749760,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1874752,
+      "total": 3644224,
+      "trainable": 3644224
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-51-2713-lr0p003": {
+    "run_id": "4d8d97fc00acb953ead4d0e8b1228848e5c6bd667c11c4bd3727bc9e50f4bc3c",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 15336210432,
+      "dispatch_fwd_matrix": 15336210432,
+      "dispatch_fwd_scalar": 40468480,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-53-1709-lr0p003": {
+    "run_id": "cff7604b716750414fc5d1c98d47591ecf2c2da1f5807d9d27bd19c71e55bb35",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 40001132544,
+      "dispatch_fwd_matrix": 40001132544,
+      "dispatch_fwd_scalar": 55574528,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 1694080,
+      "total": 1694080,
+      "trainable": 1694080
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-53-2713-lr0p003": {
+    "run_id": "d650c544e5ace23e925f2b7a37923cacac9d599bdb8dcddde29712f80eeed311",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 40001132544,
+      "dispatch_fwd_matrix": 40001132544,
+      "dispatch_fwd_scalar": 55574528,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 1694080,
+      "total": 1694080,
+      "trainable": 1694080
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-54-2713-lr0p003": {
+    "run_id": "1c90153f2023915497d815e805626c627dd3c8e13566a9854b7859d77c102217",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 10468982784,
+      "dispatch_fwd_matrix": 10468982784,
+      "dispatch_fwd_scalar": 38010880,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-51-1709-lr0p003": {
+    "run_id": "5b39d95979c7c342a97f76a11328426a216be570dd6a6fec7011508e385e961d",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-51-3911-lr0p001": {
+    "run_id": "c0801f527a52dc07d07453c68746450f9d04231e480e44b3d69c49cbff0d8431",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 3911,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-52-2713-lr0p001": {
+    "run_id": "a6cd67b23669da6a79566252ec4d236072d80a0c3ea947d0c3d5b547b8baadde",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-53-1709-lr0p001": {
+    "run_id": "6933ad456d761a6c852d859f877fd36da750c3f9709279e1226b78e97dac6503",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5017491456,
+      "dispatch_fwd_matrix": 5017491456,
+      "dispatch_fwd_scalar": 7602176,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 1694080,
+      "total": 1694080,
+      "trainable": 1694080
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-53-2713-lr0p001": {
+    "run_id": "554439218685ceb78956cb5ff520092bbd1d2169edfa87dadf8c143bd2c6dc31",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5017491456,
+      "dispatch_fwd_matrix": 5017491456,
+      "dispatch_fwd_scalar": 7602176,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 1694080,
+      "total": 1694080,
+      "trainable": 1694080
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-53-3911-lr0p001": {
+    "run_id": "3e405317a525a27da07a764fc5f6a2ff1532aa520b13ea452e7b600d1af46960",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5017491456,
+      "dispatch_fwd_matrix": 5017491456,
+      "dispatch_fwd_scalar": 7602176,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 1694080,
+      "total": 1694080,
+      "trainable": 1694080
+    },
+    "scale": "base",
+    "seed": 3911,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-54-1709-lr0p001": {
+    "run_id": "0fe6307df3ae6a51b3af4bb2506a8ecbde64ca77aba4580f0eaf49c805bc6e28",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-54-1709-lr0p003": {
+    "run_id": "1708afb78269a42bc71f9fa5954c2720cdc7d307dbb53a1866b4923a118261c6",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-54-3911-lr0p003": {
+    "run_id": "1da9da7237e8d3288aecf350ce3cdc9e564e0c314ccd2d7128c945aa638baca7",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 3911,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-large-48-1709-lr0p001": {
+    "run_id": "6a9eb40a0a257b0ae8b241a5147ef1608cad1b270ddec582ed9de6ed571b1488",
+    "protocol": "wave6_v02",
+    "batch_size": 16,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 20128464896,
+      "dispatch_fwd_matrix": 20128464896,
+      "dispatch_fwd_scalar": 4849664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 8726400,
+      "total": 8726400,
+      "trainable": 8726400
+    },
+    "scale": "large",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-med-51-2713-lr0p0015": {
+    "run_id": "5783517052e261e105dfabda3206bf8168ade02925e66e5aa222b2acde9cd7d4",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 14884012032,
+      "dispatch_fwd_matrix": 14884012032,
+      "dispatch_fwd_scalar": 11976704,
+      "rel_err": 0.0
+    },
+    "lr": 0.0015,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 6120880,
+      "total": 6120880,
+      "trainable": 6120880
+    },
+    "scale": "med",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-med-54-1709-lr0p0015": {
+    "run_id": "67ba955ec81284e5a1689a23df399c4dc86dddb648fb7c601ef7eece7a2c4f4d",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 4630511616,
+      "dispatch_fwd_matrix": 4630511616,
+      "dispatch_fwd_scalar": 5373952,
+      "rel_err": 0.0
+    },
+    "lr": 0.0015,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 1969024,
+      "total": 1969024,
+      "trainable": 1969024
+    },
+    "scale": "med",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-51-1709-lr0p001": {
+    "run_id": "e7846f9f9829281ed7db7c46e4d84dd511d14ad516685b2c35e23436fd8fd06a",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_het_v2-45-w0-43000-lr0p003": {
+    "run_id": "d28ca5f905688e2ef24ae8871f45b8b607e1bff6c91cca7a65b2936ef91bd357",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_het_v2-48-w1-43000-lr0p003": {
+    "run_id": "03ed5889aaa3ceee71da7d5ffd6cbd56c0318173a50c4ecf954eadd14ec5f14d",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_het_v2-52-w1-43000-lr0p003": {
+    "run_id": "9aafc2023a79fb8133780065cee971b008ee09312e3ed9a3505f5def11b14558",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-08-w2-42001-lr0p003": {
+    "run_id": "a93704c34aa64d2dadb1814bd317c597d82e9373e567cffe6bbc5fc1e493e475",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2525440,
+      "dispatch_fwd_matrix": 2525440,
+      "dispatch_fwd_scalar": 23552,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 8,
+    "model_name": "ResNet20",
+    "params": {
+      "active": 67642,
+      "total": 67642,
+      "trainable": 67642
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-13-w0-42000-lr0p003": {
+    "run_id": "619349d7b40801e5f762767f449d7cff035c34a80f4b6565a0aa64a7b9f7fe60",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3228160,
+      "dispatch_fwd_matrix": 3228160,
+      "dispatch_fwd_scalar": 14336,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 13,
+    "model_name": "Transformer-4H",
+    "params": {
+      "active": 100802,
+      "total": 100802,
+      "trainable": 100802
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-31-w2-42001-lr0p003": {
+    "run_id": "2d813400fa646e311a6ad6883d7331477e2616975f3ba42c13b09de3b222c333",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3463680,
+      "dispatch_fwd_matrix": 3463680,
+      "dispatch_fwd_scalar": 15872,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 31,
+    "model_name": "ConvNeXt",
+    "params": {
+      "active": 219842,
+      "total": 219842,
+      "trainable": 219842
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-41-w0-42000-lr0p003": {
+    "run_id": "cc40774a94adacd5636afe833b1c129a3a9b7b3e1099d9dea54a6352442279a6",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3228160,
+      "dispatch_fwd_matrix": 3248640,
+      "dispatch_fwd_scalar": 14416,
+      "rel_err": 0.006344171292624901
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 41,
+    "model_name": "AttnRes-TF",
+    "params": {
+      "active": 100930,
+      "total": 100930,
+      "trainable": 100930
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-45-w2-42001-lr0p003": {
+    "run_id": "3040a0b824aa6fc81f8900dec80cd084888f349555fd24ebb4eabf4cace01181",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-47-w0-42000-lr0p003": {
+    "run_id": "5f5578d619d7a9f6e93a07d7b570cd7e04576de79df855153e1d2201bd66e322",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3019264,
+      "dispatch_fwd_matrix": 3019264,
+      "dispatch_fwd_scalar": 15360,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 47,
+    "model_name": "Mamba-2-SD",
+    "params": {
+      "active": 92738,
+      "total": 92738,
+      "trainable": 92738
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-47-w2-42001-lr0p003": {
+    "run_id": "d789846d10ebeea486870c826a7e8c4e5647f2f77f22d9a9281f8e0ad554bea3",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3019264,
+      "dispatch_fwd_matrix": 3019264,
+      "dispatch_fwd_scalar": 15360,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 47,
+    "model_name": "Mamba-2-SD",
+    "params": {
+      "active": 92738,
+      "total": 92738,
+      "trainable": 92738
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-48-w2-42001-lr0p003": {
+    "run_id": "dca81adeab09952f4cf49e59847c7e5f6897a15cc234b1ec21bcd392f86c3f3f",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-52-w2-42001-lr0p003": {
+    "run_id": "8fbe47ac6d5c3bf74dbbe7263f85c9f8ad8d2b9c28f566dacdeb0c148c971266",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_loc_v2-48-w1-43000-lr0p003": {
+    "run_id": "84b82b7935bace7457d2aab06bbae0766de748d89c2945cbeb68f8cf2968aac5",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_loc_v2-54-w1-43000-lr0p003": {
+    "run_id": "76200e404d4b529381143d41a145374d66463b319397abb71f92a73bdd59ccaa",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij16-51-w3-42601-lr0p003": {
+    "run_id": "cdff0a6d15d535f95ffa04f192bb0220cc26544b255dca2696aba13e87de8fc7",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49532928,
+      "dispatch_fwd_matrix": 49532928,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 74776,
+      "total": 74776,
+      "trainable": 74776
+    },
+    "scale": "base",
+    "seed": 42601,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mem_bij16-53-w1-42600-lr0p003": {
+    "run_id": "e4346debc48c9cd1418b42b166b716c6169ab0e3fefa90631909b63bc8445dcb",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66332672,
+      "dispatch_fwd_matrix": 66332672,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99920,
+      "total": 99920,
+      "trainable": 99920
+    },
+    "scale": "base",
+    "seed": 42600,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij16-53-w3-42601-lr0p003": {
+    "run_id": "0ea8f19766a410c5e9a4f4431c7118078ce583a8dee2871c37e0cc475d7ba030",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66332672,
+      "dispatch_fwd_matrix": 66332672,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99920,
+      "total": 99920,
+      "trainable": 99920
+    },
+    "scale": "base",
+    "seed": 42601,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mem_bij16-54-w3-42601-lr0p003": {
+    "run_id": "0099432872fef6374633f7a1927d8d7415c8204db2f57d8dfd4d3b39e2b099c2",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35655680,
+      "dispatch_fwd_matrix": 35655680,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 57744,
+      "total": 57744,
+      "trainable": 57744
+    },
+    "scale": "base",
+    "seed": 42601,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mem_bij4-52-w1-41400-lr0p003": {
+    "run_id": "669784e45cf4a1445f2b4b8b85a16fe430b30587d89e2a4e564f842e326ac1da",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49792000,
+      "dispatch_fwd_matrix": 49792000,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 74508,
+      "total": 185100,
+      "trainable": 185100
+    },
+    "scale": "base",
+    "seed": 41400,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij4-53-w3-41401-lr0p003": {
+    "run_id": "44c7ee370261e822e085fe0e49fa68ddd8e1a7aeb61adda8991c74f0c2d4bda7",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66329600,
+      "dispatch_fwd_matrix": 66329600,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99140,
+      "total": 99140,
+      "trainable": 99140
+    },
+    "scale": "base",
+    "seed": 41401,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mem_bij8-51-w1-41800-lr0p003": {
+    "run_id": "59e799bc4f6b2922e97b8854753de3d8cf9b8360112904787c1d30ca6e0d5baa",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49530880,
+      "dispatch_fwd_matrix": 49530880,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 74256,
+      "total": 74256,
+      "trainable": 74256
+    },
+    "scale": "base",
+    "seed": 41800,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij8-52-w2-41801-lr0p003": {
+    "run_id": "589c5790ada43022bdf1f921c81aa129e8d302734b414cda9914075c4bb2d605",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49793024,
+      "dispatch_fwd_matrix": 49793024,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 74768,
+      "total": 185360,
+      "trainable": 185360
+    },
+    "scale": "base",
+    "seed": 41801,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mix_tau05-46-w0-43000-lr0p003": {
+    "run_id": "eb05e8245acd7ba0db2221c2c2b9fd525009880e056e3fbe85782c161eb362aa",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mix_tau05-54-w0-43000-lr0p003": {
+    "run_id": "af2c4d2175d070ff094926ed4d6b22a94d2775b77d827dfa2189e6bc78ff0b5f",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-46-2713-lr0p001": {
+    "run_id": "f981ea8db51c8721a8d0fb1fe356a538746ef76aba20f1792610a14043778608",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 481304064,
+      "dispatch_fwd_matrix": 481304064,
+      "dispatch_fwd_scalar": 616448,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1787338,
+      "total": 3556810,
+      "trainable": 3556810
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-52-1709-lr0p001": {
+    "run_id": "3bb9292887a039c6826205c3ca1dbe3b2f1110c51c623f3d71e8dc205b789c80",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 274398720,
+      "dispatch_fwd_matrix": 274398720,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 904546,
+      "total": 1789282,
+      "trainable": 1789282
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-08-1709-lr0p001": {
+    "run_id": "0efb5d236c1066af0693875ef87d5fb14b8d5a1c1ee320e79615c896966f4746",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 162204160,
+      "dispatch_fwd_matrix": 162204160,
+      "dispatch_fwd_scalar": 753664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 8,
+    "model_name": "ResNet20",
+    "params": {
+      "active": 269722,
+      "total": 269722,
+      "trainable": 269722
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-45-1709-lr0p001": {
+    "run_id": "c04b5f4a9cbd22f0154ab47824fdfe4cb3d526769ddf7a4133ceb09234d639a8",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 480517632,
+      "dispatch_fwd_matrix": 480517632,
+      "dispatch_fwd_scalar": 614400,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 1784266,
+      "total": 1784266,
+      "trainable": 1784266
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-46-1709-lr0p001": {
+    "run_id": "95c2f556942dfa3de7cec917ec187c20e9f90150db6c311188ed62bc708f007b",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 481304064,
+      "dispatch_fwd_matrix": 481304064,
+      "dispatch_fwd_scalar": 616448,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1787338,
+      "total": 3556810,
+      "trainable": 3556810
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-52-1709-lr0p001": {
+    "run_id": "e1bf2fee38f5e5848b52129f1d503f6ab87d8ab73a17bdcda06ba3fca7f729b8",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 274398720,
+      "dispatch_fwd_matrix": 274398720,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 904546,
+      "total": 1789282,
+      "trainable": 1789282
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-51-1709-lr0p003": {
+    "run_id": "50ba4f9129baea010dfabd84af5f5dba4b720126753d05f618036e61be7cab78",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 15336210432,
+      "dispatch_fwd_matrix": 15336210432,
+      "dispatch_fwd_scalar": 40468480,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-54-1709-lr0p003": {
+    "run_id": "c064835aa5dc2b6ccc3fafb85b4bf823b0ffc0be515c742e12d3e633bab0713a",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 10468982784,
+      "dispatch_fwd_matrix": 10468982784,
+      "dispatch_fwd_scalar": 38010880,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-51-1709-lr0p001": {
+    "run_id": "224c60dd89350d30a9ee79b8926d8346899c8856afc1e7e4027464170465e502",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-51-3911-lr0p003": {
+    "run_id": "447e6cd37c4e3782a3b2f6be3b263cab448b1b97c9c6dfb7ab56f003c077a680",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 3911,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-52-2713-lr0p003": {
+    "run_id": "e0c00dd3561ebc12be663ee60ec21bbcfe794fe56f9a0acda6d31e8600b9b02d",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-53-1709-lr0p003": {
+    "run_id": "cffc4648041a6d2115bae1b245951aa4feda969f512a55568d0a867b2a713036",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5017491456,
+      "dispatch_fwd_matrix": 5017491456,
+      "dispatch_fwd_scalar": 7602176,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 1694080,
+      "total": 1694080,
+      "trainable": 1694080
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-53-2713-lr0p003": {
+    "run_id": "76cc0e6c679187bf44db9a023b0d8cfcd505415a6eb5d2ffc75ac9319cf9556d",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5017491456,
+      "dispatch_fwd_matrix": 5017491456,
+      "dispatch_fwd_scalar": 7602176,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 1694080,
+      "total": 1694080,
+      "trainable": 1694080
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-53-3911-lr0p003": {
+    "run_id": "8730c571018f29818f0dfd23d6ddad94502a15ffca792419e01108243427cb48",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5017491456,
+      "dispatch_fwd_matrix": 5017491456,
+      "dispatch_fwd_scalar": 7602176,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 1694080,
+      "total": 1694080,
+      "trainable": 1694080
+    },
+    "scale": "base",
+    "seed": 3911,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-54-2713-lr0p003": {
+    "run_id": "d034a65811444e0dd95b38861237cdf5b71ea5163d026ab04231340fa0ce6fe6",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-large-46-1709-lr0p001": {
+    "run_id": "d5f8df5933c1dabc6845846dd86069334904d28824ead7936f964a1f978fbfdc",
+    "protocol": "wave6_v02",
+    "batch_size": 16,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 60699967488,
+      "dispatch_fwd_matrix": 60699967488,
+      "dispatch_fwd_scalar": 53772288,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 25593600,
+      "total": 50956032,
+      "trainable": 50956032
+    },
+    "scale": "large",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-large-52-1709-lr0p001": {
+    "run_id": "b7fead871f269f951118e2b91272ce0dea9b5ca1639170cb1348dabe67e7201d",
+    "protocol": "wave6_v02",
+    "batch_size": 16,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35355361280,
+      "dispatch_fwd_matrix": 35355361280,
+      "dispatch_fwd_scalar": 23207936,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 15057744,
+      "total": 34079568,
+      "trainable": 34079568
+    },
+    "scale": "large",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-med-51-1709-lr0p0015": {
+    "run_id": "14d1df1cf6c8ef563e9461614ac29b25b6a27eef6631cc4a3e7ad08be1abcfce",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 14884012032,
+      "dispatch_fwd_matrix": 14884012032,
+      "dispatch_fwd_scalar": 11976704,
+      "rel_err": 0.0
+    },
+    "lr": 0.0015,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 6120880,
+      "total": 6120880,
+      "trainable": 6120880
+    },
+    "scale": "med",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-med-52-1709-lr0p0015": {
+    "run_id": "8ee81fdfc69bb2494f113f456e1ffd75d035b9d68b41348d53103bf47dd9917e",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 14896594944,
+      "dispatch_fwd_matrix": 14896594944,
+      "dispatch_fwd_scalar": 11993088,
+      "rel_err": 0.0
+    },
+    "lr": 0.0015,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 6127024,
+      "total": 13204912,
+      "trainable": 13204912
+    },
+    "scale": "med",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-52-1709-lr0p001": {
+    "run_id": "46986aaa1ef255d94f3db7df20d77791a20c941366595f0c1fc152d1a3cae074",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-11-w1-42000-lr0p003": {
+    "run_id": "5d6ed679ad43c5516bb7b7e88aef3ab7ba5fa4c36f28343c3e31aed653268f03",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2114048,
+      "dispatch_fwd_matrix": 2114048,
+      "dispatch_fwd_scalar": 1024,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 11,
+    "model_name": "LSTM",
+    "params": {
+      "active": 67906,
+      "total": 67906,
+      "trainable": 67906
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-13-w3-42001-lr0p003": {
+    "run_id": "efbb94b7fba1d5304bcb4f94a95fbefb7ca49a2223b848c7776033665ef67901",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3228160,
+      "dispatch_fwd_matrix": 3228160,
+      "dispatch_fwd_scalar": 14336,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 13,
+    "model_name": "Transformer-4H",
+    "params": {
+      "active": 100802,
+      "total": 100802,
+      "trainable": 100802
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-32-w1-42000-lr0p003": {
+    "run_id": "d7a99da853ff8fb2d3e902ea23f3568859b1d4955c939af07bad3389a9e1f2b9",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 18908160,
+      "dispatch_fwd_matrix": 18908160,
+      "dispatch_fwd_scalar": 98304,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 32,
+    "model_name": "MLP-Mixer",
+    "params": {
+      "active": 270914,
+      "total": 270914,
+      "trainable": 270914
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-41-w2-42001-lr0p003": {
+    "run_id": "4123ed8bf87b758e84f67553881d9b36738141862c0aff37ee28bbe4eb3e8315",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3228160,
+      "dispatch_fwd_matrix": 3248640,
+      "dispatch_fwd_scalar": 14416,
+      "rel_err": 0.006344171292624901
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 41,
+    "model_name": "AttnRes-TF",
+    "params": {
+      "active": 100930,
+      "total": 100930,
+      "trainable": 100930
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-46-w0-42000-lr0p003": {
+    "run_id": "38c5c157a26fb0628d7766b1d872249409c8a9787c966fe5cdc2eaf52bc3c3c9",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-48-w0-42000-lr0p003": {
+    "run_id": "537bfac321122a7b3b57f6f936f779549f6472f96f4d68e457d2bd386cd767ef",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-51-w2-42001-lr0p003": {
+    "run_id": "8a4b2089735fed99e625d677adbd0e5341cfe02b30d242296df0bd55070dab87",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-54-w0-42000-lr0p003": {
+    "run_id": "0e4f2f2ae2fea933313d46dfc3cc0821d35e99dbbef94f1b0fe5571ceadeafaa",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-54-w2-42001-lr0p003": {
+    "run_id": "fe7904dc9d8a98def623e1ae4ddd5e67b9040e9dd78f6c9527b134d687742f6d",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_loc_v2-45-w0-43000-lr0p003": {
+    "run_id": "1b89b5ee66be693e5acba623d063406d482a32183f3dd4a079e9b6c8bf7e62b6",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_loc_v2-48-w0-43000-lr0p003": {
+    "run_id": "8670d17d03074319a39e2cb68ee573b3e0a79e790c3c42342718ea12a996d1d5",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_loc_v2-52-w0-43000-lr0p003": {
+    "run_id": "c2518e225b25709115989a65217c4b31092047d2d2358043263185e914f08974",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij16-52-w0-42600-lr0p003": {
+    "run_id": "b53eb4930a1ed06bb2986020e631626fa2ac2dc667a9c221c07bafed25bc6cfe",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49795072,
+      "dispatch_fwd_matrix": 49795072,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 75288,
+      "total": 185880,
+      "trainable": 185880
+    },
+    "scale": "base",
+    "seed": 42600,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij16-54-w0-42600-lr0p003": {
+    "run_id": "539daf5eb98ca278ce1e27cb22b6232c2c82deaa4931ac42e88e165948e4a265",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35655680,
+      "dispatch_fwd_matrix": 35655680,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 57744,
+      "total": 57744,
+      "trainable": 57744
+    },
+    "scale": "base",
+    "seed": 42600,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij4-51-w0-41400-lr0p003": {
+    "run_id": "d5e88fe546ae69402317639c26ea0c3219d1b23d157e6c9dada409e24bbb5b14",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49529856,
+      "dispatch_fwd_matrix": 49529856,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 73996,
+      "total": 73996,
+      "trainable": 73996
+    },
+    "scale": "base",
+    "seed": 41400,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij4-53-w0-41400-lr0p003": {
+    "run_id": "d2d2da6ba125e070950772baa70d368dc6bc1362fa35a03df2775c4add1d9399",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66329600,
+      "dispatch_fwd_matrix": 66329600,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99140,
+      "total": 99140,
+      "trainable": 99140
+    },
+    "scale": "base",
+    "seed": 41400,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij4-54-w0-41400-lr0p003": {
+    "run_id": "7ba2822c3b629a55496abad882e75e9112c0bec460201e8b093621daf8eb70e3",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35652608,
+      "dispatch_fwd_matrix": 35652608,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 56964,
+      "total": 56964,
+      "trainable": 56964
+    },
+    "scale": "base",
+    "seed": 41400,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij4-54-w3-41401-lr0p003": {
+    "run_id": "728c567abc7ed6fcfc1d7e33ff0cc516cd9f86ba171a56a31a08e648c8a1123c",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35652608,
+      "dispatch_fwd_matrix": 35652608,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 56964,
+      "total": 56964,
+      "trainable": 56964
+    },
+    "scale": "base",
+    "seed": 41401,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mem_bij8-51-w3-41801-lr0p003": {
+    "run_id": "a28f72a16606eedb475caf6566f9bd1290b1a4dd4ab61c6b593f0cf980d5671c",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49530880,
+      "dispatch_fwd_matrix": 49530880,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 74256,
+      "total": 74256,
+      "trainable": 74256
+    },
+    "scale": "base",
+    "seed": 41801,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mem_bij8-53-w1-41800-lr0p003": {
+    "run_id": "0752891ec7584b72923e56d1fa35de7f993953d27e6567e4e2ce4e555f3e56dc",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66330624,
+      "dispatch_fwd_matrix": 66330624,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99400,
+      "total": 99400,
+      "trainable": 99400
+    },
+    "scale": "base",
+    "seed": 41800,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij8-54-w1-41800-lr0p003": {
+    "run_id": "3c4f3f24c669dfcb21f4c73bd1bf2dada41ef78780a64f95d626bac2627a908a",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35653632,
+      "dispatch_fwd_matrix": 35653632,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 57224,
+      "total": 57224,
+      "trainable": 57224
+    },
+    "scale": "base",
+    "seed": 41800,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mix_tau05-45-w1-43000-lr0p003": {
+    "run_id": "68c17846f2832adef80dc5e245feaed233a7b8ee1f820da611648e38309b292d",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mix_tau05-51-w0-43000-lr0p003": {
+    "run_id": "c8fec615a62edd90b7b2a3db71d5aabbbaea19b5fe1367a9fece1ed4cc007c04",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mix_tau05-52-w0-43000-lr0p003": {
+    "run_id": "94aef0057e4a46e38cf3622aa70e7c971559c8defde18e79d5013d76367c2ea7",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-47-2713-lr0p001": {
+    "run_id": "ab6a7fe4efa19963215d1ad8eb5275e8a18c0e9d705e002671cf0323426ac195",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 420298240,
+      "dispatch_fwd_matrix": 420298240,
+      "dispatch_fwd_scalar": 712704,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 47,
+    "model_name": "Mamba-2-SD",
+    "params": {
+      "active": 1546186,
+      "total": 1546186,
+      "trainable": 1546186
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-52-2713-lr0p001": {
+    "run_id": "d57fecfd7a389da84c8b33b4c44b4d2cf7ffc78c385ed60319bef3334332fe14",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 274398720,
+      "dispatch_fwd_matrix": 274398720,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 904546,
+      "total": 1789282,
+      "trainable": 1789282
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-08-2713-lr0p001": {
+    "run_id": "0e5338491bec6ea3a5dca11a243a794b2f25761dd606e6d5701f51ffdc94886e",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 162204160,
+      "dispatch_fwd_matrix": 162204160,
+      "dispatch_fwd_scalar": 753664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 8,
+    "model_name": "ResNet20",
+    "params": {
+      "active": 269722,
+      "total": 269722,
+      "trainable": 269722
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-45-2713-lr0p001": {
+    "run_id": "88404e899bfd0fe2372b88a113c2472e0e93ce5445d7082f8d218695b6956d83",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 480517632,
+      "dispatch_fwd_matrix": 480517632,
+      "dispatch_fwd_scalar": 614400,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 1784266,
+      "total": 1784266,
+      "trainable": 1784266
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-47-1709-lr0p001": {
+    "run_id": "3dc979403a362d3945a25a612a4fdfd7324f9c6f2dd78dbeb87f03d3d84de05d",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 420298240,
+      "dispatch_fwd_matrix": 420298240,
+      "dispatch_fwd_scalar": 712704,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 47,
+    "model_name": "Mamba-2-SD",
+    "params": {
+      "active": 1546186,
+      "total": 1546186,
+      "trainable": 1546186
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-51-1709-lr0p001": {
+    "run_id": "88ea37a9ab3563f36190b931b23e08bb6ca8ab39406b14770f2bb7907124fe6b",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 274005504,
+      "dispatch_fwd_matrix": 274005504,
+      "dispatch_fwd_scalar": 248832,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 903010,
+      "total": 903010,
+      "trainable": 903010
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-54-1709-lr0p001": {
+    "run_id": "ac4beec30379dd53db0b40f6e7027ac2b977927de1afd0e6599f1f765d8b4ed5",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 121904640,
+      "dispatch_fwd_matrix": 121904640,
+      "dispatch_fwd_scalar": 172032,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 454858,
+      "total": 454858,
+      "trainable": 454858
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-52-1709-lr0p003": {
+    "run_id": "12abee4a219276e25977d414798e2975868099d9d8d10c579d9b68424cd8a8d3",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 15348793344,
+      "dispatch_fwd_matrix": 15348793344,
+      "dispatch_fwd_scalar": 40501248,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-51-2713-lr0p001": {
+    "run_id": "c6a5ba2969728c67726aaf5ead9492dd47c6a2aef97cd0facc33f9f297b10148",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-52-1709-lr0p001": {
+    "run_id": "696d6b1b7761a57ff64ee57870923ccfbc65456b67ed8c1a8f98b3eec67464fe",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-52-3911-lr0p001": {
+    "run_id": "08bdcd74e00866c2a097e4cf87c2c22261cb123f58d684f48ea07466a7bb177b",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 3911,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-54-2713-lr0p001": {
+    "run_id": "508c2741acb7ced8af52b443497576671940c5ae42385ff7749ace2a398d7bb0",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-11-1709-lr0p001": {
+    "run_id": "7afe0772159d8f9804be868facc9716fd2e62fbd61a105edbc380b1b22aa145e",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2013265920,
+      "dispatch_fwd_matrix": 2013265920,
+      "dispatch_fwd_scalar": 262144,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 11,
+    "model_name": "LSTM",
+    "params": {
+      "active": 1020800,
+      "total": 1020800,
+      "trainable": 1020800
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-11-2713-lr0p001": {
+    "run_id": "d9b29f85fad46e9b01182f1e176cd71ffe48bfe1ef284287fcad4234b4603af9",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2013265920,
+      "dispatch_fwd_matrix": 2013265920,
+      "dispatch_fwd_scalar": 262144,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 11,
+    "model_name": "LSTM",
+    "params": {
+      "active": 1020800,
+      "total": 1020800,
+      "trainable": 1020800
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-13-1709-lr0p001": {
+    "run_id": "587d5a182a1cc1a6c865f43b6915b18586e81302026f9b4726dc83b5639387d7",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5335154688,
+      "dispatch_fwd_matrix": 5335154688,
+      "dispatch_fwd_scalar": 13303808,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 13,
+    "model_name": "Transformer-4H",
+    "params": {
+      "active": 1973824,
+      "total": 1973824,
+      "trainable": 1973824
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-13-2713-lr0p001": {
+    "run_id": "463eac43ca638a7ae62c79a166b6c0a44813bc1c4e549ae384dbd9642e0ec9f1",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5335154688,
+      "dispatch_fwd_matrix": 5335154688,
+      "dispatch_fwd_scalar": 13303808,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 13,
+    "model_name": "Transformer-4H",
+    "params": {
+      "active": 1973824,
+      "total": 1973824,
+      "trainable": 1973824
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-16-1709-lr0p001": {
+    "run_id": "853376f26a70855c087baedc02df38544a24e7ccbd0a19be8ae1485afd29186f",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 4911603712,
+      "dispatch_fwd_matrix": 4911603712,
+      "dispatch_fwd_scalar": 5701632,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 16,
+    "model_name": "Mamba-2",
+    "params": {
+      "active": 1633600,
+      "total": 1633600,
+      "trainable": 1633600
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-16-2713-lr0p001": {
+    "run_id": "ad4b8340d0c76bb492e6a5455fc6492eeee141208e3e34ff3d367f890455f7ea",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 4911603712,
+      "dispatch_fwd_matrix": 4911603712,
+      "dispatch_fwd_scalar": 5701632,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 16,
+    "model_name": "Mamba-2",
+    "params": {
+      "active": 1633600,
+      "total": 1633600,
+      "trainable": 1633600
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-45-1709-lr0p001": {
+    "run_id": "a8efa9548732793bc03718c6ec4102bc71506a9f9c25c4588ed14b84b68763d8",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5335154688,
+      "dispatch_fwd_matrix": 5335154688,
+      "dispatch_fwd_scalar": 12255232,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 1871680,
+      "total": 1871680,
+      "trainable": 1871680
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-45-2713-lr0p001": {
+    "run_id": "3564db78f4580826e51fb0ae3a25659c57a6f0af41723d024042004eb14720e4",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5335154688,
+      "dispatch_fwd_matrix": 5335154688,
+      "dispatch_fwd_scalar": 12255232,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 1871680,
+      "total": 1871680,
+      "trainable": 1871680
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-46-1709-lr0p001": {
+    "run_id": "4605aa454ac98709285ff2dd41cb265e871477f843c50b1faf356e3ce367af45",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5341446144,
+      "dispatch_fwd_matrix": 5341446144,
+      "dispatch_fwd_scalar": 12271616,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1874752,
+      "total": 3644224,
+      "trainable": 3644224
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-46-2713-lr0p001": {
+    "run_id": "b80a508ba37fa7ce879787aa5a5a3d5e018d584976ca764149dfcea125c22350",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5341446144,
+      "dispatch_fwd_matrix": 5341446144,
+      "dispatch_fwd_scalar": 12271616,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1874752,
+      "total": 3644224,
+      "trainable": 3644224
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-48-2713-lr0p001": {
+    "run_id": "b5b1ee56d1b6769ddfbca676a519ca76dda622a0c3a2c9d2606ce8e7973c257f",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1723072512,
+      "dispatch_fwd_matrix": 1723072512,
+      "dispatch_fwd_scalar": 1015808,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 696672,
+      "total": 696672,
+      "trainable": 696672
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-51-2713-lr0p001": {
+    "run_id": "5fcca1d97d6556e6ff9b686ec013fdc9fc089c01bc29f340c61e592c4fba4279",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-52-2713-lr0p001": {
+    "run_id": "583a8acc6f22fac042d1befa941c26a4017f9036e4fc8eff22f3069327330dc8",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-13-1709-lr0p001": {
+    "run_id": "d69e30371860d0c5f96cd40ebb71a6074b84eea09ddcbc7ada34de64e15a4049",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5335154688,
+      "dispatch_fwd_matrix": 5335154688,
+      "dispatch_fwd_scalar": 13303808,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 13,
+    "model_name": "Transformer-4H",
+    "params": {
+      "active": 1973824,
+      "total": 1973824,
+      "trainable": 1973824
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-16-1709-lr0p001": {
+    "run_id": "7d9d3bc4a5c8d745470ff945f10df23eeb5642d90036bafb73ebc31c07d58abc",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 4911603712,
+      "dispatch_fwd_matrix": 4911603712,
+      "dispatch_fwd_scalar": 5701632,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 16,
+    "model_name": "Mamba-2",
+    "params": {
+      "active": 1633600,
+      "total": 1633600,
+      "trainable": 1633600
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-45-1709-lr0p001": {
+    "run_id": "e75c2c470dc030c9a0e3c2b95757de3fbacad09af7886b58b2ddc17ad3fac8a0",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5335154688,
+      "dispatch_fwd_matrix": 5335154688,
+      "dispatch_fwd_scalar": 12255232,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 1871680,
+      "total": 1871680,
+      "trainable": 1871680
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-46-1709-lr0p001": {
+    "run_id": "ff080ef3d9977b7e82f66274adb5d2350cdf9962d4d6bc465316c1777f204336",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5341446144,
+      "dispatch_fwd_matrix": 5341446144,
+      "dispatch_fwd_scalar": 12271616,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1874752,
+      "total": 3644224,
+      "trainable": 3644224
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-48-1709-lr0p001": {
+    "run_id": "2f0cb4c3cba6a812acbc0923d870c70a16883780cfcc9c672bd2ca93cb287c1e",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1723072512,
+      "dispatch_fwd_matrix": 1723072512,
+      "dispatch_fwd_scalar": 1015808,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 696672,
+      "total": 696672,
+      "trainable": 696672
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_het_v2-45-w1-43000-lr0p003": {
+    "run_id": "8da1dbe1cc2e867ce9785094ce4f043474192e8c0dde1ffeeea200a68ac59792",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_het_v2-48-w0-43000-lr0p003": {
+    "run_id": "33fe4bca6244a3e8c02bfebf8af4726c84acee4dbce2c63374596ee0ad7a1538",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_het_v2-52-w0-43000-lr0p003": {
+    "run_id": "1748484cf65cbeaab7466d97cd9770f4cdd2f4e6cfd8ca70997b141f2c704043",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-08-w3-42001-lr0p003": {
+    "run_id": "60ad712cc7c0cb4f3edfd6a0241ea93db0fb3649118e56a09b5c434b81e808a7",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2525440,
+      "dispatch_fwd_matrix": 2525440,
+      "dispatch_fwd_scalar": 23552,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 8,
+    "model_name": "ResNet20",
+    "params": {
+      "active": 67642,
+      "total": 67642,
+      "trainable": 67642
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-13-w1-42000-lr0p003": {
+    "run_id": "5029b2f966d4a02a1c1985b655a699b06eed2c30e48242e7b251bbeb4d41e1ba",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3228160,
+      "dispatch_fwd_matrix": 3228160,
+      "dispatch_fwd_scalar": 14336,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 13,
+    "model_name": "Transformer-4H",
+    "params": {
+      "active": 100802,
+      "total": 100802,
+      "trainable": 100802
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-31-w3-42001-lr0p003": {
+    "run_id": "896db43dfc82b40addeb83e75ef2f6d919f1935abb961716b3d04f098adcf1aa",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3463680,
+      "dispatch_fwd_matrix": 3463680,
+      "dispatch_fwd_scalar": 15872,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 31,
+    "model_name": "ConvNeXt",
+    "params": {
+      "active": 219842,
+      "total": 219842,
+      "trainable": 219842
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-41-w1-42000-lr0p003": {
+    "run_id": "a6989e3337285da4a8cae1633771e7e90ff69ba733cbb9880250890a07885f2c",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3228160,
+      "dispatch_fwd_matrix": 3248640,
+      "dispatch_fwd_scalar": 14416,
+      "rel_err": 0.006344171292624901
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 41,
+    "model_name": "AttnRes-TF",
+    "params": {
+      "active": 100930,
+      "total": 100930,
+      "trainable": 100930
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-45-w3-42001-lr0p003": {
+    "run_id": "ca3c907cfb18c7822d7e0c5425d69e0fd0b1c84491db686aa37cdae627f46e36",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-47-w1-42000-lr0p003": {
+    "run_id": "275b1ff625d6b7d1d1f94b63248f6b5f19205f28de63551581583c6a436834ec",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3019264,
+      "dispatch_fwd_matrix": 3019264,
+      "dispatch_fwd_scalar": 15360,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 47,
+    "model_name": "Mamba-2-SD",
+    "params": {
+      "active": 92738,
+      "total": 92738,
+      "trainable": 92738
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-47-w3-42001-lr0p003": {
+    "run_id": "330bdd48bca49f5612905cd6c0fdbf31df379da2966fb4b5f71116a84ee6fd01",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3019264,
+      "dispatch_fwd_matrix": 3019264,
+      "dispatch_fwd_scalar": 15360,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 47,
+    "model_name": "Mamba-2-SD",
+    "params": {
+      "active": 92738,
+      "total": 92738,
+      "trainable": 92738
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-51-w0-42000-lr0p003": {
+    "run_id": "a0d274c2f5998a66c92eb5724a985de7ffa2a5b79065641ed3f0af8094ab71fe",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-52-w1-42000-lr0p003": {
+    "run_id": "a2c8e021ee31a10c4367495ab3ff5097a53502b9dac8238fcd0eab3e79109f93",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_loc_v2-51-w1-43000-lr0p003": {
+    "run_id": "7eb4357415e9148d16f3c85663c5127ff5c10c7ea64c1525d1c2f77855806904",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij16-51-w0-42600-lr0p003": {
+    "run_id": "61056f9557d3de035794a8a51e4a220987708a0e7adb79388003eeb068a2a667",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49532928,
+      "dispatch_fwd_matrix": 49532928,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 74776,
+      "total": 74776,
+      "trainable": 74776
+    },
+    "scale": "base",
+    "seed": 42600,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij16-53-w0-42600-lr0p003": {
+    "run_id": "1e8ad65a3845cac8444d55f13b234ede30bb2f7609658279cee2747966a6b361",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66332672,
+      "dispatch_fwd_matrix": 66332672,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99920,
+      "total": 99920,
+      "trainable": 99920
+    },
+    "scale": "base",
+    "seed": 42600,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij16-53-w2-42601-lr0p003": {
+    "run_id": "81cf2021ff7f29b367ce65d68e184dd2c287bed7c984736e6673ad46eea1a891",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66332672,
+      "dispatch_fwd_matrix": 66332672,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99920,
+      "total": 99920,
+      "trainable": 99920
+    },
+    "scale": "base",
+    "seed": 42601,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij16-54-w2-42601-lr0p003": {
+    "run_id": "76864c0ad691548e59073032329a86d3b934b35a34a5db8413aa45558edf6efd",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35655680,
+      "dispatch_fwd_matrix": 35655680,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 57744,
+      "total": 57744,
+      "trainable": 57744
+    },
+    "scale": "base",
+    "seed": 42601,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij4-52-w0-41400-lr0p003": {
+    "run_id": "505727d7d562492cb5ab366b77e05cdd1e77e107da2419016a4b565179418210",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49792000,
+      "dispatch_fwd_matrix": 49792000,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 74508,
+      "total": 185100,
+      "trainable": 185100
+    },
+    "scale": "base",
+    "seed": 41400,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij4-53-w2-41401-lr0p003": {
+    "run_id": "a362a1b31d86d1f825d75b72204c99e5ea2c1298b3865ecddf0840df472b00e9",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66329600,
+      "dispatch_fwd_matrix": 66329600,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99140,
+      "total": 99140,
+      "trainable": 99140
+    },
+    "scale": "base",
+    "seed": 41401,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij8-51-w0-41800-lr0p003": {
+    "run_id": "f0f3a1006866e75adad007f593343ea5eae3078c5b7312e6faa46cf6683d2fa5",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49530880,
+      "dispatch_fwd_matrix": 49530880,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 74256,
+      "total": 74256,
+      "trainable": 74256
+    },
+    "scale": "base",
+    "seed": 41800,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij8-52-w3-41801-lr0p003": {
+    "run_id": "61ac91e4536e8c4363ba078a72398ef898652eb90eb0cd9d6ef84b9ed2bfb8c8",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49793024,
+      "dispatch_fwd_matrix": 49793024,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 74768,
+      "total": 185360,
+      "trainable": 185360
+    },
+    "scale": "base",
+    "seed": 41801,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mix_tau05-51-w1-43000-lr0p003": {
+    "run_id": "9153b23414c1d1f43d3a452915e59528dc7dd2cacfd10486c99457498ae6c972",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mix_tau05-52-w1-43000-lr0p003": {
+    "run_id": "8beeb66af96b7decafaa46507362b253bccbab112085de628443472c644c3636",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-V-48-1709-lr0p001": {
+    "run_id": "da05edb677b90f0d1bfedef8815ebfdfa8fb8a9b01647bc63a991c4b425b57b6",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 205168128,
+      "dispatch_fwd_matrix": 205168128,
+      "dispatch_fwd_scalar": 126976,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 609258,
+      "total": 609258,
+      "trainable": 609258
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-06-2713-lr0p001": {
+    "run_id": "a2ed8c97e44d174f1455dfd9296b3c162491889ab96491b15c6a87f7cc8365d6",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 7360512,
+      "dispatch_fwd_matrix": 7360512,
+      "dispatch_fwd_scalar": 2048,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 6,
+    "model_name": "MLP",
+    "params": {
+      "active": 1841162,
+      "total": 1841162,
+      "trainable": 1841162
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-32-2713-lr0p001": {
+    "run_id": "8d8b390e57f4d096431bafec4ac7b18df7381d2ba639fe544237fb5cc5d552b5",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 102241280,
+      "dispatch_fwd_matrix": 102241280,
+      "dispatch_fwd_scalar": 393216,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 32,
+    "model_name": "MLP-Mixer",
+    "params": {
+      "active": 339594,
+      "total": 339594,
+      "trainable": 339594
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-47-2713-lr0p001": {
+    "run_id": "d8ee0b1f3f0ed66e5f686bc441dc3cc3a996c8667d1934676f76343f8ede0baa",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 420298240,
+      "dispatch_fwd_matrix": 420298240,
+      "dispatch_fwd_scalar": 712704,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 47,
+    "model_name": "Mamba-2-SD",
+    "params": {
+      "active": 1546186,
+      "total": 1546186,
+      "trainable": 1546186
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-51-2713-lr0p001": {
+    "run_id": "9b8dc901996c4b1e373c8f7b8ec61fc58f683de16851f231408f6282c6864068",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 274005504,
+      "dispatch_fwd_matrix": 274005504,
+      "dispatch_fwd_scalar": 248832,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 903010,
+      "total": 903010,
+      "trainable": 903010
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-54-2713-lr0p001": {
+    "run_id": "bec22a1beba75a0d286dc53e94dd7ca10157a4b6901b49369b8e5ad850a4bed3",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 121904640,
+      "dispatch_fwd_matrix": 121904640,
+      "dispatch_fwd_scalar": 172032,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 454858,
+      "total": 454858,
+      "trainable": 454858
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-52-2713-lr0p003": {
+    "run_id": "c53794676532d9921c0132b5443a3c950409e85e7969912537a1e0d335e5d385",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 15348793344,
+      "dispatch_fwd_matrix": 15348793344,
+      "dispatch_fwd_scalar": 40501248,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-51-2713-lr0p003": {
+    "run_id": "98913f9d04da8269af3d9232a20eb434c64c8b29931e27e81b32d7b691eeb1f5",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-52-1709-lr0p003": {
+    "run_id": "6d70c079e803af73977ecba3a19caa5e291a96021e11706079b9801500fee754",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-52-3911-lr0p003": {
+    "run_id": "ea4f45f6caafef3cc80a79e39d875aa7b02bff4c54f8771c2be2ba8d5675c03f",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 3911,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W512-54-3911-lr0p001": {
+    "run_id": "802f10194f9e7d0dc363bb8573790860b1ab07838949cbd40caddd426d59bae7",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 3911,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-large-51-1709-lr0p001": {
+    "run_id": "ec7bc3a534640e547ec823284f17e112130076f0b7fe7beb688dc24ee05b053c",
+    "protocol": "wave6_v02",
+    "batch_size": 16,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35330195456,
+      "dispatch_fwd_matrix": 35330195456,
+      "dispatch_fwd_scalar": 23183360,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 15045456,
+      "total": 15045456,
+      "trainable": 15045456
+    },
+    "scale": "large",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-med-48-2713-lr0p0015": {
+    "run_id": "a1fffa0cbd59877cb894261ad6d18583692e1b14aada8850f71e4debf5ef4e8a",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 8937799680,
+      "dispatch_fwd_matrix": 8937799680,
+      "dispatch_fwd_scalar": 2826240,
+      "rel_err": 0.0
+    },
+    "lr": 0.0015,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 3769288,
+      "total": 3769288,
+      "trainable": 3769288
+    },
+    "scale": "med",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-med-54-2713-lr0p0015": {
+    "run_id": "ffdc04ea42432464070d0f9e30cdc61c5b3678eee5c1c3e0cc5f5d3084520f87",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 4630511616,
+      "dispatch_fwd_matrix": 4630511616,
+      "dispatch_fwd_scalar": 5373952,
+      "rel_err": 0.0
+    },
+    "lr": 0.0015,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 1969024,
+      "total": 1969024,
+      "trainable": 1969024
+    },
+    "scale": "med",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-51-2713-lr0p001": {
+    "run_id": "ea96d7883ee609c6ad2c511ea38480023a9427a7beea22a0180f400a87908aea",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_het_v2-46-w1-43000-lr0p003": {
+    "run_id": "1849081164ad54af7a97fc4c2264d33e98c4d9deaf8ff311d1f4247e5431bf09",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_het_v2-51-w0-43000-lr0p003": {
+    "run_id": "8b9da8d259ba2de3351fddef8b7f204e55668c56df631e4a05dd4365c1d98cfe",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_het_v2-54-w0-43000-lr0p003": {
+    "run_id": "29ae1e3be38755e33455cc35f27d116c2b24f5810cd24b5f8c726c38949d9480",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_het_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-06-w0-42000-lr0p003": {
+    "run_id": "6a420fc8fd741a4087f3fd7202bced7f49b4afc4220b0abaefa035faecd8c4e6",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 99328,
+      "dispatch_fwd_matrix": 99328,
+      "dispatch_fwd_scalar": 512,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 6,
+    "model_name": "MLP",
+    "params": {
+      "active": 25090,
+      "total": 25090,
+      "trainable": 25090
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-06-w2-42001-lr0p003": {
+    "run_id": "92294df86eaa68e523fb435a95f16ae5110901d60b066d0609d198ebb2a1a0a5",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 99328,
+      "dispatch_fwd_matrix": 99328,
+      "dispatch_fwd_scalar": 512,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 6,
+    "model_name": "MLP",
+    "params": {
+      "active": 25090,
+      "total": 25090,
+      "trainable": 25090
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-08-w0-42000-lr0p003": {
+    "run_id": "c19107c8872b396f30833759ae22eb8adf43d7698ad0bff3dfcff195285aeae5",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2525440,
+      "dispatch_fwd_matrix": 2525440,
+      "dispatch_fwd_scalar": 23552,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 8,
+    "model_name": "ResNet20",
+    "params": {
+      "active": 67642,
+      "total": 67642,
+      "trainable": 67642
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-11-w2-42001-lr0p003": {
+    "run_id": "55a6cbb74e5aaee6257344ff122f4af5a9042dfe848ec845524a9434061ffbf5",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2114048,
+      "dispatch_fwd_matrix": 2114048,
+      "dispatch_fwd_scalar": 1024,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 11,
+    "model_name": "LSTM",
+    "params": {
+      "active": 67906,
+      "total": 67906,
+      "trainable": 67906
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-31-w1-42000-lr0p003": {
+    "run_id": "250c5cfb8a38dcfe133d4413bd91659c1d2f694a1b550fa93154b5369a637753",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3463680,
+      "dispatch_fwd_matrix": 3463680,
+      "dispatch_fwd_scalar": 15872,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 31,
+    "model_name": "ConvNeXt",
+    "params": {
+      "active": 219842,
+      "total": 219842,
+      "trainable": 219842
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-32-w2-42001-lr0p003": {
+    "run_id": "6836e8b074f8cb833d397f43f1c3f69fc49d365de3bbdd58a75d9f62c845b8f3",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 18908160,
+      "dispatch_fwd_matrix": 18908160,
+      "dispatch_fwd_scalar": 98304,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 32,
+    "model_name": "MLP-Mixer",
+    "params": {
+      "active": 270914,
+      "total": 270914,
+      "trainable": 270914
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-45-w0-42000-lr0p003": {
+    "run_id": "41cf325bf090d27fd60f052042b93cb971917407e8b4660e61b5a5290d85e3fc",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-46-w2-42001-lr0p003": {
+    "run_id": "a2c62ebde4c3371b02029aad13a146a1e422a80482da76f00385edcfacde1631",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-48-w3-42001-lr0p003": {
+    "run_id": "e40099079f99b30e97879fadac81ec0a107c0ce26f2d56394a1861ccda151d0b",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-52-w3-42001-lr0p003": {
+    "run_id": "6c14833b578e718615c984f51644351a363bcc4bb7923e563a747566ca57b51c",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_loc_v2-46-w1-43000-lr0p003": {
+    "run_id": "fd3dd26e7d4d84403404027def5d808e78507e7cec4205cc1b1ec95859828c46",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij16-51-w1-42600-lr0p003": {
+    "run_id": "9429486a89a79da3f53de564205dda4fc202360138d88d1d43b5b5c4f3c4afed",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49532928,
+      "dispatch_fwd_matrix": 49532928,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 74776,
+      "total": 74776,
+      "trainable": 74776
+    },
+    "scale": "base",
+    "seed": 42600,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij16-52-w2-42601-lr0p003": {
+    "run_id": "be2d02da519b9dce9006eaea4e5ec2f181f666f75be2236268c4e034a2c515f2",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49795072,
+      "dispatch_fwd_matrix": 49795072,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 75288,
+      "total": 185880,
+      "trainable": 185880
+    },
+    "scale": "base",
+    "seed": 42601,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij4-51-w2-41401-lr0p003": {
+    "run_id": "a016483261319cd5d39becd70115d0004e4c581663d77d30cb5e2ceb66bb88cc",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49529856,
+      "dispatch_fwd_matrix": 49529856,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 73996,
+      "total": 73996,
+      "trainable": 73996
+    },
+    "scale": "base",
+    "seed": 41401,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij4-53-w1-41400-lr0p003": {
+    "run_id": "a9d602ae4d3fca0af95902abe800217cd479a469d6003664d985055fe10260db",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66329600,
+      "dispatch_fwd_matrix": 66329600,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99140,
+      "total": 99140,
+      "trainable": 99140
+    },
+    "scale": "base",
+    "seed": 41400,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij4-54-w1-41400-lr0p003": {
+    "run_id": "a2f3235770f63c37322e5d2855bb3255458385d5dff099f7a5484ecc103e394f",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35652608,
+      "dispatch_fwd_matrix": 35652608,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 56964,
+      "total": 56964,
+      "trainable": 56964
+    },
+    "scale": "base",
+    "seed": 41400,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij4-54-w2-41401-lr0p003": {
+    "run_id": "283eff347551481701887e9b421d38ccbd5757f7c306f04f5f23ff80e247ac5a",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35652608,
+      "dispatch_fwd_matrix": 35652608,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 56964,
+      "total": 56964,
+      "trainable": 56964
+    },
+    "scale": "base",
+    "seed": 41401,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij8-51-w2-41801-lr0p003": {
+    "run_id": "029c100462606c339b5874c3c503f2593312c6e2122f4648d77ff1b62c0488b8",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49530880,
+      "dispatch_fwd_matrix": 49530880,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 74256,
+      "total": 74256,
+      "trainable": 74256
+    },
+    "scale": "base",
+    "seed": 41801,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij8-53-w0-41800-lr0p003": {
+    "run_id": "81772765ade8cce4793fd1a7ce1a41b1411892ab3909a851566e768cf5aa2f73",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66330624,
+      "dispatch_fwd_matrix": 66330624,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99400,
+      "total": 99400,
+      "trainable": 99400
+    },
+    "scale": "base",
+    "seed": 41800,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij8-53-w3-41801-lr0p003": {
+    "run_id": "9abe1ce2a4a25f2adc30ec1f6ae1ad85356a163996c509a5d2770b6f25a9f1d4",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 66330624,
+      "dispatch_fwd_matrix": 66330624,
+      "dispatch_fwd_scalar": 360448,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 53,
+    "model_name": "SSM-Attn-2L-Fix-SD",
+    "params": {
+      "active": 99400,
+      "total": 99400,
+      "trainable": 99400
+    },
+    "scale": "base",
+    "seed": 41801,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_mix_tau05-45-w0-43000-lr0p003": {
+    "run_id": "f524cae573dbb5ee405ae9fe4cc0b42c32e46ef205c946cbb8eef95416b46e64",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mix_tau05-48-w1-43000-lr0p003": {
+    "run_id": "3d75af28fb8b6eced0e6c7c73f3073ddd0c2b5f013c9f2064c72c6a20780079c",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-V-45-1709-lr0p001": {
+    "run_id": "dca5285f24a5e4577d07648c7c2a3f4ab39264296e8c4189818f877e7590bbfc",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 480517632,
+      "dispatch_fwd_matrix": 480517632,
+      "dispatch_fwd_scalar": 614400,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 1784266,
+      "total": 1784266,
+      "trainable": 1784266
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-47-1709-lr0p001": {
+    "run_id": "46a54481e2746ffbad3edd6e6a2496c31f70f5dfd5e0c057d1abd54ca931ed9c",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 420298240,
+      "dispatch_fwd_matrix": 420298240,
+      "dispatch_fwd_scalar": 712704,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 47,
+    "model_name": "Mamba-2-SD",
+    "params": {
+      "active": 1546186,
+      "total": 1546186,
+      "trainable": 1546186
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-51-1709-lr0p001": {
+    "run_id": "7195be8594a869b75e560e1a5a4063ff1efc9da94e69bbcb45e49cdac588d4b1",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 274005504,
+      "dispatch_fwd_matrix": 274005504,
+      "dispatch_fwd_scalar": 248832,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 903010,
+      "total": 903010,
+      "trainable": 903010
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-54-2713-lr0p001": {
+    "run_id": "c296b8db9ae7f98e0c2af01f8e1b093065e3849be3d09a29bdc1c35fa2df7601",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 121904640,
+      "dispatch_fwd_matrix": 121904640,
+      "dispatch_fwd_scalar": 172032,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 454858,
+      "total": 454858,
+      "trainable": 454858
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-32-1709-lr0p001": {
+    "run_id": "7bc44b043c75c45f4bdf197f4296f127813ba677c2ed9fd009ebdd5fa714e09d",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 102241280,
+      "dispatch_fwd_matrix": 102241280,
+      "dispatch_fwd_scalar": 393216,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 32,
+    "model_name": "MLP-Mixer",
+    "params": {
+      "active": 339594,
+      "total": 339594,
+      "trainable": 339594
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-46-2713-lr0p001": {
+    "run_id": "9457049eb41dacab2e2f1da594b4b83c2dbce29e64f5dc678ba528abfb45799f",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 481304064,
+      "dispatch_fwd_matrix": 481304064,
+      "dispatch_fwd_scalar": 616448,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1787338,
+      "total": 3556810,
+      "trainable": 3556810
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-52-2713-lr0p001": {
+    "run_id": "253b22c9a1193737cb21ff82f4456ad061850b0c891a8f1fc54fa5215f331022",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 274398720,
+      "dispatch_fwd_matrix": 274398720,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 904546,
+      "total": 1789282,
+      "trainable": 1789282
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-48-1709-lr0p003": {
+    "run_id": "a0e8ce35bb0c9c752b46d3c97701508cc4844e86f582305e5991709752c96f82",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 6892290048,
+      "dispatch_fwd_matrix": 6892290048,
+      "dispatch_fwd_scalar": 4063232,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 696672,
+      "total": 696672,
+      "trainable": 696672
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-med-48-1709-lr0p0015": {
+    "run_id": "655d8a70529596088b478e5064ca91cab46371414bad4e0a135e0017b106cfe4",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 8937799680,
+      "dispatch_fwd_matrix": 8937799680,
+      "dispatch_fwd_scalar": 2826240,
+      "rel_err": 0.0
+    },
+    "lr": 0.0015,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 3769288,
+      "total": 3769288,
+      "trainable": 3769288
+    },
+    "scale": "med",
+    "seed": 1709,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6B-W512-med-52-2713-lr0p0015": {
+    "run_id": "121c3b3ec3c61f4b5405d2af43d96434eeb1cb234949e4471bb67fcc6e2cd331",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 2000000000000000,
+    "exposure_cap": 268435456,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 14896594944,
+      "dispatch_fwd_matrix": 14896594944,
+      "dispatch_fwd_scalar": 11993088,
+      "rel_err": 0.0
+    },
+    "lr": 0.0015,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 6127024,
+      "total": 13204912,
+      "trainable": 13204912
+    },
+    "scale": "med",
+    "seed": 2713,
+    "task": "W512",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-52-2713-lr0p001": {
+    "run_id": "a57dcb3bee1558cdb310937f14f549dc82e3523fcec29f34da908c1b48bef4b7",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-11-w0-42000-lr0p003": {
+    "run_id": "92131cb02db666cd790639d1b752c99705c735180c8e9edbd750039043081873",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2114048,
+      "dispatch_fwd_matrix": 2114048,
+      "dispatch_fwd_scalar": 1024,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 11,
+    "model_name": "LSTM",
+    "params": {
+      "active": 67906,
+      "total": 67906,
+      "trainable": 67906
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-13-w2-42001-lr0p003": {
+    "run_id": "360115f00d4c1579694ee3361b599e6607b8caaf1fd320958121501b1da55f78",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3228160,
+      "dispatch_fwd_matrix": 3228160,
+      "dispatch_fwd_scalar": 14336,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 13,
+    "model_name": "Transformer-4H",
+    "params": {
+      "active": 100802,
+      "total": 100802,
+      "trainable": 100802
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_hier_d3-32-w0-42000-lr0p003": {
+    "run_id": "f0a24d94a9a90b0a0894f735fa491ff7e230f467b490acaa0e42e61cf1c3bcbe",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 18908160,
+      "dispatch_fwd_matrix": 18908160,
+      "dispatch_fwd_scalar": 98304,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 32,
+    "model_name": "MLP-Mixer",
+    "params": {
+      "active": 270914,
+      "total": 270914,
+      "trainable": 270914
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_hier_d3-41-w3-42001-lr0p003": {
+    "run_id": "79b9ab7927de3e1e4205bc371367907bc6ca6d96bf401adc9b41396f8b7b1763",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3228160,
+      "dispatch_fwd_matrix": 3248640,
+      "dispatch_fwd_scalar": 14416,
+      "rel_err": 0.006344171292624901
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 41,
+    "model_name": "AttnRes-TF",
+    "params": {
+      "active": 100930,
+      "total": 100930,
+      "trainable": 100930
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-46-w1-42000-lr0p003": {
+    "run_id": "7e6a184fd1e4479d2242b0d37052f7732e3115e4f3851b5f34e882112de8e2b7",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-48-w1-42000-lr0p003": {
+    "run_id": "25e0d913b86443f6438309495d5eb2ccf90e4ff2ae2daac20e67d254ed9951f4",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1407488,
+      "dispatch_fwd_matrix": 1407488,
+      "dispatch_fwd_scalar": 3328,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 34898,
+      "total": 34898,
+      "trainable": 34898
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-51-w3-42001-lr0p003": {
+    "run_id": "4448905cf70bd6cc12426326ddb6d8586f180a63f5f14feec4762be043934bee",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_hier_d3-54-w1-42000-lr0p003": {
+    "run_id": "a85c2cbfc40022bf02a8a77819737040afe878ee593ecf797ebd7e02b80fc5fa",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 42000,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_hier_d3-54-w3-42001-lr0p003": {
+    "run_id": "2d467d09bafe053cc33a0ace22571af1de480d0b57c1c5db73bff639cb9ab832",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 120000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1753600,
+      "dispatch_fwd_matrix": 1753600,
+      "dispatch_fwd_scalar": 6656,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 54338,
+      "total": 54338,
+      "trainable": 54338
+    },
+    "scale": "base",
+    "seed": 42001,
+    "task": "S_hier_d3",
+    "weights_dtype": "bf16",
+    "world": 3
+  },
+  "W6A-S_loc_v2-45-w1-43000-lr0p003": {
+    "run_id": "fe0784382acebe2888da26c16478895ff82f57a5a3416c3787b34c777995128c",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3490304,
+      "dispatch_fwd_matrix": 3490304,
+      "dispatch_fwd_scalar": 12288,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 107842,
+      "total": 107842,
+      "trainable": 107842
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_loc_v2-51-w0-43000-lr0p003": {
+    "run_id": "2fbd9439b2da3acc861d056aa0c8a24f21c0c5253771e59be30ea240fae825cf",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2448896,
+      "dispatch_fwd_matrix": 2448896,
+      "dispatch_fwd_scalar": 7808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 71370,
+      "total": 71370,
+      "trainable": 71370
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_loc_v2-52-w1-43000-lr0p003": {
+    "run_id": "6d28d6ad2189e3951a1d6406cb04dc0e771abb9d6c90c0c67208c351d5ea95c0",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2465280,
+      "dispatch_fwd_matrix": 2465280,
+      "dispatch_fwd_scalar": 7936,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 71882,
+      "total": 182474,
+      "trainable": 182474
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_loc_v2",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij16-52-w1-42600-lr0p003": {
+    "run_id": "e5f8c41a5001781561419edb201e30e632884ba9a054217c73fccdb2fb802e52",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49795072,
+      "dispatch_fwd_matrix": 49795072,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 75288,
+      "total": 185880,
+      "trainable": 185880
+    },
+    "scale": "base",
+    "seed": 42600,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij16-54-w1-42600-lr0p003": {
+    "run_id": "aad438472c9c958d28f8156ac86539bcc4f93c4b18730c200d59af7bd2242ef1",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35655680,
+      "dispatch_fwd_matrix": 35655680,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 57744,
+      "total": 57744,
+      "trainable": 57744
+    },
+    "scale": "base",
+    "seed": 42600,
+    "task": "S_mem_bij16",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij4-51-w1-41400-lr0p003": {
+    "run_id": "5ae3cbc29f7d56ce03ded461e32a0f71456cd38c9e8f49a016a13734db099da4",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49529856,
+      "dispatch_fwd_matrix": 49529856,
+      "dispatch_fwd_scalar": 247808,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 73996,
+      "total": 73996,
+      "trainable": 73996
+    },
+    "scale": "base",
+    "seed": 41400,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij4-52-w2-41401-lr0p003": {
+    "run_id": "61d932e2793d2f99e8c9d5083bc29e8cdb0ef0bdeee3531bdf4417895510bab9",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49792000,
+      "dispatch_fwd_matrix": 49792000,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 74508,
+      "total": 185100,
+      "trainable": 185100
+    },
+    "scale": "base",
+    "seed": 41401,
+    "task": "S_mem_bij4",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mem_bij8-52-w1-41800-lr0p003": {
+    "run_id": "fa7ca5494d14292b697ccdead01c8daf0f7d4ebfb24cfae95339e4af0eadf4d4",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 49793024,
+      "dispatch_fwd_matrix": 49793024,
+      "dispatch_fwd_scalar": 249856,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 74768,
+      "total": 185360,
+      "trainable": 185360
+    },
+    "scale": "base",
+    "seed": 41800,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-S_mem_bij8-54-w0-41800-lr0p003": {
+    "run_id": "9e5c35f98cfd0bdad025990bee825335d4fcfc65e568d070e44e2656ee4129d6",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35653632,
+      "dispatch_fwd_matrix": 35653632,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 57224,
+      "total": 57224,
+      "trainable": 57224
+    },
+    "scale": "base",
+    "seed": 41800,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-S_mem_bij8-54-w2-41801-lr0p003": {
+    "run_id": "c90470bc66866a677d76e9be2541bd390b6440a20ef09ef3dda1f8a3b2351db2",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 150000000000000,
+    "exposure_cap": 262144,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 35653632,
+      "dispatch_fwd_matrix": 35653632,
+      "dispatch_fwd_scalar": 229376,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 57224,
+      "total": 57224,
+      "trainable": 57224
+    },
+    "scale": "base",
+    "seed": 41801,
+    "task": "S_mem_bij8",
+    "weights_dtype": "bf16",
+    "world": 2
+  },
+  "W6A-S_mix_tau05-46-w1-43000-lr0p003": {
+    "run_id": "1e41d098e2270256d617587d829db4430b260bd33053e1b2bb89a80bbb1d2828",
+    "protocol": "wave6_v02",
+    "batch_size": 64,
+    "cap_f": 40000000000000,
+    "exposure_cap": 131072,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 3506688,
+      "dispatch_fwd_matrix": 3506688,
+      "dispatch_fwd_scalar": 12416,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 108354,
+      "total": 218946,
+      "trainable": 218946
+    },
+    "scale": "base",
+    "seed": 43000,
+    "task": "S_mix_tau05",
+    "weights_dtype": "bf16",
+    "world": 1
+  },
+  "W6A-V-45-2713-lr0p001": {
+    "run_id": "f73350ac1d654cac2d2854ffdd457b94c24e255e8a88f2578797a393cf6a88ed",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 480517632,
+      "dispatch_fwd_matrix": 480517632,
+      "dispatch_fwd_scalar": 614400,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 1784266,
+      "total": 1784266,
+      "trainable": 1784266
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-V-48-2713-lr0p001": {
+    "run_id": "5e15f1b76efc1ad3af893bf3afcc5549ebf47ddde1c0ba7a8175bcef566cf7ee",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 205168128,
+      "dispatch_fwd_matrix": 205168128,
+      "dispatch_fwd_scalar": 126976,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 609258,
+      "total": 609258,
+      "trainable": 609258
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "V",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-06-1709-lr0p001": {
+    "run_id": "b40708e1bd0293362173c3d410666de835af57d9863e653d84efff91cf95f188",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 7360512,
+      "dispatch_fwd_matrix": 7360512,
+      "dispatch_fwd_scalar": 2048,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 6,
+    "model_name": "MLP",
+    "params": {
+      "active": 1841162,
+      "total": 1841162,
+      "trainable": 1841162
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-31-2713-lr0p001": {
+    "run_id": "e5f2dc461332db22bd07eff1bfcc262a11abcac5f59c8a92354c80e8b6962202",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 55937536,
+      "dispatch_fwd_matrix": 55937536,
+      "dispatch_fwd_scalar": 253952,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 31,
+    "model_name": "ConvNeXt",
+    "params": {
+      "active": 222410,
+      "total": 222410,
+      "trainable": 222410
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-VP-48-1709-lr0p001": {
+    "run_id": "3fdbd6b6fc6066dcfafa18a47e92499e4bc539bea5d8da3a835934feb710ee3d",
+    "protocol": "wave6_v02",
+    "batch_size": 128,
+    "cap_f": 200000000000000,
+    "exposure_cap": 1500000,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 205168128,
+      "dispatch_fwd_matrix": 205168128,
+      "dispatch_fwd_scalar": 126976,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 609258,
+      "total": 609258,
+      "trainable": 609258
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "VP",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-46-2713-lr0p003": {
+    "run_id": "2f814f43d2b539d27c10aab1c118bedc2e20341a424e6c13d7b8d2d7f49edf0a",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 40693137408,
+      "dispatch_fwd_matrix": 40693137408,
+      "dispatch_fwd_scalar": 149749760,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1874752,
+      "total": 3644224,
+      "trainable": 3644224
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6A-W2048-48-2713-lr0p003": {
+    "run_id": "4017993bf5dea99ece3598cfb5b4e56f3906128939f86e13ab02d4ab807797c6",
+    "protocol": "wave6_v02",
+    "batch_size": 8,
+    "cap_f": 400000000000000,
+    "exposure_cap": 134217728,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 6892290048,
+      "dispatch_fwd_matrix": 6892290048,
+      "dispatch_fwd_scalar": 4063232,
+      "rel_err": 0.0
+    },
+    "lr": 0.003,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 696672,
+      "total": 696672,
+      "trainable": 696672
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "W2048",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-48-1709-lr0p001": {
+    "run_id": "baebac16665c0d7b08c7851ba43f364d9e71750f666b25c873beb6ca9675d749",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1723072512,
+      "dispatch_fwd_matrix": 1723072512,
+      "dispatch_fwd_scalar": 1015808,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 696672,
+      "total": 696672,
+      "trainable": 696672
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-51-1709-lr0p001": {
+    "run_id": "cb1267e19fe0b9dddc1cda378d9364276908c3b576c0deed0e7e2b95e5de0df3",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2626093056,
+      "dispatch_fwd_matrix": 2626093056,
+      "dispatch_fwd_scalar": 3825664,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 51,
+    "model_name": "GDN-Attn-Hybrid",
+    "params": {
+      "active": 990424,
+      "total": 990424,
+      "trainable": 990424
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-52-1709-lr0p001": {
+    "run_id": "94a5edcbe9759b76865ff20691a097835c97b852f6ed83b37ac92b80c57ed05b",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2629238784,
+      "dispatch_fwd_matrix": 2629238784,
+      "dispatch_fwd_scalar": 3833856,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 52,
+    "model_name": "GDN-MoE-Hybrid",
+    "params": {
+      "active": 991960,
+      "total": 1876696,
+      "trainable": 1876696
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-54-1709-lr0p001": {
+    "run_id": "c851bc79fd8874fc7211b422faa809388b77554082723a03184d56b5165ba360",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep16-54-2713-lr0p001": {
+    "run_id": "e83165c30447502ff6a51e74da03dd0db3ff89273defecc2e9eb85cb19e397c4",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep16",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-11-1709-lr0p001": {
+    "run_id": "cc42291dee723cb74ba26fd6b422ac779c093ba13db832e412b84282cd561b3a",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2013265920,
+      "dispatch_fwd_matrix": 2013265920,
+      "dispatch_fwd_scalar": 262144,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 11,
+    "model_name": "LSTM",
+    "params": {
+      "active": 1020800,
+      "total": 1020800,
+      "trainable": 1020800
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-11-2713-lr0p001": {
+    "run_id": "c1f72a97a8482e20d014fd9888aa9ba5d7fdd54de9f748ef003c5e5621b723a5",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 2013265920,
+      "dispatch_fwd_matrix": 2013265920,
+      "dispatch_fwd_scalar": 262144,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 11,
+    "model_name": "LSTM",
+    "params": {
+      "active": 1020800,
+      "total": 1020800,
+      "trainable": 1020800
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-13-2713-lr0p001": {
+    "run_id": "77a4798dd3933bf8cffa28b8e866836ad7df9a8382d068fb0e19d69da30663c3",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5335154688,
+      "dispatch_fwd_matrix": 5335154688,
+      "dispatch_fwd_scalar": 13303808,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 13,
+    "model_name": "Transformer-4H",
+    "params": {
+      "active": 1973824,
+      "total": 1973824,
+      "trainable": 1973824
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-16-2713-lr0p001": {
+    "run_id": "5ae11d69f4b65cd4688c1a4b4f1e50ea9897a1d41ff87a3438403fa25e8806bb",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 4911603712,
+      "dispatch_fwd_matrix": 4911603712,
+      "dispatch_fwd_scalar": 5701632,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 16,
+    "model_name": "Mamba-2",
+    "params": {
+      "active": 1633600,
+      "total": 1633600,
+      "trainable": 1633600
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-45-2713-lr0p001": {
+    "run_id": "7ea4fcab83a1a747f7b0ec70f095488af6ae491d7b6d50425b89c434c57a13d8",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5335154688,
+      "dispatch_fwd_matrix": 5335154688,
+      "dispatch_fwd_scalar": 12255232,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 45,
+    "model_name": "Modern-TF",
+    "params": {
+      "active": 1871680,
+      "total": 1871680,
+      "trainable": 1871680
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-46-2713-lr0p001": {
+    "run_id": "dc47947cdbc60d1c5308c52347b40e86918b5672ec79348fe3acb9dd89f902ab",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 5341446144,
+      "dispatch_fwd_matrix": 5341446144,
+      "dispatch_fwd_scalar": 12271616,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 46,
+    "model_name": "Modern-MoE",
+    "params": {
+      "active": 1874752,
+      "total": 3644224,
+      "trainable": 3644224
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-48-2713-lr0p001": {
+    "run_id": "7db18be3238b1919c835235af59e851d694acfc33337e6a593b990062be68fe6",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1723072512,
+      "dispatch_fwd_matrix": 1723072512,
+      "dispatch_fwd_scalar": 1015808,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 48,
+    "model_name": "GDN-SD",
+    "params": {
+      "active": 696672,
+      "total": 696672,
+      "trainable": 696672
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-54-1709-lr0p001": {
+    "run_id": "a90015865629853e43331815fc0bd7c91780a7fe7f4ce9d5d0b82a373b1e8cf5",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 1709,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  },
+  "W6C-WN_rep4-54-2713-lr0p001": {
+    "run_id": "be7f3114fd594307cc67b3a4f71b7e10ed27808a56338ba0f7325a59e5e15aa9",
+    "protocol": "wave6_v02",
+    "batch_size": 32,
+    "cap_f": 400000000000000,
+    "exposure_cap": 33554432,
+    "flop_audit_batch2": {
+      "analytical_fwd_matrix": 1409286144,
+      "dispatch_fwd_matrix": 1409286144,
+      "dispatch_fwd_scalar": 3211264,
+      "rel_err": 0.0
+    },
+    "lr": 0.001,
+    "max_steps": 100000,
+    "model_id": 54,
+    "model_name": "Looped-Modern-TF",
+    "params": {
+      "active": 542272,
+      "total": 542272,
+      "trainable": 542272
+    },
+    "scale": "base",
+    "seed": 2713,
+    "task": "WN_rep4",
+    "weights_dtype": "bf16",
+    "world": 0
+  }
+}

@@ -378,10 +378,11 @@
         "phi_grad_horizon": 0.692,
         "phi_key_coupling_mag": 0.0391,
         "phi_sparse": 0.0,
-        "phi_spatial_equiv_V": null
+        "phi_spatial_equiv_V": -0.0834
       },
       "predicted_compatible_patterns": [
-        "Long-range dependency (\u0394t=125 gradient preserved)"
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Low spatial bias (input-agnostic V\u2194VP robustness)"
       ],
       "predicted_blind_spots": [
         "Context-extrapolation fragility (shift_eq=0.808)"
@@ -398,10 +399,11 @@
         "phi_grad_horizon": 0.857,
         "phi_key_coupling_mag": 0.0608,
         "phi_sparse": 0.0,
-        "phi_spatial_equiv_V": null
+        "phi_spatial_equiv_V": 0.3041
       },
       "predicted_compatible_patterns": [
-        "Long-range dependency (\u0394t=125 gradient preserved)"
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Low spatial bias (input-agnostic V\u2194VP robustness)"
       ],
       "predicted_blind_spots": [
         "Context-extrapolation fragility (shift_eq=0.646)"
@@ -418,11 +420,12 @@
         "phi_grad_horizon": -0.578,
         "phi_key_coupling_mag": 0.0001,
         "phi_sparse": 0.0,
-        "phi_spatial_equiv_V": null
+        "phi_spatial_equiv_V": 1.0
       },
       "predicted_compatible_patterns": [
         "Long-range dependency (\u0394t=125 gradient preserved)",
-        "Length extrapolation (shift-equivariant kernel)"
+        "Length extrapolation (shift-equivariant kernel)",
+        "2D translation-invariant vision (V); high spatial-bias drop on VP"
       ],
       "predicted_blind_spots": [
         "Weak key-selective overwrite (additive decay interference risk)"
@@ -439,12 +442,13 @@
         "phi_grad_horizon": -0.185,
         "phi_key_coupling_mag": 0.2331,
         "phi_sparse": 0.0,
-        "phi_spatial_equiv_V": null
+        "phi_spatial_equiv_V": 0.921
       },
       "predicted_compatible_patterns": [
         "Long-range dependency (\u0394t=125 gradient preserved)",
         "Exact overwrite / bijective associative KV binding",
-        "Length extrapolation (shift-equivariant kernel)"
+        "Length extrapolation (shift-equivariant kernel)",
+        "2D translation-invariant vision (V); high spatial-bias drop on VP"
       ],
       "predicted_blind_spots": [
         "Non-param DAG overhead / dilution (res_dilution=17.08)"
@@ -469,6 +473,92 @@
       "predicted_blind_spots": [
         "Context-extrapolation fragility (shift_eq=0.788)"
       ]
+    },
+    {
+      "model_id": 51,
+      "family": "Hybrid_GDN_Attn",
+      "merged_family": "Hybrid_GDN_Attn",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2901,
+        "phi_res_dilution": 13.071,
+        "phi_shift_equivariance": 0.9704,
+        "phi_grad_horizon": -0.296,
+        "phi_key_coupling_mag": 0.2035,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": 0.5568
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Exact overwrite / bijective associative KV binding",
+        "Length extrapolation (shift-equivariant kernel)",
+        "Low spatial bias (input-agnostic V\u2194VP robustness)"
+      ],
+      "predicted_blind_spots": [
+        "Non-param DAG overhead / dilution (res_dilution=13.07)"
+      ]
+    },
+    {
+      "model_id": 52,
+      "family": "Hybrid_GDN_MoE",
+      "merged_family": "Hybrid_GDN_MoE",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2901,
+        "phi_res_dilution": 13.857,
+        "phi_shift_equivariance": 0.9475,
+        "phi_grad_horizon": -0.243,
+        "phi_key_coupling_mag": 0.1645,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": 0.5056
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Exact overwrite / bijective associative KV binding",
+        "Length extrapolation (shift-equivariant kernel)",
+        "Low spatial bias (input-agnostic V\u2194VP robustness)"
+      ],
+      "predicted_blind_spots": [
+        "Non-param DAG overhead / dilution (res_dilution=13.86)"
+      ]
+    },
+    {
+      "model_id": 53,
+      "family": "Hybrid_SSM_Attn",
+      "merged_family": "Hybrid_SSM_Attn",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2736,
+        "phi_res_dilution": 5.826,
+        "phi_shift_equivariance": 0.9646,
+        "phi_grad_horizon": 0.094,
+        "phi_key_coupling_mag": 0.0945,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": null
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Exact overwrite / bijective associative KV binding",
+        "Length extrapolation (shift-equivariant kernel)"
+      ],
+      "predicted_blind_spots": []
+    },
+    {
+      "model_id": 54,
+      "family": "Transformer_Tied",
+      "merged_family": "Broad_Transformer",
+      "zero_lookup_signature": {
+        "phi_op_depth_causal": 0.2844,
+        "phi_res_dilution": 4.125,
+        "phi_shift_equivariance": 0.9522,
+        "phi_grad_horizon": 0.177,
+        "phi_key_coupling_mag": 0.0609,
+        "phi_sparse": 0.0,
+        "phi_spatial_equiv_V": 0.5333
+      },
+      "predicted_compatible_patterns": [
+        "Long-range dependency (\u0394t=125 gradient preserved)",
+        "Length extrapolation (shift-equivariant kernel)",
+        "Low spatial bias (input-agnostic V\u2194VP robustness)"
+      ],
+      "predicted_blind_spots": []
     }
   ]
 }

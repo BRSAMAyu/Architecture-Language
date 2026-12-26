@@ -54,4 +54,12 @@ All raw files, normalized Parquet tables, metadata schemas, and SHA-256 manifest
 - **Codex 6.3 Astra Live Audits (`live_sync/checkin_*/codex_astra_review.md`)**: `13` completed independent read-only reviews.
 - **Report 14 & Figures**: `reports/14-dual-4090-8h-campaign-v02-synthesis-zh.md` + `figures/fig16–fig20` (`220 DPI`).
 
-Codex may freely read any file above for cross-validation while preserving its own namespaces. See `Shared-Data/manifests/antigravity/manifest.csv` for full SHA-256 hashes (rebuilt at Cycle 4 close).
+## 4. Cycle 6 / Wave 6 Complete Assets (`experiments/server_8h_v02/`)
+- **Total Wave 6 sealed runs**: **`260/260` GPU (`0` failed, `8,540` curve rows, `260` rich `_probe_summary_v03` telemetry traces)** + **`628` CPU universal** + **`280` CPU dynamics forensics** (`2` expected `W3C tiny-16/29` `d_state=32` drifts) + **`192` CPU extra scaling/emergence**.
+- **Atomic WAL-merged snapshot (`archives/wave6_complete_snapshot/`, `30 MiB`, SHA-256 `11/11` verified)**: `archive_w6_gpu{0a,0b,0c,1a,1b,1c}.sqlite`, `wave6_curves.csv`, `wave6_manifests.json`, `wave6_rich_probes.json`, `w6_counterfactual_audit.json` (`48` `S_mem_bij*` + `56` `S_hier_d3`), `w6_cpu_*.json`, `queue_state.json`, `export_manifest.json`.
+- **Literature matrices & Blueprints**: `literature/mechanistic_efficiency_literature_matrix.csv` (`32` papers), `literature/post_transformer_frontier_anatomy_2017_2026.csv` (`31` mechanisms).
+- **Analysis & Hardened Law v2 (`results/`)**: `wave6_universality_and_dynamics.{json,md}`, `unified_efficiency_law_v2_audit.{json,md}` (`86` topologies, `rename_diff=0.0`), `architecture_pattern_diagnostic_cards.json`.
+- **Reports & Figures**: Reports `15`, `16`, `17` + `figures/fig21–fig25` (`220 DPI`, visually audited).
+- **Private GitHub Mirror**: `https://github.com/BRSAMAyu/Architecture-Language` (isolated from parent `CGI asset` repo).
+
+Codex may freely read any file above for cross-validation while preserving its own namespaces. See `Shared-Data/manifests/antigravity/manifest.csv` for full SHA-256 hashes (rebuilt at Cycle 6 close).
